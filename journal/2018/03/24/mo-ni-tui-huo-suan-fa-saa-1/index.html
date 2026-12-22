@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>模拟退火算法（SAA） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/03/24/mo-ni-tui-huo-suan-fa-saa-1/">
+<meta name="description" content="模拟退火算法（SAA） · 算法、SA。查看原文配图（旧图床）↗ ¶ 简介： ¶ 模拟退火算法**是一种通用概率演算法，用来在一个大的搜寻空间内找寻命题的最优解。**它是基于Monte-Carlo迭代求解策略的一种随机寻优算法。 模拟退火算法是解决TSP问题的有效方法之一。 模拟退火算法来源于固体退火原理。 ">
+<meta property="og:title" content="模拟退火算法（SAA） · StriveZs 的研究手记">
+<meta property="og:description" content="模拟退火算法（SAA） · 算法、SA。查看原文配图（旧图床）↗ ¶ 简介： ¶ 模拟退火算法**是一种通用概率演算法，用来在一个大的搜寻空间内找寻命题的最优解。**它是基于Monte-Carlo迭代求解策略的一种随机寻优算法。 模拟退火算法是解决TSP问题的有效方法之一。 模拟退火算法来源于固体退火原理。 ">
+<meta property="og:url" content="https://strivezs.com/2018/03/24/mo-ni-tui-huo-suan-fa-saa-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="模拟退火算法（SAA） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="模拟退火算法（SAA） · StriveZs 的研究手记">
+<meta name="twitter:description" content="模拟退火算法（SAA） · 算法、SA。查看原文配图（旧图床）↗ ¶ 简介： ¶ 模拟退火算法**是一种通用概率演算法，用来在一个大的搜寻空间内找寻命题的最优解。**它是基于Monte-Carlo迭代求解策略的一种随机寻优算法。 模拟退火算法是解决TSP问题的有效方法之一。 模拟退火算法来源于固体退火原理。 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/03/24/mo-ni-tui-huo-suan-fa-saa-1/","name":"模拟退火算法（SAA） · StriveZs 的研究手记","description":"模拟退火算法（SAA） · 算法、SA。查看原文配图（旧图床）↗ ¶ 简介： ¶ 模拟退火算法**是一种通用概率演算法，用来在一个大的搜寻空间内找寻命题的最优解。**它是基于Monte-Carlo迭代求解策略的一种随机寻优算法。 模拟退火算法是解决TSP问题的有效方法之一。 模拟退火算法来源于固体退火原理。 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"模拟退火算法（SAA）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/03/24/mo-ni-tui-huo-suan-fa-saa-1/","datePublished":"2018-03-24"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.03.24　 /　 算法 · SA</div><h1>模拟退火算法（SAA）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="模拟退火算法（SAA）"># 模拟退火算法（SAA）
+
+（旧站配图链接已移除）
+
+### 简介：
+
+### 模拟退火算法**是一种通用概率演算法，用来在一个大的搜寻空间内找寻命题的最优解。**它是基于Monte-Carlo迭代求解策略的一种随机寻优算法。**模拟退火算法是解决TSP问题的有效方法之一。**
+
+模拟退火算法来源于固体退火原理。 固体退火：将固体加温至充分高，再让其徐徐冷却，加温时，固体内部粒子随[温升](https://baike.baidu.com/item/%E6%B8%A9%E5%8D%87)变为无序状，内能增大，而徐徐冷却时粒子渐趋有序，在每个温度都达到平衡态，最后在常温时达到基态，内能减为最小。 ——百度百科 为了介绍模拟退火算法就必须为大家介绍一下爬山算法，简单地说模拟退火算法是在该算法上的改进。 （旧站配图链接已移除） 这里的爬山算法就是一种简单的贪心算法，它又可以成为局部搜索算法，如上图所显示的，当它处于C点时，他回去寻找临近空间的最优解即为A点，但是当它找到A点时后，就不会在继续往下去搜索了，这就导致了在搜索过程陷入局部最优解中而出不来以至于找不到最优解。 相遇比较与非常贪心的爬山算法，模拟退火算法，则是一种全局搜索算法（它也是一种贪心算法）全局的意义在于：它在到达局部最优解时，会有一定的概率继续向右移动，以上图为例：当到达局部最优解A后会有一定的概率继续到达E点然后继续向右搜索，这样的过程就有可能会找到全局最优解B了。 关于上面提到的一定的概率解释如下： 如果：F（t+1）&lt;=F(t)即为移动后会有更优解，那么下次移动就一定会被接收 如果：F(t+1)&gt;F(t) 即为可能移动后的解比当前的解要差，则只能以一定的概率接收而这样的概率会逐渐减弱。这样的减弱取决于衰弱值a。当然减弱也要有一定的限度，即为最后趋于稳定的值。 下面是它的伪代码： （旧站配图链接已移除）   这就是模拟退火算法的主要思想介绍。 以上内容一部分参考了网络上别人的一些博文。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span></p>
+<h3><a>¶</a>简介：</h3>
+<h3><a>¶</a>模拟退火算法**是一种通用概率演算法，用来在一个大的搜寻空间内找寻命题的最优解。**它是基于Monte-Carlo迭代求解策略的一种随机寻优算法。<strong>模拟退火算法是解决TSP问题的有效方法之一。</strong></h3>
+<p>模拟退火算法来源于固体退火原理。 固体退火：将固体加温至充分高，再让其徐徐冷却，加温时，固体内部粒子随<a href="https://baike.baidu.com/item/%E6%B8%A9%E5%8D%87" rel="noreferrer">温升</a>变为无序状，内能增大，而徐徐冷却时粒子渐趋有序，在每个温度都达到平衡态，最后在常温时达到基态，内能减为最小。 ——百度百科 为了介绍模拟退火算法就必须为大家介绍一下爬山算法，简单地说模拟退火算法是在该算法上的改进。 <span class="oldimage">（旧站配图链接已移除）</span> 这里的爬山算法就是一种简单的贪心算法，它又可以成为局部搜索算法，如上图所显示的，当它处于C点时，他回去寻找临近空间的最优解即为A点，但是当它找到A点时后，就不会在继续往下去搜索了，这就导致了在搜索过程陷入局部最优解中而出不来以至于找不到最优解。 相遇比较与非常贪心的爬山算法，模拟退火算法，则是一种全局搜索算法（它也是一种贪心算法）全局的意义在于：它在到达局部最优解时，会有一定的概率继续向右移动，以上图为例：当到达局部最优解A后会有一定的概率继续到达E点然后继续向右搜索，这样的过程就有可能会找到全局最优解B了。 关于上面提到的一定的概率解释如下： 如果：F（t+1）&lt;=F(t)即为移动后会有更优解，那么下次移动就一定会被接收 如果：F(t+1)&gt;F(t) 即为可能移动后的解比当前的解要差，则只能以一定的概率接收而这样的概率会逐渐减弱。这样的减弱取决于衰弱值a。当然减弱也要有一定的限度，即为最后趋于稳定的值。 下面是它的伪代码： <span class="oldimage">（旧站配图链接已移除）</span>   这就是模拟退火算法的主要思想介绍。 以上内容一部分参考了网络上别人的一些博文。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%95%B0%E5%AD%A6%E4%B8%8E%E4%BC%98%E5%8C%96">数学与优化</a><a href="../../../../archive.html?tag=%E7%AE%97%E6%B3%95">算法</a><a href="../../../../archive.html?tag=SA">SA</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/09/17/mo-ni-tui-huo-suan-fa-sa-jie-jue-tsp-wen-ti-1/index.html">模拟退火算法（SA）解决TSP问题 ↗</a><a href="../../../../2018/08/28/duo-zhong-qun-yi-chuan-suan-fa-de-han-shu-you-hua-suan-fa-1/index.html">多种群遗传算法的函数优化算法 ↗</a><a href="../../../../2018/08/29/shi-yong-sga-dui-duo-yuan-han-shu-jin-xing-you-hua-1/index.html">使用SGA对多元函数进行优化 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

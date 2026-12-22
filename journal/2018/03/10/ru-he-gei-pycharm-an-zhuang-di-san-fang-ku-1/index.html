@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>如何给PyCharm安装第三方库┑(￣Д ￣)┍ · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/03/10/ru-he-gei-pycharm-an-zhuang-di-san-fang-ku-1/">
+<meta name="description" content="如何给PyCharm安装第三方库┑(￣Д ￣)┍ · Python、PyCharm、whl。查看原文配图（旧图床）↗ ¶ 今天给大家带来的是安装第三方Python库的办法 O(∩_∩)O~~~ ¶ 第一种方式： 使用PyCharm自带的setting进行第三方库的安装 首先打开File里面的setting 查">
+<meta property="og:title" content="如何给PyCharm安装第三方库┑(￣Д ￣)┍ · StriveZs 的研究手记">
+<meta property="og:description" content="如何给PyCharm安装第三方库┑(￣Д ￣)┍ · Python、PyCharm、whl。查看原文配图（旧图床）↗ ¶ 今天给大家带来的是安装第三方Python库的办法 O(∩_∩)O~~~ ¶ 第一种方式： 使用PyCharm自带的setting进行第三方库的安装 首先打开File里面的setting 查">
+<meta property="og:url" content="https://strivezs.com/2018/03/10/ru-he-gei-pycharm-an-zhuang-di-san-fang-ku-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="如何给PyCharm安装第三方库┑(￣Д ￣)┍ · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="如何给PyCharm安装第三方库┑(￣Д ￣)┍ · StriveZs 的研究手记">
+<meta name="twitter:description" content="如何给PyCharm安装第三方库┑(￣Д ￣)┍ · Python、PyCharm、whl。查看原文配图（旧图床）↗ ¶ 今天给大家带来的是安装第三方Python库的办法 O(∩_∩)O~~~ ¶ 第一种方式： 使用PyCharm自带的setting进行第三方库的安装 首先打开File里面的setting 查">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/03/10/ru-he-gei-pycharm-an-zhuang-di-san-fang-ku-1/","name":"如何给PyCharm安装第三方库┑(￣Д ￣)┍ · StriveZs 的研究手记","description":"如何给PyCharm安装第三方库┑(￣Д ￣)┍ · Python、PyCharm、whl。查看原文配图（旧图床）↗ ¶ 今天给大家带来的是安装第三方Python库的办法 O(∩_∩)O~~~ ¶ 第一种方式： 使用PyCharm自带的setting进行第三方库的安装 首先打开File里面的setting 查","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"如何给PyCharm安装第三方库┑(￣Д ￣)┍","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/03/10/ru-he-gei-pycharm-an-zhuang-di-san-fang-ku-1/","datePublished":"2018-03-10"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.03.10　 /　 Python · PyCharm · whl</div><h1>如何给PyCharm安装第三方库┑(￣Д ￣)┍</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="如何给PyCharm安装第三方库┑(￣Д ￣)┍"># 如何给PyCharm安装第三方库┑(￣Д ￣)┍
+
+（旧站配图链接已移除）  
+
+今天给大家带来的是安装第三方Python库的办法 O(∩_∩)O~~~
+-----------------------------------
+
+### 第一种方式：
+
+使用PyCharm自带的setting进行第三方库的安装 首先打开File里面的setting （旧站配图链接已移除） 然后找到project interpreter  点击+ （旧站配图链接已移除） 然后搜索你想要的 第三方库名称，点击install  即可安装 如果出现错误 一般情况 是你想要安装的库已经和你的python版本不符合 导致的安装失败。
+
+(。﹏。*) 那么只能采用第二种方法才可以了 咕~~~
+
+ 
+
+### 第二种方法：
+
+主要是使用pip进行安装 今天以PythonMagick 为例子 首先先去 [https://www.lfd.uci.edu/~gohlke/pythonlibs/#pythonmagick](https://www.lfd.uci.edu/~gohlke/pythonlibs/#pythonmagick) 下载你想要Python库whl文件   然后最好把它放到磁盘根目录下这里我放的是E:盘 然后使用CMD命令找到你Python 目录中Scripts文件夹 进入之后使用dir 确定pip 在里面 没有的话还需要自己去下载pip安装库 这里pip一般都是自带的 （旧站配图链接已移除） （旧站配图链接已移除） 然后使用在当前目录下使用pip install 文件目录加上文件名 （旧站配图链接已移除） 格式为：pip install 文件目录 即可安装成功 要注意的是这里不能图省事 将文件名擅自修改否则会出现 （旧站配图链接已移除） 遇到这种情况只需安装原来下载的名称 安装即可
+
+欧欧~  今天就到这里了 如果还要其他问题我也爱莫能助了 ，minna 只能自行去问度娘了  QAQ~ （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span></p>
+<h2><a>¶</a>今天给大家带来的是安装第三方Python库的办法 O(∩_∩)O~~~</h2>
+<h3><a>¶</a>第一种方式：</h3>
+<p>使用PyCharm自带的setting进行第三方库的安装 首先打开File里面的setting <span class="oldimage">（旧站配图链接已移除）</span> 然后找到project interpreter  点击+ <span class="oldimage">（旧站配图链接已移除）</span> 然后搜索你想要的 第三方库名称，点击install  即可安装 如果出现错误 一般情况 是你想要安装的库已经和你的python版本不符合 导致的安装失败。</p>
+<p>(。﹏。*) 那么只能采用第二种方法才可以了 咕~~~</p>
+<p></p>
+<h3><a>¶</a>第二种方法：</h3>
+<p>主要是使用pip进行安装 今天以PythonMagick 为例子 首先先去 <a href="https://www.lfd.uci.edu/~gohlke/pythonlibs/#pythonmagick" rel="noreferrer">https://www.lfd.uci.edu/~gohlke/pythonlibs/#pythonmagick</a> 下载你想要Python库whl文件   然后最好把它放到磁盘根目录下这里我放的是E:盘 然后使用CMD命令找到你Python 目录中Scripts文件夹 进入之后使用dir 确定pip 在里面 没有的话还需要自己去下载pip安装库 这里pip一般都是自带的 <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span> 然后使用在当前目录下使用pip install 文件目录加上文件名 <span class="oldimage">（旧站配图链接已移除）</span> 格式为：pip install 文件目录 即可安装成功 要注意的是这里不能图省事 将文件名擅自修改否则会出现 <span class="oldimage">（旧站配图链接已移除）</span> 遇到这种情况只需安装原来下载的名称 安装即可</p>
+<p>欧欧~  今天就到这里了 如果还要其他问题我也爱莫能助了 ，minna 只能自行去问度娘了  QAQ~ <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7">开发工具</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=PyCharm">PyCharm</a><a href="../../../../archive.html?tag=whl">whl</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/05/17/MAC%2BPyCharm%2BFlask%2BVue.js/index.html">MAC+PyCharm+Flask+Vue.js ↗</a><a href="../../../../2021/06/10/PyCharm%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/index.html">PyCharm连接远程服务器 ↗</a><a href="../../../../2020/03/18/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%EF%BC%9ANVIDIA%2BAnaconda%2BPyTorch%2BPyCharm/index.html">环境配置：NVIDIA+Anaconda+PyTorch+PyCharm ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

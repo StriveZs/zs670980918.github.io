@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1028（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1028-yi-ji-1/">
+<meta name="description" content="Pat_1028（乙级） · PAT。1028 人口普查 （20 分） 原文地址 某城镇进行人口普查，得到了全体居民的生日。现请你写个程序，找出镇上最年长和最年轻的人。 这里确保每个输入的日期都是合法的，但不一定是合理的——假设已知镇上没有超过 200 岁的老人，而今天是 2014 年 9 月 6 日，所以超">
+<meta property="og:title" content="Pat_1028（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1028（乙级） · PAT。1028 人口普查 （20 分） 原文地址 某城镇进行人口普查，得到了全体居民的生日。现请你写个程序，找出镇上最年长和最年轻的人。 这里确保每个输入的日期都是合法的，但不一定是合理的——假设已知镇上没有超过 200 岁的老人，而今天是 2014 年 9 月 6 日，所以超">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1028-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1028（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1028（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1028（乙级） · PAT。1028 人口普查 （20 分） 原文地址 某城镇进行人口普查，得到了全体居民的生日。现请你写个程序，找出镇上最年长和最年轻的人。 这里确保每个输入的日期都是合法的，但不一定是合理的——假设已知镇上没有超过 200 岁的老人，而今天是 2014 年 9 月 6 日，所以超">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1028-yi-ji-1/","name":"Pat_1028（乙级） · StriveZs 的研究手记","description":"Pat_1028（乙级） · PAT。1028 人口普查 （20 分） 原文地址 某城镇进行人口普查，得到了全体居民的生日。现请你写个程序，找出镇上最年长和最年轻的人。 这里确保每个输入的日期都是合法的，但不一定是合理的——假设已知镇上没有超过 200 岁的老人，而今天是 2014 年 9 月 6 日，所以超","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1028（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1028-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1028（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1028（乙级）"># Pat_1028（乙级）
+
+1028 人口普查 （20 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805293282607104)
+
+某城镇进行人口普查，得到了全体居民的生日。现请你写个程序，找出镇上最年长和最年轻的人。 这里确保每个输入的日期都是合法的，但不一定是合理的——假设已知镇上没有超过 200 岁的老人，而今天是 2014 年 9 月 6 日，所以超过 200 岁的生日和未出生的生日都是不合理的，应该被过滤掉。
+
+### 输入格式：
+
+输入在第一行给出正整数 N，取值在(0,10​5​​\]；随后 N 行，每行给出 1 个人的姓名（由不超过 5 个英文字母组成的字符串）、以及按 `yyyy/mm/dd`（即年/月/日）格式给出的生日。题目保证最年长和最年轻的人没有并列。
+
+### 输出格式：
+
+在一行中顺序输出有效生日的个数、最年长人和最年轻人的姓名，其间以空格分隔。
+
+### 输入样例：
+
+    5
+    John 2001/05/12
+    Tom 1814/09/06
+    Ann 2121/01/30
+    James 1814/09/05
+    Steve 1967/11/20
+    
+
+### 输出样例：
+
+    3 Tom John
+
+代码：
+```
+#include&lt;iostream&gt;
+using namespace std;
+ 
+int main()
+{   
+    int n,cnt=0;
+    scanf(&quot;%d&quot;,&amp;n);
+    struct birth{
+        char name\[6\];
+        int y;
+        int m;
+        int d;
+    }a,max,min;
+ 
+    max.y=2014;max.m=9;max.d=7;
+    min.y=1814;max.m=9;max.d=5; 
+    for(int i = 0;i&lt;n;i++){
+        scanf(&quot;%s %d/%d/%d&quot;,&amp;a.name,&amp;a.y,&amp;a.m,&amp;a.d);
+        cnt++;
+        if(a.y&gt;2014||(a.y==2014&amp;&amp;a.m&gt;9)||(a.y==2014&amp;&amp;a.m==9&amp;&amp;a.d&gt;6)||a.y&lt;1814||(a.y==1814&amp;&amp;a.m&lt;9)||(a.y==1814&amp;&amp;a.m==9&amp;&amp;a.d&lt;6)){
+            cnt--;
+            continue;
+        }
+        if(a.y&lt;max.y||(a.y==max.y&amp;&amp;a.m&lt;max.m)||(a.y==max.y&amp;&amp;a.m==max.m&amp;&amp;a.d&lt;max.d)){
+            max=a;
+        }
+        if(a.y&gt;min.y||(a.y==min.y&amp;&amp;a.m&gt;min.m)||(a.y==min.y&amp;&amp;a.m==min.m&amp;&amp;a.d&gt;min.d)){
+            min=a;
+        }
+    }
+    printf(&quot;%d&quot;,cnt);
+    if(cnt!=0){
+        printf(&quot; %s %s&quot;,max.name,min.name);
+    }
+ 
+    return 0;
+}
+```
+</textarea></div><article><p>1028 人口普查 （20 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805293282607104" rel="noreferrer">原文地址</a></p>
+<p>某城镇进行人口普查，得到了全体居民的生日。现请你写个程序，找出镇上最年长和最年轻的人。 这里确保每个输入的日期都是合法的，但不一定是合理的——假设已知镇上没有超过 200 岁的老人，而今天是 2014 年 9 月 6 日，所以超过 200 岁的生日和未出生的生日都是不合理的，应该被过滤掉。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在第一行给出正整数 N，取值在(0,10​5​​]；随后 N 行，每行给出 1 个人的姓名（由不超过 5 个英文字母组成的字符串）、以及按 <code>yyyy/mm/dd</code>（即年/月/日）格式给出的生日。题目保证最年长和最年轻的人没有并列。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中顺序输出有效生日的个数、最年长人和最年轻人的姓名，其间以空格分隔。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>5
+John 2001/05/12
+Tom 1814/09/06
+Ann 2121/01/30
+James 1814/09/05
+Steve 1967/11/20
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>3 Tom John
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>using namespace std;<br> <br>int main()<br>{   <br>    int n,cnt=0;<br>    scanf("%d",&amp;n);<br>    struct birth{<br>        char name\[6\];<br>        int y;<br>        int m;<br>        int d;<br>    }a,max,min;<br> <br>    max.y=2014;max.m=9;max.d=7;<br>    min.y=1814;max.m=9;max.d=5; <br>    for(int i = 0;i&lt;n;i++){<br>        scanf("%s %d/%d/%d",&amp;a.name,&amp;a.y,&amp;a.m,&amp;a.d);<br>        cnt++;<br>        if(a.y&gt;2014||(a.y==2014&amp;&amp;a.m&gt;9)||(a.y==2014&amp;&amp;a.m==9&amp;&amp;a.d&gt;6)||a.y&lt;1814||(a.y==1814&amp;&amp;a.m&lt;9)||(a.y==1814&amp;&amp;a.m==9&amp;&amp;a.d&lt;6)){<br>            cnt--;<br>            continue;<br>        }<br>        if(a.y&lt;max.y||(a.y==max.y&amp;&amp;a.m&lt;max.m)||(a.y==max.y&amp;&amp;a.m==max.m&amp;&amp;a.d&lt;max.d)){<br>            max=a;<br>        }<br>        if(a.y&gt;min.y||(a.y==min.y&amp;&amp;a.m&gt;min.m)||(a.y==min.y&amp;&amp;a.m==min.m&amp;&amp;a.d&gt;min.d)){<br>            min=a;<br>        }<br>    }<br>    printf("%d",cnt);<br>    if(cnt!=0){<br>        printf(" %s %s",max.name,min.name);<br>    }<br> <br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1029-yi-ji-1/index.html">Pat_1029（乙级） ↗</a><a href="../../../../2019/03/12/pat-1027-yi-ji-1/index.html">Pat_1027（乙级） ↗</a><a href="../../../../2019/03/12/pat-1030-yi-ji-1/index.html">Pat_1030（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

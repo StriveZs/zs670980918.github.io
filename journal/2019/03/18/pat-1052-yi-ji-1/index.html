@@ -1,0 +1,176 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1052（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1052-yi-ji-1/">
+<meta name="description" content="Pat_1052（乙级） · PAT。1052 卖个萌 （20 分) 原文地址 萌萌哒表情符号通常由“手”、“眼”、“口”三个主要部分组成。简单起见，我们假设一个表情符号是按下列格式输出的： [左手]([左眼][口][右眼])[右手] 现给出可选用的符号集合，请你按用户的要求输出表情。 ¶ 输入格式： 输入首">
+<meta property="og:title" content="Pat_1052（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1052（乙级） · PAT。1052 卖个萌 （20 分) 原文地址 萌萌哒表情符号通常由“手”、“眼”、“口”三个主要部分组成。简单起见，我们假设一个表情符号是按下列格式输出的： [左手]([左眼][口][右眼])[右手] 现给出可选用的符号集合，请你按用户的要求输出表情。 ¶ 输入格式： 输入首">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1052-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1052（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1052（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1052（乙级） · PAT。1052 卖个萌 （20 分) 原文地址 萌萌哒表情符号通常由“手”、“眼”、“口”三个主要部分组成。简单起见，我们假设一个表情符号是按下列格式输出的： [左手]([左眼][口][右眼])[右手] 现给出可选用的符号集合，请你按用户的要求输出表情。 ¶ 输入格式： 输入首">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1052-yi-ji-1/","name":"Pat_1052（乙级） · StriveZs 的研究手记","description":"Pat_1052（乙级） · PAT。1052 卖个萌 （20 分) 原文地址 萌萌哒表情符号通常由“手”、“眼”、“口”三个主要部分组成。简单起见，我们假设一个表情符号是按下列格式输出的： [左手]([左眼][口][右眼])[右手] 现给出可选用的符号集合，请你按用户的要求输出表情。 ¶ 输入格式： 输入首","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1052（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1052-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1052（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1052（乙级）"># Pat_1052（乙级）
+
+1052 卖个萌 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805273883951104)
+
+萌萌哒表情符号通常由“手”、“眼”、“口”三个主要部分组成。简单起见，我们假设一个表情符号是按下列格式输出的：
+
+    [左手]([左眼][口][右眼])[右手]
+    
+
+现给出可选用的符号集合，请你按用户的要求输出表情。
+
+### 输入格式：
+
+输入首先在前三行顺序对应给出手、眼、口的可选符号集。每个符号括在一对方括号 `[]`内。题目保证每个集合都至少有一个符号，并不超过 10 个符号；每个符号包含 1 到 4 个非空字符。 之后一行给出一个正整数 K，为用户请求的个数。随后 K 行，每行给出一个用户的符号选择，顺序为左手、左眼、口、右眼、右手——这里只给出符号在相应集合中的序号（从 1 开始），数字间以空格分隔。
+
+### 输出格式：
+
+对每个用户请求，在一行中输出生成的表情。若用户选择的序号不存在，则输出 `Are you kidding me? @\/@`。
+
+### 输入样例：
+
+    [╮][╭][o][~\][/~]  [&lt;][&gt;]
+     [╯][╰][^][-][=][&gt;][&lt;][@][⊙]
+    [Д][▽][_][ε][^]  ...
+    4
+    1 1 2 2 2
+    6 8 1 5 5
+    3 3 4 3 3
+    2 10 3 9 3
+    
+
+### 输出样例：
+
+    ╮(╯▽╰)╭
+    &lt;(@Д=)/~
+    o(^ε^)o
+    Are you kidding me? @\/@
+
+代码（有一个测试点没通过）：
+```
+#include&lt;iostream&gt;
+#include&lt;cstdio&gt;
+#include&lt;vector&gt;
+
+using namespace std;
+
+int main(){
+    vector&lt;vector&lt;string&gt; &gt; str;
+    for(int i=0;i&lt;3;i++){
+        vector&lt;string&gt; list1;
+        string temp;
+        getline(cin,temp);
+        for(int j=0;j&lt;temp.length();j++){
+            if(temp\[j\] == &#x27;\[&#x27;){
+                int k = j+1;
+                while(k++ &lt; temp.length()){
+                    if(temp\[k\] == &#x27;\]&#x27;){
+                        list1.push_back(temp.substr(j+1,k-j-1));
+                        break;
+                    }
+                }
+            }
+        }
+        str.push_back(list1);
+    }
+    /*for(int i=0;i&lt;3;i++){
+        for(int j=0;j&lt;str\[i\].size();j++){
+            cout&lt;&lt;str\[i\]\[j\]&lt;&lt;&quot; &quot;;
+        }
+        cout&lt;&lt;endl;
+    }*/
+    int num;
+    cin&gt;&gt;num;
+    for(int i=0;i&lt;num;i++){
+        int a,b,c,d,e;
+        cin&gt;&gt;a&gt;&gt;b&gt;&gt;c&gt;&gt;d&gt;&gt;e;
+        if(a &gt; str\[0\].size()|| b &gt; str\[1\].size() || c &gt; str\[2\].size() || d &gt; str\[1\].size() || e &gt; str\[0\].size()){
+            cout&lt;&lt;&quot;Are you kidding me? @\\\/@&quot;&lt;&lt;endl;
+        }
+        else{
+            cout&lt;&lt;str\[0\]\[a-1\]&lt;&lt;&quot;(&quot;&lt;&lt;str\[1\]\[b-1\]&lt;&lt;str\[2\]\[c-1\]&lt;&lt;str\[1\]\[d-1\]&lt;&lt;&quot;)&quot;&lt;&lt;str\[0\]\[e-1\]&lt;&lt;endl;
+        }
+    }
+
+    return 0;
+}
+
+修改版本：
+
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+int main() {
+    vector&lt;vector&lt;string&gt; &gt; v;
+    for(int i = 0; i &lt; 3; i++) {
+        string s;
+        getline(cin, s);
+        vector&lt;string&gt; row;
+        int j = 0, k = 0;
+        while(j &lt; s.length()) {
+            if(s\[j\] == &#x27;\[&#x27;) {
+                while(k++ &lt; s.length()) {
+                    if(s\[k\] == &#x27;\]&#x27;) {
+                        row.push_back(s.substr(j+1, k-j-1));
+                        break;
+                    }
+                }
+            }
+            j++;
+        }
+        v.push_back(row);
+    }
+    int n;
+    cin &gt;&gt; n;
+    for(int i = 0; i &lt; n; i++) {
+        int a, b, c, d, e;
+        cin &gt;&gt; a &gt;&gt; b &gt;&gt; c &gt;&gt; d &gt;&gt; e;
+        if(a &gt; v\[0\].size() || b &gt; v\[1\].size() || c &gt; v\[2\].size() || d &gt; v\[1\].size() || e &gt; v\[0\].size() || a &lt; 1 || b &lt; 1 || c &lt; 1 || d &lt; 1 || e &lt; 1) {
+            cout &lt;&lt; &quot;Are you kidding me? @\\\/@&quot; &lt;&lt; endl;
+            continue;
+        }
+        cout &lt;&lt; v\[0\]\[a-1\] &lt;&lt; &quot;(&quot; &lt;&lt; v\[1\]\[b-1\] &lt;&lt; v\[2\]\[c-1\] &lt;&lt; v\[1\]\[d-1\] &lt;&lt; &quot;)&quot; &lt;&lt; v\[0\]\[e-1\] &lt;&lt; endl;
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1052 卖个萌 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805273883951104" rel="noreferrer">原文地址</a></p>
+<p>萌萌哒表情符号通常由“手”、“眼”、“口”三个主要部分组成。简单起见，我们假设一个表情符号是按下列格式输出的：</p>
+<pre><code>[左手]([左眼][口][右眼])[右手]
+</code></pre>
+<p>现给出可选用的符号集合，请你按用户的要求输出表情。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入首先在前三行顺序对应给出手、眼、口的可选符号集。每个符号括在一对方括号 <code>[]</code>内。题目保证每个集合都至少有一个符号，并不超过 10 个符号；每个符号包含 1 到 4 个非空字符。 之后一行给出一个正整数 K，为用户请求的个数。随后 K 行，每行给出一个用户的符号选择，顺序为左手、左眼、口、右眼、右手——这里只给出符号在相应集合中的序号（从 1 开始），数字间以空格分隔。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>对每个用户请求，在一行中输出生成的表情。若用户选择的序号不存在，则输出 <code>Are you kidding me? @\/@</code>。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>[╮][╭][o][~\][/~]  [&lt;][&gt;]
+ [╯][╰][^][-][=][&gt;][&lt;][@][⊙]
+[Д][▽][_][ε][^]  ...
+4
+1 1 2 2 2
+6 8 1 5 5
+3 3 4 3 3
+2 10 3 9 3
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>╮(╯▽╰)╭
+&lt;(@Д=)/~
+o(^ε^)o
+Are you kidding me? @\/@
+</code></pre>
+<p>代码（有一个测试点没通过）：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;cstdio&gt;<br>#include&lt;vector&gt;<br><br>using namespace std;<br><br>int main(){<br>    vector&lt;vector&lt;string&gt; &gt; str;<br>    for(int i=0;i&lt;3;i++){<br>        vector&lt;string&gt; list1;<br>        string temp;<br>        getline(cin,temp);<br>        for(int j=0;j&lt;temp.length();j++){<br>            if(temp\[j\] == '\['){<br>                int k = j+1;<br>                while(k++ &lt; temp.length()){<br>                    if(temp\[k\] == '\]'){<br>                        list1.push_back(temp.substr(j+1,k-j-1));<br>                        break;<br>                    }<br>                }<br>            }<br>        }<br>        str.push_back(list1);<br>    }<br>    /*for(int i=0;i&lt;3;i++){<br>        for(int j=0;j&lt;str\[i\].size();j++){<br>            cout&lt;&lt;str\[i\]\[j\]&lt;&lt;" ";<br>        }<br>        cout&lt;&lt;endl;<br>    }*/<br>    int num;<br>    cin&gt;&gt;num;<br>    for(int i=0;i&lt;num;i++){<br>        int a,b,c,d,e;<br>        cin&gt;&gt;a&gt;&gt;b&gt;&gt;c&gt;&gt;d&gt;&gt;e;<br>        if(a &gt; str\[0\].size()|| b &gt; str\[1\].size() || c &gt; str\[2\].size() || d &gt; str\[1\].size() || e &gt; str\[0\].size()){<br>            cout&lt;&lt;"Are you kidding me? @\\\/@"&lt;&lt;endl;<br>        }<br>        else{<br>            cout&lt;&lt;str\[0\]\[a-1\]&lt;&lt;"("&lt;&lt;str\[1\]\[b-1\]&lt;&lt;str\[2\]\[c-1\]&lt;&lt;str\[1\]\[d-1\]&lt;&lt;")"&lt;&lt;str\[0\]\[e-1\]&lt;&lt;endl;<br>        }<br>    }<br><br>    return 0;<br>}<br><br>修改版本：<br><br>#include &lt;iostream&gt;<br>#include &lt;vector&gt;<br>using namespace std;<br>int main() {<br>    vector&lt;vector&lt;string&gt; &gt; v;<br>    for(int i = 0; i &lt; 3; i++) {<br>        string s;<br>        getline(cin, s);<br>        vector&lt;string&gt; row;<br>        int j = 0, k = 0;<br>        while(j &lt; s.length()) {<br>            if(s\[j\] == '\[') {<br>                while(k++ &lt; s.length()) {<br>                    if(s\[k\] == '\]') {<br>                        row.push_back(s.substr(j+1, k-j-1));<br>                        break;<br>                    }<br>                }<br>            }<br>            j++;<br>        }<br>        v.push_back(row);<br>    }<br>    int n;<br>    cin &gt;&gt; n;<br>    for(int i = 0; i &lt; n; i++) {<br>        int a, b, c, d, e;<br>        cin &gt;&gt; a &gt;&gt; b &gt;&gt; c &gt;&gt; d &gt;&gt; e;<br>        if(a &gt; v\[0\].size() || b &gt; v\[1\].size() || c &gt; v\[2\].size() || d &gt; v\[1\].size() || e &gt; v\[0\].size() || a &lt; 1 || b &lt; 1 || c &lt; 1 || d &lt; 1 || e &lt; 1) {<br>            cout &lt;&lt; "Are you kidding me? @\\\/@" &lt;&lt; endl;<br>            continue;<br>        }<br>        cout &lt;&lt; v\[0\]\[a-1\] &lt;&lt; "(" &lt;&lt; v\[1\]\[b-1\] &lt;&lt; v\[2\]\[c-1\] &lt;&lt; v\[1\]\[d-1\] &lt;&lt; ")" &lt;&lt; v\[0\]\[e-1\] &lt;&lt; endl;<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1053-yi-ji-1/index.html">Pat_1053（乙级） ↗</a><a href="../../../../2019/03/18/pat-1051-yi-ji-1/index.html">Pat_1051（乙级） ↗</a><a href="../../../../2019/03/18/pat-1054-yi-ji-1/index.html">Pat_1054（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

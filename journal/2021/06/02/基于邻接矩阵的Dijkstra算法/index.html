@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode 基于邻接矩阵的Dijkstra算法 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/06/02/%E5%9F%BA%E4%BA%8E%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5%E7%9A%84Dijkstra%E7%AE%97%E6%B3%95/">
+<meta name="description" content="LeetCode 基于邻接矩阵的Dijkstra算法 · 编程、算法、图。基于邻接矩阵的Dijkstra算法 如果你的图不是邻接矩阵，转换成矩阵的形式就可以了。这里节点我就是用index表示的。 # fixme: Dijkstra算法寻找最短路径，从给定初始点到每个节点的最短路径 def Dijkstra(s">
+<meta property="og:title" content="LeetCode 基于邻接矩阵的Dijkstra算法 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode 基于邻接矩阵的Dijkstra算法 · 编程、算法、图。基于邻接矩阵的Dijkstra算法 如果你的图不是邻接矩阵，转换成矩阵的形式就可以了。这里节点我就是用index表示的。 # fixme: Dijkstra算法寻找最短路径，从给定初始点到每个节点的最短路径 def Dijkstra(s">
+<meta property="og:url" content="https://strivezs.com/2021/06/02/%E5%9F%BA%E4%BA%8E%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5%E7%9A%84Dijkstra%E7%AE%97%E6%B3%95/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode 基于邻接矩阵的Dijkstra算法 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode 基于邻接矩阵的Dijkstra算法 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode 基于邻接矩阵的Dijkstra算法 · 编程、算法、图。基于邻接矩阵的Dijkstra算法 如果你的图不是邻接矩阵，转换成矩阵的形式就可以了。这里节点我就是用index表示的。 # fixme: Dijkstra算法寻找最短路径，从给定初始点到每个节点的最短路径 def Dijkstra(s">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/06/02/%E5%9F%BA%E4%BA%8E%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5%E7%9A%84Dijkstra%E7%AE%97%E6%B3%95/","name":"LeetCode 基于邻接矩阵的Dijkstra算法 · StriveZs 的研究手记","description":"LeetCode 基于邻接矩阵的Dijkstra算法 · 编程、算法、图。基于邻接矩阵的Dijkstra算法 如果你的图不是邻接矩阵，转换成矩阵的形式就可以了。这里节点我就是用index表示的。 # fixme: Dijkstra算法寻找最短路径，从给定初始点到每个节点的最短路径 def Dijkstra(s","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode 基于邻接矩阵的Dijkstra算法","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/06/02/%E5%9F%BA%E4%BA%8E%E9%82%BB%E6%8E%A5%E7%9F%A9%E9%98%B5%E7%9A%84Dijkstra%E7%AE%97%E6%B3%95/","datePublished":"2021-06-02"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.06.02　 /　 编程 · 算法 · 图 · 最短路径 · Dijkstra</div><h1>LeetCode 基于邻接矩阵的Dijkstra算法</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode 基于邻接矩阵的Dijkstra算法"># LeetCode 基于邻接矩阵的Dijkstra算法
+
+# 基于邻接矩阵的Dijkstra算法
+如果你的图不是邻接矩阵，转换成矩阵的形式就可以了。这里节点我就是用index表示的。  
+
+```
+# fixme: Dijkstra算法寻找最短路径，从给定初始点到每个节点的最短路径
+    def Dijkstra(self, start, adjacent_matrix):
+        &quot;&quot;&quot;
+        :param start: Int 给点初始节点在邻接矩阵中的下标
+        :param adjacent_matrix: 邻接矩阵
+        :return: distance, path 返回到每个节点的最短距离，返回路径
+        &quot;&quot;&quot;
+        # 初始化操作
+        n = len(adjacent_matrix) # 节点个数
+        inf = float(&#x27;inf&#x27;)
+        distance = [inf] * n # 用于存放从某个点到其他点的最短路径长度
+        path = [None] * n # 用于存放从初始点到其他点的路径
+        final = [None] * n # 用于存放从初始点到其他点的最短路径
+        for i in range(n):
+            final[i] = False
+            distance[i] = adjacent_matrix[start][i]
+            path[i] = &quot;&quot;  # 路径置空
+            if distance[i] &lt; inf:
+                path[i] = str(i)
+        distance[start] = 0
+        final[start] = True
+        # 算法
+        for i in range(1,n):
+            min = inf
+            for k in range(n):
+                if not final[k] and distance[k] &lt; min:
+                    v = k
+                    min = distance[k]
+            final[v] = True
+            for k in range(n):
+                if not final[k] and min + adjacent_matrix[v][k] &lt; distance[k]:
+                    distance[k] = min + adjacent_matrix[v][k]
+                    path[k] = path[v] + &#x27;,&#x27; + str(k)
+        return distance, path
+```
+</textarea></div><article><h1>基于邻接矩阵的Dijkstra算法</h1>
+<p>如果你的图不是邻接矩阵，转换成矩阵的形式就可以了。这里节点我就是用index表示的。</p>
+<figure><table><tr><td><pre># fixme: Dijkstra算法寻找最短路径，从给定初始点到每个节点的最短路径<br>    def Dijkstra(self, start, adjacent_matrix):<br>        """<br>        :param start: Int 给点初始节点在邻接矩阵中的下标<br>        :param adjacent_matrix: 邻接矩阵<br>        :return: distance, path 返回到每个节点的最短距离，返回路径<br>        """<br>        # 初始化操作<br>        n = len(adjacent_matrix) # 节点个数<br>        inf = float('inf')<br>        distance = [inf] * n # 用于存放从某个点到其他点的最短路径长度<br>        path = [None] * n # 用于存放从初始点到其他点的路径<br>        final = [None] * n # 用于存放从初始点到其他点的最短路径<br>        for i in range(n):<br>            final[i] = False<br>            distance[i] = adjacent_matrix[start][i]<br>            path[i] = ""  # 路径置空<br>            if distance[i] &lt; inf:<br>                path[i] = str(i)<br>        distance[start] = 0<br>        final[start] = True<br>        # 算法<br>        for i in range(1,n):<br>            min = inf<br>            for k in range(n):<br>                if not final[k] and distance[k] &lt; min:<br>                    v = k<br>                    min = distance[k]<br>            final[v] = True<br>            for k in range(n):<br>                if not final[k] and min + adjacent_matrix[v][k] &lt; distance[k]:<br>                    distance[k] = min + adjacent_matrix[v][k]<br>                    path[k] = path[v] + ',' + str(k)<br>        return distance, path<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=%E7%AE%97%E6%B3%95">算法</a><a href="../../../../archive.html?tag=%E5%9B%BE">图</a><a href="../../../../archive.html?tag=%E6%9C%80%E7%9F%AD%E8%B7%AF%E5%BE%84">最短路径</a><a href="../../../../archive.html?tag=Dijkstra">Dijkstra</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/06/02/LeetCode%E7%AC%AC126%E9%A2%98/index.html">LeetCode No.126 ↗</a><a href="../../../../2021/06/01/LeetCode%E7%AC%AC125%E9%A2%98/index.html">LeetCode No.125 ↗</a><a href="../../../../2021/06/03/LeetCode%E7%AC%AC127%E9%A2%98/index.html">LeetCode No.127 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

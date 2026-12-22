@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>PyCharm连接远程服务器 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/06/10/PyCharm%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/">
+<meta name="description" content="PyCharm连接远程服务器 · Python、PyCharm、服务器。PyCharm连接远程服务器 使用PyCharm连接远程服务器，并使用服务器的解释器和代码文件来进行运行。 ¶ 配置Deplotment 在这之前首先建议，要单独创建一个项目文件夹，因为当前项目的文件都会被自动上传上去。 选择你的服务器的">
+<meta property="og:title" content="PyCharm连接远程服务器 · StriveZs 的研究手记">
+<meta property="og:description" content="PyCharm连接远程服务器 · Python、PyCharm、服务器。PyCharm连接远程服务器 使用PyCharm连接远程服务器，并使用服务器的解释器和代码文件来进行运行。 ¶ 配置Deplotment 在这之前首先建议，要单独创建一个项目文件夹，因为当前项目的文件都会被自动上传上去。 选择你的服务器的">
+<meta property="og:url" content="https://strivezs.com/2021/06/10/PyCharm%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="PyCharm连接远程服务器 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PyCharm连接远程服务器 · StriveZs 的研究手记">
+<meta name="twitter:description" content="PyCharm连接远程服务器 · Python、PyCharm、服务器。PyCharm连接远程服务器 使用PyCharm连接远程服务器，并使用服务器的解释器和代码文件来进行运行。 ¶ 配置Deplotment 在这之前首先建议，要单独创建一个项目文件夹，因为当前项目的文件都会被自动上传上去。 选择你的服务器的">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/06/10/PyCharm%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/","name":"PyCharm连接远程服务器 · StriveZs 的研究手记","description":"PyCharm连接远程服务器 · Python、PyCharm、服务器。PyCharm连接远程服务器 使用PyCharm连接远程服务器，并使用服务器的解释器和代码文件来进行运行。 ¶ 配置Deplotment 在这之前首先建议，要单独创建一个项目文件夹，因为当前项目的文件都会被自动上传上去。 选择你的服务器的","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"PyCharm连接远程服务器","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/06/10/PyCharm%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/","datePublished":"2021-06-10"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.06.10　 /　 Python · PyCharm · 服务器 · Linux</div><h1>PyCharm连接远程服务器</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="PyCharm连接远程服务器"># PyCharm连接远程服务器
+使用PyCharm连接远程服务器，并使用服务器的解释器和代码文件来进行运行。
+
+## 配置Deplotment
+在这之前首先建议，要单独创建一个项目文件夹，因为当前项目的文件都会被自动上传上去。
+
+![figure.1](https://pic1.zhimg.com/80/v2-b499139f685fe9d8615d4287c0bff230_1440w.jpg)
+
+![figure.2](https://pic3.zhimg.com/80/v2-c2be0d6a5587784bcac2658aac39d106_1440w.jpg)
+
+选择你的服务器的地址和你本地的地址:  
+
+![figure.3](https://pic4.zhimg.com/80/v2-ad6ee2f63c3d36236a5c796f7810aa2f_1440w.jpg)
+
+## 配置解释器
+该项目现在使用的就是远程服务器上的Python解释器了。以后的项目若想/不想使用该解释器，手动更改解释器即可。  
+目前来说直接配置解释器就可以完成上面的Deployment的操作.
+
+![figure.4](https://gitee.com/zyp521/upload_image/raw/master/D2JQ9A.png)
+
+![figure.5](https://gitee.com/zyp521/upload_image/raw/master/G8MUAj.png)
+
+![figure.6](https://gitee.com/zyp521/upload_image/raw/master/V9UfmX.png)
+
+## 测试
+新建一个文件，然后同步上去直接使用如下代码进行测试:
+```
+print(&#x27;hello&#x27;)
+import torch
+flag = torch.cuda.is_available()
+print(flag)
+ngpu= 1
+# Decide which device we want to run on
+device = torch.device(&quot;cuda:0&quot; if (torch.cuda.is_available() and ngpu &gt; 0) else &quot;cpu&quot;)
+print(device)
+print(torch.cuda.get_device_name(0))
+print(torch.rand(3,3).cuda())
+```
+
+出现如下结果:
+```
+hello
+True
+cuda:0
+GeForce RTX 2080
+tensor([[0.3170, 0.4412, 0.3377],
+        [0.5438, 0.0894, 0.6420],
+        [0.0981, 0.2753, 0.0179]], device=&#x27;cuda:0&#x27;)
+```
+
+则表明成功了。
+</textarea></div><article><h1>PyCharm连接远程服务器</h1>
+<p>使用PyCharm连接远程服务器，并使用服务器的解释器和代码文件来进行运行。</p>
+<h2><a>¶</a>配置Deplotment</h2>
+<p>在这之前首先建议，要单独创建一个项目文件夹，因为当前项目的文件都会被自动上传上去。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pic1.zhimg.com/80/v2-b499139f685fe9d8615d4287c0bff230_1440w.jpg" alt="figure.1"></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pic3.zhimg.com/80/v2-c2be0d6a5587784bcac2658aac39d106_1440w.jpg" alt="figure.2"></p>
+<p>选择你的服务器的地址和你本地的地址:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pic4.zhimg.com/80/v2-ad6ee2f63c3d36236a5c796f7810aa2f_1440w.jpg" alt="figure.3"></p>
+<h2><a>¶</a>配置解释器</h2>
+<p>该项目现在使用的就是远程服务器上的Python解释器了。以后的项目若想/不想使用该解释器，手动更改解释器即可。<br>
+目前来说直接配置解释器就可以完成上面的Deployment的操作.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/D2JQ9A.png" alt="figure.4"></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/G8MUAj.png" alt="figure.5"></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/V9UfmX.png" alt="figure.6"></p>
+<h2><a>¶</a>测试</h2>
+<p>新建一个文件，然后同步上去直接使用如下代码进行测试:</p>
+<figure><table><tr><td><pre>print('hello')<br>import torch<br>flag = torch.cuda.is_available()<br>print(flag)<br>ngpu= 1<br># Decide which device we want to run on<br>device = torch.device("cuda:0" if (torch.cuda.is_available() and ngpu &gt; 0) else "cpu")<br>print(device)<br>print(torch.cuda.get_device_name(0))<br>print(torch.rand(3,3).cuda())<br></pre></td></tr></table></figure>
+<p>出现如下结果:</p>
+<figure><table><tr><td><pre>hello<br>True<br>cuda:0<br>GeForce RTX 2080<br>tensor([[0.3170, 0.4412, 0.3377],<br>        [0.5438, 0.0894, 0.6420],<br>        [0.0981, 0.2753, 0.0179]], device='cuda:0')<br></pre></td></tr></table></figure>
+<p>则表明成功了。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%BD%91%E7%BB%9C">系统与网络</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=PyCharm">PyCharm</a><a href="../../../../archive.html?tag=%E6%9C%8D%E5%8A%A1%E5%99%A8">服务器</a><a href="../../../../archive.html?tag=Linux">Linux</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/06/30/%E7%BB%99%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%8A%E7%9A%84Jupyter%20Lab%E5%AE%89%E8%A3%85Kite%E8%BF%9B%E8%A1%8C%E8%87%AA%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A1%A5%E5%85%A8%E8%AE%BE%E7%BD%AE/index.html">给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 ↗</a><a href="../../../../2019/12/30/%E4%BD%BF%E7%94%A8FileZilla%E8%AE%BF%E9%97%AE%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8ESC%EF%BC%88Centos%EF%BC%89/index.html">使用FileZilla通过sftp连接以Linux为内核的云服务器 ↗</a><a href="../../../../2021/04/10/MAC%E8%BF%9E%E6%8E%A5%E5%AE%9E%E9%AA%8C%E5%AE%A4%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/index.html">MAC连接实验室远程服务器 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1011（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/11/pat-1011-yi-ji-1/">
+<meta name="description" content="Pat_1011（乙级） · PAT。1011 A+B 和 C （15 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805312417021952 给定区间 [−2​31​​,2​31​​] 内的 3 个整数 A、B">
+<meta property="og:title" content="Pat_1011（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1011（乙级） · PAT。1011 A+B 和 C （15 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805312417021952 给定区间 [−2​31​​,2​31​​] 内的 3 个整数 A、B">
+<meta property="og:url" content="https://strivezs.com/2019/03/11/pat-1011-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1011（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1011（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1011（乙级） · PAT。1011 A+B 和 C （15 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805312417021952 给定区间 [−2​31​​,2​31​​] 内的 3 个整数 A、B">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/11/pat-1011-yi-ji-1/","name":"Pat_1011（乙级） · StriveZs 的研究手记","description":"Pat_1011（乙级） · PAT。1011 A+B 和 C （15 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805312417021952 给定区间 [−2​31​​,2​31​​] 内的 3 个整数 A、B","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1011（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/11/pat-1011-yi-ji-1/","datePublished":"2019-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.11　 /　 PAT</div><h1>Pat_1011（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1011（乙级）"># Pat_1011（乙级）
+
+1011 A+B 和 C （15 分） 地址：https://pintia.cn/problem-sets/994805260223102976/problems/994805312417021952
+
+给定区间 \[−2​31​​,2​31​​\] 内的 3 个整数 A、B 和 C，请判断 A+B 是否大于 C。
+
+### 输入格式：
+
+输入第 1 行给出正整数 T (≤10)，是测试用例的个数。随后给出 T 组测试用例，每组占一行，顺序给出 A、B 和 C。整数间以空格分隔。
+
+### 输出格式：
+
+对每组测试用例，在一行中输出 `Case #X: true` 如果 A+B&gt;C，否则输出 `Case #X: false`，其中 `X` 是测试用例的编号（从 1 开始）。
+
+### 输入样例：
+
+    4
+    1 2 3
+    2 3 4
+    2147483647 0 2147483646
+    0 -2147483648 -2147483647
+    
+
+### 输出样例：
+
+    Case #1: false
+    Case #2: true
+    Case #3: true
+    Case #4: false
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;deque&gt;
+#include&lt;string.h&gt;
+
+using namespace std;
+
+struct cunchu{
+    long int qwe1;
+    long int qwe2;
+    long int qwe3;
+};
+
+int main(){
+    deque&lt;cunchu&gt; qu;
+    deque&lt;cunchu&gt;::iterator pos;
+    int num,tempA,tempB,tempC,sum,flag;
+    cin&gt;&gt;num;
+    sum = num;
+    while(num&gt;0){
+        cunchu q1;
+        num--;
+        flag = 0;
+        cin&gt;&gt;tempA&gt;&gt;tempB&gt;&gt;tempC;
+        q1.qwe1 = tempA;
+        q1.qwe2 = tempB;
+        q1.qwe3 = tempC;
+        qu.push_back(q1);
+    }
+    num = sum;
+    for(pos=qu.begin();pos!=qu.end();pos++){
+        num--;
+        if((\*pos).qwe1+(\*pos).qwe2&gt;(*pos).qwe3){
+            cout&lt;&lt;&quot;Case #&quot;&lt;&lt;sum-num&lt;&lt;&quot;: true&quot;&lt;&lt;endl;
+        }
+        else{
+           cout&lt;&lt;&quot;Case #&quot;&lt;&lt;sum-num&lt;&lt;&quot;: false&quot;&lt;&lt;endl;
+        }
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1011 A+B 和 C （15 分） 地址：<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805312417021952" rel="noreferrer">https://pintia.cn/problem-sets/994805260223102976/problems/994805312417021952</a></p>
+<p>给定区间 [−2​31​​,2​31​​] 内的 3 个整数 A、B 和 C，请判断 A+B 是否大于 C。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第 1 行给出正整数 T (≤10)，是测试用例的个数。随后给出 T 组测试用例，每组占一行，顺序给出 A、B 和 C。整数间以空格分隔。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>对每组测试用例，在一行中输出 <code>Case #X: true</code> 如果 A+B&gt;C，否则输出 <code>Case #X: false</code>，其中 <code>X</code> 是测试用例的编号（从 1 开始）。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>4
+1 2 3
+2 3 4
+2147483647 0 2147483646
+0 -2147483648 -2147483647
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>Case #1: false
+Case #2: true
+Case #3: true
+Case #4: false
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;deque&gt;<br>#include&lt;string.h&gt;<br><br>using namespace std;<br><br>struct cunchu{<br>    long int qwe1;<br>    long int qwe2;<br>    long int qwe3;<br>};<br><br>int main(){<br>    deque&lt;cunchu&gt; qu;<br>    deque&lt;cunchu&gt;::iterator pos;<br>    int num,tempA,tempB,tempC,sum,flag;<br>    cin&gt;&gt;num;<br>    sum = num;<br>    while(num&gt;0){<br>        cunchu q1;<br>        num--;<br>        flag = 0;<br>        cin&gt;&gt;tempA&gt;&gt;tempB&gt;&gt;tempC;<br>        q1.qwe1 = tempA;<br>        q1.qwe2 = tempB;<br>        q1.qwe3 = tempC;<br>        qu.push_back(q1);<br>    }<br>    num = sum;<br>    for(pos=qu.begin();pos!=qu.end();pos++){<br>        num--;<br>        if((\*pos).qwe1+(\*pos).qwe2&gt;(*pos).qwe3){<br>            cout&lt;&lt;"Case #"&lt;&lt;sum-num&lt;&lt;": true"&lt;&lt;endl;<br>        }<br>        else{<br>           cout&lt;&lt;"Case #"&lt;&lt;sum-num&lt;&lt;": false"&lt;&lt;endl;<br>        }<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/11/pat-1012-yi-ji-1/index.html">Pat_1012（乙级） ↗</a><a href="../../../../2019/03/11/pat-1010-yi-ji-1/index.html">Pat_1010（乙级） ↗</a><a href="../../../../2019/03/11/pat-1013-yi-ji-1/index.html">Pat_1013（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

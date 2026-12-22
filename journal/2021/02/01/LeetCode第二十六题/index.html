@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.26 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E9%A2%98/">
+<meta name="description" content="LeetCode No.26 · 编程、LeetCode、OJ。LeetCode第二十六题 鸽了两天，我胡汉三又回来了，今天把之前缺的都补回来。 ¶ 题目描述 给定一个排序数组，你需要在 原地 删除重复出现的元素，使得每个元素只出现一次，返回移除后数组的新长度。 不要使用额外的数组空间，你必须在 原地 修改输">
+<meta property="og:title" content="LeetCode No.26 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.26 · 编程、LeetCode、OJ。LeetCode第二十六题 鸽了两天，我胡汉三又回来了，今天把之前缺的都补回来。 ¶ 题目描述 给定一个排序数组，你需要在 原地 删除重复出现的元素，使得每个元素只出现一次，返回移除后数组的新长度。 不要使用额外的数组空间，你必须在 原地 修改输">
+<meta property="og:url" content="https://strivezs.com/2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.26 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.26 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.26 · 编程、LeetCode、OJ。LeetCode第二十六题 鸽了两天，我胡汉三又回来了，今天把之前缺的都补回来。 ¶ 题目描述 给定一个排序数组，你需要在 原地 删除重复出现的元素，使得每个元素只出现一次，返回移除后数组的新长度。 不要使用额外的数组空间，你必须在 原地 修改输">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E9%A2%98/","name":"LeetCode No.26 · StriveZs 的研究手记","description":"LeetCode No.26 · 编程、LeetCode、OJ。LeetCode第二十六题 鸽了两天，我胡汉三又回来了，今天把之前缺的都补回来。 ¶ 题目描述 给定一个排序数组，你需要在 原地 删除重复出现的元素，使得每个元素只出现一次，返回移除后数组的新长度。 不要使用额外的数组空间，你必须在 原地 修改输","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.26","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E9%A2%98/","datePublished":"2021-02-01"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.02.01　 /　 编程 · LeetCode · OJ · 双指针</div><h1>LeetCode No.26</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.26"># LeetCode No.26
+
+# LeetCode第二十六题
+鸽了两天，我胡汉三又回来了，今天把之前缺的都补回来。  
+
+## 题目描述
+给定一个排序数组，你需要在 原地 删除重复出现的元素，使得每个元素只出现一次，返回移除后数组的新长度。
+
+不要使用额外的数组空间，你必须在 原地 修改输入数组 并在使用 O(1) 额外空间的条件下完成。
+
+ 
+```
+示例 1:
+
+给定数组 nums = [1,1,2], 
+
+函数应该返回新的长度 2, 并且原数组 nums 的前两个元素被修改为 1, 2。 
+
+你不需要考虑数组中超出新长度后面的元素。
+示例 2:
+
+给定 nums = [0,0,1,1,1,2,2,3,3,4],
+
+函数应该返回新的长度 5, 并且原数组 nums 的前五个元素被修改为 0, 1, 2, 3, 4。
+
+你不需要考虑数组中超出新长度后面的元素。
+ 
+```
+说明:
+
+为什么返回数值是整数，但输出的答案是数组呢?
+
+请注意，输入数组是以「引用」方式传递的，这意味着在函数里修改输入数组对于调用者是可见的。
+
+你可以想象内部操作如下:
+```
+// nums 是以“引用”方式传递的。也就是说，不对实参做任何拷贝
+int len = removeDuplicates(nums);
+
+// 在函数里修改输入数组对于调用者是可见的。
+// 根据你的函数返回的长度, 它会打印出数组中该长度范围内的所有元素。
+for (int i = 0; i &lt; len; i++) {
+    print(nums[i]);
+}
+```
+
+## 代码
+```
+class Solution(object):
+    def removeDuplicates(self, nums):
+        &quot;&quot;&quot;
+        :type nums: List[int]
+        :rtype: int
+        &quot;&quot;&quot;
+        temp = set(nums)
+        result = sorted(list(temp))
+        nums[0:len(result)] = result  # 注意为了能够AC需要将nums前x个替换为去重之后的数组
+        return len(result)
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.removeDuplicates(nums = [1,1,2]))
+```
+</textarea></div><article><h1>LeetCode第二十六题</h1>
+<p>鸽了两天，我胡汉三又回来了，今天把之前缺的都补回来。</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个排序数组，你需要在 原地 删除重复出现的元素，使得每个元素只出现一次，返回移除后数组的新长度。</p>
+<p>不要使用额外的数组空间，你必须在 原地 修改输入数组 并在使用 O(1) 额外空间的条件下完成。</p>
+<p></p>
+<figure><table><tr><td><pre>示例 1:<br><br>给定数组 nums = [1,1,2], <br><br>函数应该返回新的长度 2, 并且原数组 nums 的前两个元素被修改为 1, 2。 <br><br>你不需要考虑数组中超出新长度后面的元素。<br>示例 2:<br><br>给定 nums = [0,0,1,1,1,2,2,3,3,4],<br><br>函数应该返回新的长度 5, 并且原数组 nums 的前五个元素被修改为 0, 1, 2, 3, 4。<br><br>你不需要考虑数组中超出新长度后面的元素。<br></pre></td></tr></table></figure>
+<p>说明:</p>
+<p>为什么返回数值是整数，但输出的答案是数组呢?</p>
+<p>请注意，输入数组是以「引用」方式传递的，这意味着在函数里修改输入数组对于调用者是可见的。</p>
+<p>你可以想象内部操作如下:</p>
+<figure><table><tr><td><pre>// nums 是以“引用”方式传递的。也就是说，不对实参做任何拷贝<br>int len = removeDuplicates(nums);<br><br>// 在函数里修改输入数组对于调用者是可见的。<br>// 根据你的函数返回的长度, 它会打印出数组中该长度范围内的所有元素。<br>for (int i = 0; i &lt; len; i++) {<br>    print(nums[i]);<br>}<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def removeDuplicates(self, nums):<br>        """<br>        :type nums: List[int]<br>        :rtype: int<br>        """<br>        temp = set(nums)<br>        result = sorted(list(temp))<br>        nums[0:len(result)] = result  # 注意为了能够AC需要将nums前x个替换为去重之后的数组<br>        return len(result)<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.removeDuplicates(nums = [1,1,2]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E5%8F%8C%E6%8C%87%E9%92%88">双指针</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.27 ↗</a><a href="../../../../2021/01/25/LeetCode%E7%AC%AC%E5%8D%81%E4%B9%9D%E9%A2%98/index.html">LeetCode No.19 ↗</a><a href="../../../../2021/01/23/LeetCode%E7%AC%AC%E5%8D%81%E5%85%AB%E9%A2%98/index.html">LeetCode No.18 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

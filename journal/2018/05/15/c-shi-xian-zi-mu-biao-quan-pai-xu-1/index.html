@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++实现字母表全排序 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/15/c-shi-xian-zi-mu-biao-quan-pai-xu-1/">
+<meta name="description" content="C++实现字母表全排序 · C/C++。查看原文配图（旧图床）↗ 全排列具体说明： 例如abc会有abc,acb,bac,bca,cab,abc六种情况 采用递归的方法： 先看a作为字母表首位时会有bc和cb两种排序 然后b作为字母表首位时会有ac和ca两种排序 最后是c作为字母表首位时会有ab和ba两种排序">
+<meta property="og:title" content="C++实现字母表全排序 · StriveZs 的研究手记">
+<meta property="og:description" content="C++实现字母表全排序 · C/C++。查看原文配图（旧图床）↗ 全排列具体说明： 例如abc会有abc,acb,bac,bca,cab,abc六种情况 采用递归的方法： 先看a作为字母表首位时会有bc和cb两种排序 然后b作为字母表首位时会有ac和ca两种排序 最后是c作为字母表首位时会有ab和ba两种排序">
+<meta property="og:url" content="https://strivezs.com/2018/05/15/c-shi-xian-zi-mu-biao-quan-pai-xu-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++实现字母表全排序 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++实现字母表全排序 · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++实现字母表全排序 · C/C++。查看原文配图（旧图床）↗ 全排列具体说明： 例如abc会有abc,acb,bac,bca,cab,abc六种情况 采用递归的方法： 先看a作为字母表首位时会有bc和cb两种排序 然后b作为字母表首位时会有ac和ca两种排序 最后是c作为字母表首位时会有ab和ba两种排序">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/15/c-shi-xian-zi-mu-biao-quan-pai-xu-1/","name":"C++实现字母表全排序 · StriveZs 的研究手记","description":"C++实现字母表全排序 · C/C++。查看原文配图（旧图床）↗ 全排列具体说明： 例如abc会有abc,acb,bac,bca,cab,abc六种情况 采用递归的方法： 先看a作为字母表首位时会有bc和cb两种排序 然后b作为字母表首位时会有ac和ca两种排序 最后是c作为字母表首位时会有ab和ba两种排序","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++实现字母表全排序","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/15/c-shi-xian-zi-mu-biao-quan-pai-xu-1/","datePublished":"2018-05-15"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.15　 /　 C/C++</div><h1>C++实现字母表全排序</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++实现字母表全排序"># C++实现字母表全排序
+
+（旧站配图链接已移除） 全排列具体说明： 例如abc会有abc,acb,bac,bca,cab,abc六种情况 采用递归的方法： 先看a作为字母表首位时会有bc和cb两种排序 然后b作为字母表首位时会有ac和ca两种排序 最后是c作为字母表首位时会有ab和ba两种排序   这里就用到了swap（）进行交换。为了每次确保不重复， 第i个数分别与它后面的数字交换就能得到新的排列，这样可以构建一个递归   具体的代码：
+```
+#include&lt;iostream&gt;
+#include&lt;cstdio&gt;
+using namespace std;
+
+//采用递归方式进行全排列
+bool IsSwap(char *str, int Begin, int End)
+{
+    for (int i = Begin; i &lt; End; i++)
+        if (str\[i\] == str\[End\])
+            return false;
+    return true;
+}
+int num=1;
+//k表示当前选取到第几个数,m表示共有多少数.
+void AllRange(char *str, int k, int m)
+{
+    if (k == m)
+    {
+        static int s = 1;
+        cout&lt;&lt;&quot; 第&quot;&lt;&lt;s++&lt;&lt;&quot;个排列&quot;&lt;&lt;str&lt;&lt;endl;;
+    }
+    else
+    {
+        for (int i = k; i &lt;= m; i++) //第i个数分别与它后面的数字交换就能得到新的排列
+        {
+            if (IsSwap(str, k, i))
+            {
+                swap(*(str + k), *(str + i));
+                AllRange(str, k + 1, m);
+                swap(*(str + k), *(str + i));
+            }
+        }
+    }
+}
+
+
+int main()
+{
+    int n=0;
+    cout&lt;&lt;&quot;输入你想要输出的个数：&quot;;
+    cin&gt;&gt;n;
+    char str\[100\]={&#x27;\\0&#x27;};  //最大容量为100
+    for(int i =0;i&lt;n;i++)
+        cin&gt;&gt;str\[i\];
+    str\[n\]=&#x27;\\0&#x27;;
+    for(int i=1;i&lt;=n;i++)
+    {
+        num=num*i;
+    }
+    cout&lt;&lt;&quot;全排列总数个数为：&quot;&lt;&lt;num&lt;&lt;endl;
+    AllRange(str, 0, n-1);
+    return 0;
+}
+```
+实现： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 全排列具体说明： 例如abc会有abc,acb,bac,bca,cab,abc六种情况 采用递归的方法： 先看a作为字母表首位时会有bc和cb两种排序 然后b作为字母表首位时会有ac和ca两种排序 最后是c作为字母表首位时会有ab和ba两种排序   这里就用到了swap（）进行交换。为了每次确保不重复， 第i个数分别与它后面的数字交换就能得到新的排列，这样可以构建一个递归   具体的代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;cstdio&gt;<br>using namespace std;<br><br>//采用递归方式进行全排列<br>bool IsSwap(char *str, int Begin, int End)<br>{<br>    for (int i = Begin; i &lt; End; i++)<br>        if (str\[i\] == str\[End\])<br>            return false;<br>    return true;<br>}<br>int num=1;<br>//k表示当前选取到第几个数,m表示共有多少数.<br>void AllRange(char *str, int k, int m)<br>{<br>    if (k == m)<br>    {<br>        static int s = 1;<br>        cout&lt;&lt;" 第"&lt;&lt;s++&lt;&lt;"个排列"&lt;&lt;str&lt;&lt;endl;;<br>    }<br>    else<br>    {<br>        for (int i = k; i &lt;= m; i++) //第i个数分别与它后面的数字交换就能得到新的排列<br>        {<br>            if (IsSwap(str, k, i))<br>            {<br>                swap(*(str + k), *(str + i));<br>                AllRange(str, k + 1, m);<br>                swap(*(str + k), *(str + i));<br>            }<br>        }<br>    }<br>}<br><br><br>int main()<br>{<br>    int n=0;<br>    cout&lt;&lt;"输入你想要输出的个数：";<br>    cin&gt;&gt;n;<br>    char str\[100\]={'\\0'};  //最大容量为100<br>    for(int i =0;i&lt;n;i++)<br>        cin&gt;&gt;str\[i\];<br>    str\[n\]='\\0';<br>    for(int i=1;i&lt;=n;i++)<br>    {<br>        num=num*i;<br>    }<br>    cout&lt;&lt;"全排列总数个数为："&lt;&lt;num&lt;&lt;endl;<br>    AllRange(str, 0, n-1);<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>实现： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E4%B8%8E%E7%BB%93%E6%9E%84">算法与结构</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/21/2-3-4-shu-xue-xi-1/index.html">2-3-4树学习 ↗</a><a href="../../../../2018/05/22/2-3-4-shu-xue-xi-xu-1/index.html">2-3-4树学习（续） ↗</a><a href="../../../../2018/05/02/c-mao-pao-pai-xu-zhe-ban-cha-zhao-1/index.html">C++ 冒泡排序&amp;折半查找 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

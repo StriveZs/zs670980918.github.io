@@ -1,0 +1,164 @@
+"""Assemble a clean static site; never publish private build inputs."""
+import argparse
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+import shutil
+from lab import TOOLS
+from article_photos import FILENAME,asset,published_images
+from urllib.parse import quote, unquote, urlsplit
+from publishing import ROOT, FRIENDS
+import xml.etree.ElementTree as ET
+
+BASE=Path(__file__).resolve().parent
+OUTPUT=BASE.parent/'.strivezs-site'
+
+class Links(HTMLParser):
+    def __init__(self,page):
+        super().__init__()
+        self.page=page
+        self.ids=set()
+        self.fragments=[]
+        self.meta={}
+        self.canonical=[]
+        self.structured=[]
+        self.reading=False
+
+    def handle_starttag(self,tag,attrs):
+        data=dict(attrs)
+        if 'id' in data:self.ids.add(data['id'])
+        if tag=='meta':
+            self.meta[data.get('property') or data.get('name')]=data.get('content')
+        if tag=='link' and data.get('rel')=='canonical':
+            self.canonical.append(data['href'])
+        if tag=='script' and data.get('type')=='application/ld+json':
+            self.reading=True
+        if tag in ('link','img','a','script'):
+            self.check_link(data.get('src' if tag in ('img','script') else 'href'))
+        if 'srcset' in data:
+            for candidate in data['srcset'].split(','):
+                self.check_link(candidate.split()[0])
+
+    def handle_data(self,data):
+        if self.reading:self.structured.append(json.loads(data))
+
+    def handle_endtag(self,tag):
+        if tag=='script':self.reading=False
+
+    def check_link(self,src):
+        if not src:return
+        url=urlsplit(src)
+        if url.scheme in ('http','https','mailto'):return
+        target=(self.page.parent/unquote(url.path)).resolve() if url.path else self.page
+        if url.scheme or url.netloc or not target.is_relative_to(OUTPUT) or not target.is_file():
+            raise ValueError(f'Broken link {src} in {self.page}')
+        if url.fragment:self.fragments.append((target,unquote(url.fragment)))
+
+    def verify_metadata(self):
+        url=ROOT+quote(self.page.relative_to(OUTPUT).as_posix().removesuffix('index.html'))
+        obj,=self.structured
+        if self.canonical!=[url] or self.meta.get('og:url')!=url or obj.get('url')!=url:
+            raise ValueError(f'Canonical URL mismatch in {self.page}')
+        for key,field in [('title','name'),('description','description'),('image','image')]:
+            value=obj.get(field)
+            if not value or any(self.meta.get(prefix+key)!=value for prefix in ('og:','twitter:')):
+                raise ValueError(f'Invalid {key} in {self.page}')
+        if self.meta.get('description')!=obj['description'] or not obj['image'].startswith(ROOT+'media/'):
+            raise ValueError(f'Invalid metadata in {self.page}')
+        if not (OUTPUT/obj['image'].removeprefix(ROOT)).is_file():
+            raise ValueError(f'Missing sharing image in {self.page}')
+        return url
+
+def verify_site():
+    ids,urls,anchors={},set(),[]
+    for page in OUTPUT.rglob('*.html'):
+        parser=Links(page)
+        parser.feed(page.read_text(encoding='utf8'))
+        parser.close()
+        ids[page]=parser.ids
+        anchors.extend((page,target,key) for target,key in parser.fragments)
+        if page==OUTPUT/'research.html':
+            from publishing import RESEARCH
+            if parser.canonical!=[RESEARCH] or parser.meta.get('robots')!='noindex':
+                raise ValueError('Invalid research redirect')
+        else:
+            urls.add(parser.verify_metadata())
+    for page,target,key in anchors:
+        if key not in ids.get(target,set()):
+            raise ValueError(f'Broken anchor {target}#{key} in {page}')
+    locations=[node.text for node in ET.parse(OUTPUT/'sitemap.xml').findall('.//{*}loc')]
+    if len(ids)!=len(urls)+1 or len(locations)!=len(urls) or set(locations)!=urls:
+        raise ValueError('Sitemap does not match published pages')
+    if 'Sitemap: '+ROOT+'sitemap.xml' not in (OUTPUT/'robots.txt').read_text().splitlines():
+        raise ValueError('Sitemap missing in robots.txt')
+    for feed in OUTPUT.glob('*.xml'):
+        if feed.name=='sitemap.xml':continue
+        seen=set()
+        for item in ET.parse(feed).findall('./channel/item'):
+            guid=item.findtext('guid')
+            link=item.findtext('link','')
+            if not guid or guid in seen or (link.startswith(ROOT) and link not in urls):
+                raise ValueError(f'Invalid RSS item in {feed}: {link}')
+            seen.add(guid)
+
+def bundle():
+    names=['briefs.html','briefs.js','brief-catalog.js','brief-data/index.json','friends.html','visits.js','atlas.js','globe.js','extras.js','lab.html','radar.html','index.html','research.html','archive.html','cinema.html','ai.html','finance.html',
+           'publications.bib','mark.svg','style.css','library.js','markdown.js','theme.js','site.js','calendar.js','schedule.js',
+           'search-index.js','rss.xml','ai.xml','finance.xml','cinema.xml','sitemap.xml',
+           'robots.txt','editions.js','ai-stream.js','finance-stream.js','cinema-stream.js']
+    names.extend(icon for _,_,icon,_ in FRIENDS)
+    names+=[f'media/{k}-{size}.jpg' for k in ('home','research','coast','ai','finance') for size in (480,900,1560)]
+    names+=['tools.js','katex/katex.min.js','katex/katex.min.css','katex/LICENSE']
+    names+=['lab-'+k+'.html' for k in TOOLS]
+    names+=['katex/'+name for name in re.findall(r'url\((fonts/[\w.-]+)\)',(BASE/'katex/katex.min.css').read_text())]
+    issues=json.loads((BASE/'issue-files.json').read_text())
+    if not all(re.fullmatch(r'(ai|finance)-(daily|weekly|monthly)-\d{4}-\d{2}-\d{2}\.html',f) for f in issues):
+        raise ValueError('Invalid issue path')
+    names+=issues+['reports.xml']+[f'{slug}-{period}.xml' for slug in ('ai','finance') for period in ('daily','weekly','monthly')]
+    archived=json.loads((BASE/'brief-data/index.json').read_text())
+    if not set(archived)<=set(issues):raise ValueError('Archive paths missing')
+    for month in sorted({k[-15:-8] for k in archived}):
+        name='brief-data/'+month+'.json'
+        if sorted(row['path'] for row in json.loads((BASE/name).read_text()))!=sorted(k for k in archived if k[-15:-8]==month):
+            raise ValueError('Invalid archived month '+month)
+        names.append(name)
+    # Copy only the validated image files referenced by the current issue set.
+    photos=set()
+    for name in issues+['ai.html','finance.html','index.html']:
+        photos.update(re.findall(r'<img [^>]*src="(article-images/[^"]+)"',(BASE/name).read_text(encoding='utf8')))
+    registered={item['path'] for item in published_images().values()}
+    if photos-registered:raise ValueError('Missing or invalid article image. Rebuild the pages.')
+    for photo in sorted(photos):
+        if not FILENAME.fullmatch(photo):raise ValueError('Unexpected photo path')
+        path=BASE/photo
+        if path.resolve()!=path or (asset(path.read_bytes()) or {}).get('path')!=photo:
+            raise ValueError(f'Invalid photo file: {photo}')
+        names.append(photo)
+    # Build in a fresh staging directory so files from a previous release cannot leak.
+    if OUTPUT.exists():
+        raise SystemExit('Choose a fresh directory using --out')
+    OUTPUT.mkdir(parents=True)
+    for src in [BASE/n for n in names]+list(BASE.glob('20[0-9][0-9]/*/*/*/index.html')):
+        if src.resolve()!=src:raise ValueError('Unexpected symlink')
+        dest=OUTPUT/src.relative_to(BASE)
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        if src.suffix in ('.html','.bib','.js','.xml','.json') and re.search(r'/Users/[^/]+/|/home/runner/work/',src.read_text(encoding='utf8'),re.I):
+            raise ValueError('Check public name in '+str(src))
+        if src.name=='index.html' and src.parent!=BASE:
+            page=src.read_text(encoding='utf8')
+            page=page.replace("script-src 'self';", "script-src 'self'; connect-src 'self';",1)
+            page=page.replace('<a class="icp"', '<a href="../../../../index.html#visitors">访客地图</a>　<a class="icp"',1)
+            page=page.replace('</body>', '<script src="../../../../visits.js?v=20261222"></script></body>')
+            dest.write_text(page,encoding='utf8')
+        else:
+            shutil.copyfile(src,dest)
+    (OUTPUT/'.nojekyll').touch()
+    verify_site()
+    print('Verified',len(list(OUTPUT.rglob('*.html'))),'pages,',sum(p.stat().st_size for p in OUTPUT.rglob('*') if p.is_file()),'bytes')
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--out',type=Path,default=OUTPUT)
+    OUTPUT=parser.parse_args().out.resolve()
+    bundle()

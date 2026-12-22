@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>使用CDN加速github page访问 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/02/22/%E4%BD%BF%E7%94%A8CDN%E5%8A%A0%E9%80%9Fgithub%20page%E8%AE%BF%E9%97%AE/">
+<meta name="description" content="使用CDN加速github page访问 · 域名解析、Github Page、CDN加速。使用CDN加速github page访问 这里我使用的 七牛云 来加速网站的访问. 特别注意：你的域名一定要备案了才能用CDN！！！ ¶ 步骤 ¶ 创建CDN域名加速实例 ¶ 配置实例 配置完如上实例后，需要等待实例状">
+<meta property="og:title" content="使用CDN加速github page访问 · StriveZs 的研究手记">
+<meta property="og:description" content="使用CDN加速github page访问 · 域名解析、Github Page、CDN加速。使用CDN加速github page访问 这里我使用的 七牛云 来加速网站的访问. 特别注意：你的域名一定要备案了才能用CDN！！！ ¶ 步骤 ¶ 创建CDN域名加速实例 ¶ 配置实例 配置完如上实例后，需要等待实例状">
+<meta property="og:url" content="https://strivezs.com/2020/02/22/%E4%BD%BF%E7%94%A8CDN%E5%8A%A0%E9%80%9Fgithub%20page%E8%AE%BF%E9%97%AE/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="使用CDN加速github page访问 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="使用CDN加速github page访问 · StriveZs 的研究手记">
+<meta name="twitter:description" content="使用CDN加速github page访问 · 域名解析、Github Page、CDN加速。使用CDN加速github page访问 这里我使用的 七牛云 来加速网站的访问. 特别注意：你的域名一定要备案了才能用CDN！！！ ¶ 步骤 ¶ 创建CDN域名加速实例 ¶ 配置实例 配置完如上实例后，需要等待实例状">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/02/22/%E4%BD%BF%E7%94%A8CDN%E5%8A%A0%E9%80%9Fgithub%20page%E8%AE%BF%E9%97%AE/","name":"使用CDN加速github page访问 · StriveZs 的研究手记","description":"使用CDN加速github page访问 · 域名解析、Github Page、CDN加速。使用CDN加速github page访问 这里我使用的 七牛云 来加速网站的访问. 特别注意：你的域名一定要备案了才能用CDN！！！ ¶ 步骤 ¶ 创建CDN域名加速实例 ¶ 配置实例 配置完如上实例后，需要等待实例状","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"使用CDN加速github page访问","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/02/22/%E4%BD%BF%E7%94%A8CDN%E5%8A%A0%E9%80%9Fgithub%20page%E8%AE%BF%E9%97%AE/","datePublished":"2020-02-22"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.02.22　 /　 域名解析 · Github Page · CDN加速</div><h1>使用CDN加速github page访问</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="使用CDN加速github page访问"># 使用CDN加速github page访问
+这里我使用的[七牛云](https://portal.qiniu.com/)来加速网站的访问.
+
+**特别注意：你的域名一定要备案了才能用CDN！！！**
+
+## 步骤
+### 创建CDN域名加速实例
+![figure1](https://gitee.com/zyp521/upload_image/raw/master/099ePA.png)
+
+### 配置实例
+
+![figure2](https://gitee.com/zyp521/upload_image/raw/master/MNex84.png)
+
+![figure3](https://gitee.com/zyp521/upload_image/raw/master/m4lIay.png)
+
+配置完如上实例后，需要等待实例状态变为成功:
+
+![figure4](https://gitee.com/zyp521/upload_image/raw/master/XbWs3j.png)
+
+### 添加到CNAME解析
+打开你自己的域名管理控制台。这里我用的是阿里云的域名管理控制台，进行域名就解析的配置：
+
+#### 配置www
+
+![figure5](https://gitee.com/zyp521/upload_image/raw/master/LnLHLc.png)
+
+#### 配置@
+
+![figure6](https://gitee.com/zyp521/upload_image/raw/master/opB6nc.png)
+
+## 验证解析成功没有
+### mac/linux
+在命令台输入
+```
+dig 你的网址
+```
+
+如果返回如下结果则表明解释成功了.
+
+![figure7](https://gitee.com/zyp521/upload_image/raw/master/eI5g8q.png)
+### Windows
+由于这里我是mac系统所以windows我就贴出网上找到的验证方式：
+
+windows系统可以通过Win+R 或 点击左下角的“开始”按钮打开“开始”菜单，打开“运行”，输入cmd回车。
+
+在命令行模式下输入nslookup 您的加速域名，例如 nslookup qn.vinchi.club,在结果中可以看到您复制的cname值即可
+
+![figure8](https://gitee.com/zyp521/upload_image/raw/master/Uz6PkK.jpg)
+</textarea></div><article><h1>使用CDN加速github page访问</h1>
+<p>这里我使用的<a href="https://portal.qiniu.com/" rel="noreferrer">七牛云</a>来加速网站的访问.</p>
+<p><strong>特别注意：你的域名一定要备案了才能用CDN！！！</strong></p>
+<h2><a>¶</a>步骤</h2>
+<h3><a>¶</a>创建CDN域名加速实例</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/099ePA.png" alt="figure1"></p>
+<h3><a>¶</a>配置实例</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/MNex84.png" alt="figure2"></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/m4lIay.png" alt="figure3"></p>
+<p>配置完如上实例后，需要等待实例状态变为成功:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/XbWs3j.png" alt="figure4"></p>
+<h3><a>¶</a>添加到CNAME解析</h3>
+<p>打开你自己的域名管理控制台。这里我用的是阿里云的域名管理控制台，进行域名就解析的配置：</p>
+<h4><a>¶</a>配置www</h4>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/LnLHLc.png" alt="figure5"></p>
+<h4><a>¶</a>配置@</h4>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/opB6nc.png" alt="figure6"></p>
+<h2><a>¶</a>验证解析成功没有</h2>
+<h3><a>¶</a>mac/linux</h3>
+<p>在命令台输入</p>
+<figure><table><tr><td><pre>dig 你的网址<br></pre></td></tr></table></figure>
+<p>如果返回如下结果则表明解释成功了.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/eI5g8q.png" alt="figure7"></p>
+<h3><a>¶</a>Windows</h3>
+<p>由于这里我是mac系统所以windows我就贴出网上找到的验证方式：</p>
+<p>windows系统可以通过Win+R 或 点击左下角的“开始”按钮打开“开始”菜单，打开“运行”，输入cmd回车。</p>
+<p>在命令行模式下输入nslookup 您的加速域名，例如 nslookup qn.vinchi.club,在结果中可以看到您复制的cname值即可</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/Uz6PkK.jpg" alt="figure8"></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=%E5%9F%9F%E5%90%8D%E8%A7%A3%E6%9E%90">域名解析</a><a href="../../../../archive.html?tag=Github%20Page">Github Page</a><a href="../../../../archive.html?tag=CDN%E5%8A%A0%E9%80%9F">CDN加速</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2020/02/16/%E5%B0%86%E5%9F%9F%E5%90%8D%E4%BB%8E%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%A7%A3%E6%9E%90%E5%88%B0github%20page%E4%B8%8A/index.html">将域名从服务器解析到github page上 ↗</a><a href="../../../../2020/05/06/MAC%2BXAMPP%2BPHPStorm%2BXDebug/index.html">MAC+XAMPP+PHPStorm+XDebug ↗</a><a href="../../../../2019/12/31/Hexo%E4%B8%AD%E5%BD%92%E6%A1%A3%E9%A1%B5%E7%BE%8E%E5%8C%96/index.html">Hexo中归档页美化 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

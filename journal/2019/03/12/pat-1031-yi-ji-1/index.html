@@ -1,0 +1,163 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1031（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1031-yi-ji-1/">
+<meta name="description" content="Pat_1031（乙级） · PAT。1031 查验身份证 （15 分） 原文地址 一个合法的身份证号码由17位地区、日期编号和顺序编号加1位校验码组成。校验码的计算规则如下： 首先对前17位数字加权求和，权重分配为：{7，9，10，5，8，4，2，1，6，3，7，9，10，5，8，4，2}；然后将计算的和对">
+<meta property="og:title" content="Pat_1031（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1031（乙级） · PAT。1031 查验身份证 （15 分） 原文地址 一个合法的身份证号码由17位地区、日期编号和顺序编号加1位校验码组成。校验码的计算规则如下： 首先对前17位数字加权求和，权重分配为：{7，9，10，5，8，4，2，1，6，3，7，9，10，5，8，4，2}；然后将计算的和对">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1031-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1031（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1031（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1031（乙级） · PAT。1031 查验身份证 （15 分） 原文地址 一个合法的身份证号码由17位地区、日期编号和顺序编号加1位校验码组成。校验码的计算规则如下： 首先对前17位数字加权求和，权重分配为：{7，9，10，5，8，4，2，1，6，3，7，9，10，5，8，4，2}；然后将计算的和对">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1031-yi-ji-1/","name":"Pat_1031（乙级） · StriveZs 的研究手记","description":"Pat_1031（乙级） · PAT。1031 查验身份证 （15 分） 原文地址 一个合法的身份证号码由17位地区、日期编号和顺序编号加1位校验码组成。校验码的计算规则如下： 首先对前17位数字加权求和，权重分配为：{7，9，10，5，8，4，2，1，6，3，7，9，10，5，8，4，2}；然后将计算的和对","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1031（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1031-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1031（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1031（乙级）"># Pat_1031（乙级）
+
+1031 查验身份证 （15 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805290334011392)
+
+一个合法的身份证号码由17位地区、日期编号和顺序编号加1位校验码组成。校验码的计算规则如下： 首先对前17位数字加权求和，权重分配为：{7，9，10，5，8，4，2，1，6，3，7，9，10，5，8，4，2}；然后将计算的和对11取模得到值`Z`；最后按照以下关系对应`Z`值与校验码`M`的值：
+
+    Z：0 1 2 3 4 5 6 7 8 9 10
+    M：1 0 X 9 8 7 6 5 4 3 2
+    
+
+现在给定一些身份证号码，请你验证校验码的有效性，并输出有问题的号码。
+
+### 输入格式：
+
+输入第一行给出正整数N（≤100）是输入的身份证号码的个数。随后N行，每行给出1个18位身份证号码。
+
+### 输出格式：
+
+按照输入的顺序每行输出1个有问题的身份证号码。这里并不检验前17位是否合理，只检查前17位是否全为数字且最后1位校验码计算准确。如果所有号码都正常，则输出`All passed`。
+
+### 输入样例1：
+
+    4
+    320124198808240056
+    12010X198901011234
+    110108196711301866
+    37070419881216001X
+    
+
+### 输出样例1：
+
+    12010X198901011234
+    110108196711301866
+    37070419881216001X
+    
+
+### 输入样例2：
+
+    2
+    320124198808240056
+    110108196711301862
+    
+
+### 输出样例2：
+
+    All passed
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;map&gt;
+#include&lt;string.h&gt;
+
+using namespace std;
+
+int main(){
+    map&lt;int,char&gt; dir;
+    dir\[0\] = &#x27;1&#x27;;
+    dir\[1\] = &#x27;0&#x27;;
+    dir\[2\] = &#x27;X&#x27;;
+    dir\[3\] = &#x27;9&#x27;;
+    dir\[4\] = &#x27;8&#x27;;
+    dir\[5\] = &#x27;7&#x27;;
+    dir\[6\] = &#x27;6&#x27;;
+    dir\[7\] = &#x27;5&#x27;;
+    dir\[8\] = &#x27;4&#x27;;
+    dir\[9\] = &#x27;3&#x27;;
+    dir\[10\] = &#x27;2&#x27;;
+    int quan\[17\] = {7,9,10,5,8,4,2,1,6,3,7,9,10,5,8,4,2};
+    int num;
+    cin&gt;&gt;num;
+    bool flag = true;
+    string str\[num\];
+    for(int i=0;i&lt;num;i++){
+        cin&gt;&gt;str\[i\];
+    }
+    for(int i=0;i&lt;num;i++){
+        int temp1,sum = 0;
+        char temp;
+        for(int j=0;j&lt;17;j++){
+            temp = str\[i\]\[j\];
+            if(temp == &#x27;X&#x27;){
+                sum = sum + quan\[j\]*10;
+            }
+            else{
+                sum = sum + quan\[j\]*(temp-&#x27;0&#x27;);
+            }
+        }
+        sum = sum%11;
+        //cout&lt;&lt;sum&lt;&lt;endl;
+        temp = str\[i\]\[17\];
+        if(temp == &#x27;X&#x27;){
+            temp1 = &#x27;X&#x27;;
+        }
+        else{
+            temp1 = temp;
+        }
+        if(dir\[sum\] != temp1){
+            flag = false;
+            cout&lt;&lt;str\[i\]&lt;&lt;endl;
+        }
+     }
+     if(flag){
+        cout&lt;&lt;&quot;All passed&quot;&lt;&lt;endl;
+     }
+    return 0;
+}
+```
+</textarea></div><article><p>1031 查验身份证 （15 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805290334011392" rel="noreferrer">原文地址</a></p>
+<p>一个合法的身份证号码由17位地区、日期编号和顺序编号加1位校验码组成。校验码的计算规则如下： 首先对前17位数字加权求和，权重分配为：{7，9，10，5，8，4，2，1，6，3，7，9，10，5，8，4，2}；然后将计算的和对11取模得到值<code>Z</code>；最后按照以下关系对应<code>Z</code>值与校验码<code>M</code>的值：</p>
+<pre><code>Z：0 1 2 3 4 5 6 7 8 9 10
+M：1 0 X 9 8 7 6 5 4 3 2
+</code></pre>
+<p>现在给定一些身份证号码，请你验证校验码的有效性，并输出有问题的号码。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出正整数N（≤100）是输入的身份证号码的个数。随后N行，每行给出1个18位身份证号码。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>按照输入的顺序每行输出1个有问题的身份证号码。这里并不检验前17位是否合理，只检查前17位是否全为数字且最后1位校验码计算准确。如果所有号码都正常，则输出<code>All passed</code>。</p>
+<h3><a>¶</a>输入样例1：</h3>
+<pre><code>4
+320124198808240056
+12010X198901011234
+110108196711301866
+37070419881216001X
+</code></pre>
+<h3><a>¶</a>输出样例1：</h3>
+<pre><code>12010X198901011234
+110108196711301866
+37070419881216001X
+</code></pre>
+<h3><a>¶</a>输入样例2：</h3>
+<pre><code>2
+320124198808240056
+110108196711301862
+</code></pre>
+<h3><a>¶</a>输出样例2：</h3>
+<pre><code>All passed
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;map&gt;<br>#include&lt;string.h&gt;<br><br>using namespace std;<br><br>int main(){<br>    map&lt;int,char&gt; dir;<br>    dir\[0\] = '1';<br>    dir\[1\] = '0';<br>    dir\[2\] = 'X';<br>    dir\[3\] = '9';<br>    dir\[4\] = '8';<br>    dir\[5\] = '7';<br>    dir\[6\] = '6';<br>    dir\[7\] = '5';<br>    dir\[8\] = '4';<br>    dir\[9\] = '3';<br>    dir\[10\] = '2';<br>    int quan\[17\] = {7,9,10,5,8,4,2,1,6,3,7,9,10,5,8,4,2};<br>    int num;<br>    cin&gt;&gt;num;<br>    bool flag = true;<br>    string str\[num\];<br>    for(int i=0;i&lt;num;i++){<br>        cin&gt;&gt;str\[i\];<br>    }<br>    for(int i=0;i&lt;num;i++){<br>        int temp1,sum = 0;<br>        char temp;<br>        for(int j=0;j&lt;17;j++){<br>            temp = str\[i\]\[j\];<br>            if(temp == 'X'){<br>                sum = sum + quan\[j\]*10;<br>            }<br>            else{<br>                sum = sum + quan\[j\]*(temp-'0');<br>            }<br>        }<br>        sum = sum%11;<br>        //cout&lt;&lt;sum&lt;&lt;endl;<br>        temp = str\[i\]\[17\];<br>        if(temp == 'X'){<br>            temp1 = 'X';<br>        }<br>        else{<br>            temp1 = temp;<br>        }<br>        if(dir\[sum\] != temp1){<br>            flag = false;<br>            cout&lt;&lt;str\[i\]&lt;&lt;endl;<br>        }<br>     }<br>     if(flag){<br>        cout&lt;&lt;"All passed"&lt;&lt;endl;<br>     }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1032-yi-ji-1/index.html">Pat_1032（乙级） ↗</a><a href="../../../../2019/03/12/pat-1030-yi-ji-1/index.html">Pat_1030（乙级） ↗</a><a href="../../../../2019/03/12/pat-1033-yi-ji-1/index.html">Pat_1033（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

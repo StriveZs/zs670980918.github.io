@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>地址变换算法 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/06/05/di-zhi-bian-huan-suan-fa-1/">
+<meta name="description" content="地址变换算法 · C/C++、地址变换算法。查看原文配图（旧图床）↗ 地址变换算法：根据当前的地址使用公式，绝对地址计算公式：块号 块的长度+页内偏移量 来得到物理地址从而实现从逻辑地址向物理地址的转换。 页表的形式： 查看原文配图（旧图床）↗ 思想： 如果匹配的情况下： 在内存中存在则直接计算绝对地址使用公">
+<meta property="og:title" content="地址变换算法 · StriveZs 的研究手记">
+<meta property="og:description" content="地址变换算法 · C/C++、地址变换算法。查看原文配图（旧图床）↗ 地址变换算法：根据当前的地址使用公式，绝对地址计算公式：块号 块的长度+页内偏移量 来得到物理地址从而实现从逻辑地址向物理地址的转换。 页表的形式： 查看原文配图（旧图床）↗ 思想： 如果匹配的情况下： 在内存中存在则直接计算绝对地址使用公">
+<meta property="og:url" content="https://strivezs.com/2018/06/05/di-zhi-bian-huan-suan-fa-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="地址变换算法 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="地址变换算法 · StriveZs 的研究手记">
+<meta name="twitter:description" content="地址变换算法 · C/C++、地址变换算法。查看原文配图（旧图床）↗ 地址变换算法：根据当前的地址使用公式，绝对地址计算公式：块号 块的长度+页内偏移量 来得到物理地址从而实现从逻辑地址向物理地址的转换。 页表的形式： 查看原文配图（旧图床）↗ 思想： 如果匹配的情况下： 在内存中存在则直接计算绝对地址使用公">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/06/05/di-zhi-bian-huan-suan-fa-1/","name":"地址变换算法 · StriveZs 的研究手记","description":"地址变换算法 · C/C++、地址变换算法。查看原文配图（旧图床）↗ 地址变换算法：根据当前的地址使用公式，绝对地址计算公式：块号 块的长度+页内偏移量 来得到物理地址从而实现从逻辑地址向物理地址的转换。 页表的形式： 查看原文配图（旧图床）↗ 思想： 如果匹配的情况下： 在内存中存在则直接计算绝对地址使用公","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"地址变换算法","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/06/05/di-zhi-bian-huan-suan-fa-1/","datePublished":"2018-06-05"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.06.05　 /　 C/C++ · 地址变换算法</div><h1>地址变换算法</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="地址变换算法"># 地址变换算法
+
+（旧站配图链接已移除） 地址变换算法：根据当前的地址使用公式，绝对地址计算公式：块号*块的长度+页内偏移量 来得到物理地址从而实现从逻辑地址向物理地址的转换。 页表的形式： （旧站配图链接已移除） 思想： 如果匹配的情况下： 在内存中存在则直接计算绝对地址使用公式：块号*块的长度+页内偏移量 如果不匹配且在页表中存在： 将产生缺页中断，并且修改对应的页表项。 如果不匹配且在页表中不存在： 输出在页表项没有的提示。   算法代码：
+```
+//地址变换算法
+void Transform()
+{
+    for(int i=0;i&lt;m;i++)
+    {
+        cout&lt;&lt;&quot;第&quot;&lt;&lt;i+1&lt;&lt;&quot;次！&quot;&lt;&lt;endl;
+        int t=-1;
+        for(int j=0;j&lt;num;j++)
+        {
+            if(yebiao\[j\].YeHao == xulie\[i\])
+            {
+                t = j;
+                break;
+            }
+        }
+        if(yebiao\[t\].BiaoZhi==1&amp;&amp;yebiao\[t\].Flag==0)
+        {
+            cout&lt;&lt;&quot;    页面已经存入内存但是修改位并未修改，进行修改！~&quot;&lt;&lt;endl;
+            yebiao\[t\].Flag = 1;
+            cout&lt;&lt;&quot;绝对地址：&quot;&lt;&lt;yebiao\[t\].YeHao * 300 + yebiao\[t\].DiZhi&lt;&lt;endl;
+            cout&lt;&lt;endl;
+            continue;
+        }
+        if(yebiao\[t\].BiaoZhi==1&amp;&amp;yebiao\[t\].Flag==1)
+        {
+            cout&lt;&lt;&quot;    页面已经进入内存&quot;&lt;&lt;endl;
+            cout&lt;&lt;&quot;绝对地址：&quot;&lt;&lt;yebiao\[t\].YeHao * 300 + yebiao\[t\].DiZhi&lt;&lt;endl;
+            cout&lt;&lt;endl;
+            continue;
+        }
+        if(xulie\[i\]&gt;=num)
+        {
+            cout&lt;&lt;&quot;    序列值大于页表项中最大的页面号&quot;&lt;&lt;endl;
+            cout&lt;&lt;endl;
+            continue;
+        }
+        cout&lt;&lt;&quot;    页面不在内存！,产生缺页中断&quot;&lt;&lt;endl;
+        cout&lt;&lt;&quot;    将页面装入内存！&quot;&lt;&lt;endl;
+        yebiao\[t\].BiaoZhi = 1;
+        yebiao\[t\].Flag = 1;
+        cout&lt;&lt;endl;
+    }
+}
+```
+使用到的数据结构：
+```
+struct YeBiao{
+    int YeHao; //页号
+    int BiaoZhi; //标志
+    int ZhuCunHao; //页对应的主存号
+    int Flag; //表示该页调入主存后是否修改过的标志
+    int DiZhi;  //外存地址
+}yebiao\[num\];
+```
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 地址变换算法：根据当前的地址使用公式，绝对地址计算公式：块号<em>块的长度+页内偏移量 来得到物理地址从而实现从逻辑地址向物理地址的转换。 页表的形式： <span class="oldimage">（旧站配图链接已移除）</span> 思想： 如果匹配的情况下： 在内存中存在则直接计算绝对地址使用公式：块号</em>块的长度+页内偏移量 如果不匹配且在页表中存在： 将产生缺页中断，并且修改对应的页表项。 如果不匹配且在页表中不存在： 输出在页表项没有的提示。   算法代码：</p>
+<figure><table><tr><td><pre>//地址变换算法<br>void Transform()<br>{<br>    for(int i=0;i&lt;m;i++)<br>    {<br>        cout&lt;&lt;"第"&lt;&lt;i+1&lt;&lt;"次！"&lt;&lt;endl;<br>        int t=-1;<br>        for(int j=0;j&lt;num;j++)<br>        {<br>            if(yebiao\[j\].YeHao == xulie\[i\])<br>            {<br>                t = j;<br>                break;<br>            }<br>        }<br>        if(yebiao\[t\].BiaoZhi==1&amp;&amp;yebiao\[t\].Flag==0)<br>        {<br>            cout&lt;&lt;"    页面已经存入内存但是修改位并未修改，进行修改！~"&lt;&lt;endl;<br>            yebiao\[t\].Flag = 1;<br>            cout&lt;&lt;"绝对地址："&lt;&lt;yebiao\[t\].YeHao * 300 + yebiao\[t\].DiZhi&lt;&lt;endl;<br>            cout&lt;&lt;endl;<br>            continue;<br>        }<br>        if(yebiao\[t\].BiaoZhi==1&amp;&amp;yebiao\[t\].Flag==1)<br>        {<br>            cout&lt;&lt;"    页面已经进入内存"&lt;&lt;endl;<br>            cout&lt;&lt;"绝对地址："&lt;&lt;yebiao\[t\].YeHao * 300 + yebiao\[t\].DiZhi&lt;&lt;endl;<br>            cout&lt;&lt;endl;<br>            continue;<br>        }<br>        if(xulie\[i\]&gt;=num)<br>        {<br>            cout&lt;&lt;"    序列值大于页表项中最大的页面号"&lt;&lt;endl;<br>            cout&lt;&lt;endl;<br>            continue;<br>        }<br>        cout&lt;&lt;"    页面不在内存！,产生缺页中断"&lt;&lt;endl;<br>        cout&lt;&lt;"    将页面装入内存！"&lt;&lt;endl;<br>        yebiao\[t\].BiaoZhi = 1;<br>        yebiao\[t\].Flag = 1;<br>        cout&lt;&lt;endl;<br>    }<br>}<br></pre></td></tr></table></figure>
+<p>使用到的数据结构：</p>
+<figure><table><tr><td><pre>struct YeBiao{<br>    int YeHao; //页号<br>    int BiaoZhi; //标志<br>    int ZhuCunHao; //页对应的主存号<br>    int Flag; //表示该页调入主存后是否修改过的标志<br>    int DiZhi;  //外存地址<br>}yebiao\[num\];<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%BD%91%E7%BB%9C">系统与网络</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=%E5%9C%B0%E5%9D%80%E5%8F%98%E6%8D%A2%E7%AE%97%E6%B3%95">地址变换算法</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/06/01/stl-shi-xian-zui-huai-shi-ying-suan-fa-1/index.html">STL实现最坏适应算法 ↗</a><a href="../../../../2018/05/30/shi-yong-stl-shi-xian-zui-jia-shi-ying-suan-fa-1/index.html">使用STL实现最佳适应算法 ↗</a><a href="../../../../2018/05/29/shi-yong-stl-shi-xian-shou-ci-shi-ying-suan-fa-1/index.html">使用STL实现首次适应算法 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++ memset使用 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/01/26/c-memset-shi-yong-1/">
+<meta name="description" content="C++ memset使用 · C/C++、memset。memset 函数是内存赋值函数，用来给某一块内存空间进行赋值的。 其原型是：void* memset(void *_Dst, int _Val, size_t _Size) _Dst是目标起始地址，_Val是要赋的值，_Size是要赋值的字节数。 例一">
+<meta property="og:title" content="C++ memset使用 · StriveZs 的研究手记">
+<meta property="og:description" content="C++ memset使用 · C/C++、memset。memset 函数是内存赋值函数，用来给某一块内存空间进行赋值的。 其原型是：void* memset(void *_Dst, int _Val, size_t _Size) _Dst是目标起始地址，_Val是要赋的值，_Size是要赋值的字节数。 例一">
+<meta property="og:url" content="https://strivezs.com/2019/01/26/c-memset-shi-yong-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++ memset使用 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++ memset使用 · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++ memset使用 · C/C++、memset。memset 函数是内存赋值函数，用来给某一块内存空间进行赋值的。 其原型是：void* memset(void *_Dst, int _Val, size_t _Size) _Dst是目标起始地址，_Val是要赋的值，_Size是要赋值的字节数。 例一">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/01/26/c-memset-shi-yong-1/","name":"C++ memset使用 · StriveZs 的研究手记","description":"C++ memset使用 · C/C++、memset。memset 函数是内存赋值函数，用来给某一块内存空间进行赋值的。 其原型是：void* memset(void *_Dst, int _Val, size_t _Size) _Dst是目标起始地址，_Val是要赋的值，_Size是要赋值的字节数。 例一","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++ memset使用","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/01/26/c-memset-shi-yong-1/","datePublished":"2019-01-26"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.01.26　 /　 C/C++ · memset</div><h1>C++ memset使用</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++ memset使用"># C++ memset使用
+
+memset 函数是内存赋值函数，用来给某一块内存空间进行赋值的。 其原型是：void* memset(void *\_Dst, int  \_Val, size\_t \_Size)   \_Dst是目标起始地址，\_Val是要赋的值，_Size是要赋值的字节数。 例一：使用memset对字符数组进行快速初始化：
+```
+char num\[12\];
+memset(num,&#x27;A&#x27;,12);
+for(int i=0;i&lt;12;i++)
+   cout&lt;&lt;num\[i\]&lt;&lt;&quot; &quot;;
+cout&lt;&lt;endl;
+```
+（旧站配图链接已移除） 要注意：memset是逐字节拷贝的 例二：使用memset初始化整形数组 首先要注意一个int是4个字节，因此在对长度赋值时要*4 代码：
+```
+int num1\[12\];
+memset(num1,-1,48);
+for(int i=0;i&lt;12;i++)
+    cout&lt;&lt;num1\[i\]&lt;&lt;&quot; &quot;;
+cout&lt;&lt;endl;
+```
+结果： （旧站配图链接已移除） 例三：如果没有*4则话会出现如下问题 代码：
+```
+int num1\[12\];
+memset(num1,-1,32);
+for(int i=0;i&lt;12;i++)
+    cout&lt;&lt;num1\[i\]&lt;&lt;&quot; &quot;;
+c`ut&lt;&lt;endl;
+```
+结果：这里只写了32没有写48 （旧站配图链接已移除） 总之，在memset使用时要千万小心，在给char以外的数组赋值时，只能初始化为0或者-1。
+</textarea></div><article><p>memset 函数是内存赋值函数，用来给某一块内存空间进行赋值的。 其原型是：void* memset(void *_Dst, int  _Val, size_t _Size)   _Dst是目标起始地址，_Val是要赋的值，_Size是要赋值的字节数。 例一：使用memset对字符数组进行快速初始化：</p>
+<figure><table><tr><td><pre>char num\[12\];<br>memset(num,'A',12);<br>for(int i=0;i&lt;12;i++)<br>   cout&lt;&lt;num\[i\]&lt;&lt;" ";<br>cout&lt;&lt;endl;<br></pre></td></tr></table></figure>
+<p><span class="oldimage">（旧站配图链接已移除）</span> 要注意：memset是逐字节拷贝的 例二：使用memset初始化整形数组 首先要注意一个int是4个字节，因此在对长度赋值时要*4 代码：</p>
+<figure><table><tr><td><pre>int num1\[12\];<br>memset(num1,-1,48);<br>for(int i=0;i&lt;12;i++)<br>    cout&lt;&lt;num1\[i\]&lt;&lt;" ";<br>cout&lt;&lt;endl;<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span> 例三：如果没有*4则话会出现如下问题 代码：</p>
+<figure><table><tr><td><pre>int num1\[12\];<br>memset(num1,-1,32);<br>for(int i=0;i&lt;12;i++)<br>    cout&lt;&lt;num1\[i\]&lt;&lt;" ";<br>c`ut&lt;&lt;endl;<br></pre></td></tr></table></figure>
+<p>结果：这里只写了32没有写48 <span class="oldimage">（旧站配图链接已移除）</span> 总之，在memset使用时要千万小心，在给char以外的数组赋值时，只能初始化为0或者-1。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=memset">memset</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/02/04/c-sort-de-yong-fa-1/index.html">C++ sort的用法 ↗</a><a href="../../../../2018/11/05/c-shi-xian-chomsky-wen-fa-lei-xing-pan-duan-1/index.html">C++实现Chomsky文法类型判断 ↗</a><a href="../../../../2018/06/08/c-shi-xian-chuang-jian-mo-ban-template-jie-dian-lei-1/index.html">c++实现创建模板（template）结点类 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

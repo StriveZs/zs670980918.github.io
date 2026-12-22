@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>使用FileZilla通过sftp连接以Linux为内核的云服务器 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/12/30/%E4%BD%BF%E7%94%A8FileZilla%E8%AE%BF%E9%97%AE%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8ESC%EF%BC%88Centos%EF%BC%89/">
+<meta name="description" content="使用FileZilla通过sftp连接以Linux为内核的云服务器 · 服务器、Linux。使用FileZilla通过sftp连接以Linux为内核的云服务器 ¶ 首先去FileZilla下载该软件进行安装 下载地址： https://filezilla-project.org/ ¶ 登陆阿里云实例控制台 ¶">
+<meta property="og:title" content="使用FileZilla通过sftp连接以Linux为内核的云服务器 · StriveZs 的研究手记">
+<meta property="og:description" content="使用FileZilla通过sftp连接以Linux为内核的云服务器 · 服务器、Linux。使用FileZilla通过sftp连接以Linux为内核的云服务器 ¶ 首先去FileZilla下载该软件进行安装 下载地址： https://filezilla-project.org/ ¶ 登陆阿里云实例控制台 ¶">
+<meta property="og:url" content="https://strivezs.com/2019/12/30/%E4%BD%BF%E7%94%A8FileZilla%E8%AE%BF%E9%97%AE%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8ESC%EF%BC%88Centos%EF%BC%89/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="使用FileZilla通过sftp连接以Linux为内核的云服务器 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="使用FileZilla通过sftp连接以Linux为内核的云服务器 · StriveZs 的研究手记">
+<meta name="twitter:description" content="使用FileZilla通过sftp连接以Linux为内核的云服务器 · 服务器、Linux。使用FileZilla通过sftp连接以Linux为内核的云服务器 ¶ 首先去FileZilla下载该软件进行安装 下载地址： https://filezilla-project.org/ ¶ 登陆阿里云实例控制台 ¶">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/12/30/%E4%BD%BF%E7%94%A8FileZilla%E8%AE%BF%E9%97%AE%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8ESC%EF%BC%88Centos%EF%BC%89/","name":"使用FileZilla通过sftp连接以Linux为内核的云服务器 · StriveZs 的研究手记","description":"使用FileZilla通过sftp连接以Linux为内核的云服务器 · 服务器、Linux。使用FileZilla通过sftp连接以Linux为内核的云服务器 ¶ 首先去FileZilla下载该软件进行安装 下载地址： https://filezilla-project.org/ ¶ 登陆阿里云实例控制台 ¶","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"使用FileZilla通过sftp连接以Linux为内核的云服务器","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/12/30/%E4%BD%BF%E7%94%A8FileZilla%E8%AE%BF%E9%97%AE%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8ESC%EF%BC%88Centos%EF%BC%89/","datePublished":"2019-12-30"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.12.30　 /　 服务器 · Linux</div><h1>使用FileZilla通过sftp连接以Linux为内核的云服务器</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="使用FileZilla通过sftp连接以Linux为内核的云服务器"># 使用FileZilla通过sftp连接以Linux为内核的云服务器
+## 首先去FileZilla下载该软件进行安装
+下载地址：https://filezilla-project.org/
+## 登陆阿里云实例控制台
+### 创建新的安全组规则
+打开端口22
+![规则](https://gitee.com/zyp521/upload_image/raw/master/NzEVB8.png)
+### 使用VNC连接使用终端
+连接VNC需要输入连接密码，这个是在购买阿里云服务器是已经给的。
+![VNC](https://gitee.com/zyp521/upload_image/raw/master/TPs1tL.png)
+### 配置ssh文件
+进入ssh文件夹
+```
+cd /etc/ssh
+ls
+```
+### 使用vim编辑sshd_config文件
+```
+vim sshd_config
+```
+**特别注意：** 使用配置该文件时需要选择e模式，然后如果在网页上显示不全的话建议使用一个更大的屏幕去操作，这样方便去看提示。
+
+### 将配置添加到配置文件中
+==配置代码==
+```
+##注释掉这一行
+
+#Subsystem sftp/usr/libexec/openssh/sftp-server
+
+##修改为
+
+Subsystem sftp internal-sftp  ##指定sftp服务使用系统自带的internal-sftp
+
+Match Group sftp  ##匹配sftp组的用户
+
+ChrootDirectory /data ##sftp主目录指定到/data
+
+ForceCommand internal-sftp  ##指定sftp命令
+
+AllowTcpForwarding no   ##用户不能使用端口转发
+
+X11Forwarding no  ##用户不能使用端口转发
+```
+==一定要注意== 将该配置添加到sshd_config文件最后，由于我之前添加到了UseDNS那一行的前面，导致ssh一直报错。
+
+对于ssh报错可以使用如下命令调试：
+```
+ssh -t
+```
+得到问题描述之后一次去解决就好了。
+
+配置完成之后退出并且保存文件。
+
+### 重启ssh服务
+在终端输如下命令来重启ssh服务：
+```
+service sshd restart
+```
+
+以上就大功告成了，下面只需要通过FileZilla来连接即可。
+## 使用FileZilla连接
+![filezilla](https://gitee.com/zyp521/upload_image/raw/master/3vyTxz.png)
+用户名和密码都是在购买云服务器时提供的ftp密码。
+
+主机为你的公网ip地址，输入完成之后点击快速连接即可。
+</textarea></div><article><h1>使用FileZilla通过sftp连接以Linux为内核的云服务器</h1>
+<h2><a>¶</a>首先去FileZilla下载该软件进行安装</h2>
+<p>下载地址：<a href="https://filezilla-project.org/" rel="noreferrer">https://filezilla-project.org/</a></p>
+<h2><a>¶</a>登陆阿里云实例控制台</h2>
+<h3><a>¶</a>创建新的安全组规则</h3>
+<p>打开端口22<br>
+<img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/NzEVB8.png" alt="规则"></p>
+<h3><a>¶</a>使用VNC连接使用终端</h3>
+<p>连接VNC需要输入连接密码，这个是在购买阿里云服务器是已经给的。<br>
+<img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/TPs1tL.png" alt="VNC"></p>
+<h3><a>¶</a>配置ssh文件</h3>
+<p>进入ssh文件夹</p>
+<figure><table><tr><td><pre>cd /etc/ssh<br>ls<br></pre></td></tr></table></figure>
+<h3><a>¶</a>使用vim编辑sshd_config文件</h3>
+<figure><table><tr><td><pre>vim sshd_config<br></pre></td></tr></table></figure>
+<p><strong>特别注意：</strong> 使用配置该文件时需要选择e模式，然后如果在网页上显示不全的话建议使用一个更大的屏幕去操作，这样方便去看提示。</p>
+<h3><a>¶</a>将配置添加到配置文件中</h3>
+<p>==配置代码==</p>
+<figure><table><tr><td><pre>##注释掉这一行<br><br>#Subsystem sftp/usr/libexec/openssh/sftp-server<br><br>##修改为<br><br>Subsystem sftp internal-sftp  ##指定sftp服务使用系统自带的internal-sftp<br><br>Match Group sftp  ##匹配sftp组的用户<br><br>ChrootDirectory /data ##sftp主目录指定到/data<br><br>ForceCommand internal-sftp  ##指定sftp命令<br><br>AllowTcpForwarding no   ##用户不能使用端口转发<br><br>X11Forwarding no  ##用户不能使用端口转发<br></pre></td></tr></table></figure>
+<p>==一定要注意== 将该配置添加到sshd_config文件最后，由于我之前添加到了UseDNS那一行的前面，导致ssh一直报错。</p>
+<p>对于ssh报错可以使用如下命令调试：</p>
+<figure><table><tr><td><pre>ssh -t<br></pre></td></tr></table></figure>
+<p>得到问题描述之后一次去解决就好了。</p>
+<p>配置完成之后退出并且保存文件。</p>
+<h3><a>¶</a>重启ssh服务</h3>
+<p>在终端输如下命令来重启ssh服务：</p>
+<figure><table><tr><td><pre>service sshd restart<br></pre></td></tr></table></figure>
+<p>以上就大功告成了，下面只需要通过FileZilla来连接即可。</p>
+<h2><a>¶</a>使用FileZilla连接</h2>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/3vyTxz.png" alt="filezilla"><br>
+用户名和密码都是在购买云服务器时提供的ftp密码。</p>
+<p>主机为你的公网ip地址，输入完成之后点击快速连接即可。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%BD%91%E7%BB%9C">系统与网络</a><a href="../../../../archive.html?tag=%E6%9C%8D%E5%8A%A1%E5%99%A8">服务器</a><a href="../../../../archive.html?tag=Linux">Linux</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/06/10/PyCharm%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/index.html">PyCharm连接远程服务器 ↗</a><a href="../../../../2021/06/30/%E7%BB%99%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%8A%E7%9A%84Jupyter%20Lab%E5%AE%89%E8%A3%85Kite%E8%BF%9B%E8%A1%8C%E8%87%AA%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A1%A5%E5%85%A8%E8%AE%BE%E7%BD%AE/index.html">给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 ↗</a><a href="../../../../2021/04/10/MAC%E8%BF%9E%E6%8E%A5%E5%AE%9E%E9%AA%8C%E5%AE%A4%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/index.html">MAC连接实验室远程服务器 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1070（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1070-yi-ji-1/">
+<meta name="description" content="Pat_1070（乙级） · PAT。1070 结绳 （25 分) 原文地址 给定一段一段的绳子，你需要把它们串成一条绳。每次串连的时候，是把两段绳子对折，再如下图所示套接在一起。这样得到的绳子又被当成是另一段绳子，可以再次对折去跟另一段绳子串连。每次串连后，原来两段绳子的长度就会减半。 给定 N 段绳子的长">
+<meta property="og:title" content="Pat_1070（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1070（乙级） · PAT。1070 结绳 （25 分) 原文地址 给定一段一段的绳子，你需要把它们串成一条绳。每次串连的时候，是把两段绳子对折，再如下图所示套接在一起。这样得到的绳子又被当成是另一段绳子，可以再次对折去跟另一段绳子串连。每次串连后，原来两段绳子的长度就会减半。 给定 N 段绳子的长">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1070-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1070（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1070（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1070（乙级） · PAT。1070 结绳 （25 分) 原文地址 给定一段一段的绳子，你需要把它们串成一条绳。每次串连的时候，是把两段绳子对折，再如下图所示套接在一起。这样得到的绳子又被当成是另一段绳子，可以再次对折去跟另一段绳子串连。每次串连后，原来两段绳子的长度就会减半。 给定 N 段绳子的长">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1070-yi-ji-1/","name":"Pat_1070（乙级） · StriveZs 的研究手记","description":"Pat_1070（乙级） · PAT。1070 结绳 （25 分) 原文地址 给定一段一段的绳子，你需要把它们串成一条绳。每次串连的时候，是把两段绳子对折，再如下图所示套接在一起。这样得到的绳子又被当成是另一段绳子，可以再次对折去跟另一段绳子串连。每次串连后，原来两段绳子的长度就会减半。 给定 N 段绳子的长","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1070（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1070-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1070（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1070（乙级）"># Pat_1070（乙级）
+
+1070 结绳 （25 分)  [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805264706813952)
+
+给定一段一段的绳子，你需要把它们串成一条绳。每次串连的时候，是把两段绳子对折，再如下图所示套接在一起。这样得到的绳子又被当成是另一段绳子，可以再次对折去跟另一段绳子串连。每次串连后，原来两段绳子的长度就会减半。 ![rope.jpg](https://images.ptausercontent.com/46293e57-aa0e-414b-b5c3-7c4b2d5201e2.jpg) 给定 N 段绳子的长度，你需要找出它们能串成的绳子的最大长度。
+
+### 输入格式：
+
+每个输入包含 1 个测试用例。每个测试用例第 1 行给出正整数 N (2≤N≤10​4​​)；第 2 行给出 N 个正整数，即原始绳段的长度，数字间以空格分隔。所有整数都不超过10​4​​。
+
+### 输出格式：
+
+在一行中输出能够串成的绳子的最大长度。结果向下取整，即取为不超过最大长度的最近整数。
+
+### 输入样例：
+
+    8
+    10 15 12 3 4 13 1 15
+    
+
+### 输出样例：
+
+    14
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;algorithm&gt;
+#include&lt;cmath&gt;
+/*
+分析：因为所有长度都要串在一起，每次都等于(旧的绳子长度+新的绳子长度)/2，所以越是早加入绳子长
+度中的段，越要对折的次数多，所以既然希望绳子长度是最长的，就必须让长的段对折次数尽可能的短。所以将所
+有段从小到大排序，然后从头到尾从小到大分别将每一段依次加入结绳的绳子中，最后得到的结果才会是最长的结果
+*/
+using namespace std;
+
+int main(){
+    int num,index=2,maxLen = 0;
+    cin&gt;&gt;num;
+    float len\[num\];
+    for(int i=0;i&lt;num;i++){
+        cin&gt;&gt;len\[i\];
+    }
+    sort(len,len+num);
+    maxLen = floor((len\[0\] + len\[1\])/2);
+    while(index &lt; num){
+        maxLen = floor((maxLen + len\[index++\])/2);
+    }
+    cout&lt;&lt;maxLen&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1070 结绳 （25 分)  <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805264706813952" rel="noreferrer">原文地址</a></p>
+<p>给定一段一段的绳子，你需要把它们串成一条绳。每次串连的时候，是把两段绳子对折，再如下图所示套接在一起。这样得到的绳子又被当成是另一段绳子，可以再次对折去跟另一段绳子串连。每次串连后，原来两段绳子的长度就会减半。 <img loading="lazy" referrerpolicy="no-referrer" src="https://images.ptausercontent.com/46293e57-aa0e-414b-b5c3-7c4b2d5201e2.jpg" alt="rope.jpg"> 给定 N 段绳子的长度，你需要找出它们能串成的绳子的最大长度。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>每个输入包含 1 个测试用例。每个测试用例第 1 行给出正整数 N (2≤N≤10​4​​)；第 2 行给出 N 个正整数，即原始绳段的长度，数字间以空格分隔。所有整数都不超过10​4​​。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出能够串成的绳子的最大长度。结果向下取整，即取为不超过最大长度的最近整数。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>8
+10 15 12 3 4 13 1 15
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>14
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;algorithm&gt;<br>#include&lt;cmath&gt;<br>/*<br>分析：因为所有长度都要串在一起，每次都等于(旧的绳子长度+新的绳子长度)/2，所以越是早加入绳子长<br>度中的段，越要对折的次数多，所以既然希望绳子长度是最长的，就必须让长的段对折次数尽可能的短。所以将所<br>有段从小到大排序，然后从头到尾从小到大分别将每一段依次加入结绳的绳子中，最后得到的结果才会是最长的结果<br>*/<br>using namespace std;<br><br>int main(){<br>    int num,index=2,maxLen = 0;<br>    cin&gt;&gt;num;<br>    float len\[num\];<br>    for(int i=0;i&lt;num;i++){<br>        cin&gt;&gt;len\[i\];<br>    }<br>    sort(len,len+num);<br>    maxLen = floor((len\[0\] + len\[1\])/2);<br>    while(index &lt; num){<br>        maxLen = floor((maxLen + len\[index++\])/2);<br>    }<br>    cout&lt;&lt;maxLen&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1071-yi-ji-1/index.html">Pat_1071（乙级） ↗</a><a href="../../../../2019/03/18/pat-1069-yi-ji-1/index.html">Pat_1069（乙级） ↗</a><a href="../../../../2019/03/18/pat-1072-yi-ji-1/index.html">Pat_1072（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

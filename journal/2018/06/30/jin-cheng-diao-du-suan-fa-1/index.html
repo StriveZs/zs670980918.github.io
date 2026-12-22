@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>进程调度算法 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/06/30/jin-cheng-diao-du-suan-fa-1/">
+<meta name="description" content="进程调度算法 · 操作系统、调度。查看原文配图（旧图床）↗ 进程的调度方式： 非抢占方式：在这种调度方式下，一旦把处理机分配给某个进程后，就会一直让它运行下去，绝不会因为时钟中断或任何其他原因去抢占当前正在运行进程的处理机，直到该进程完成，或者发生某事件而被阻塞时，才会放弃处理机，这样系统才能把 处理机分配给">
+<meta property="og:title" content="进程调度算法 · StriveZs 的研究手记">
+<meta property="og:description" content="进程调度算法 · 操作系统、调度。查看原文配图（旧图床）↗ 进程的调度方式： 非抢占方式：在这种调度方式下，一旦把处理机分配给某个进程后，就会一直让它运行下去，绝不会因为时钟中断或任何其他原因去抢占当前正在运行进程的处理机，直到该进程完成，或者发生某事件而被阻塞时，才会放弃处理机，这样系统才能把 处理机分配给">
+<meta property="og:url" content="https://strivezs.com/2018/06/30/jin-cheng-diao-du-suan-fa-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="进程调度算法 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="进程调度算法 · StriveZs 的研究手记">
+<meta name="twitter:description" content="进程调度算法 · 操作系统、调度。查看原文配图（旧图床）↗ 进程的调度方式： 非抢占方式：在这种调度方式下，一旦把处理机分配给某个进程后，就会一直让它运行下去，绝不会因为时钟中断或任何其他原因去抢占当前正在运行进程的处理机，直到该进程完成，或者发生某事件而被阻塞时，才会放弃处理机，这样系统才能把 处理机分配给">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/06/30/jin-cheng-diao-du-suan-fa-1/","name":"进程调度算法 · StriveZs 的研究手记","description":"进程调度算法 · 操作系统、调度。查看原文配图（旧图床）↗ 进程的调度方式： 非抢占方式：在这种调度方式下，一旦把处理机分配给某个进程后，就会一直让它运行下去，绝不会因为时钟中断或任何其他原因去抢占当前正在运行进程的处理机，直到该进程完成，或者发生某事件而被阻塞时，才会放弃处理机，这样系统才能把 处理机分配给","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"进程调度算法","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/06/30/jin-cheng-diao-du-suan-fa-1/","datePublished":"2018-06-30"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.06.30　 /　 操作系统 · 调度</div><h1>进程调度算法</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="进程调度算法"># 进程调度算法
+
+（旧站配图链接已移除） **进程的调度方式：**
+
+*   非抢占方式：在这种调度方式下，一旦把处理机分配给某个进程后，就会一直让它运行下去，绝不会因为时钟中断或任何其他原因去抢占当前正在运行进程的处理机，直到该进程完成，或者发生某事件而被阻塞时，才会放弃处理机，这样系统才能把 处理机分配给其他进程。
+*   抢占方式：这种调度方式允许调度进程根据某种原则，去暂停某个正在执行的进程，将已分配给该进程的处理机重新分配给另一个进程。
+
+**抢占方式也要遵循某种原则：**
+
+*   优先权原则
+*   短进程优先原则
+*   时间片原则
+
+1、2两个原则就不做过多的介绍了，在之前的作业调度算法中已经给出了较为详细的介绍，这里就说一下时间片原则，即为各进程按时间片轮转运行时，当正在执行的进程对一个时间片用完后，便停止该进程的执行而重新进行调度。   **调度算法：**         1.轮转调度算法RR：基于时间片的进行轮转调度，即：让就绪队列上的每一个进程每次仅运行一个时间片，然后就切换到下一个进程。 在轮转（RR）中，系统根据FCFS策略，将所有就绪进程排成一个就绪队列，并可设置每隔一定时间间隔产生一次中断，激活系统中的进程调度，完成一次调度，将CPU分配给新的队首进程（或新到达的紧迫进程）。 进程的切换时机，有两种情况：
+
+*   若一个时间片尚未用完，正在运行的进程便已经完成，则立即激活调度程序，将它从就绪队列中删除，再调度就绪队列中队首的进程运行，并启动一个新的时间片。
+*   在一个时间片用完时，计时器中断处理程序被激活，如果进程尚未运行完毕，调度程序将把它送往就绪队列的末尾。
+
+时间片大小的选择一定要合适，如果太长则变为了FCFS算法，太短的话进程切换太频繁。 （旧站配图链接已移除） 具体过程： （旧站配图链接已移除）   （旧站配图链接已移除） 具体过程： （旧站配图链接已移除）    2.优先级调度算法 有两种类型：非抢占式优先级调度算法，抢占式优先级调度算法 优先级分别静态优先级和动态优先级 静态优先级：事先给进程分配一个优先级 动态优先级：根据进程的等待时间以及其他因素来分配优先级   3.多级反馈队列 （旧站配图链接已移除） 设置多个就绪队列，每个队列赋予不同的优先级。第一个队列优先级最高，第二个次之，其余的队列优先级依次降低。算法为，每个队列赋予的时间片的大小也不同，在优先级越高的队列时间片越短。 其中每个队列都采用FCFS算法，如果有一个新的进程到达则把它放到第一个队列末端，按照FCFS原则等待调度。如果在该时间片内该进程没有运行结束，则把它放到下一个优先级的队列末端进行等待，如果在时间片内进程运行结束，则运行调度算法执行下一个进程，如果该队列中没有进程可以调度，则进入下一个优先级的队列。 例如：如果处于第二队列的进程在使用处理机，那么当一个新的进程到达时则把它放到第一个队列中等到调度，当正在执行的进程时间片结束之后，如果没有运行结束则把该进程放到第三优先级的队列末尾，然后重新回到第一队列中执行进程。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> <strong>进程的调度方式：</strong></p>
+<ul>
+<li>非抢占方式：在这种调度方式下，一旦把处理机分配给某个进程后，就会一直让它运行下去，绝不会因为时钟中断或任何其他原因去抢占当前正在运行进程的处理机，直到该进程完成，或者发生某事件而被阻塞时，才会放弃处理机，这样系统才能把 处理机分配给其他进程。</li>
+<li>抢占方式：这种调度方式允许调度进程根据某种原则，去暂停某个正在执行的进程，将已分配给该进程的处理机重新分配给另一个进程。</li>
+</ul>
+<p><strong>抢占方式也要遵循某种原则：</strong></p>
+<ul>
+<li>优先权原则</li>
+<li>短进程优先原则</li>
+<li>时间片原则</li>
+</ul>
+<p>1、2两个原则就不做过多的介绍了，在之前的作业调度算法中已经给出了较为详细的介绍，这里就说一下时间片原则，即为各进程按时间片轮转运行时，当正在执行的进程对一个时间片用完后，便停止该进程的执行而重新进行调度。   <strong>调度算法：</strong>         1.轮转调度算法RR：基于时间片的进行轮转调度，即：让就绪队列上的每一个进程每次仅运行一个时间片，然后就切换到下一个进程。 在轮转（RR）中，系统根据FCFS策略，将所有就绪进程排成一个就绪队列，并可设置每隔一定时间间隔产生一次中断，激活系统中的进程调度，完成一次调度，将CPU分配给新的队首进程（或新到达的紧迫进程）。 进程的切换时机，有两种情况：</p>
+<ul>
+<li>若一个时间片尚未用完，正在运行的进程便已经完成，则立即激活调度程序，将它从就绪队列中删除，再调度就绪队列中队首的进程运行，并启动一个新的时间片。</li>
+<li>在一个时间片用完时，计时器中断处理程序被激活，如果进程尚未运行完毕，调度程序将把它送往就绪队列的末尾。</li>
+</ul>
+<p>时间片大小的选择一定要合适，如果太长则变为了FCFS算法，太短的话进程切换太频繁。 <span class="oldimage">（旧站配图链接已移除）</span> 具体过程： <span class="oldimage">（旧站配图链接已移除）</span>   <span class="oldimage">（旧站配图链接已移除）</span> 具体过程： <span class="oldimage">（旧站配图链接已移除）</span>    2.优先级调度算法 有两种类型：非抢占式优先级调度算法，抢占式优先级调度算法 优先级分别静态优先级和动态优先级 静态优先级：事先给进程分配一个优先级 动态优先级：根据进程的等待时间以及其他因素来分配优先级   3.多级反馈队列 <span class="oldimage">（旧站配图链接已移除）</span> 设置多个就绪队列，每个队列赋予不同的优先级。第一个队列优先级最高，第二个次之，其余的队列优先级依次降低。算法为，每个队列赋予的时间片的大小也不同，在优先级越高的队列时间片越短。 其中每个队列都采用FCFS算法，如果有一个新的进程到达则把它放到第一个队列末端，按照FCFS原则等待调度。如果在该时间片内该进程没有运行结束，则把它放到下一个优先级的队列末端进行等待，如果在时间片内进程运行结束，则运行调度算法执行下一个进程，如果该队列中没有进程可以调度，则进入下一个优先级的队列。 例如：如果处于第二队列的进程在使用处理机，那么当一个新的进程到达时则把它放到第一个队列中等到调度，当正在执行的进程时间片结束之后，如果没有运行结束则把该进程放到第三优先级的队列末尾，然后重新回到第一队列中执行进程。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%BD%91%E7%BB%9C">系统与网络</a><a href="../../../../archive.html?tag=%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F">操作系统</a><a href="../../../../archive.html?tag=%E8%B0%83%E5%BA%A6">调度</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/07/02/zuo-ye-diao-du-suan-fa-1/index.html">作业调度算法 ↗</a><a href="../../../../2018/06/12/jin-cheng-tong-bu-zhi-sheng-chan-zhe-xiao-fei-zhe-wen-ti-1/index.html">进程同步之生产者消费者问题 ↗</a><a href="../../../../2021/07/19/LRU%28%E6%9C%80%E8%BF%91%E6%9C%80%E5%B0%91%E4%BD%BF%E7%94%A8%29%E7%BC%93%E5%AD%98%E6%9C%BA%E5%88%B6/index.html">LRU缓存机制 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

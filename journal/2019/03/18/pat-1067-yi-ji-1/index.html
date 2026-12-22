@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1067（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1067-yi-ji-1/">
+<meta name="description" content="Pat_1067（乙级） · PAT。1067 试密码 （20 分) 原文地址 当你试图登录某个系统却忘了密码时，系统一般只会允许你尝试有限多次，当超出允许次数时，账号就会被锁死。本题就请你实现这个小功能。 ¶ 输入格式： 输入在第一行给出一个密码（长度不超过 20 的、不包含空格、Tab、回车的非空字符串）">
+<meta property="og:title" content="Pat_1067（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1067（乙级） · PAT。1067 试密码 （20 分) 原文地址 当你试图登录某个系统却忘了密码时，系统一般只会允许你尝试有限多次，当超出允许次数时，账号就会被锁死。本题就请你实现这个小功能。 ¶ 输入格式： 输入在第一行给出一个密码（长度不超过 20 的、不包含空格、Tab、回车的非空字符串）">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1067-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1067（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1067（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1067（乙级） · PAT。1067 试密码 （20 分) 原文地址 当你试图登录某个系统却忘了密码时，系统一般只会允许你尝试有限多次，当超出允许次数时，账号就会被锁死。本题就请你实现这个小功能。 ¶ 输入格式： 输入在第一行给出一个密码（长度不超过 20 的、不包含空格、Tab、回车的非空字符串）">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1067-yi-ji-1/","name":"Pat_1067（乙级） · StriveZs 的研究手记","description":"Pat_1067（乙级） · PAT。1067 试密码 （20 分) 原文地址 当你试图登录某个系统却忘了密码时，系统一般只会允许你尝试有限多次，当超出允许次数时，账号就会被锁死。本题就请你实现这个小功能。 ¶ 输入格式： 输入在第一行给出一个密码（长度不超过 20 的、不包含空格、Tab、回车的非空字符串）","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1067（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1067-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1067（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1067（乙级）"># Pat_1067（乙级）
+
+1067 试密码 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805266007048192)
+
+当你试图登录某个系统却忘了密码时，系统一般只会允许你尝试有限多次，当超出允许次数时，账号就会被锁死。本题就请你实现这个小功能。
+
+### 输入格式：
+
+输入在第一行给出一个密码（长度不超过 20 的、不包含空格、Tab、回车的非空字符串）和一个正整数 N（≤ 10），分别是正确的密码和系统允许尝试的次数。随后每行给出一个以回车结束的非空字符串，是用户尝试输入的密码。输入保证至少有一次尝试。当读到一行只有单个 # 字符时，输入结束，并且这一行不是用户的输入。
+
+### 输出格式：
+
+对用户的每个输入，如果是正确的密码且尝试次数不超过 N，则在一行中输出 `Welcome in`，并结束程序；如果是错误的，则在一行中按格式输出 `Wrong password: 用户输入的错误密码`；当错误尝试达到 N 次时，再输出一行 `Account locked`，并结束程序。
+
+### 输入样例 1：
+
+    Correct%pw 3
+    correct%pw
+    Correct@PW
+    whatisthepassword!
+    Correct%pw
+    #
+    
+
+### 输出样例 1：
+
+    Wrong password: correct%pw
+    Wrong password: Correct@PW
+    Wrong password: whatisthepassword!
+    Account locked
+    
+
+### 输入样例 2：
+
+    cool@gplt 3
+    coolman@gplt
+    coollady@gplt
+    cool@gplt
+    try again
+    #
+    
+
+### 输出样例 2：
+
+    Wrong password: coolman@gplt
+    Wrong password: coollady@gplt
+    Welcome in
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+#include&lt;deque&gt;
+
+using namespace std;
+
+int main(){
+    deque&lt;string&gt; que;
+    deque&lt;string&gt;::iterator pos;
+    string passwordR;
+    int num,iter = 0;
+    cin&gt;&gt;passwordR&gt;&gt;num;
+    string s1=&quot;&quot;;
+    cin.get(); //解决geiline提前读取一个回车的问题
+    while(true){
+        getline(cin,s1); //使用getline防止出现cin 无法读取的数据
+        if(s1 == &quot;#&quot;){
+            break;
+        }
+        que.push_back(s1);
+    }
+    for(pos=que.begin();pos!=que.end();pos++){
+        s1 = *pos;
+        if(iter &lt; num &amp;&amp; s1 != passwordR){
+            cout&lt;&lt;&quot;Wrong password: &quot;&lt;&lt;s1&lt;&lt;endl;
+            iter++;
+        }
+        if(iter &gt;= num){
+            cout&lt;&lt;&quot;Account locked&quot;&lt;&lt;endl;
+            break;
+        }
+        if(s1 == passwordR){
+            cout&lt;&lt;&quot;Welcome in&quot;&lt;&lt;endl;
+            break;
+        }
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1067 试密码 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805266007048192" rel="noreferrer">原文地址</a></p>
+<p>当你试图登录某个系统却忘了密码时，系统一般只会允许你尝试有限多次，当超出允许次数时，账号就会被锁死。本题就请你实现这个小功能。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在第一行给出一个密码（长度不超过 20 的、不包含空格、Tab、回车的非空字符串）和一个正整数 N（≤ 10），分别是正确的密码和系统允许尝试的次数。随后每行给出一个以回车结束的非空字符串，是用户尝试输入的密码。输入保证至少有一次尝试。当读到一行只有单个 # 字符时，输入结束，并且这一行不是用户的输入。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>对用户的每个输入，如果是正确的密码且尝试次数不超过 N，则在一行中输出 <code>Welcome in</code>，并结束程序；如果是错误的，则在一行中按格式输出 <code>Wrong password: 用户输入的错误密码</code>；当错误尝试达到 N 次时，再输出一行 <code>Account locked</code>，并结束程序。</p>
+<h3><a>¶</a>输入样例 1：</h3>
+<pre><code>Correct%pw 3
+correct%pw
+Correct@PW
+whatisthepassword!
+Correct%pw
+#
+</code></pre>
+<h3><a>¶</a>输出样例 1：</h3>
+<pre><code>Wrong password: correct%pw
+Wrong password: Correct@PW
+Wrong password: whatisthepassword!
+Account locked
+</code></pre>
+<h3><a>¶</a>输入样例 2：</h3>
+<pre><code>cool@gplt 3
+coolman@gplt
+coollady@gplt
+cool@gplt
+try again
+#
+</code></pre>
+<h3><a>¶</a>输出样例 2：</h3>
+<pre><code>Wrong password: coolman@gplt
+Wrong password: coollady@gplt
+Welcome in
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br>#include&lt;deque&gt;<br><br>using namespace std;<br><br>int main(){<br>    deque&lt;string&gt; que;<br>    deque&lt;string&gt;::iterator pos;<br>    string passwordR;<br>    int num,iter = 0;<br>    cin&gt;&gt;passwordR&gt;&gt;num;<br>    string s1="";<br>    cin.get(); //解决geiline提前读取一个回车的问题<br>    while(true){<br>        getline(cin,s1); //使用getline防止出现cin 无法读取的数据<br>        if(s1 == "#"){<br>            break;<br>        }<br>        que.push_back(s1);<br>    }<br>    for(pos=que.begin();pos!=que.end();pos++){<br>        s1 = *pos;<br>        if(iter &lt; num &amp;&amp; s1 != passwordR){<br>            cout&lt;&lt;"Wrong password: "&lt;&lt;s1&lt;&lt;endl;<br>            iter++;<br>        }<br>        if(iter &gt;= num){<br>            cout&lt;&lt;"Account locked"&lt;&lt;endl;<br>            break;<br>        }<br>        if(s1 == passwordR){<br>            cout&lt;&lt;"Welcome in"&lt;&lt;endl;<br>            break;<br>        }<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1068-yi-ji-1/index.html">Pat_1068（乙级） ↗</a><a href="../../../../2019/03/18/pat-1066-yi-ji-1/index.html">Pat_1066（乙级） ↗</a><a href="../../../../2019/03/18/pat-1069-yi-ji-1/index.html">Pat_1069（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.108 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/05/14/LeetCode%E7%AC%AC108%E9%A2%98/">
+<meta name="description" content="LeetCode No.108 · 编程、LeetCode、OJ。LeetCode第108题—将有序数组转换为二叉搜索树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个整数数组 nums ，其中元素已经按 升序 排列，请你将其转换为一棵 高度平衡 二叉搜索树。">
+<meta property="og:title" content="LeetCode No.108 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.108 · 编程、LeetCode、OJ。LeetCode第108题—将有序数组转换为二叉搜索树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个整数数组 nums ，其中元素已经按 升序 排列，请你将其转换为一棵 高度平衡 二叉搜索树。">
+<meta property="og:url" content="https://strivezs.com/2021/05/14/LeetCode%E7%AC%AC108%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.108 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.108 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.108 · 编程、LeetCode、OJ。LeetCode第108题—将有序数组转换为二叉搜索树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个整数数组 nums ，其中元素已经按 升序 排列，请你将其转换为一棵 高度平衡 二叉搜索树。">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/05/14/LeetCode%E7%AC%AC108%E9%A2%98/","name":"LeetCode No.108 · StriveZs 的研究手记","description":"LeetCode No.108 · 编程、LeetCode、OJ。LeetCode第108题—将有序数组转换为二叉搜索树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个整数数组 nums ，其中元素已经按 升序 排列，请你将其转换为一棵 高度平衡 二叉搜索树。","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.108","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/05/14/LeetCode%E7%AC%AC108%E9%A2%98/","datePublished":"2021-05-14"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.05.14　 /　 编程 · LeetCode · OJ · 二叉树</div><h1>LeetCode No.108</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.108"># LeetCode No.108
+
+# LeetCode第108题—将有序数组转换为二叉搜索树
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给你一个整数数组 nums ，其中元素已经按 升序 排列，请你将其转换为一棵 高度平衡 二叉搜索树。
+
+高度平衡 二叉树是一棵满足「每个节点的左右两个子树的高度差的绝对值不超过 1 」的二叉树。
+
+![figure.1.1](https://gitee.com/zyp521/upload_image/raw/master/r67QOX.jpg)
+
+![figure.1.2](https://gitee.com/zyp521/upload_image/raw/master/lME5lp.jpg)
+```
+示例 1：
+
+输入：nums = [-10,-3,0,5,9]
+输出：[0,-3,9,-10,null,5]
+解释：[0,-10,5,null,-3,null,9] 也将被视为正确答案：
+```
+
+![figure.2](https://gitee.com/zyp521/upload_image/raw/master/kqM2k2.jpg)
+
+```
+示例 2：
+
+输入：nums = [1,3]
+输出：[3,1]
+解释：[1,3] 和 [3,1] 都是高度平衡二叉搜索树。
+ 
+
+提示：
+
+1 &lt;= nums.length &lt;= 104
+-104 &lt;= nums[i] &lt;= 104
+nums 按 严格递增 顺序排列
+```
+
+## 代码
+执行用时：32 ms, 在所有 Python 提交中击败了59.87%的用户内存消耗：15.7 MB, 在所有 Python 提交中击败了52.76%的用户  
+经典分治思想
+```
+# Definition for a binary tree node.
+class TreeNode(object):
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+class Solution(object):
+    def balancedBST(self,partNode):
+        if len(partNode) == 1:
+            return TreeNode(partNode[0])
+        middle = int(len(partNode)/2)
+        node = TreeNode(partNode[middle])
+        node.left = self.balancedBST(partNode[0:middle])
+        if middle == len(partNode)-1:
+            node.right = None
+        else:
+            node.right = self.balancedBST(partNode[middle+1:])
+        return node
+    def sortedArrayToBST(self, nums):
+        &quot;&quot;&quot;
+        :type nums: List[int]
+        :rtype: TreeNode
+
+        核心思想：
+            高度平衡的二叉树：每个节点的左右子树的高度差绝对值不超过1
+            而且有要求是二叉搜索树，因此中序遍历要是升序
+
+            综合上述条件，我们需要将中间的节点作为根节点，这样就划分成一个分而治之的问题了
+            分治思想：每个划分的部分都是以中间节点作为当前子树的根节点
+        &quot;&quot;&quot;
+        return self.balancedBST(nums)
+```
+</textarea></div><article><h1>LeetCode第108题—将有序数组转换为二叉搜索树</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给你一个整数数组 nums ，其中元素已经按 升序 排列，请你将其转换为一棵 高度平衡 二叉搜索树。</p>
+<p>高度平衡 二叉树是一棵满足「每个节点的左右两个子树的高度差的绝对值不超过 1 」的二叉树。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/r67QOX.jpg" alt="figure.1.1"></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/lME5lp.jpg" alt="figure.1.2"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：nums = [-10,-3,0,5,9]<br>输出：[0,-3,9,-10,null,5]<br>解释：[0,-10,5,null,-3,null,9] 也将被视为正确答案：<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/kqM2k2.jpg" alt="figure.2"></p>
+<figure><table><tr><td><pre>示例 2：<br><br>输入：nums = [1,3]<br>输出：[3,1]<br>解释：[1,3] 和 [3,1] 都是高度平衡二叉搜索树。<br> <br><br>提示：<br><br>1 &lt;= nums.length &lt;= 104<br>-104 &lt;= nums[i] &lt;= 104<br>nums 按 严格递增 顺序排列<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>执行用时：32 ms, 在所有 Python 提交中击败了59.87%的用户内存消耗：15.7 MB, 在所有 Python 提交中击败了52.76%的用户<br>
+经典分治思想</p>
+<figure><table><tr><td><pre># Definition for a binary tree node.<br>class TreeNode(object):<br>    def __init__(self, val=0, left=None, right=None):<br>        self.val = val<br>        self.left = left<br>        self.right = right<br>class Solution(object):<br>    def balancedBST(self,partNode):<br>        if len(partNode) == 1:<br>            return TreeNode(partNode[0])<br>        middle = int(len(partNode)/2)<br>        node = TreeNode(partNode[middle])<br>        node.left = self.balancedBST(partNode[0:middle])<br>        if middle == len(partNode)-1:<br>            node.right = None<br>        else:<br>            node.right = self.balancedBST(partNode[middle+1:])<br>        return node<br>    def sortedArrayToBST(self, nums):<br>        """<br>        :type nums: List[int]<br>        :rtype: TreeNode<br><br>        核心思想：<br>            高度平衡的二叉树：每个节点的左右子树的高度差绝对值不超过1<br>            而且有要求是二叉搜索树，因此中序遍历要是升序<br><br>            综合上述条件，我们需要将中间的节点作为根节点，这样就划分成一个分而治之的问题了<br>            分治思想：每个划分的部分都是以中间节点作为当前子树的根节点<br>        """<br>        return self.balancedBST(nums)<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E4%BA%8C%E5%8F%89%E6%A0%91">二叉树</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/05/16/LeetCode%E7%AC%AC109%E9%A2%98/index.html">LeetCode No.109 ↗</a><a href="../../../../2021/05/13/LeetCode%E7%AC%AC107%E9%A2%98/index.html">LeetCode No.107 ↗</a><a href="../../../../2021/05/16/LeetCode%E7%AC%AC110%E9%A2%98/index.html">LeetCode No.110 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

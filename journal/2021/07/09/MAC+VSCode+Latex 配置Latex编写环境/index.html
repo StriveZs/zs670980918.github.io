@@ -1,0 +1,173 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>MAC+VSCode+Latex 配置Latex编写环境 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/07/09/MAC%2BVSCode%2BLatex%20%E9%85%8D%E7%BD%AELatex%E7%BC%96%E5%86%99%E7%8E%AF%E5%A2%83/">
+<meta name="description" content="MAC+VSCode+Latex 配置Latex编写环境 · macOS、VS Code。MAC+VSCode+Latex 配置Latex编写环境 ¶ 安装VsCode 自行去官网下载安装VsCode就可以， 下载地址 ¶ 安装Mac Tex 这里我建议还是安装Latex吧，如果你的电脑空间不够了可以尝试安装">
+<meta property="og:title" content="MAC+VSCode+Latex 配置Latex编写环境 · StriveZs 的研究手记">
+<meta property="og:description" content="MAC+VSCode+Latex 配置Latex编写环境 · macOS、VS Code。MAC+VSCode+Latex 配置Latex编写环境 ¶ 安装VsCode 自行去官网下载安装VsCode就可以， 下载地址 ¶ 安装Mac Tex 这里我建议还是安装Latex吧，如果你的电脑空间不够了可以尝试安装">
+<meta property="og:url" content="https://strivezs.com/2021/07/09/MAC%2BVSCode%2BLatex%20%E9%85%8D%E7%BD%AELatex%E7%BC%96%E5%86%99%E7%8E%AF%E5%A2%83/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="MAC+VSCode+Latex 配置Latex编写环境 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MAC+VSCode+Latex 配置Latex编写环境 · StriveZs 的研究手记">
+<meta name="twitter:description" content="MAC+VSCode+Latex 配置Latex编写环境 · macOS、VS Code。MAC+VSCode+Latex 配置Latex编写环境 ¶ 安装VsCode 自行去官网下载安装VsCode就可以， 下载地址 ¶ 安装Mac Tex 这里我建议还是安装Latex吧，如果你的电脑空间不够了可以尝试安装">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/07/09/MAC%2BVSCode%2BLatex%20%E9%85%8D%E7%BD%AELatex%E7%BC%96%E5%86%99%E7%8E%AF%E5%A2%83/","name":"MAC+VSCode+Latex 配置Latex编写环境 · StriveZs 的研究手记","description":"MAC+VSCode+Latex 配置Latex编写环境 · macOS、VS Code。MAC+VSCode+Latex 配置Latex编写环境 ¶ 安装VsCode 自行去官网下载安装VsCode就可以， 下载地址 ¶ 安装Mac Tex 这里我建议还是安装Latex吧，如果你的电脑空间不够了可以尝试安装","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"MAC+VSCode+Latex 配置Latex编写环境","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/07/09/MAC%2BVSCode%2BLatex%20%E9%85%8D%E7%BD%AELatex%E7%BC%96%E5%86%99%E7%8E%AF%E5%A2%83/","datePublished":"2021-07-09"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.07.09　 /　 macOS · VS Code</div><h1>MAC+VSCode+Latex 配置Latex编写环境</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="MAC+VSCode+Latex 配置Latex编写环境"># MAC+VSCode+Latex 配置Latex编写环境
+## 安装VsCode
+自行去官网下载安装VsCode就可以，[下载地址](https://code.visualstudio.com/download)
+
+## 安装Mac Tex
+这里我建议还是安装Latex吧，如果你的电脑空间不够了可以尝试安装Basic Tex，关于Basic Tex的相关内容我在之前的博文中讲过了(ps:其实他还是存在一些问题的，因此建议安装的是MacTex)。下面是安装MacTex的话可以通过如下命令进行安装:
+
+```
+brew cask install basictex
+
+export PATH=/usr/local/texlive/2019basic/bin/x86_64-darwin:$PATH
+// 打开usr.local隐藏路径，可以打开finder然后shift+command+G
+
+
+// 安装相关包，安装包使用 tlmgr install命令进行安装
+sudo tlmgr update --self --repository http://mirrors.tuna.tsinghua.edu.cn/CTAN/systems/texlive/tlnet
+
+sudo tlmgr install latexmk --repository http://mirrors.tuna.tsinghua.edu.cn/CTAN/systems/texlive/tlnet
+
+```
+
+## 配置VsCode
+### 安装Latex WorkShop插件
+在VsCode中安装latex workshop插件，如下图:  
+
+![figure1](https://gitee.com/zyp521/upload_image/raw/master/asda123123ascsad.png)
+
+### 配置设置
+进入用户设置：
+
+![figure.2](https://gitee.com/zyp521/upload_image/raw/master/2020129504.png)
+
+打开扩展-&gt;Json中的用户设置:
+
+![figure.3](https://gitee.com/zyp521/upload_image/raw/master/2020129506.png)
+
+将下述内容添加到{}中即可:
+
+```
+
+  &quot;latex-workshop.latex.recipes&quot;: [{
+  &quot;name&quot;: &quot;xelatex&quot;,
+  &quot;tools&quot;: [
+      &quot;xelatex&quot;
+  ]
+}, {
+  &quot;name&quot;: &quot;latexmk&quot;,
+  &quot;tools&quot;: [
+      &quot;latexmk&quot;
+  ]
+},
+
+{
+  &quot;name&quot;: &quot;pdflatex -&gt; bibtex -&gt; pdflatex*2&quot;,
+  &quot;tools&quot;: [
+      &quot;pdflatex&quot;,
+      &quot;bibtex&quot;,
+      &quot;pdflatex&quot;,
+      &quot;pdflatex&quot;
+  ]
+}
+],
+&quot;latex-workshop.latex.tools&quot;: [{
+&quot;name&quot;: &quot;latexmk&quot;,
+&quot;command&quot;: &quot;latexmk&quot;,
+&quot;args&quot;: [
+  &quot;-synctex=1&quot;,
+  &quot;-interaction=nonstopmode&quot;,
+  &quot;-file-line-error&quot;,
+  &quot;-pdf&quot;,
+  &quot;%DOC%&quot;
+]
+}, {
+&quot;name&quot;: &quot;xelatex&quot;,
+&quot;command&quot;: &quot;xelatex&quot;,
+&quot;args&quot;: [
+  &quot;-synctex=1&quot;,
+  &quot;-interaction=nonstopmode&quot;,
+  &quot;-file-line-error&quot;,
+  &quot;%DOC%&quot;
+]
+}, {
+&quot;name&quot;: &quot;pdflatex&quot;,
+&quot;command&quot;: &quot;pdflatex&quot;,
+&quot;args&quot;: [
+  &quot;-synctex=1&quot;,
+  &quot;-interaction=nonstopmode&quot;,
+  &quot;-file-line-error&quot;,
+  &quot;%DOC%&quot;
+]
+}, {
+&quot;name&quot;: &quot;bibtex&quot;,
+&quot;command&quot;: &quot;bibtex&quot;,
+&quot;args&quot;: [
+  &quot;%DOCFILE%&quot;
+]
+}],
+&quot;latex-workshop.view.pdf.viewer&quot;: &quot;tab&quot;,
+&quot;latex-workshop.latex.clean.fileTypes&quot;: [
+&quot;*.aux&quot;,
+&quot;*.bbl&quot;,
+&quot;*.blg&quot;,
+&quot;*.idx&quot;,
+&quot;*.ind&quot;,
+&quot;*.lof&quot;,
+&quot;*.lot&quot;,
+&quot;*.out&quot;,
+&quot;*.toc&quot;,
+&quot;*.acn&quot;,
+&quot;*.acr&quot;,
+&quot;*.alg&quot;,
+&quot;*.glg&quot;,
+&quot;*.glo&quot;,
+&quot;*.gls&quot;,
+&quot;*.ist&quot;,
+&quot;*.fls&quot;,
+&quot;*.log&quot;,
+&quot;*.fdb_latexmk&quot;
+],
+```
+
+完成上述步骤之后重启VsCode即可。
+
+至于中文的设置可以通过引用
+```
+\documentclass[UTF8]{ctexart}
+```
+来实现.
+</textarea></div><article><h1>MAC+VSCode+Latex 配置Latex编写环境</h1>
+<h2><a>¶</a>安装VsCode</h2>
+<p>自行去官网下载安装VsCode就可以，<a href="https://code.visualstudio.com/download" rel="noreferrer">下载地址</a></p>
+<h2><a>¶</a>安装Mac Tex</h2>
+<p>这里我建议还是安装Latex吧，如果你的电脑空间不够了可以尝试安装Basic Tex，关于Basic Tex的相关内容我在之前的博文中讲过了(ps:其实他还是存在一些问题的，因此建议安装的是MacTex)。下面是安装MacTex的话可以通过如下命令进行安装:</p>
+<figure><table><tr><td><pre>brew cask install basictex<br><br>export PATH=/usr/local/texlive/2019basic/bin/x86_64-darwin:$PATH<br>// 打开usr.local隐藏路径，可以打开finder然后shift+command+G<br><br><br>// 安装相关包，安装包使用 tlmgr install命令进行安装<br>sudo tlmgr update --self --repository http://mirrors.tuna.tsinghua.edu.cn/CTAN/systems/texlive/tlnet<br><br>sudo tlmgr install latexmk --repository http://mirrors.tuna.tsinghua.edu.cn/CTAN/systems/texlive/tlnet<br></pre></td></tr></table></figure>
+<h2><a>¶</a>配置VsCode</h2>
+<h3><a>¶</a>安装Latex WorkShop插件</h3>
+<p>在VsCode中安装latex workshop插件，如下图:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/asda123123ascsad.png" alt="figure1"></p>
+<h3><a>¶</a>配置设置</h3>
+<p>进入用户设置：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/2020129504.png" alt="figure.2"></p>
+<p>打开扩展-&gt;Json中的用户设置:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/2020129506.png" alt="figure.3"></p>
+<p>将下述内容添加到{}中即可:</p>
+<figure><table><tr><td><pre><br>  "latex-workshop.latex.recipes": [{<br>  "name": "xelatex",<br>  "tools": [<br>      "xelatex"<br>  ]<br>}, {<br>  "name": "latexmk",<br>  "tools": [<br>      "latexmk"<br>  ]<br>},<br><br>{<br>  "name": "pdflatex -&gt; bibtex -&gt; pdflatex*2",<br>  "tools": [<br>      "pdflatex",<br>      "bibtex",<br>      "pdflatex",<br>      "pdflatex"<br>  ]<br>}<br>],<br>"latex-workshop.latex.tools": [{<br>"name": "latexmk",<br>"command": "latexmk",<br>"args": [<br>  "-synctex=1",<br>  "-interaction=nonstopmode",<br>  "-file-line-error",<br>  "-pdf",<br>  "%DOC%"<br>]<br>}, {<br>"name": "xelatex",<br>"command": "xelatex",<br>"args": [<br>  "-synctex=1",<br>  "-interaction=nonstopmode",<br>  "-file-line-error",<br>  "%DOC%"<br>]<br>}, {<br>"name": "pdflatex",<br>"command": "pdflatex",<br>"args": [<br>  "-synctex=1",<br>  "-interaction=nonstopmode",<br>  "-file-line-error",<br>  "%DOC%"<br>]<br>}, {<br>"name": "bibtex",<br>"command": "bibtex",<br>"args": [<br>  "%DOCFILE%"<br>]<br>}],<br>"latex-workshop.view.pdf.viewer": "tab",<br>"latex-workshop.latex.clean.fileTypes": [<br>"*.aux",<br>"*.bbl",<br>"*.blg",<br>"*.idx",<br>"*.ind",<br>"*.lof",<br>"*.lot",<br>"*.out",<br>"*.toc",<br>"*.acn",<br>"*.acr",<br>"*.alg",<br>"*.glg",<br>"*.glo",<br>"*.gls",<br>"*.ist",<br>"*.fls",<br>"*.log",<br>"*.fdb_latexmk"<br>],<br></pre></td></tr></table></figure>
+<p>完成上述步骤之后重启VsCode即可。</p>
+<p>至于中文的设置可以通过引用</p>
+<figure><table><tr><td><pre>\documentclass[UTF8]{ctexart}<br></pre></td></tr></table></figure>
+<p>来实现.</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7">开发工具</a><a href="../../../../archive.html?tag=macOS">macOS</a><a href="../../../../archive.html?tag=VS%20Code">VS Code</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/04/17/windows-xia-pei-zhi-vscode-1/index.html">Windows下配置VSCode ↗</a><a href="../../../../2021/02/07/MAC%2BAnaconda%2BScrapy%E5%AE%89%E8%A3%85.md/index.html">MAC+Anaconda+Scrapy安装以及简单使用 ↗</a><a href="../../../../2020/10/07/Mac%2BSublime%2BLatex%2BSkim%E9%85%8D%E7%BD%AElatex%E7%BC%96%E8%BE%91%E7%8E%AF%E5%A2%83/index.html">Mac+Sublime+Latex+Skim配置latex编辑环境 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

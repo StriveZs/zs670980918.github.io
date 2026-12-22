@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.38 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/02/11/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E5%85%AB%E9%A2%98/">
+<meta name="description" content="LeetCode No.38 · 编程、LeetCode、OJ。LeetCode第三十八题 ¶ 题目描述 给定一个正整数 n ，输出外观数列的第 n 项。 「外观数列」是一个整数序列，从数字 1 开始，序列中的每一项都是对前一项的描述。 你可以将其视作是由递归公式定义的数字字符串序列： countAndSay">
+<meta property="og:title" content="LeetCode No.38 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.38 · 编程、LeetCode、OJ。LeetCode第三十八题 ¶ 题目描述 给定一个正整数 n ，输出外观数列的第 n 项。 「外观数列」是一个整数序列，从数字 1 开始，序列中的每一项都是对前一项的描述。 你可以将其视作是由递归公式定义的数字字符串序列： countAndSay">
+<meta property="og:url" content="https://strivezs.com/2021/02/11/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E5%85%AB%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.38 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.38 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.38 · 编程、LeetCode、OJ。LeetCode第三十八题 ¶ 题目描述 给定一个正整数 n ，输出外观数列的第 n 项。 「外观数列」是一个整数序列，从数字 1 开始，序列中的每一项都是对前一项的描述。 你可以将其视作是由递归公式定义的数字字符串序列： countAndSay">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/02/11/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E5%85%AB%E9%A2%98/","name":"LeetCode No.38 · StriveZs 的研究手记","description":"LeetCode No.38 · 编程、LeetCode、OJ。LeetCode第三十八题 ¶ 题目描述 给定一个正整数 n ，输出外观数列的第 n 项。 「外观数列」是一个整数序列，从数字 1 开始，序列中的每一项都是对前一项的描述。 你可以将其视作是由递归公式定义的数字字符串序列： countAndSay","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.38","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/02/11/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E5%85%AB%E9%A2%98/","datePublished":"2021-02-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.02.11　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.38</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.38"># LeetCode No.38
+
+# LeetCode第三十八题
+## 题目描述
+给定一个正整数 n ，输出外观数列的第 n 项。
+
+「外观数列」是一个整数序列，从数字 1 开始，序列中的每一项都是对前一项的描述。
+
+你可以将其视作是由递归公式定义的数字字符串序列：
+
+countAndSay(1) = &quot;1&quot;
+countAndSay(n) 是对 countAndSay(n-1) 的描述，然后转换成另一个数字字符串。
+前五项如下：
+```
+1.     1
+2.     11
+3.     21
+4.     1211
+5.     111221
+第一项是数字 1 
+描述前一项，这个数是 1 即 “ 一 个 1 ”，记作 &quot;11&quot;
+描述前一项，这个数是 11 即 “ 二 个 1 ” ，记作 &quot;21&quot;
+描述前一项，这个数是 21 即 “ 一 个 2 + 一 个 1 ” ，记作 &quot;1211&quot;
+描述前一项，这个数是 1211 即 “ 一 个 1 + 一 个 2 + 二 个 1 ” ，记作 &quot;111221&quot;
+```
+要 描述 一个数字字符串，首先要将字符串分割为 最小 数量的组，每个组都由连续的最多 相同字符 组成。然后对于每个组，先描述字符的数量，然后描述字符，形成一个描述组。要将描述转换为数字字符串，先将每组中的字符数量用数字替换，再将所有描述组连接起来。
+
+例如，数字字符串 &quot;3322251&quot; 的描述如下图：
+
+![figure.1](https://assets.leetcode.com/uploads/2020/10/23/countandsay.jpg)
+ 
+```
+示例 1：
+
+输入：n = 1
+输出：&quot;1&quot;
+解释：这是一个基本样例。
+示例 2：
+
+输入：n = 4
+输出：&quot;1211&quot;
+解释：
+countAndSay(1) = &quot;1&quot;
+countAndSay(2) = 读 &quot;1&quot; = 一 个 1 = &quot;11&quot;
+countAndSay(3) = 读 &quot;11&quot; = 二 个 1 = &quot;21&quot;
+countAndSay(4) = 读 &quot;21&quot; = 一 个 2 + 一 个 1 = &quot;12&quot; + &quot;11&quot; = &quot;1211&quot;
+ 
+
+提示：
+
+1 &lt;= n &lt;= 30
+```
+
+## 代码
+```
+class Solution(object):
+    def countAndSay(self, n):
+        &quot;&quot;&quot;
+        :type n: int
+        :rtype: str
+        核心思想: 迭代思想，就是从头往后依次找到n相等的那种情况返回（重点是读懂题目）
+
+        &quot;&quot;&quot;
+        if n == 1:
+            return str(1)
+        s = &quot;1&quot;
+        for i in range(n-1):
+            t = &quot;&quot;
+            i, j = 0, len(s)
+            count = 1 # 统计相同个数
+            while i &lt; j-1:
+                if s[i] == s[i+1]:
+                    count += 1
+                    i += 1
+                else:
+                    # 重新统计
+                    t = t + str(count) + s[i]
+                    count = 1
+                    i += 1
+            s = t + str(count) + s[i]
+        return s
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.countAndSay(4))
+
+```
+</textarea></div><article><h1>LeetCode第三十八题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个正整数 n ，输出外观数列的第 n 项。</p>
+<p>「外观数列」是一个整数序列，从数字 1 开始，序列中的每一项都是对前一项的描述。</p>
+<p>你可以将其视作是由递归公式定义的数字字符串序列：</p>
+<p>countAndSay(1) = “1”<br>
+countAndSay(n) 是对 countAndSay(n-1) 的描述，然后转换成另一个数字字符串。<br>
+前五项如下：</p>
+<figure><table><tr><td><pre>1.     1<br>2.     11<br>3.     21<br>4.     1211<br>5.     111221<br>第一项是数字 1 <br>描述前一项，这个数是 1 即 “ 一 个 1 ”，记作 "11"<br>描述前一项，这个数是 11 即 “ 二 个 1 ” ，记作 "21"<br>描述前一项，这个数是 21 即 “ 一 个 2 + 一 个 1 ” ，记作 "1211"<br>描述前一项，这个数是 1211 即 “ 一 个 1 + 一 个 2 + 二 个 1 ” ，记作 "111221"<br></pre></td></tr></table></figure>
+<p>要 描述 一个数字字符串，首先要将字符串分割为 最小 数量的组，每个组都由连续的最多 相同字符 组成。然后对于每个组，先描述字符的数量，然后描述字符，形成一个描述组。要将描述转换为数字字符串，先将每组中的字符数量用数字替换，再将所有描述组连接起来。</p>
+<p>例如，数字字符串 “3322251” 的描述如下图：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2020/10/23/countandsay.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：n = 1<br>输出："1"<br>解释：这是一个基本样例。<br>示例 2：<br><br>输入：n = 4<br>输出："1211"<br>解释：<br>countAndSay(1) = "1"<br>countAndSay(2) = 读 "1" = 一 个 1 = "11"<br>countAndSay(3) = 读 "11" = 二 个 1 = "21"<br>countAndSay(4) = 读 "21" = 一 个 2 + 一 个 1 = "12" + "11" = "1211"<br> <br><br>提示：<br><br>1 &lt;= n &lt;= 30<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def countAndSay(self, n):<br>        """<br>        :type n: int<br>        :rtype: str<br>        核心思想: 迭代思想，就是从头往后依次找到n相等的那种情况返回（重点是读懂题目）<br><br>        """<br>        if n == 1:<br>            return str(1)<br>        s = "1"<br>        for i in range(n-1):<br>            t = ""<br>            i, j = 0, len(s)<br>            count = 1 # 统计相同个数<br>            while i &lt; j-1:<br>                if s[i] == s[i+1]:<br>                    count += 1<br>                    i += 1<br>                else:<br>                    # 重新统计<br>                    t = t + str(count) + s[i]<br>                    count = 1<br>                    i += 1<br>            s = t + str(count) + s[i]<br>        return s<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.countAndSay(4))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/02/14/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%B9%9D%E9%A2%98/index.html">LeetCode No.39 ↗</a><a href="../../../../2021/02/11/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.37 ↗</a><a href="../../../../2021/02/14/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E9%A2%98/index.html">LeetCode No.40 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

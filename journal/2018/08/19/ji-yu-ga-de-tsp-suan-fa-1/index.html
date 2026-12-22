@@ -1,0 +1,395 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>基于GA的TSP算法 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/08/19/ji-yu-ga-de-tsp-suan-fa-1/">
+<meta name="description" content="基于GA的TSP算法 · 算法、遗传算法、TSP。查看原文配图（旧图床）↗ TSP问题简介： 旅行商问题，即TSP问题（Traveling Salesman Problem）是数学领域中著名问题之一。假设有一个旅行商人要拜访N个城市，他必须选择所要走的路径，路径的限制是每个城市只能拜访一次，而且最后要回到原来">
+<meta property="og:title" content="基于GA的TSP算法 · StriveZs 的研究手记">
+<meta property="og:description" content="基于GA的TSP算法 · 算法、遗传算法、TSP。查看原文配图（旧图床）↗ TSP问题简介： 旅行商问题，即TSP问题（Traveling Salesman Problem）是数学领域中著名问题之一。假设有一个旅行商人要拜访N个城市，他必须选择所要走的路径，路径的限制是每个城市只能拜访一次，而且最后要回到原来">
+<meta property="og:url" content="https://strivezs.com/2018/08/19/ji-yu-ga-de-tsp-suan-fa-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="基于GA的TSP算法 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="基于GA的TSP算法 · StriveZs 的研究手记">
+<meta name="twitter:description" content="基于GA的TSP算法 · 算法、遗传算法、TSP。查看原文配图（旧图床）↗ TSP问题简介： 旅行商问题，即TSP问题（Traveling Salesman Problem）是数学领域中著名问题之一。假设有一个旅行商人要拜访N个城市，他必须选择所要走的路径，路径的限制是每个城市只能拜访一次，而且最后要回到原来">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/08/19/ji-yu-ga-de-tsp-suan-fa-1/","name":"基于GA的TSP算法 · StriveZs 的研究手记","description":"基于GA的TSP算法 · 算法、遗传算法、TSP。查看原文配图（旧图床）↗ TSP问题简介： 旅行商问题，即TSP问题（Traveling Salesman Problem）是数学领域中著名问题之一。假设有一个旅行商人要拜访N个城市，他必须选择所要走的路径，路径的限制是每个城市只能拜访一次，而且最后要回到原来","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"基于GA的TSP算法","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/08/19/ji-yu-ga-de-tsp-suan-fa-1/","datePublished":"2018-08-19"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.08.19　 /　 算法 · 遗传算法 · TSP · 优化算法</div><h1>基于GA的TSP算法</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="基于GA的TSP算法"># 基于GA的TSP算法
+
+（旧站配图链接已移除） **TSP问题简介：** 旅行商问题，即TSP问题（Traveling Salesman Problem）是数学领域中著名问题之一。假设有一个旅行商人要拜访N个城市，他必须选择所要走的路径，路径的限制是每个城市只能拜访一次，而且最后要回到原来出发的城市。路径的选择目标是要求得的路径路程为所有路径之中的最小值。TSP问题是一个[NPC](https://baike.baidu.com/item/NPC/658479)问题，即为在最坏的情况下的时间复杂度随着问题规模的增大按指数方式增长。 这里使用遗传算法（GA）来解决这个问题 **问题描述：**已知N个城市之间相互的距离，某一旅行商从某个城市出发访问每个城市一次且仅访问一次，最后回到出发城市，如何安排才使其所走路线最短，实质上就是寻找一条最短的路径能够遍历N个城市。 **问题介绍：** 这里通过给定十四个城市的坐标来寻找一条最短路径 （旧站配图链接已移除） 算法流程： （旧站配图链接已移除） 使用遗传算法实现：
+
+*   **编码**
+
+采用整数排列的方式，对于本案例中十四个城市的TSP问题，将染色体分别十四段，每一段对应一个城市的编号，例如对十个城市的TSP问题{1,2,3,4,5,6,7,8,9,10}，则|1|2|3|5|7|4|10|8|9|6|8|是一个合法的染色体。
+
+*   **种群初始化**
+
+在完成染色体编码以后，必须产生一个初始种群作为起始种群解，所以首先需要决定初始化种群的数目一般根据经验得到，一般情况下种群的数量视城市规模的大小而确定，其取值在50~200之间浮动
+
+*   **适应度函数**
+
+设|k1|k2|……|kn|为一个采用整数编码的染色体，Dkikj为城市ki到城市kj的距离，则该个体的适应度为 即为恰好走完n个城市，再回到出发城市的距离的倒数。优化目标是选择适应度值尽可能大的染色体，这样也就是走的距离短的染色体，这样的染色体更好。
+
+*   **选择操作**即从旧群体中以一定概率选择个体到新群体中，个体被选中的概率跟适应度值有关，个体适应度越大，被选中的概率越高
+*   **交叉操作**
+
+采用部分映射杂交，确定交叉操作的父代，将父代样本两两分组，每组重复一下过程，进行交叉，如r1=4，r2=7 （旧站配图链接已移除） 交叉后被交换的位置基因不改变，其他段的基因由于和被交换的段的基因冲突，要采用部分映射的方法消除冲突（利用中间段）消除冲突后的结果为： （旧站配图链接已移除）、
+
+*   **变异操作**
+
+变异策略是采取随机选取两个点，将其对换位置。随机产生在\[1,10\]之间的两个整数r1和r2，确定两个基因后对换两个基因的的位置。 如： （旧站配图链接已移除）
+
+*   **进化逆转操作**
+
+为改善遗传算法的局部搜索能力，在选择、变异、交叉之后引进连续多次的进化逆转操作。这里的进化是指逆转算子的单方向性，只有经过逆转后，适应度值有提高的才能接受下来，否则逆转无效。 随机战胜两个\[1,10\]之间的数，将其对应的基因对换位置 如r1=4，r2=7 （旧站配图链接已移除） 下面给出MatLab代码： **首先给出主函数GA_TSP**
+```
+%遗传算法求解TSP问题
+%输入：
+%D       距离矩阵
+%NIND    为种群个数
+%X       参数是中国34个城市的坐标(初始给定)
+%MAXGEN  为停止代数，遗传到第MAXGEN代时程序停止,MAXGEN的具体取值视问题的规模和耗费的时间而定
+%m       为适值淘汰加速指数,最好取为1,2,3,4,不宜太大
+%Pc      交叉概率
+%Pm      变异概率
+%输出：
+%R       为最短路径
+%Rlength 为路径长度
+clear
+clc
+close all
+%% 加载数据
+% 加载所有城市的坐标从1-14
+X = \[\[16.4700000000000,96.1000000000000;16.4700000000000,94.4400000000000;20.0900000000000,92.5400000000000;22.3900000000000,93.3700000000000;25.2300000000000,97.2400000000000;22,96.0500000000000;20.4700000000000,97.0200000000000;17.2000000000000,96.2900000000000;16.3000000000000,97.3800000000000;14.0500000000000,98.1200000000000;16.5300000000000,97.3800000000000;21.5200000000000,95.5900000000000;19.4100000000000,97.1300000000000;20.0900000000000,92.5500000000000\]\];
+D=Distanse(X);  %生成距离矩阵  具体的是根据坐标X 将以上信息转换为一个对称的距离矩阵
+N=size(D,1);    %城市个数
+%% 遗传参数
+NIND=100;       %种群大小  代表有Nind种路径
+MAXGEN=200;     %最大遗传代数
+Pc=0.9;         %交叉概率
+Pm=0.05;        %变异概率
+GGAP=0.9;       %代沟
+%% 初始化种群
+Chrom=InitPop(NIND,N); %根据种群大小和基因长度
+%% 画出随机解的路径图
+DrawPath(Chrom(1,:),X) %将随机初始化种群的第一种解用来画出路径图
+pause(0.0001)  %用来放慢速度  和 C++ 中的Time类似
+%% 输出随机解的路径和总距离
+disp(&#x27;初始种群中的一个随机值:&#x27;)
+OutputPath(Chrom(1,:));  %输出路径
+Rlength=PathLength(D,Chrom(1,:)); %根据距离矩阵和路线来计算路径长度
+disp(\[&#x27;总距离：&#x27;,num2str(Rlength)\]);
+disp(&#x27;~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~&#x27;)
+%% 优化
+gen=0;  %初始化迭代代数
+figure;
+hold on;box on
+xlim(\[0,MAXGEN\])
+title(&#x27;优化过程&#x27;)
+xlabel(&#x27;代数&#x27;)
+ylabel(&#x27;最优值&#x27;)
+ObjV=PathLength(D,Chrom);  %计算每一代的路径长度
+preObjV=min(ObjV); %得到最小的路径长度
+while gen&lt;MAXGEN
+    %% 计算适应度
+    ObjV=PathLength(D,Chrom);  %计算每一代的路径长度
+    % fprintf(&#x27;%d   %1.10f\\n&#x27;,gen,min(ObjV))
+    line(\[gen-1,gen\],\[preObjV,min(ObjV)\]); % 用来在图上画出适应度减少的过程
+    pause(0.0001) % 延迟效果
+    preObjV=min(ObjV); % 得到最小的路径长度
+    FitnV=Fitness(ObjV);  % 计算适应度（路径越长倒数越小，方便选择）
+    %% 选择
+    SelCh=Select(Chrom,FitnV,GGAP); %根据适应度和代沟进行子代的选择
+    %% 交叉操作
+    SelCh=Recombin(SelCh,Pc);
+    %% 变异
+    SelCh=Mutate(SelCh,Pm);
+    %% 逆转操作
+    SelCh=Reverse(SelCh,D);
+    %% 重插入子代的新种群
+    Chrom=Reins(Chrom,SelCh,ObjV);
+    %% 更新迭代次数
+    gen=gen+1 ;
+end
+%% 画出最优解的路径图
+ObjV=PathLength(D,Chrom);  %计算路径长度
+\[minObjV,minInd\]=min(ObjV);
+DrawPath(Chrom(minInd(1),:),X)
+%% 输出最优解的路径和总距离
+disp(&#x27;最优解:&#x27;)
+p=OutputPath(Chrom(minInd(1),:));
+disp(\[&#x27;总距离：&#x27;,num2str(ObjV(minInd(1)))\]);
+disp(&#x27;-------------------------------------------------------------&#x27;)
+
+**计算距离的函数：**
+
+%% 计算两两城市之间的距离
+%输入 a  各城市的位置坐标
+%输出 D  两两城市之间的距离
+function D=Distanse(a)
+row=size(a,1); %得到城市的个数
+D=zeros(row,row); %初始化一个全为0的距离矩阵
+for i=1:row  %每个城市所对应的距离矩阵的那一行
+    for j=i+1:row %遍历该行出该城市之外往后的所有城市
+        D(i,j)=((a(i,1)-a(j,1))^2+(a(i,2)-a(j,2))^2)^0.5;  %根据坐标计算距离
+        D(j,i)=D(i,j); % 实现对称
+    end
+end
+
+**初始化种群的函数：**
+
+%% 初始化种群
+%输入：
+% NIND：种群大小
+% N：   个体染色体长度（这里为城市的个数）  
+%输出：
+%初始种群
+function Chrom=InitPop(NIND,N)
+Chrom=zeros(NIND,N);%初始一个全0位的矩阵用于存储种群
+for i=1:NIND %遍历每个染色体（个体）
+    Chrom(i,:)=randperm(N);%随机生成初始种群  randperm的作用是生成N个由1-N构成的序列（里面元素不能重复）
+end
+
+**画出城市之间路径的函数：**
+
+%% 画路径函数
+%输入
+% Chrom  待画路径   
+% X      各城市坐标位置
+function DrawPath(Chrom,X)
+R=\[Chrom(1,:) Chrom(1,1)\]; %一个随机解(个体) 并且将基因中首个城市添加到基因末尾 用来构成一个循环
+% 开始画图
+figure;
+hold on
+plot(X(:,1),X(:,2),&#x27;o&#x27;,&#x27;color&#x27;,\[0.5,0.5,0.5\])
+plot(X(Chrom(1,1),1),X(Chrom(1,1),2),&#x27;rv&#x27;,&#x27;MarkerSize&#x27;,20)
+% 将每个城市对应的点画出来
+for i=1:size(X,1)
+    text(X(i,1)+0.05,X(i,2)+0.05,num2str(i),&#x27;color&#x27;,\[1,0,0\]);
+end
+A=X(R,:);
+row=size(A,1);
+% 根据得到的R序列进行连线
+for i=2:row
+    \[arrowx,arrowy\] = dsxy2figxy(gca,A(i-1:i,1),A(i-1:i,2));%坐标转换
+    annotation(&#x27;textarrow&#x27;,arrowx,arrowy,&#x27;HeadWidth&#x27;,8,&#x27;color&#x27;,\[0,0,1\]);
+end
+hold off
+xlabel(&#x27;横坐标&#x27;)
+ylabel(&#x27;纵坐标&#x27;)
+title(&#x27;轨迹图&#x27;)
+box on
+
+**计算该种路径的总距离的函数：**
+
+%% 计算各个体的路径长度
+% 输入：
+% D     两两城市之间的距离
+% Chrom 个体的轨迹
+function len=PathLength(D,Chrom) 
+\[row,col\]=size(D); %得到距离矩阵的长宽
+NIND=size(Chrom,1); %得到种群的总个数
+len=zeros(NIND,1); %初始化一个用来存储距离的矩阵
+for i=1:NIND
+    p=\[Chrom(i,:) Chrom(i,1)\]; %得到该基因对应的城市路线
+    i1=p(1:end-1);
+    i2=p(2:end);
+    len(i,1)=sum(D((i1-1)*col+i2)); %进行距离计算
+end
+
+**输出路径的函数：**
+
+%% 输出路径函数
+%输入：R 路径
+function p=OutputPath(R)
+R=\[R,R(1)\]; %同样要构成一个城市循环 从A-&gt;X-&gt;……-&gt;A 
+N=length(R);  %得到城市总数
+p=num2str(R(1));  % 强制类型转换
+for i=2:N
+    p=\[p,&#x27;—&gt;&#x27;,num2str(R(i))\];
+end
+disp(p)
+
+**适应度计算函数：**
+
+%% 适配值函数     
+%输入：
+%个体的长度（TSP的距离）
+%输出：
+%个体的适应度值
+function FitnV=Fitness(len)
+FitnV=1./len; %倒数计算
+
+**选择函数：**
+
+%% 选择操作
+%输入
+%Chrom 种群
+%FitnV 适应度值
+%GGAP：代沟
+%输出
+%SelCh  被选择的个体
+function SelCh=Select(Chrom,FitnV,GGAP)
+NIND=size(Chrom,1); %得到种群的染色体个数
+NSel=max(floor(NIND*GGAP+.5),2); %通过代沟计算能够保留下的来的个体
+ChrIx=Sus(FitnV,NSel); %进行选择
+SelCh=Chrom(ChrIx,:);
+
+Sus函数：
+
+% 输入:
+%FitnV  个体的适应度值
+%Nsel   被选择个体的数目
+% 输出:
+%NewChrIx  被选择个体的索引号
+function NewChrIx = Sus(FitnV,Nsel)
+\[Nind,ans\] = size(FitnV); %得到种群个体个数
+cumfit = cumsum(FitnV); %依次累加适应度并输出 每次累加的内容 从小到大
+trials = cumfit(Nind) / Nsel * (rand + (0:Nsel-1)&#x27;); %计算出可以选择出适当个数的染色体的适应度标值
+Mf = cumfit(:, ones(1, Nsel));
+Mt = trials(:, ones(1, Nind))&#x27;;
+\[NewChrIx, ans\] = find(Mt &lt; Mf &amp; \[ zeros(1, Nsel); Mf(1:Nind-1, :) \] &lt;= Mt); %根据适应度标志选择能够遗传下来的个体
+\[ans, shuf\] = sort(rand(Nsel, 1));
+NewChrIx = NewChrIx(shuf);
+
+**交叉操作函数：**
+
+%% 交叉操作
+% 输入
+%SelCh  被选择的个体
+%Pc     交叉概率
+%输出：
+% SelCh 交叉后的个体
+function SelCh=Recombin(SelCh,Pc)
+NSel=size(SelCh,1); %得到被选择之后种群的个数
+for i=1:2:NSel-mod(NSel,2)
+    if Pc&gt;=rand %交叉概率Pc
+        \[SelCh(i,:),SelCh(i+1,:)\]=intercross(SelCh(i,:),SelCh(i+1,:)); %如果满足交叉概率
+    end
+end
+
+%输入：
+%a和b为两个待交叉的个体
+%输出：
+%a和b为交叉后得到的两个个体
+
+function \[a,b\]=intercross(a,b)
+L = length(a); %得到个体的长度
+r1 = randsrc(1,1,\[1:L\]); %表示产生1行1列在区间{1，L}之间的随机数
+r2 = randsrc(1,1,\[1:L\]); %产生第二个位置
+if r1 ~= r2  %~= 为不等于的意思
+    a0=a;b0=b;
+    s=min(\[r1,r2\]);
+    e=max(\[r1,r2\]);
+    for i=s:e
+        a1=a;b1=b;
+        %将对应的位置进行交换
+        a(i)=b0(i);
+        b(i)=a0(i);
+        x=find(a==a(i));
+        y=find(b==b(i));
+        i1=x(x~=i);
+        i2=y(y~=i);
+        %处理如果该染色体中存在该基因
+        if ~isempty(i1)
+            a(i1)=a1(i);
+        end
+        if ~isempty(i2)
+            b(i2)=b1(i);
+        end
+    end
+end
+
+**变异操作函数：**
+
+%% 变异操作
+%输入：
+%SelCh  被选择的个体
+%Pm     变异概率
+%输出：
+% SelCh 变异后的个体
+function SelCh=Mutate(SelCh,Pm)
+\[NSel,L\]=size(SelCh); %得到遗传之后的种群个体个数和基因长度
+for i=1:NSel
+    if Pm&gt;=rand %如果随机数满足变异概率则进行变异
+        R=randperm(L); %随机一个新的序列
+        SelCh(i,R(1:2))=SelCh(i,R(2:-1:1)); %将该序列插入到已有的种群中
+    end
+end
+
+**逆转操作函数：**
+
+%% 进化逆转函数
+%输入
+%SelCh 被选择的个体
+%D     个城市的距离矩阵
+%输出
+%SelCh  进化逆转后的个体
+function SelCh=Reverse(SelCh,D)
+%该函数的具体操作是随机选两个基因的位置进行交换，这样有利于基因的多样性
+\[row,col\]=size(SelCh);
+ObjV=PathLength(D,SelCh);  %计算路径长度
+SelCh1=SelCh;
+for i=1:row
+    r1=randsrc(1,1,\[1:col\]);%随机位置1
+    r2=randsrc(1,1,\[1:col\]);%随机位置2
+    mininverse=min(\[r1 r2\]);%找到谁大谁小
+    maxinverse=max(\[r1 r2\]);
+    SelCh1(i,mininverse:maxinverse)=SelCh1(i,maxinverse:-1:mininverse); %进行交换
+end
+ObjV1=PathLength(D,SelCh1);  %计算路径长度
+index=ObjV1&lt;ObjV;
+SelCh(index,:)=SelCh1(index,:);
+
+**重新插入新代数的函数：**
+
+ %% 重插入子代的新种群
+ %输入：
+ %Chrom  父代的种群
+ %SelCh  子代种群
+ %ObjV   父代适应度
+ %输出
+ % Chrom  组合父代与子代后得到的新种群
+function Chrom=Reins(Chrom,SelCh,ObjV)
+NIND=size(Chrom,1); % 得到旧的种群个体个数
+NSel=size(SelCh,1); % 得到新的种群个体个数
+\[TobjV,index\]=sort(ObjV); %按照路径长度进行排序
+Chrom=\[Chrom(index(1:NIND-NSel),:);SelCh\]; %进行插入操作
+```
+结果： 初始种群中的一个随机值: 13—&gt;12—&gt;9—&gt;6—&gt;8—&gt;11—&gt;5—&gt;10—&gt;1—&gt;3—&gt;14—&gt;2—&gt;7—&gt;4—&gt;13 总距离：65.9898 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 最优解: 12—&gt;6—&gt;5—&gt;4—&gt;3—&gt;14—&gt;2—&gt;1—&gt;10—&gt;9—&gt;11—&gt;8—&gt;13—&gt;7—&gt;12 总距离：29.3405 **随机生成的路径图：** （旧站配图链接已移除） **最优结果的路径图：** （旧站配图链接已移除） **迭代优化过程：** （旧站配图链接已移除） End！
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> <strong>TSP问题简介：</strong> 旅行商问题，即TSP问题（Traveling Salesman Problem）是数学领域中著名问题之一。假设有一个旅行商人要拜访N个城市，他必须选择所要走的路径，路径的限制是每个城市只能拜访一次，而且最后要回到原来出发的城市。路径的选择目标是要求得的路径路程为所有路径之中的最小值。TSP问题是一个<a href="https://baike.baidu.com/item/NPC/658479" rel="noreferrer">NPC</a>问题，即为在最坏的情况下的时间复杂度随着问题规模的增大按指数方式增长。 这里使用遗传算法（GA）来解决这个问题 **问题描述：**已知N个城市之间相互的距离，某一旅行商从某个城市出发访问每个城市一次且仅访问一次，最后回到出发城市，如何安排才使其所走路线最短，实质上就是寻找一条最短的路径能够遍历N个城市。 <strong>问题介绍：</strong> 这里通过给定十四个城市的坐标来寻找一条最短路径 <span class="oldimage">（旧站配图链接已移除）</span> 算法流程： <span class="oldimage">（旧站配图链接已移除）</span> 使用遗传算法实现：</p>
+<ul>
+<li><strong>编码</strong></li>
+</ul>
+<p>采用整数排列的方式，对于本案例中十四个城市的TSP问题，将染色体分别十四段，每一段对应一个城市的编号，例如对十个城市的TSP问题{1,2,3,4,5,6,7,8,9,10}，则|1|2|3|5|7|4|10|8|9|6|8|是一个合法的染色体。</p>
+<ul>
+<li><strong>种群初始化</strong></li>
+</ul>
+<p>在完成染色体编码以后，必须产生一个初始种群作为起始种群解，所以首先需要决定初始化种群的数目一般根据经验得到，一般情况下种群的数量视城市规模的大小而确定，其取值在50~200之间浮动</p>
+<ul>
+<li><strong>适应度函数</strong></li>
+</ul>
+<p>设|k1|k2|……|kn|为一个采用整数编码的染色体，Dkikj为城市ki到城市kj的距离，则该个体的适应度为 即为恰好走完n个城市，再回到出发城市的距离的倒数。优化目标是选择适应度值尽可能大的染色体，这样也就是走的距离短的染色体，这样的染色体更好。</p>
+<ul>
+<li><strong>选择操作</strong>即从旧群体中以一定概率选择个体到新群体中，个体被选中的概率跟适应度值有关，个体适应度越大，被选中的概率越高</li>
+<li><strong>交叉操作</strong></li>
+</ul>
+<p>采用部分映射杂交，确定交叉操作的父代，将父代样本两两分组，每组重复一下过程，进行交叉，如r1=4，r2=7 <span class="oldimage">（旧站配图链接已移除）</span> 交叉后被交换的位置基因不改变，其他段的基因由于和被交换的段的基因冲突，要采用部分映射的方法消除冲突（利用中间段）消除冲突后的结果为： <span class="oldimage">（旧站配图链接已移除）</span>、</p>
+<ul>
+<li><strong>变异操作</strong></li>
+</ul>
+<p>变异策略是采取随机选取两个点，将其对换位置。随机产生在[1,10]之间的两个整数r1和r2，确定两个基因后对换两个基因的的位置。 如： <span class="oldimage">（旧站配图链接已移除）</span></p>
+<ul>
+<li><strong>进化逆转操作</strong></li>
+</ul>
+<p>为改善遗传算法的局部搜索能力，在选择、变异、交叉之后引进连续多次的进化逆转操作。这里的进化是指逆转算子的单方向性，只有经过逆转后，适应度值有提高的才能接受下来，否则逆转无效。 随机战胜两个[1,10]之间的数，将其对应的基因对换位置 如r1=4，r2=7 <span class="oldimage">（旧站配图链接已移除）</span> 下面给出MatLab代码： <strong>首先给出主函数GA_TSP</strong></p>
+<figure><table><tr><td><pre>%遗传算法求解TSP问题<br>%输入：<br>%D       距离矩阵<br>%NIND    为种群个数<br>%X       参数是中国34个城市的坐标(初始给定)<br>%MAXGEN  为停止代数，遗传到第MAXGEN代时程序停止,MAXGEN的具体取值视问题的规模和耗费的时间而定<br>%m       为适值淘汰加速指数,最好取为1,2,3,4,不宜太大<br>%Pc      交叉概率<br>%Pm      变异概率<br>%输出：<br>%R       为最短路径<br>%Rlength 为路径长度<br>clear<br>clc<br>close all<br>%% 加载数据<br>% 加载所有城市的坐标从1-14<br>X = \[\[16.4700000000000,96.1000000000000;16.4700000000000,94.4400000000000;20.0900000000000,92.5400000000000;22.3900000000000,93.3700000000000;25.2300000000000,97.2400000000000;22,96.0500000000000;20.4700000000000,97.0200000000000;17.2000000000000,96.2900000000000;16.3000000000000,97.3800000000000;14.0500000000000,98.1200000000000;16.5300000000000,97.3800000000000;21.5200000000000,95.5900000000000;19.4100000000000,97.1300000000000;20.0900000000000,92.5500000000000\]\];<br>D=Distanse(X);  %生成距离矩阵  具体的是根据坐标X 将以上信息转换为一个对称的距离矩阵<br>N=size(D,1);    %城市个数<br>%% 遗传参数<br>NIND=100;       %种群大小  代表有Nind种路径<br>MAXGEN=200;     %最大遗传代数<br>Pc=0.9;         %交叉概率<br>Pm=0.05;        %变异概率<br>GGAP=0.9;       %代沟<br>%% 初始化种群<br>Chrom=InitPop(NIND,N); %根据种群大小和基因长度<br>%% 画出随机解的路径图<br>DrawPath(Chrom(1,:),X) %将随机初始化种群的第一种解用来画出路径图<br>pause(0.0001)  %用来放慢速度  和 C++ 中的Time类似<br>%% 输出随机解的路径和总距离<br>disp('初始种群中的一个随机值:')<br>OutputPath(Chrom(1,:));  %输出路径<br>Rlength=PathLength(D,Chrom(1,:)); %根据距离矩阵和路线来计算路径长度<br>disp(\['总距离：',num2str(Rlength)\]);<br>disp('~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~')<br>%% 优化<br>gen=0;  %初始化迭代代数<br>figure;<br>hold on;box on<br>xlim(\[0,MAXGEN\])<br>title('优化过程')<br>xlabel('代数')<br>ylabel('最优值')<br>ObjV=PathLength(D,Chrom);  %计算每一代的路径长度<br>preObjV=min(ObjV); %得到最小的路径长度<br>while gen&lt;MAXGEN<br>    %% 计算适应度<br>    ObjV=PathLength(D,Chrom);  %计算每一代的路径长度<br>    % fprintf('%d   %1.10f\\n',gen,min(ObjV))<br>    line(\[gen-1,gen\],\[preObjV,min(ObjV)\]); % 用来在图上画出适应度减少的过程<br>    pause(0.0001) % 延迟效果<br>    preObjV=min(ObjV); % 得到最小的路径长度<br>    FitnV=Fitness(ObjV);  % 计算适应度（路径越长倒数越小，方便选择）<br>    %% 选择<br>    SelCh=Select(Chrom,FitnV,GGAP); %根据适应度和代沟进行子代的选择<br>    %% 交叉操作<br>    SelCh=Recombin(SelCh,Pc);<br>    %% 变异<br>    SelCh=Mutate(SelCh,Pm);<br>    %% 逆转操作<br>    SelCh=Reverse(SelCh,D);<br>    %% 重插入子代的新种群<br>    Chrom=Reins(Chrom,SelCh,ObjV);<br>    %% 更新迭代次数<br>    gen=gen+1 ;<br>end<br>%% 画出最优解的路径图<br>ObjV=PathLength(D,Chrom);  %计算路径长度<br>\[minObjV,minInd\]=min(ObjV);<br>DrawPath(Chrom(minInd(1),:),X)<br>%% 输出最优解的路径和总距离<br>disp('最优解:')<br>p=OutputPath(Chrom(minInd(1),:));<br>disp(\['总距离：',num2str(ObjV(minInd(1)))\]);<br>disp('-------------------------------------------------------------')<br><br>**计算距离的函数：**<br><br>%% 计算两两城市之间的距离<br>%输入 a  各城市的位置坐标<br>%输出 D  两两城市之间的距离<br>function D=Distanse(a)<br>row=size(a,1); %得到城市的个数<br>D=zeros(row,row); %初始化一个全为0的距离矩阵<br>for i=1:row  %每个城市所对应的距离矩阵的那一行<br>    for j=i+1:row %遍历该行出该城市之外往后的所有城市<br>        D(i,j)=((a(i,1)-a(j,1))^2+(a(i,2)-a(j,2))^2)^0.5;  %根据坐标计算距离<br>        D(j,i)=D(i,j); % 实现对称<br>    end<br>end<br><br>**初始化种群的函数：**<br><br>%% 初始化种群<br>%输入：<br>% NIND：种群大小<br>% N：   个体染色体长度（这里为城市的个数）  <br>%输出：<br>%初始种群<br>function Chrom=InitPop(NIND,N)<br>Chrom=zeros(NIND,N);%初始一个全0位的矩阵用于存储种群<br>for i=1:NIND %遍历每个染色体（个体）<br>    Chrom(i,:)=randperm(N);%随机生成初始种群  randperm的作用是生成N个由1-N构成的序列（里面元素不能重复）<br>end<br><br>**画出城市之间路径的函数：**<br><br>%% 画路径函数<br>%输入<br>% Chrom  待画路径   <br>% X      各城市坐标位置<br>function DrawPath(Chrom,X)<br>R=\[Chrom(1,:) Chrom(1,1)\]; %一个随机解(个体) 并且将基因中首个城市添加到基因末尾 用来构成一个循环<br>% 开始画图<br>figure;<br>hold on<br>plot(X(:,1),X(:,2),'o','color',\[0.5,0.5,0.5\])<br>plot(X(Chrom(1,1),1),X(Chrom(1,1),2),'rv','MarkerSize',20)<br>% 将每个城市对应的点画出来<br>for i=1:size(X,1)<br>    text(X(i,1)+0.05,X(i,2)+0.05,num2str(i),'color',\[1,0,0\]);<br>end<br>A=X(R,:);<br>row=size(A,1);<br>% 根据得到的R序列进行连线<br>for i=2:row<br>    \[arrowx,arrowy\] = dsxy2figxy(gca,A(i-1:i,1),A(i-1:i,2));%坐标转换<br>    annotation('textarrow',arrowx,arrowy,'HeadWidth',8,'color',\[0,0,1\]);<br>end<br>hold off<br>xlabel('横坐标')<br>ylabel('纵坐标')<br>title('轨迹图')<br>box on<br><br>**计算该种路径的总距离的函数：**<br><br>%% 计算各个体的路径长度<br>% 输入：<br>% D     两两城市之间的距离<br>% Chrom 个体的轨迹<br>function len=PathLength(D,Chrom) <br>\[row,col\]=size(D); %得到距离矩阵的长宽<br>NIND=size(Chrom,1); %得到种群的总个数<br>len=zeros(NIND,1); %初始化一个用来存储距离的矩阵<br>for i=1:NIND<br>    p=\[Chrom(i,:) Chrom(i,1)\]; %得到该基因对应的城市路线<br>    i1=p(1:end-1);<br>    i2=p(2:end);<br>    len(i,1)=sum(D((i1-1)*col+i2)); %进行距离计算<br>end<br><br>**输出路径的函数：**<br><br>%% 输出路径函数<br>%输入：R 路径<br>function p=OutputPath(R)<br>R=\[R,R(1)\]; %同样要构成一个城市循环 从A-&gt;X-&gt;……-&gt;A <br>N=length(R);  %得到城市总数<br>p=num2str(R(1));  % 强制类型转换<br>for i=2:N<br>    p=\[p,'—&gt;',num2str(R(i))\];<br>end<br>disp(p)<br><br>**适应度计算函数：**<br><br>%% 适配值函数     <br>%输入：<br>%个体的长度（TSP的距离）<br>%输出：<br>%个体的适应度值<br>function FitnV=Fitness(len)<br>FitnV=1./len; %倒数计算<br><br>**选择函数：**<br><br>%% 选择操作<br>%输入<br>%Chrom 种群<br>%FitnV 适应度值<br>%GGAP：代沟<br>%输出<br>%SelCh  被选择的个体<br>function SelCh=Select(Chrom,FitnV,GGAP)<br>NIND=size(Chrom,1); %得到种群的染色体个数<br>NSel=max(floor(NIND*GGAP+.5),2); %通过代沟计算能够保留下的来的个体<br>ChrIx=Sus(FitnV,NSel); %进行选择<br>SelCh=Chrom(ChrIx,:);<br><br>Sus函数：<br><br>% 输入:<br>%FitnV  个体的适应度值<br>%Nsel   被选择个体的数目<br>% 输出:<br>%NewChrIx  被选择个体的索引号<br>function NewChrIx = Sus(FitnV,Nsel)<br>\[Nind,ans\] = size(FitnV); %得到种群个体个数<br>cumfit = cumsum(FitnV); %依次累加适应度并输出 每次累加的内容 从小到大<br>trials = cumfit(Nind) / Nsel * (rand + (0:Nsel-1)'); %计算出可以选择出适当个数的染色体的适应度标值<br>Mf = cumfit(:, ones(1, Nsel));<br>Mt = trials(:, ones(1, Nind))';<br>\[NewChrIx, ans\] = find(Mt &lt; Mf &amp; \[ zeros(1, Nsel); Mf(1:Nind-1, :) \] &lt;= Mt); %根据适应度标志选择能够遗传下来的个体<br>\[ans, shuf\] = sort(rand(Nsel, 1));<br>NewChrIx = NewChrIx(shuf);<br><br>**交叉操作函数：**<br><br>%% 交叉操作<br>% 输入<br>%SelCh  被选择的个体<br>%Pc     交叉概率<br>%输出：<br>% SelCh 交叉后的个体<br>function SelCh=Recombin(SelCh,Pc)<br>NSel=size(SelCh,1); %得到被选择之后种群的个数<br>for i=1:2:NSel-mod(NSel,2)<br>    if Pc&gt;=rand %交叉概率Pc<br>        \[SelCh(i,:),SelCh(i+1,:)\]=intercross(SelCh(i,:),SelCh(i+1,:)); %如果满足交叉概率<br>    end<br>end<br><br>%输入：<br>%a和b为两个待交叉的个体<br>%输出：<br>%a和b为交叉后得到的两个个体<br><br>function \[a,b\]=intercross(a,b)<br>L = length(a); %得到个体的长度<br>r1 = randsrc(1,1,\[1:L\]); %表示产生1行1列在区间{1，L}之间的随机数<br>r2 = randsrc(1,1,\[1:L\]); %产生第二个位置<br>if r1 ~= r2  %~= 为不等于的意思<br>    a0=a;b0=b;<br>    s=min(\[r1,r2\]);<br>    e=max(\[r1,r2\]);<br>    for i=s:e<br>        a1=a;b1=b;<br>        %将对应的位置进行交换<br>        a(i)=b0(i);<br>        b(i)=a0(i);<br>        x=find(a==a(i));<br>        y=find(b==b(i));<br>        i1=x(x~=i);<br>        i2=y(y~=i);<br>        %处理如果该染色体中存在该基因<br>        if ~isempty(i1)<br>            a(i1)=a1(i);<br>        end<br>        if ~isempty(i2)<br>            b(i2)=b1(i);<br>        end<br>    end<br>end<br><br>**变异操作函数：**<br><br>%% 变异操作<br>%输入：<br>%SelCh  被选择的个体<br>%Pm     变异概率<br>%输出：<br>% SelCh 变异后的个体<br>function SelCh=Mutate(SelCh,Pm)<br>\[NSel,L\]=size(SelCh); %得到遗传之后的种群个体个数和基因长度<br>for i=1:NSel<br>    if Pm&gt;=rand %如果随机数满足变异概率则进行变异<br>        R=randperm(L); %随机一个新的序列<br>        SelCh(i,R(1:2))=SelCh(i,R(2:-1:1)); %将该序列插入到已有的种群中<br>    end<br>end<br><br>**逆转操作函数：**<br><br>%% 进化逆转函数<br>%输入<br>%SelCh 被选择的个体<br>%D     个城市的距离矩阵<br>%输出<br>%SelCh  进化逆转后的个体<br>function SelCh=Reverse(SelCh,D)<br>%该函数的具体操作是随机选两个基因的位置进行交换，这样有利于基因的多样性<br>\[row,col\]=size(SelCh);<br>ObjV=PathLength(D,SelCh);  %计算路径长度<br>SelCh1=SelCh;<br>for i=1:row<br>    r1=randsrc(1,1,\[1:col\]);%随机位置1<br>    r2=randsrc(1,1,\[1:col\]);%随机位置2<br>    mininverse=min(\[r1 r2\]);%找到谁大谁小<br>    maxinverse=max(\[r1 r2\]);<br>    SelCh1(i,mininverse:maxinverse)=SelCh1(i,maxinverse:-1:mininverse); %进行交换<br>end<br>ObjV1=PathLength(D,SelCh1);  %计算路径长度<br>index=ObjV1&lt;ObjV;<br>SelCh(index,:)=SelCh1(index,:);<br><br>**重新插入新代数的函数：**<br><br> %% 重插入子代的新种群<br> %输入：<br> %Chrom  父代的种群<br> %SelCh  子代种群<br> %ObjV   父代适应度<br> %输出<br> % Chrom  组合父代与子代后得到的新种群<br>function Chrom=Reins(Chrom,SelCh,ObjV)<br>NIND=size(Chrom,1); % 得到旧的种群个体个数<br>NSel=size(SelCh,1); % 得到新的种群个体个数<br>\[TobjV,index\]=sort(ObjV); %按照路径长度进行排序<br>Chrom=\[Chrom(index(1:NIND-NSel),:);SelCh\]; %进行插入操作<br></pre></td></tr></table></figure>
+<p>结果： 初始种群中的一个随机值: 13—&gt;12—&gt;9—&gt;6—&gt;8—&gt;11—&gt;5—&gt;10—&gt;1—&gt;3—&gt;14—&gt;2—&gt;7—&gt;4—&gt;13 总距离：65.9898 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 最优解: 12—&gt;6—&gt;5—&gt;4—&gt;3—&gt;14—&gt;2—&gt;1—&gt;10—&gt;9—&gt;11—&gt;8—&gt;13—&gt;7—&gt;12 总距离：29.3405 <strong>随机生成的路径图：</strong> <span class="oldimage">（旧站配图链接已移除）</span> <strong>最优结果的路径图：</strong> <span class="oldimage">（旧站配图链接已移除）</span> <strong>迭代优化过程：</strong> <span class="oldimage">（旧站配图链接已移除）</span> End！</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E4%B8%8E%E7%BB%93%E6%9E%84">算法与结构</a><a href="../../../../archive.html?tag=%E7%AE%97%E6%B3%95">算法</a><a href="../../../../archive.html?tag=%E9%81%97%E4%BC%A0%E7%AE%97%E6%B3%95">遗传算法</a><a href="../../../../archive.html?tag=TSP">TSP</a><a href="../../../../archive.html?tag=%E4%BC%98%E5%8C%96%E7%AE%97%E6%B3%95">优化算法</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/09/17/mo-ni-tui-huo-suan-fa-sa-jie-jue-tsp-wen-ti-1/index.html">模拟退火算法（SA）解决TSP问题 ↗</a><a href="../../../../2018/08/22/yi-chuan-suan-fa-de-zao-shu-wen-ti-1/index.html">遗传算法的早熟问题 ↗</a><a href="../../../../2018/07/27/ji-yu-yi-chuan-suan-fa-de-bp-shen-jing-wang-luo-you-hua-suan-fa-1/index.html">基于遗传算法的BP神经网络优化算法 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

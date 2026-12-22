@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1007（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/11/pat-1007-yi-ji-1/">
+<meta name="description" content="Pat_1007（乙级） · PAT。1007 素数对猜想 （20 分）地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805317546655744 让我们定义d​n​​为：d​n​​=p​n+1​​−p​n​​，其中p​i">
+<meta property="og:title" content="Pat_1007（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1007（乙级） · PAT。1007 素数对猜想 （20 分）地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805317546655744 让我们定义d​n​​为：d​n​​=p​n+1​​−p​n​​，其中p​i">
+<meta property="og:url" content="https://strivezs.com/2019/03/11/pat-1007-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1007（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1007（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1007（乙级） · PAT。1007 素数对猜想 （20 分）地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805317546655744 让我们定义d​n​​为：d​n​​=p​n+1​​−p​n​​，其中p​i">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/11/pat-1007-yi-ji-1/","name":"Pat_1007（乙级） · StriveZs 的研究手记","description":"Pat_1007（乙级） · PAT。1007 素数对猜想 （20 分）地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805317546655744 让我们定义d​n​​为：d​n​​=p​n+1​​−p​n​​，其中p​i","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1007（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/11/pat-1007-yi-ji-1/","datePublished":"2019-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.11　 /　 PAT</div><h1>Pat_1007（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1007（乙级）"># Pat_1007（乙级）
+
+1007 素数对猜想 （20 分）地址：https://pintia.cn/problem-sets/994805260223102976/problems/994805317546655744
+
+让我们定义d​n​​为：d​n​​=p​n+1​​−p​n​​，其中p​i​​是第i个素数。显然有d​1​​=1，且对于n&gt;1有d​n​​是偶数。“素数对猜想”认为“存在无穷多对相邻且差为2的素数”。 现给定任意正整数`N`(&lt;10​5​​)，请计算不超过`N`的满足猜想的素数对的个数。
+
+### 输入格式:
+
+输入在一行给出正整数`N`。
+
+### 输出格式:
+
+在一行中输出不超过`N`的满足猜想的素数对的个数。
+
+### 输入样例:
+
+    20
+    
+
+### 输出样例:
+
+    4
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;stack&gt;
+#include&lt;math.h&gt;
+
+using namespace std;
+
+int main(){
+    int n;
+    bool flag = true;
+    cin&gt;&gt;n;
+    //stack&lt;int&gt; primeStack;
+    int sum=0;
+    int temp1,temp2;
+    //求素数
+    temp1 = 2;
+    for(int i=2;i&lt;=n;i++){
+        int j=0;
+        flag = true;
+        for(j=2;j&lt;=sqrt(i);j++){
+            if(i%j==0){
+                flag = false;
+                break;
+            }
+        }
+        if(flag &amp;&amp; i!=2){
+            //cout&lt;&lt;i&lt;&lt;&quot; &quot;;
+            temp2 = i;
+            if((temp2 - temp1) == 2){
+                sum++;
+            }
+            temp1 = i;
+            //primeStack.push(i);
+        }
+    }
+    //cout&lt;&lt;endl;
+    /*temp1 = primeStack.top();
+    primeStack.pop();
+    while(!primeStack.empty()){
+        temp2 = primeStack.top();
+        //cout&lt;&lt;temp2&lt;&lt;endl;
+        primeStack.pop();
+        if((temp1 - temp2) == 2){
+            sum++;
+        }
+        temp1 = temp2;
+    }*/
+    cout&lt;&lt;sum&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1007 素数对猜想 （20 分）地址：<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805317546655744" rel="noreferrer">https://pintia.cn/problem-sets/994805260223102976/problems/994805317546655744</a></p>
+<p>让我们定义d​n​​为：d​n​​=p​n+1​​−p​n​​，其中p​i​​是第i个素数。显然有d​1​​=1，且对于n&gt;1有d​n​​是偶数。“素数对猜想”认为“存在无穷多对相邻且差为2的素数”。 现给定任意正整数<code>N</code>(&lt;10​5​​)，请计算不超过<code>N</code>的满足猜想的素数对的个数。</p>
+<h3><a>¶</a>输入格式:</h3>
+<p>输入在一行给出正整数<code>N</code>。</p>
+<h3><a>¶</a>输出格式:</h3>
+<p>在一行中输出不超过<code>N</code>的满足猜想的素数对的个数。</p>
+<h3><a>¶</a>输入样例:</h3>
+<pre><code>20
+</code></pre>
+<h3><a>¶</a>输出样例:</h3>
+<pre><code>4
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;stack&gt;<br>#include&lt;math.h&gt;<br><br>using namespace std;<br><br>int main(){<br>    int n;<br>    bool flag = true;<br>    cin&gt;&gt;n;<br>    //stack&lt;int&gt; primeStack;<br>    int sum=0;<br>    int temp1,temp2;<br>    //求素数<br>    temp1 = 2;<br>    for(int i=2;i&lt;=n;i++){<br>        int j=0;<br>        flag = true;<br>        for(j=2;j&lt;=sqrt(i);j++){<br>            if(i%j==0){<br>                flag = false;<br>                break;<br>            }<br>        }<br>        if(flag &amp;&amp; i!=2){<br>            //cout&lt;&lt;i&lt;&lt;" ";<br>            temp2 = i;<br>            if((temp2 - temp1) == 2){<br>                sum++;<br>            }<br>            temp1 = i;<br>            //primeStack.push(i);<br>        }<br>    }<br>    //cout&lt;&lt;endl;<br>    /*temp1 = primeStack.top();<br>    primeStack.pop();<br>    while(!primeStack.empty()){<br>        temp2 = primeStack.top();<br>        //cout&lt;&lt;temp2&lt;&lt;endl;<br>        primeStack.pop();<br>        if((temp1 - temp2) == 2){<br>            sum++;<br>        }<br>        temp1 = temp2;<br>    }*/<br>    cout&lt;&lt;sum&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/11/pat-1008-yi-ji-1/index.html">Pat_1008（乙级） ↗</a><a href="../../../../2019/03/11/pat-1006-yi-ji-1/index.html">Pat_1006（乙级） ↗</a><a href="../../../../2019/03/11/pat-1009-yi-ji-1/index.html">Pat_1009（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

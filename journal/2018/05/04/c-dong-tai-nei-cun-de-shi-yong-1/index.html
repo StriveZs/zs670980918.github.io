@@ -1,0 +1,140 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++动态内存的使用 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/04/c-dong-tai-nei-cun-de-shi-yong-1/">
+<meta name="description" content="C++动态内存的使用 · C/C++、动态内存。查看原文配图（旧图床）↗ 在C 中动态内存分配技术可以保证程序在运行过程中按照实际需要申请适量的内存，使用结果后还会释放，这种在程序运行过程中申请和释放的存储单元也称为堆对象。 在C 程序中建立和删除堆对象使用两个运算符：new和delete 运算符new的功能">
+<meta property="og:title" content="C++动态内存的使用 · StriveZs 的研究手记">
+<meta property="og:description" content="C++动态内存的使用 · C/C++、动态内存。查看原文配图（旧图床）↗ 在C 中动态内存分配技术可以保证程序在运行过程中按照实际需要申请适量的内存，使用结果后还会释放，这种在程序运行过程中申请和释放的存储单元也称为堆对象。 在C 程序中建立和删除堆对象使用两个运算符：new和delete 运算符new的功能">
+<meta property="og:url" content="https://strivezs.com/2018/05/04/c-dong-tai-nei-cun-de-shi-yong-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++动态内存的使用 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++动态内存的使用 · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++动态内存的使用 · C/C++、动态内存。查看原文配图（旧图床）↗ 在C 中动态内存分配技术可以保证程序在运行过程中按照实际需要申请适量的内存，使用结果后还会释放，这种在程序运行过程中申请和释放的存储单元也称为堆对象。 在C 程序中建立和删除堆对象使用两个运算符：new和delete 运算符new的功能">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/04/c-dong-tai-nei-cun-de-shi-yong-1/","name":"C++动态内存的使用 · StriveZs 的研究手记","description":"C++动态内存的使用 · C/C++、动态内存。查看原文配图（旧图床）↗ 在C 中动态内存分配技术可以保证程序在运行过程中按照实际需要申请适量的内存，使用结果后还会释放，这种在程序运行过程中申请和释放的存储单元也称为堆对象。 在C 程序中建立和删除堆对象使用两个运算符：new和delete 运算符new的功能","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++动态内存的使用","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/04/c-dong-tai-nei-cun-de-shi-yong-1/","datePublished":"2018-05-04"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.04　 /　 C/C++ · 动态内存</div><h1>C++动态内存的使用</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++动态内存的使用"># C++动态内存的使用
+
+（旧站配图链接已移除） 在C++中动态内存分配技术可以保证程序在运行过程中按照实际需要申请适量的内存，使用结果后还会释放，这种在程序运行过程中申请和释放的存储单元也称为堆对象。 在C++程序中建立和删除堆对象使用两个运算符：new和delete   运算符new的功能是动态内存分配，语法形式为： new 数据类型 （初始化参数列表）;   例如：
+```
+int *t = new int;  //这里是动态的创建了一个整形数据
+```
+这里需要的注意的是如果格式为：int *t = new int(); 这里的括号为对数据的初始化如果没有则不进行初始化。   使用delete进行对内存的释放。 创建一个动态一维数组：
+```
+int *t = new int\[5\];  //这里动态声明了一个一维数组
+```
+释放一个一维动态数组：
+```
+delete \[\] t;
+```
+创建一个动态二维数组
+```
+int (*t)\[5\] = new int \[5\]\[5\];
+```
+释放：
+```
+delete \[\] t;
+```
+一维数组用于字符串连接 （这里使用到了cstring头文件的strlen（）得到字符串长度） 代码：
+```
+#include&lt;iostream&gt;
+
+#include&lt;cstring&gt;
+
+
+
+using namespace std;
+
+
+
+int main()
+
+{
+
+    char *string1 = new char\[100\];
+
+    cout&lt;&lt;&quot;输入第一个字符串：&quot;&lt;&lt;endl;
+
+    cin.getline(string1,100);
+
+    char *string2 = new char\[100\];
+
+    cout&lt;&lt;&quot;输入第二个字符串：&quot;&lt;&lt;endl;
+
+    cin.getline(string2,100);
+
+    char *string3 = new char\[100\];
+
+    //使用string1连接string2
+
+    for(int i=0;i&lt;strlen(string1)+strlen(string2);i++)
+
+        {
+
+            if(i&lt;strlen(string1))
+
+                string3\[i\]=string1\[i\];
+
+            else
+
+                string3\[i\]=string2\[i-strlen(string1)\];
+
+        }
+
+    string3\[strlen(string1)+strlen(string2)\]=&#x27;\\0&#x27;;
+
+    cout&lt;&lt;&quot;字符串连接结果为：&quot;&lt;&lt;endl;
+
+    cout&lt;&lt;string3&lt;&lt;endl;
+
+    delete \[\] string1;
+
+    delete \[\] string2;
+
+    delete \[\] string3;
+
+    return 0;
+
+}
+```
+    结果： （旧站配图链接已移除） 这里给出一个使用cstring头文件进行字符串的连接实例： 代码：使用string 声明字符串  + = 是重载的进行字符串连接操作的函数
+```
+#include&lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    string string1,string2,string3;
+    cout&lt;&lt;&quot;输入两个字符串二者之间用空格分隔:&quot;&lt;&lt;endl;
+    cin&gt;&gt;string1&gt;&gt;string2;
+    cout&lt;&lt;&quot;前一个字符串合成后一个字符串:&quot;&lt;&lt;endl;
+    string3 = string1+string2;
+    cout&lt;&lt;string3&lt;&lt;endl;
+    return 0;
+}
+```
+  结果： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 在C<ins>中动态内存分配技术可以保证程序在运行过程中按照实际需要申请适量的内存，使用结果后还会释放，这种在程序运行过程中申请和释放的存储单元也称为堆对象。 在C</ins>程序中建立和删除堆对象使用两个运算符：new和delete   运算符new的功能是动态内存分配，语法形式为： new 数据类型 （初始化参数列表）;   例如：</p>
+<figure><table><tr><td><pre>int *t = new int;  //这里是动态的创建了一个整形数据<br></pre></td></tr></table></figure>
+<p>这里需要的注意的是如果格式为：int *t = new int(); 这里的括号为对数据的初始化如果没有则不进行初始化。   使用delete进行对内存的释放。 创建一个动态一维数组：</p>
+<figure><table><tr><td><pre>int *t = new int\[5\];  //这里动态声明了一个一维数组<br></pre></td></tr></table></figure>
+<p>释放一个一维动态数组：</p>
+<figure><table><tr><td><pre>delete \[\] t;<br></pre></td></tr></table></figure>
+<p>创建一个动态二维数组</p>
+<figure><table><tr><td><pre>int (*t)\[5\] = new int \[5\]\[5\];<br></pre></td></tr></table></figure>
+<p>释放：</p>
+<figure><table><tr><td><pre>delete \[\] t;<br></pre></td></tr></table></figure>
+<p>一维数组用于字符串连接 （这里使用到了cstring头文件的strlen（）得到字符串长度） 代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br><br>#include&lt;cstring&gt;<br><br><br><br>using namespace std;<br><br><br><br>int main()<br><br>{<br><br>    char *string1 = new char\[100\];<br><br>    cout&lt;&lt;"输入第一个字符串："&lt;&lt;endl;<br><br>    cin.getline(string1,100);<br><br>    char *string2 = new char\[100\];<br><br>    cout&lt;&lt;"输入第二个字符串："&lt;&lt;endl;<br><br>    cin.getline(string2,100);<br><br>    char *string3 = new char\[100\];<br><br>    //使用string1连接string2<br><br>    for(int i=0;i&lt;strlen(string1)+strlen(string2);i++)<br><br>        {<br><br>            if(i&lt;strlen(string1))<br><br>                string3\[i\]=string1\[i\];<br><br>            else<br><br>                string3\[i\]=string2\[i-strlen(string1)\];<br><br>        }<br><br>    string3\[strlen(string1)+strlen(string2)\]='\\0';<br><br>    cout&lt;&lt;"字符串连接结果为："&lt;&lt;endl;<br><br>    cout&lt;&lt;string3&lt;&lt;endl;<br><br>    delete \[\] string1;<br><br>    delete \[\] string2;<br><br>    delete \[\] string3;<br><br>    return 0;<br><br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span> 这里给出一个使用cstring头文件进行字符串的连接实例： 代码：使用string 声明字符串  + = 是重载的进行字符串连接操作的函数</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>using namespace std;<br><br>int main()<br>{<br>    string string1,string2,string3;<br>    cout&lt;&lt;"输入两个字符串二者之间用空格分隔:"&lt;&lt;endl;<br>    cin&gt;&gt;string1&gt;&gt;string2;<br>    cout&lt;&lt;"前一个字符串合成后一个字符串:"&lt;&lt;endl;<br>    string3 = string1+string2;<br>    cout&lt;&lt;string3&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=%E5%8A%A8%E6%80%81%E5%86%85%E5%AD%98">动态内存</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/03/c-zhi-zhen-shu-zu-xue-xi-1/index.html">C++指针数组学习 ↗</a><a href="../../../../2018/05/06/c-zhi-vector-shi-yong-1/index.html">C++之vector使用 ↗</a><a href="../../../../2018/05/07/c-zhi-stl-jie-shao-1/index.html">C++之STL介绍 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

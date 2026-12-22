@@ -1,0 +1,201 @@
+{
+ "pictures": {
+  "https://www.chinanews.com.cn/cj/2026/12-19/10751817.shtml": {
+   "url": "https://i2.chinanews.com.cn/simg/cmshd/2026/12/19/80f0c5396b5c43a39a0d241e3e3c6b44.jpg",
+   "alt": "",
+   "credit": "",
+   "path": "article-images/70c6d3dcd4ac9b561fb757b347d565f02e4a4f57057765cf2298089f68b84bbe.jpg",
+   "width": 1024,
+   "height": 576
+  },
+  "https://www.chinanews.com.cn/cj/2026/12-19/10751782.shtml": {
+   "url": "https://i2.chinanews.com.cn/simg/cmshd/2026/12/19/c491865ac90542548f5deb900ec1b8f8.jpg",
+   "alt": "",
+   "credit": "",
+   "path": "article-images/d28b83930f6ddd8620d19fef6d0837059852c17898f250157b443f40d8298ecc.jpg",
+   "width": 600,
+   "height": 400
+  },
+  "https://www.ifanr.com/1702719": {
+   "url": "https://s3.ifanr.com/wp-content/uploads/2026/12/ifanr-1797641710460-3.jpg!720",
+   "alt": "ChatGPT 手机端的语音、摄像头和屏幕共享入口",
+   "credit": "ChatGPT 界面 · 山宗",
+   "path": "article-images/62cd0e901614bf36e9d07fc153362c9d395f939f8ee0917e1d6d33f9fcecc5b3.jpg",
+   "width": 720,
+   "height": 405
+  },
+  "https://news.mit.edu/2026/concerto-biosciences-tapping-into-power-microbial-communities-1218": {
+   "url": "https://news.mit.edu/sites/default/files/styles/news_article__image_gallery/public/images/202612/MIT_Concerto-Bio-01-press_0.jpg?itok=VlOEgfEI",
+   "alt": "Jared Kehe analyzes data displayed on computer screen",
+   "credit": "Credit: Courtesy of Concerto Biosciences",
+   "path": "article-images/7771d8d02a04b90b376e508643349dcc878ad958ed8ba717b93f2618745b1f95.jpg",
+   "width": 900,
+   "height": 600
+  },
+  "https://www.ifanr.com/1702691": {
+   "url": "https://s3.ifanr.com/wp-content/uploads/2026/12/ifanr-1797641207191-3.jpg!720",
+   "alt": "Artificial Analysis 的模型得分与任务成本对比",
+   "credit": "Artificial Analysis · 山宗",
+   "path": "article-images/107ca0ff3e66292d917a8f2cf7dfd3dfbf299d8f2784dad8bc22e2b1f0261240.jpg",
+   "width": 720,
+   "height": 760
+  },
+  "https://www.ifanr.com/1702586": {
+   "url": "https://s3.ifanr.com/wp-content/uploads/2026/12/src_02.png!720",
+   "alt": "",
+   "credit": "爱范儿",
+   "path": "article-images/936545e18d9cf2e7daee5c9d25a811e8ddbb989fb6a8280b43717158a3869a44.png",
+   "width": 720,
+   "height": 296
+  },
+  "https://www.chinanews.com.cn/cj/2026/12-18/10750997.shtml": {
+   "url": "https://i2.chinanews.com.cn/simg/cmshd/2026/12/18/bfdc70adfa184eacbdfda5b006b1109e.png",
+   "alt": "12 月 18 日收盘，A 股主要指数的点位与涨跌幅",
+   "credit": "中新经纬",
+   "path": "article-images/94ad3d0419d4b802ab59e09a8a599025e8c18618fc50270bdd400ea7ffdf216a.png",
+   "width": 543,
+   "height": 332
+  },
+  "https://www.chinanews.com.cn/cj/2026/12-18/10751001.shtml": {
+   "url": "https://i2.chinanews.com.cn/simg/ypt/2026/261218/1752f044-9cdd-4bd5-be73-9fa512e5ce80_zsite.JPG",
+   "alt": "",
+   "credit": "",
+   "path": "article-images/c37c153f9a245583a6386bae3dbd315b1e04890e0bd84b23622ea1564fb6bb0b.jpg",
+   "width": 700,
+   "height": 393
+  },
+  "https://www.ifanr.com/1701064": {
+   "url": "https://s3.ifanr.com/wp-content/uploads/2026/12/ifanr-1797286504198-7.jpg!720",
+   "alt": "",
+   "credit": "山宗",
+   "path": "article-images/60d2f890febbd582b64361b7ff04f03f2dbc46282ff4c4b60542647e2766e102.jpg",
+   "width": 720,
+   "height": 273
+  },
+  "https://www.ifanr.com/1701883": {
+   "url": "https://s3.ifanr.com/wp-content/uploads/2026/12/lark2pad-1797401240583-3.jpg!720",
+   "alt": "",
+   "credit": "张子豪",
+   "path": "article-images/3e8df6dcbc1877880217c0da833ded0688d92084867c78e4b3fbdf5f6380d30f.jpg",
+   "width": 720,
+   "height": 480
+  },
+  "https://news.mit.edu/2026/dan-huttenlocher-steps-down-dean-mit-schwarzman-college-computing-1214": {
+   "url": "https://news.mit.edu/sites/default/files/styles/news_article__image_gallery/public/images/202612/MIT-Huttenlocher-01-press_0.jpg?itok=2SXg0o4Z",
+   "alt": "Daniel Huttenlocher portrait",
+   "credit": "Credit: M. Scott Brauer",
+   "path": "article-images/93cae6f3230fad8de80cb63bfd5a01564ad17ee75262d4c848845b5712abc28e.jpg",
+   "width": 900,
+   "height": 600
+  },
+  "https://www.ifanr.com/1701296": {
+   "url": "https://s3.ifanr.com/wp-content/uploads/2026/12/ifanr-1797288895701-3.jpg!720",
+   "alt": "",
+   "credit": "山宗",
+   "path": "article-images/a9cdf8a557185dc37f4e30300ec292a0b5582c9dee25e3c487d1398f3331c562.jpg",
+   "width": 720,
+   "height": 405
+  },
+  "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966083.html": {
+   "url": "https://www.stats.gov.cn/sj/zxfb/202612/W020261215323777338760_ORIGIN.png",
+   "alt": "",
+   "credit": "",
+   "path": "article-images/fd15c4aecfc8c523ea95157e39edf0f7805993d811778db0d9e0a2d8a86cdf83.png",
+   "width": 2296,
+   "height": 1192
+  }
+ },
+ "picture_options": {
+  "https://www.chinanews.com.cn/cj/2026/12-19/10751817.shtml": [
+   {
+    "url": "https://i2.chinanews.com.cn/simg/cmshd/2026/12/19/80f0c5396b5c43a39a0d241e3e3c6b44.jpg",
+    "alt": "",
+    "credit": ""
+   }
+  ],
+  "https://www.chinanews.com.cn/cj/2026/12-19/10751782.shtml": [
+   {
+    "url": "https://i2.chinanews.com.cn/simg/cmshd/2026/12/19/c491865ac90542548f5deb900ec1b8f8.jpg",
+    "alt": "",
+    "credit": ""
+   }
+  ],
+  "https://www.ifanr.com/1702719": [
+   {
+    "url": "https://s3.ifanr.com/wp-content/uploads/2026/12/ifanr-1797641710460-3.jpg!720",
+    "alt": "ChatGPT 手机端的语音、摄像头和屏幕共享入口",
+    "credit": "ChatGPT 界面 · 山宗"
+   }
+  ],
+  "https://news.mit.edu/2026/concerto-biosciences-tapping-into-power-microbial-communities-1218": [
+   {
+    "url": "https://news.mit.edu/sites/default/files/styles/news_article__image_gallery/public/images/202612/MIT_Concerto-Bio-01-press_0.jpg?itok=VlOEgfEI",
+    "alt": "Jared Kehe analyzes data displayed on computer screen",
+    "credit": "Credit: Courtesy of Concerto Biosciences"
+   }
+  ],
+  "https://www.ifanr.com/1702691": [
+   {
+    "url": "https://s3.ifanr.com/wp-content/uploads/2026/12/ifanr-1797641207191-3.jpg!720",
+    "alt": "Artificial Analysis 的模型得分与任务成本对比",
+    "credit": "Artificial Analysis · 山宗"
+   }
+  ],
+  "https://www.ifanr.com/1702586": [
+   {
+    "url": "https://s3.ifanr.com/wp-content/uploads/2026/12/src_02.png!720",
+    "alt": "",
+    "credit": "爱范儿"
+   }
+  ],
+  "https://www.chinanews.com.cn/cj/2026/12-18/10750997.shtml": [
+   {
+    "url": "https://i2.chinanews.com.cn/simg/cmshd/2026/12/18/bfdc70adfa184eacbdfda5b006b1109e.png",
+    "alt": "12 月 18 日收盘，A 股主要指数的点位与涨跌幅",
+    "credit": "中新经纬"
+   }
+  ],
+  "https://www.chinanews.com.cn/cj/2026/12-18/10751001.shtml": [
+   {
+    "url": "https://i2.chinanews.com.cn/simg/ypt/2026/261218/1752f044-9cdd-4bd5-be73-9fa512e5ce80_zsite.JPG",
+    "alt": "",
+    "credit": ""
+   }
+  ],
+  "https://www.ifanr.com/1701064": [
+   {
+    "url": "https://s3.ifanr.com/wp-content/uploads/2026/12/ifanr-1797286504198-7.jpg!720",
+    "alt": "",
+    "credit": "山宗"
+   }
+  ],
+  "https://www.ifanr.com/1701883": [
+   {
+    "url": "https://s3.ifanr.com/wp-content/uploads/2026/12/lark2pad-1797401240583-3.jpg!720",
+    "alt": "",
+    "credit": "张子豪"
+   }
+  ],
+  "https://news.mit.edu/2026/dan-huttenlocher-steps-down-dean-mit-schwarzman-college-computing-1214": [
+   {
+    "url": "https://news.mit.edu/sites/default/files/styles/news_article__image_gallery/public/images/202612/MIT-Huttenlocher-01-press_0.jpg?itok=2SXg0o4Z",
+    "alt": "Daniel Huttenlocher portrait",
+    "credit": "Credit: M. Scott Brauer"
+   }
+  ],
+  "https://www.ifanr.com/1701296": [
+   {
+    "url": "https://s3.ifanr.com/wp-content/uploads/2026/12/ifanr-1797288895701-3.jpg!720",
+    "alt": "",
+    "credit": "山宗"
+   }
+  ],
+  "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966083.html": [
+   {
+    "url": "https://www.stats.gov.cn/sj/zxfb/202612/W020261215323777338760_ORIGIN.png",
+    "alt": "",
+    "credit": ""
+   }
+  ]
+ }
+}

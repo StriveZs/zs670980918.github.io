@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.101 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/05/07/LeetCode%E7%AC%AC101%E9%A2%98/">
+<meta name="description" content="LeetCode No.101 · 编程、LeetCode、OJ。LeetCode第101题—对称二叉树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个二叉树，检查它是否是镜像对称的。 例如，二叉树 [1,2,2,3,4,4,3] 是对称的。 1 / \ 2 ">
+<meta property="og:title" content="LeetCode No.101 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.101 · 编程、LeetCode、OJ。LeetCode第101题—对称二叉树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个二叉树，检查它是否是镜像对称的。 例如，二叉树 [1,2,2,3,4,4,3] 是对称的。 1 / \ 2 ">
+<meta property="og:url" content="https://strivezs.com/2021/05/07/LeetCode%E7%AC%AC101%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.101 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.101 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.101 · 编程、LeetCode、OJ。LeetCode第101题—对称二叉树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个二叉树，检查它是否是镜像对称的。 例如，二叉树 [1,2,2,3,4,4,3] 是对称的。 1 / \ 2 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/05/07/LeetCode%E7%AC%AC101%E9%A2%98/","name":"LeetCode No.101 · StriveZs 的研究手记","description":"LeetCode No.101 · 编程、LeetCode、OJ。LeetCode第101题—对称二叉树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个二叉树，检查它是否是镜像对称的。 例如，二叉树 [1,2,2,3,4,4,3] 是对称的。 1 / \\ 2 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.101","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/05/07/LeetCode%E7%AC%AC101%E9%A2%98/","datePublished":"2021-05-07"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.05.07　 /　 编程 · LeetCode · OJ · 二叉树</div><h1>LeetCode No.101</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.101"># LeetCode No.101
+
+# LeetCode第101题—对称二叉树
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给定一个二叉树，检查它是否是镜像对称的。
+```
+例如，二叉树 [1,2,2,3,4,4,3] 是对称的。
+
+    1
+   / \
+  2   2
+ / \ / \
+3  4 4  3
+ 
+但是下面这个 [1,2,2,null,3,null,3] 则不是镜像对称的:
+
+    1
+   / \
+  2   2
+   \   \
+   3    3
+ 
+进阶：
+
+你可以运用递归和迭代两种方法解决这个问题吗？
+```
+
+## 代码
+一遍AC，思路很简单。就是效率不行。
+```
+# Definition for a binary tree node.
+# class TreeNode(object):
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution(object):
+    def isMirror(self,node1,node2):
+        if node1 != None and node2 == None:
+            return False
+        elif node1 == None and node2 != None:
+            return False
+        elif node1 != None and node2 != None:
+            if self.isMirror(node1.left, node2.right) == False:
+                return False
+            if node1.val != node2.val:
+                return False
+            if self.isMirror(node1.right,node2.left) == False:
+                return False
+            return True
+        else:
+            return True
+
+    def isSymmetric(self, root):
+        &quot;&quot;&quot;
+        :type root: TreeNode
+        :rtype: bool
+        核心思想：
+            方法①：直接中序遍历，将得到的结果，如果得到序列是对称的则证明是镜像对称的 这种方法太蠢了
+            方法②：直接使用递归一边遍历左子树，一边遍历右子树，左边采用中序遍历进行，右边的话采用镜像中序遍历的方法进行遍历即可
+        &quot;&quot;&quot;
+        return self.isMirror(root,root)
+
+```
+</textarea></div><article><h1>LeetCode第101题—对称二叉树</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个二叉树，检查它是否是镜像对称的。</p>
+<figure><table><tr><td><pre>例如，二叉树 [1,2,2,3,4,4,3] 是对称的。<br><br>    1<br>   / \<br>  2   2<br> / \ / \<br>3  4 4  3<br> <br>但是下面这个 [1,2,2,null,3,null,3] 则不是镜像对称的:<br><br>    1<br>   / \<br>  2   2<br>   \   \<br>   3    3<br> <br>进阶：<br><br>你可以运用递归和迭代两种方法解决这个问题吗？<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>一遍AC，思路很简单。就是效率不行。</p>
+<figure><table><tr><td><pre># Definition for a binary tree node.<br># class TreeNode(object):<br>#     def __init__(self, val=0, left=None, right=None):<br>#         self.val = val<br>#         self.left = left<br>#         self.right = right<br>class Solution(object):<br>    def isMirror(self,node1,node2):<br>        if node1 != None and node2 == None:<br>            return False<br>        elif node1 == None and node2 != None:<br>            return False<br>        elif node1 != None and node2 != None:<br>            if self.isMirror(node1.left, node2.right) == False:<br>                return False<br>            if node1.val != node2.val:<br>                return False<br>            if self.isMirror(node1.right,node2.left) == False:<br>                return False<br>            return True<br>        else:<br>            return True<br><br>    def isSymmetric(self, root):<br>        """<br>        :type root: TreeNode<br>        :rtype: bool<br>        核心思想：<br>            方法①：直接中序遍历，将得到的结果，如果得到序列是对称的则证明是镜像对称的 这种方法太蠢了<br>            方法②：直接使用递归一边遍历左子树，一边遍历右子树，左边采用中序遍历进行，右边的话采用镜像中序遍历的方法进行遍历即可<br>        """<br>        return self.isMirror(root,root)<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E4%BA%8C%E5%8F%89%E6%A0%91">二叉树</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/05/08/LeetCode%E7%AC%AC102%E9%A2%98/index.html">LeetCode No.102 ↗</a><a href="../../../../2021/05/09/LeetCode%E7%AC%AC103%E9%A2%98/index.html">LeetCode No.103 ↗</a><a href="../../../../2021/05/06/LeetCode%E7%AC%AC%E4%B8%80%E7%99%BE%E9%A2%98/index.html">LeetCode No.100 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

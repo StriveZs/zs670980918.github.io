@@ -1,0 +1,206 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Hexo中归档页美化 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/12/31/Hexo%E4%B8%AD%E5%BD%92%E6%A1%A3%E9%A1%B5%E7%BE%8E%E5%8C%96/">
+<meta name="description" content="Hexo中归档页美化 · 美化、Hexo、next。Hexo中归档页美化 ¶ 配置 ¶ 配置代码 修改 /themes/next/layout/_macro/post-collapse.swig 后的代码如下： {% macro render(post) %} &lt;article class=&quot;my-post ">
+<meta property="og:title" content="Hexo中归档页美化 · StriveZs 的研究手记">
+<meta property="og:description" content="Hexo中归档页美化 · 美化、Hexo、next。Hexo中归档页美化 ¶ 配置 ¶ 配置代码 修改 /themes/next/layout/_macro/post-collapse.swig 后的代码如下： {% macro render(post) %} &lt;article class=&quot;my-post ">
+<meta property="og:url" content="https://strivezs.com/2019/12/31/Hexo%E4%B8%AD%E5%BD%92%E6%A1%A3%E9%A1%B5%E7%BE%8E%E5%8C%96/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Hexo中归档页美化 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hexo中归档页美化 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Hexo中归档页美化 · 美化、Hexo、next。Hexo中归档页美化 ¶ 配置 ¶ 配置代码 修改 /themes/next/layout/_macro/post-collapse.swig 后的代码如下： {% macro render(post) %} &lt;article class=&quot;my-post ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/12/31/Hexo%E4%B8%AD%E5%BD%92%E6%A1%A3%E9%A1%B5%E7%BE%8E%E5%8C%96/","name":"Hexo中归档页美化 · StriveZs 的研究手记","description":"Hexo中归档页美化 · 美化、Hexo、next。Hexo中归档页美化 ¶ 配置 ¶ 配置代码 修改 /themes/next/layout/_macro/post-collapse.swig 后的代码如下： {% macro render(post) %} \u003carticle class=\"my-post ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Hexo中归档页美化","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/12/31/Hexo%E4%B8%AD%E5%BD%92%E6%A1%A3%E9%A1%B5%E7%BE%8E%E5%8C%96/","datePublished":"2019-12-31"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.12.31　 /　 美化 · Hexo · next · archive</div><h1>Hexo中归档页美化</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Hexo中归档页美化"># Hexo中归档页美化
+## 配置
+### 配置代码
+1. 修改 /themes/next/layout/_macro/post-collapse.swig 后的代码如下：
+```
+{% macro render(post) %}
+
+  &lt;article class=&quot;my-post post-type-{{ post.type | default(&#x27;normal&#x27;) }}&quot; itemscope itemtype=&quot;http://schema.org/Article&quot;&gt;
+    &lt;header class=&quot;my-post-header&quot;&gt;
+
+      &lt;div class=&quot;my-post-meta&quot;&gt;
+        &lt;time class=&quot;my-post-time&quot; itemprop=&quot;dateCreated&quot;
+              datetime=&quot;{{ moment(post.date).format() }}&quot;
+              content=&quot;{{ date(post.date, config.date_format) }}&quot; &gt;
+          {{ date(post.date, &#x27;MM-DD&#x27;) }}
+        &lt;/time&gt;
+      &lt;/div&gt;
+
+      &lt;{% if theme.seo %}h3{% else %}h2{% endif %} class=&quot;my-post-title&quot;&gt;
+        {% if post.link %}{# Link posts #}
+          &lt;a class=&quot;my-post-title-link post-title-link-external&quot; target=&quot;_blank&quot; href=&quot;{{ url_for(post.link) }}&quot; itemprop=&quot;url&quot;&gt;
+            {{ post.title or post.link }}
+            &lt;i class=&quot;fa fa-external-link&quot;&gt;&lt;/i&gt;
+          &lt;/a&gt;
+        {% else %}
+            &lt;a class=&quot;my-post-title-link&quot; href=&quot;{{ url_for(post.path) }}&quot; itemprop=&quot;url&quot;&gt;
+              {% if post.type === &#x27;picture&#x27; %}
+                {{ post.content }}
+              {% else %}
+                &lt;span itemprop=&quot;name&quot;&gt;{{ post.title | default(__(&#x27;post.untitled&#x27;)) }}&lt;/span&gt;
+              {% endif %}
+            &lt;/a&gt;
+        {% endif %}
+      &lt;/{% if theme.seo %}h3{% else %}h2{% endif %}&gt;
+
+    &lt;/header&gt;
+  &lt;/article&gt;
+
+{% endmacro %}
+```
+2. 在 /themes/next/source/css/_custom/custom.styl 新增如下样式:
+```
+/* 归档页样式 began */
+.page-archive .archive-page-counter {
+  font-size: 18px;
+  background-color: #49b1f5;
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 8px;
+  color: #fff;
+  +mobile() {
+    font-size: 16px;
+  }
+}
+.my-post-time{
+  font-size: 11px;
+  position: absolute;
+  color: #fff;
+  background-color: #49b1f5;
+  border-radius: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin-left: 15px;
+}
+.mypost{
+  position: relative;
+  margin-bottom: 1rem;
+  -webkit-transition: all .2s ease-in-out;
+  -moz-transition: all .2s ease-in-out;
+  -o-transition: all .2s ease-in-out;
+  -ms-transition: all .2s ease-in-out;
+  transition: all .2s ease-in-out;
+}
+a.my-post-title-link:before{
+  top: 10px;
+  width: 18px;
+  height: 18px;
+  content: &quot;📚&quot;;
+  margin-right: 5px;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: 15px;
+  line-height: 18px;
+}
+.my-post:hover{
+  transform: scale(1.1);
+  box-shadow: 10px 10px 15px 2px rgba(0,0,0,.12), 0 0 6px 0 rgba(104, 104, 105, 0.1);
+  border-radius: 30px;
+  width: 400px;
+  padding: 1px 10px;
+  margin-left: 25px;
+  font-size: 16px;
+  transition-duration: 0.15s;
+  +mobile(){
+    width: 260px;
+    margin-left: 18px;
+  }
+  //display:flex;
+}
+a.my-post-title-link{
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 400;
+  +mobile() {
+    font-size: 14px;
+  }
+}
+.my-post-title{
+  display: block;
+  margin-left: 4.5rem;
+  color: #4c4948;
+  text-decoration: none;
+  font-size: .8rem;
+  cursor: pointer;
+  +mobile() {
+    //margin-left: 4rem;
+  }
+}
+.my-post-header{
+  position: top;
+  margin-bottom: 1rem;
+  -webkit-transition: all .2s ease-in-out;
+  -moz-transition: all .2s ease-in-out;
+  -o-transition: all .2s ease-in-out;
+  -ms-transition: all .2s ease-in-out;
+  transition: all .2s ease-in-out;
+}
+//.my-post-title-link{
+//  font-size: 16px;
+//  font-weight: 500;
+//}
+.my-post-meta{
+  position: absolute;
+  color: #99a9bf;
+  width: 80px;
+  color: #114142;
+}
+div.post-block.tag .collection-title h2 {
+  border-width: 1px;
+  border-style: solid;
+  border-color: #3f3f3f;
+  border-radius: 20px;
+  font-size: 22px;
+  background-color: #b4e8fa;
+  padding: 2px 15px;
+  letter-spacing: 1.5px;
+  box-sizing: border-box;
+  color: #3f3f3f;
+  display: inline-block;
+  margin: 10px 0 10px;
+  text-align: center;
+  +mobile(){
+    font-size: 18px;
+  }
+}
+.category-list-link:hover{
+  transform: scale(1.1);
+  box-shadow: 10px 10px 15px 2px rgba(0,0,0,.12), 0 0 6px 0 rgba(104, 104, 105, 0.1);
+  border-radius: 8px;
+  padding: 1px 1px;
+  margin-left: 5px;
+  font-size: 16px;
+  transition-duration: 0.15s;
+  //display:flex;
+}
+/* 归档页样式 end */
+```
+
+## 效果图
+![figure](https://gitee.com/zyp521/upload_image/raw/master/svg2B6.png)
+</textarea></div><article><h1>Hexo中归档页美化</h1>
+<h2><a>¶</a>配置</h2>
+<h3><a>¶</a>配置代码</h3>
+<ol>
+<li>修改 /themes/next/layout/_macro/post-collapse.swig 后的代码如下：</li>
+</ol>
+<figure><table><tr><td><pre>{% macro render(post) %}<br><br>  &lt;article class="my-post post-type-{{ post.type | default('normal') }}" itemscope itemtype="http://schema.org/Article"&gt;<br>    &lt;header class="my-post-header"&gt;<br><br>      &lt;div class="my-post-meta"&gt;<br>        &lt;time class="my-post-time" itemprop="dateCreated"<br>              datetime="{{ moment(post.date).format() }}"<br>              content="{{ date(post.date, config.date_format) }}" &gt;<br>          {{ date(post.date, 'MM-DD') }}<br>        &lt;/time&gt;<br>      &lt;/div&gt;<br><br>      &lt;{% if theme.seo %}h3{% else %}h2{% endif %} class="my-post-title"&gt;<br>        {% if post.link %}{# Link posts #}<br>          &lt;a class="my-post-title-link post-title-link-external" target="_blank" href="{{ url_for(post.link) }}" itemprop="url"&gt;<br>            {{ post.title or post.link }}<br>            &lt;i class="fa fa-external-link"&gt;&lt;/i&gt;<br>          &lt;/a&gt;<br>        {% else %}<br>            &lt;a class="my-post-title-link" href="{{ url_for(post.path) }}" itemprop="url"&gt;<br>              {% if post.type === 'picture' %}<br>                {{ post.content }}<br>              {% else %}<br>                &lt;span itemprop="name"&gt;{{ post.title | default(__('post.untitled')) }}&lt;/span&gt;<br>              {% endif %}<br>            &lt;/a&gt;<br>        {% endif %}<br>      &lt;/{% if theme.seo %}h3{% else %}h2{% endif %}&gt;<br><br>    &lt;/header&gt;<br>  &lt;/article&gt;<br><br>{% endmacro %}<br></pre></td></tr></table></figure>
+<ol>
+<li>在 /themes/next/source/css/_custom/custom.styl 新增如下样式:</li>
+</ol>
+<figure><table><tr><td><pre>/* 归档页样式 began */<br>.page-archive .archive-page-counter {<br>  font-size: 18px;<br>  background-color: #49b1f5;<br>  padding-left: 10px;<br>  padding-right: 10px;<br>  border-radius: 8px;<br>  color: #fff;<br>  +mobile() {<br>    font-size: 16px;<br>  }<br>}<br>.my-post-time{<br>  font-size: 11px;<br>  position: absolute;<br>  color: #fff;<br>  background-color: #49b1f5;<br>  border-radius: 5px;<br>  padding-left: 5px;<br>  padding-right: 5px;<br>  margin-left: 15px;<br>}<br>.mypost{<br>  position: relative;<br>  margin-bottom: 1rem;<br>  -webkit-transition: all .2s ease-in-out;<br>  -moz-transition: all .2s ease-in-out;<br>  -o-transition: all .2s ease-in-out;<br>  -ms-transition: all .2s ease-in-out;<br>  transition: all .2s ease-in-out;<br>}<br>a.my-post-title-link:before{<br>  top: 10px;<br>  width: 18px;<br>  height: 18px;<br>  content: "📚";<br>  margin-right: 5px;<br>  font: normal normal normal 14px/1 FontAwesome;<br>  font-size: 15px;<br>  line-height: 18px;<br>}<br>.my-post:hover{<br>  transform: scale(1.1);<br>  box-shadow: 10px 10px 15px 2px rgba(0,0,0,.12), 0 0 6px 0 rgba(104, 104, 105, 0.1);<br>  border-radius: 30px;<br>  width: 400px;<br>  padding: 1px 10px;<br>  margin-left: 25px;<br>  font-size: 16px;<br>  transition-duration: 0.15s;<br>  +mobile(){<br>    width: 260px;<br>    margin-left: 18px;<br>  }<br>  //display:flex;<br>}<br>a.my-post-title-link{<br>  text-decoration: none;<br>  font-size: 15px;<br>  font-weight: 400;<br>  +mobile() {<br>    font-size: 14px;<br>  }<br>}<br>.my-post-title{<br>  display: block;<br>  margin-left: 4.5rem;<br>  color: #4c4948;<br>  text-decoration: none;<br>  font-size: .8rem;<br>  cursor: pointer;<br>  +mobile() {<br>    //margin-left: 4rem;<br>  }<br>}<br>.my-post-header{<br>  position: top;<br>  margin-bottom: 1rem;<br>  -webkit-transition: all .2s ease-in-out;<br>  -moz-transition: all .2s ease-in-out;<br>  -o-transition: all .2s ease-in-out;<br>  -ms-transition: all .2s ease-in-out;<br>  transition: all .2s ease-in-out;<br>}<br>//.my-post-title-link{<br>//  font-size: 16px;<br>//  font-weight: 500;<br>//}<br>.my-post-meta{<br>  position: absolute;<br>  color: #99a9bf;<br>  width: 80px;<br>  color: #114142;<br>}<br>div.post-block.tag .collection-title h2 {<br>  border-width: 1px;<br>  border-style: solid;<br>  border-color: #3f3f3f;<br>  border-radius: 20px;<br>  font-size: 22px;<br>  background-color: #b4e8fa;<br>  padding: 2px 15px;<br>  letter-spacing: 1.5px;<br>  box-sizing: border-box;<br>  color: #3f3f3f;<br>  display: inline-block;<br>  margin: 10px 0 10px;<br>  text-align: center;<br>  +mobile(){<br>    font-size: 18px;<br>  }<br>}<br>.category-list-link:hover{<br>  transform: scale(1.1);<br>  box-shadow: 10px 10px 15px 2px rgba(0,0,0,.12), 0 0 6px 0 rgba(104, 104, 105, 0.1);<br>  border-radius: 8px;<br>  padding: 1px 1px;<br>  margin-left: 5px;<br>  font-size: 16px;<br>  transition-duration: 0.15s;<br>  //display:flex;<br>}<br>/* 归档页样式 end */<br></pre></td></tr></table></figure>
+<h2><a>¶</a>效果图</h2>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/svg2B6.png" alt="figure"></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=%E7%BE%8E%E5%8C%96">美化</a><a href="../../../../archive.html?tag=Hexo">Hexo</a><a href="../../../../archive.html?tag=next">next</a><a href="../../../../archive.html?tag=archive">archive</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/12/31/Hexo%E4%B8%AD%E9%80%82%E7%94%A8%E4%BA%8ENext%E4%B8%BB%E9%A2%98%E7%9A%84%E8%AF%84%E8%AE%BA%E5%8A%9F%E8%83%BDGitalk/index.html">Hexo中适用于Next主题的评论功能Gitalk ↗</a><a href="../../../../2019/12/31/Hexo%E4%B8%AD%E6%B7%BB%E5%8A%A0%E5%8A%A8%E6%80%812d%E4%BA%8C%E6%AC%A1%E5%85%83%E4%BA%BA%E7%89%A9%E6%A8%A1%E5%9E%8B/index.html">Hexo中添加动态2d二次元人物模型 ↗</a><a href="../../../../2019/12/31/Hexo%E4%B8%ADNext%E4%B8%BB%E9%A2%98%E5%9C%A8%E4%B8%BB%E9%A1%B5%E6%B7%BB%E5%8A%A0%E7%B2%92%E5%AD%90%E6%95%88%E6%9E%9C%E6%97%B6%E9%92%9F/index.html">Hexo中Next主题在主页添加粒子效果时钟 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.40 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/02/14/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E9%A2%98/">
+<meta name="description" content="LeetCode No.40 · 编程、LeetCode、OJ。LeetCode第四十题 ¶ 题目描述 给定一个数组 candidates 和一个目标数 target ，找出 candidates 中所有可以使数字和为 target 的组合。 candidates 中的每个数字在每个组合中只能使用一次。 说明">
+<meta property="og:title" content="LeetCode No.40 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.40 · 编程、LeetCode、OJ。LeetCode第四十题 ¶ 题目描述 给定一个数组 candidates 和一个目标数 target ，找出 candidates 中所有可以使数字和为 target 的组合。 candidates 中的每个数字在每个组合中只能使用一次。 说明">
+<meta property="og:url" content="https://strivezs.com/2021/02/14/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.40 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.40 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.40 · 编程、LeetCode、OJ。LeetCode第四十题 ¶ 题目描述 给定一个数组 candidates 和一个目标数 target ，找出 candidates 中所有可以使数字和为 target 的组合。 candidates 中的每个数字在每个组合中只能使用一次。 说明">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/02/14/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E9%A2%98/","name":"LeetCode No.40 · StriveZs 的研究手记","description":"LeetCode No.40 · 编程、LeetCode、OJ。LeetCode第四十题 ¶ 题目描述 给定一个数组 candidates 和一个目标数 target ，找出 candidates 中所有可以使数字和为 target 的组合。 candidates 中的每个数字在每个组合中只能使用一次。 说明","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.40","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/02/14/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E9%A2%98/","datePublished":"2021-02-14"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.02.14　 /　 编程 · LeetCode · OJ · 回溯</div><h1>LeetCode No.40</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.40"># LeetCode No.40
+
+# LeetCode第四十题
+## 题目描述
+```
+给定一个数组 candidates 和一个目标数 target ，找出 candidates 中所有可以使数字和为 target 的组合。
+
+candidates 中的每个数字在每个组合中只能使用一次。
+
+说明：
+
+所有数字（包括目标数）都是正整数。
+解集不能包含重复的组合。 
+示例 1:
+
+输入: candidates = [10,1,2,7,6,1,5], target = 8,
+所求解集为:
+[
+  [1, 7],
+  [1, 2, 5],
+  [2, 6],
+  [1, 1, 6]
+]
+示例 2:
+
+输入: candidates = [2,5,2,1,2], target = 5,
+所求解集为:
+[
+  [1,2,2],
+  [5]
+]
+```
+
+## 代码
+同样是回溯法，只是额外添加了需要确认是否重复使用该数。  
+
+```
+class Solution(object):
+    def combinationSum2(self, candidates, target):
+        &quot;&quot;&quot;
+        :type candidates: List[int]
+        :type target: int
+        :rtype: List[List[int]]
+        核心思想：
+                分析题目同样可以看出我们应该使用回溯法进行求解
+                去重的关键在于，若当前循环中的i等l则跳过
+        回溯法的标准框架
+        def backtrack(path, selected):
+            if 满足停止条件：
+                res.append(path)
+            for 选择 in 选择列表：
+                做出选择
+                递归执行backtrack
+                    满足则return True
+                如果不满足要求就撤销选择
+        &quot;&quot;&quot;
+        candidates.sort()
+        result = []
+        temp = candidates[0] - 1
+
+        def backtrack(target, candidates, temp, result, path, start):
+            for i in range(start, len(candidates)):
+                if candidates[i] == temp:
+                    continue
+                path.append(candidates[i])
+                if sum(path) &lt; target:
+                    backtrack(target, candidates, temp, result, path, i + 1)
+                elif sum(path) == target:
+                    result.append(path[:])
+                    path.pop()
+                    return
+                else:
+                    path.pop()
+                    return
+                temp = path.pop()
+        backtrack(target, candidates, temp, result, [], 0)
+        # print(result)
+        return result
+
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.combinationSum2(candidates = [10,1,2,7,6,1,5], target = 8))
+
+```
+</textarea></div><article><h1>LeetCode第四十题</h1>
+<h2><a>¶</a>题目描述</h2>
+<figure><table><tr><td><pre>给定一个数组 candidates 和一个目标数 target ，找出 candidates 中所有可以使数字和为 target 的组合。<br><br>candidates 中的每个数字在每个组合中只能使用一次。<br><br>说明：<br><br>所有数字（包括目标数）都是正整数。<br>解集不能包含重复的组合。 <br>示例 1:<br><br>输入: candidates = [10,1,2,7,6,1,5], target = 8,<br>所求解集为:<br>[<br>  [1, 7],<br>  [1, 2, 5],<br>  [2, 6],<br>  [1, 1, 6]<br>]<br>示例 2:<br><br>输入: candidates = [2,5,2,1,2], target = 5,<br>所求解集为:<br>[<br>  [1,2,2],<br>  [5]<br>]<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>同样是回溯法，只是额外添加了需要确认是否重复使用该数。</p>
+<figure><table><tr><td><pre>class Solution(object):<br>    def combinationSum2(self, candidates, target):<br>        """<br>        :type candidates: List[int]<br>        :type target: int<br>        :rtype: List[List[int]]<br>        核心思想：<br>                分析题目同样可以看出我们应该使用回溯法进行求解<br>                去重的关键在于，若当前循环中的i等l则跳过<br>        回溯法的标准框架<br>        def backtrack(path, selected):<br>            if 满足停止条件：<br>                res.append(path)<br>            for 选择 in 选择列表：<br>                做出选择<br>                递归执行backtrack<br>                    满足则return True<br>                如果不满足要求就撤销选择<br>        """<br>        candidates.sort()<br>        result = []<br>        temp = candidates[0] - 1<br><br>        def backtrack(target, candidates, temp, result, path, start):<br>            for i in range(start, len(candidates)):<br>                if candidates[i] == temp:<br>                    continue<br>                path.append(candidates[i])<br>                if sum(path) &lt; target:<br>                    backtrack(target, candidates, temp, result, path, i + 1)<br>                elif sum(path) == target:<br>                    result.append(path[:])<br>                    path.pop()<br>                    return<br>                else:<br>                    path.pop()<br>                    return<br>                temp = path.pop()<br>        backtrack(target, candidates, temp, result, [], 0)<br>        # print(result)<br>        return result<br><br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.combinationSum2(candidates = [10,1,2,7,6,1,5], target = 8))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E5%9B%9E%E6%BA%AF">回溯</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/02/14/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%B9%9D%E9%A2%98/index.html">LeetCode No.39 ↗</a><a href="../../../../2021/02/11/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.37 ↗</a><a href="../../../../2021/03/06/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%85%AD%E9%A2%98/index.html">LeetCode No.46 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

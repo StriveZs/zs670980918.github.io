@@ -1,0 +1,161 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.51 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/03/11/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E4%B8%80%E9%A2%98/">
+<meta name="description" content="LeetCode No.51 · 编程、LeetCode、OJ。LeetCode第五十一题 ¶ 题目描述 n 皇后问题 研究的是如何将 n 个皇后放置在 n×n 的棋盘上，并且使皇后彼此之间不能相互攻击。 给你一个整数 n ，返回所有不同的 n 皇后问题 的解决方案。 每一种解法包含一个不同的 n 皇后问题 ">
+<meta property="og:title" content="LeetCode No.51 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.51 · 编程、LeetCode、OJ。LeetCode第五十一题 ¶ 题目描述 n 皇后问题 研究的是如何将 n 个皇后放置在 n×n 的棋盘上，并且使皇后彼此之间不能相互攻击。 给你一个整数 n ，返回所有不同的 n 皇后问题 的解决方案。 每一种解法包含一个不同的 n 皇后问题 ">
+<meta property="og:url" content="https://strivezs.com/2021/03/11/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E4%B8%80%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.51 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.51 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.51 · 编程、LeetCode、OJ。LeetCode第五十一题 ¶ 题目描述 n 皇后问题 研究的是如何将 n 个皇后放置在 n×n 的棋盘上，并且使皇后彼此之间不能相互攻击。 给你一个整数 n ，返回所有不同的 n 皇后问题 的解决方案。 每一种解法包含一个不同的 n 皇后问题 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/03/11/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E4%B8%80%E9%A2%98/","name":"LeetCode No.51 · StriveZs 的研究手记","description":"LeetCode No.51 · 编程、LeetCode、OJ。LeetCode第五十一题 ¶ 题目描述 n 皇后问题 研究的是如何将 n 个皇后放置在 n×n 的棋盘上，并且使皇后彼此之间不能相互攻击。 给你一个整数 n ，返回所有不同的 n 皇后问题 的解决方案。 每一种解法包含一个不同的 n 皇后问题 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.51","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/03/11/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E4%B8%80%E9%A2%98/","datePublished":"2021-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.03.11　 /　 编程 · LeetCode · OJ · 回溯</div><h1>LeetCode No.51</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.51"># LeetCode No.51
+
+# LeetCode第五十一题
+
+## 题目描述
+n 皇后问题 研究的是如何将 n 个皇后放置在 n×n 的棋盘上，并且使皇后彼此之间不能相互攻击。
+
+给你一个整数 n ，返回所有不同的 n 皇后问题 的解决方案。
+
+每一种解法包含一个不同的 n 皇后问题 的棋子放置方案，该方案中 &#x27;Q&#x27; 和 &#x27;.&#x27; 分别代表了皇后和空位。
+
+![figure.1](https://assets.leetcode.com/uploads/2020/11/13/queens.jpg)
+
+```
+示例 1：
+
+输入：n = 4
+输出：[[&quot;.Q..&quot;,&quot;...Q&quot;,&quot;Q...&quot;,&quot;..Q.&quot;],[&quot;..Q.&quot;,&quot;Q...&quot;,&quot;...Q&quot;,&quot;.Q..&quot;]]
+解释：如上图所示，4 皇后问题存在两个不同的解法。
+示例 2：
+
+输入：n = 1
+输出：[[&quot;Q&quot;]]
+ 
+
+提示：
+
+1 &lt;= n &lt;= 9
+皇后彼此不能相互攻击，也就是说：任何两个皇后都不能处于同一条横行、纵行或斜线上。
+```
+
+## 代码
+```
+class Solution(object):
+    def judge(self,QiPan, placeI, placeJ, n):
+        &quot;&quot;&quot;
+        :arg 判断新位置的皇后是否合法
+        :type QiPan: List[List[str]]
+        :type placeI: int
+        :type placeJ: int
+        :type n: int
+        :rtype : Boolean
+        &quot;&quot;&quot;
+        # 剪枝判断法： 由于给定当前i和j，又因为是从左上往右下依次放置皇后的，因此不需要判断行数和列数同时大于当前位置的元素
+        flag = True
+        for i in range(n):
+            for j in range(n):
+                # 去掉还没有放置皇后的位置
+                if i &gt; placeI and j &gt; placeJ:
+                    continue
+                # 判断和n在同一行上的位置
+                if i == placeI:
+                    if QiPan[i][j] == &#x27;Q&#x27;:
+                        flag = False
+                        return flag
+                # 判断和n在同一列上的位置
+                if j == placeJ:
+                    if QiPan[i][j] == &#x27;Q&#x27;:
+                        flag = False
+                        return flag
+
+                # 判断斜线上的位置, 可以用过计算斜率来确定是否在一条斜线上
+                if i != placeI and j != placeJ:
+                    if abs(i - placeI)/abs(j - placeJ) == 1:
+                        if QiPan[i][j] == &#x27;Q&#x27;:
+                            flag = False
+                            return flag
+        return flag
+
+    def solveNQueens(self, n):
+        &quot;&quot;&quot;
+        :type n: int
+        :rtype: List[List[str]]
+        核心思想：
+                首先想到的是回溯法，通过回溯法来遍历所有的可能，如果满足条件则选择该情况，否则撤回选择
+                def backtrack(path, selected):
+                    if 满足停止条件：
+                        res.append(path)
+                    for 选择 in 选择列表：
+                        做出选择
+                        递归执行backtrack
+                            满足则return True
+                        如果不满足要求就撤销选择
+        &quot;&quot;&quot;
+        QiPan = []
+        for i in range(n):
+            QiPan.append([&#x27;.&#x27; for i in range(n)])
+        # print(QiPan)
+
+        res = [] # 存储结果棋盘
+
+        def backtrack(QiPan, i, n):
+            &quot;&quot;&quot;
+            :arg 回溯法
+            :type QiPan: List[List[str]]
+            :type i: int
+            :type n: int
+            &quot;&quot;&quot;
+            # 停止条件
+            if i == n:
+                import copy
+                temp = copy.deepcopy(QiPan)
+                once_res = []
+                # 处理一下结果
+                for m in range(len(temp)):
+                    str1 = &quot;&quot;
+                    for n in range(len(temp[m])):
+                        str1 += temp[m][n]
+                    once_res.append(str1)
+                res.append(once_res)
+                return
+            # 遍历所有选择
+            for j in range(n):
+                # 进行选择
+                if self.judge(QiPan,i,j,n):
+                    QiPan[i][j] = &#x27;Q&#x27;
+                    backtrack(QiPan,i+1,n)
+                    QiPan[i][j] = &#x27;.&#x27;  # 撤销选择
+
+        backtrack(QiPan,0,n)
+
+        return res
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.solveNQueens(4))
+
+
+```
+</textarea></div><article><h1>LeetCode第五十一题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>n 皇后问题 研究的是如何将 n 个皇后放置在 n×n 的棋盘上，并且使皇后彼此之间不能相互攻击。</p>
+<p>给你一个整数 n ，返回所有不同的 n 皇后问题 的解决方案。</p>
+<p>每一种解法包含一个不同的 n 皇后问题 的棋子放置方案，该方案中 ‘Q’ 和 ‘.’ 分别代表了皇后和空位。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2020/11/13/queens.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：n = 4<br>输出：[[".Q..","...Q","Q...","..Q."],["..Q.","Q...","...Q",".Q.."]]<br>解释：如上图所示，4 皇后问题存在两个不同的解法。<br>示例 2：<br><br>输入：n = 1<br>输出：[["Q"]]<br> <br><br>提示：<br><br>1 &lt;= n &lt;= 9<br>皇后彼此不能相互攻击，也就是说：任何两个皇后都不能处于同一条横行、纵行或斜线上。<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def judge(self,QiPan, placeI, placeJ, n):<br>        """<br>        :arg 判断新位置的皇后是否合法<br>        :type QiPan: List[List[str]]<br>        :type placeI: int<br>        :type placeJ: int<br>        :type n: int<br>        :rtype : Boolean<br>        """<br>        # 剪枝判断法： 由于给定当前i和j，又因为是从左上往右下依次放置皇后的，因此不需要判断行数和列数同时大于当前位置的元素<br>        flag = True<br>        for i in range(n):<br>            for j in range(n):<br>                # 去掉还没有放置皇后的位置<br>                if i &gt; placeI and j &gt; placeJ:<br>                    continue<br>                # 判断和n在同一行上的位置<br>                if i == placeI:<br>                    if QiPan[i][j] == 'Q':<br>                        flag = False<br>                        return flag<br>                # 判断和n在同一列上的位置<br>                if j == placeJ:<br>                    if QiPan[i][j] == 'Q':<br>                        flag = False<br>                        return flag<br><br>                # 判断斜线上的位置, 可以用过计算斜率来确定是否在一条斜线上<br>                if i != placeI and j != placeJ:<br>                    if abs(i - placeI)/abs(j - placeJ) == 1:<br>                        if QiPan[i][j] == 'Q':<br>                            flag = False<br>                            return flag<br>        return flag<br><br>    def solveNQueens(self, n):<br>        """<br>        :type n: int<br>        :rtype: List[List[str]]<br>        核心思想：<br>                首先想到的是回溯法，通过回溯法来遍历所有的可能，如果满足条件则选择该情况，否则撤回选择<br>                def backtrack(path, selected):<br>                    if 满足停止条件：<br>                        res.append(path)<br>                    for 选择 in 选择列表：<br>                        做出选择<br>                        递归执行backtrack<br>                            满足则return True<br>                        如果不满足要求就撤销选择<br>        """<br>        QiPan = []<br>        for i in range(n):<br>            QiPan.append(['.' for i in range(n)])<br>        # print(QiPan)<br><br>        res = [] # 存储结果棋盘<br><br>        def backtrack(QiPan, i, n):<br>            """<br>            :arg 回溯法<br>            :type QiPan: List[List[str]]<br>            :type i: int<br>            :type n: int<br>            """<br>            # 停止条件<br>            if i == n:<br>                import copy<br>                temp = copy.deepcopy(QiPan)<br>                once_res = []<br>                # 处理一下结果<br>                for m in range(len(temp)):<br>                    str1 = ""<br>                    for n in range(len(temp[m])):<br>                        str1 += temp[m][n]<br>                    once_res.append(str1)<br>                res.append(once_res)<br>                return<br>            # 遍历所有选择<br>            for j in range(n):<br>                # 进行选择<br>                if self.judge(QiPan,i,j,n):<br>                    QiPan[i][j] = 'Q'<br>                    backtrack(QiPan,i+1,n)<br>                    QiPan[i][j] = '.'  # 撤销选择<br><br>        backtrack(QiPan,0,n)<br><br>        return res<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.solveNQueens(4))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E5%9B%9E%E6%BA%AF">回溯</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/03/12/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.52 ↗</a><a href="../../../../2021/03/07/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.47 ↗</a><a href="../../../../2021/03/06/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%85%AD%E9%A2%98/index.html">LeetCode No.46 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

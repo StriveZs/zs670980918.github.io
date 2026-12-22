@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Anaconda配置.yml来生成一个虚拟环境 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/07/08/Anaconda%E9%85%8D%E7%BD%AE.yml%E6%9D%A5%E7%94%9F%E6%88%90%E4%B8%80%E4%B8%AA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83/">
+<meta name="description" content="Anaconda配置.yml来生成一个虚拟环境 · Anaconda、Python、yml。Anaconda配置.yml来生成一个虚拟环境 创建新的环境的命令如下: conda env create -f environment.yml 其中.yml是需要自己的配置的。 配置格式如下: name: 虚拟环境名">
+<meta property="og:title" content="Anaconda配置.yml来生成一个虚拟环境 · StriveZs 的研究手记">
+<meta property="og:description" content="Anaconda配置.yml来生成一个虚拟环境 · Anaconda、Python、yml。Anaconda配置.yml来生成一个虚拟环境 创建新的环境的命令如下: conda env create -f environment.yml 其中.yml是需要自己的配置的。 配置格式如下: name: 虚拟环境名">
+<meta property="og:url" content="https://strivezs.com/2021/07/08/Anaconda%E9%85%8D%E7%BD%AE.yml%E6%9D%A5%E7%94%9F%E6%88%90%E4%B8%80%E4%B8%AA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Anaconda配置.yml来生成一个虚拟环境 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anaconda配置.yml来生成一个虚拟环境 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Anaconda配置.yml来生成一个虚拟环境 · Anaconda、Python、yml。Anaconda配置.yml来生成一个虚拟环境 创建新的环境的命令如下: conda env create -f environment.yml 其中.yml是需要自己的配置的。 配置格式如下: name: 虚拟环境名">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/07/08/Anaconda%E9%85%8D%E7%BD%AE.yml%E6%9D%A5%E7%94%9F%E6%88%90%E4%B8%80%E4%B8%AA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83/","name":"Anaconda配置.yml来生成一个虚拟环境 · StriveZs 的研究手记","description":"Anaconda配置.yml来生成一个虚拟环境 · Anaconda、Python、yml。Anaconda配置.yml来生成一个虚拟环境 创建新的环境的命令如下: conda env create -f environment.yml 其中.yml是需要自己的配置的。 配置格式如下: name: 虚拟环境名","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Anaconda配置.yml来生成一个虚拟环境","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/07/08/Anaconda%E9%85%8D%E7%BD%AE.yml%E6%9D%A5%E7%94%9F%E6%88%90%E4%B8%80%E4%B8%AA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83/","datePublished":"2021-07-08"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.07.08　 /　 Anaconda · Python · yml · conda</div><h1>Anaconda配置.yml来生成一个虚拟环境</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Anaconda配置.yml来生成一个虚拟环境"># Anaconda配置.yml来生成一个虚拟环境
+创建新的环境的命令如下:
+```
+conda env create -f environment.yml
+```
+其中.yml是需要自己的配置的。
+
+配置格式如下:
+```
+name: 虚拟环境名
+channels:
+  - pytorch
+  - defaults
+  - 还是使用国内地清华源、科大源等
+dependencies:
+  - 包名=版本号
+  - pip:(使用pip 进行安装的一些包)
+    - 包名=版本号
+```
+
+例子：
+```
+name: Total3D
+channels:
+  - pytorch
+  - defaults
+dependencies:
+  - _libgcc_mutex=0.1
+  - blas=1.0
+  - pip:
+    - cycler==0.10.0
+    - jellyfish==0.8.2
+```
+</textarea></div><article><h1>Anaconda配置.yml来生成一个虚拟环境</h1>
+<p>创建新的环境的命令如下:</p>
+<figure><table><tr><td><pre>conda env create -f environment.yml<br></pre></td></tr></table></figure>
+<p>其中.yml是需要自己的配置的。</p>
+<p>配置格式如下:</p>
+<figure><table><tr><td><pre>name: 虚拟环境名<br>channels:<br>  - pytorch<br>  - defaults<br>  - 还是使用国内地清华源、科大源等<br>dependencies:<br>  - 包名=版本号<br>  - pip:(使用pip 进行安装的一些包)<br>    - 包名=版本号<br></pre></td></tr></table></figure>
+<p>例子：</p>
+<figure><table><tr><td><pre>name: Total3D<br>channels:<br>  - pytorch<br>  - defaults<br>dependencies:<br>  - _libgcc_mutex=0.1<br>  - blas=1.0<br>  - pip:<br>    - cycler==0.10.0<br>    - jellyfish==0.8.2<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7">开发工具</a><a href="../../../../archive.html?tag=Anaconda">Anaconda</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=yml">yml</a><a href="../../../../archive.html?tag=conda">conda</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/02/07/MAC%2BAnaconda%2BScrapy%E5%AE%89%E8%A3%85.md/index.html">MAC+Anaconda+Scrapy安装以及简单使用 ↗</a><a href="../../../../2020/01/13/Anaconda%E5%9C%A8%E6%96%B0%E5%BB%BA%E4%B8%80%E4%B8%AA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E5%90%8E%E5%AE%89%E8%A3%85pip%E5%B9%B6%E8%A7%A3%E5%86%B3%E7%9B%B8%E5%85%B3%E9%97%AE%E9%A2%98/index.html">Anaconda`s problem of pip ↗</a><a href="../../../../2020/09/02/Anaconda%20Clean%E5%91%BD%E4%BB%A4/index.html">Anaconda Clean命令 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

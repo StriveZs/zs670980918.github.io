@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1063（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1063-yi-ji-1/">
+<meta name="description" content="Pat_1063（乙级） · PAT。1063 计算谱半径 （20 分) 原文地址 在数学中，矩阵的“谱半径”是指其特征值的模集合的上确界。换言之，对于给定的 n 个复数空间的特征值 { a​1​​+b​1​​i,⋯,a​n​​+b​n​​i }，它们的模为实部与虚部的平方和的开方，而“谱半径”就是最大模。 ">
+<meta property="og:title" content="Pat_1063（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1063（乙级） · PAT。1063 计算谱半径 （20 分) 原文地址 在数学中，矩阵的“谱半径”是指其特征值的模集合的上确界。换言之，对于给定的 n 个复数空间的特征值 { a​1​​+b​1​​i,⋯,a​n​​+b​n​​i }，它们的模为实部与虚部的平方和的开方，而“谱半径”就是最大模。 ">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1063-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1063（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1063（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1063（乙级） · PAT。1063 计算谱半径 （20 分) 原文地址 在数学中，矩阵的“谱半径”是指其特征值的模集合的上确界。换言之，对于给定的 n 个复数空间的特征值 { a​1​​+b​1​​i,⋯,a​n​​+b​n​​i }，它们的模为实部与虚部的平方和的开方，而“谱半径”就是最大模。 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1063-yi-ji-1/","name":"Pat_1063（乙级） · StriveZs 的研究手记","description":"Pat_1063（乙级） · PAT。1063 计算谱半径 （20 分) 原文地址 在数学中，矩阵的“谱半径”是指其特征值的模集合的上确界。换言之，对于给定的 n 个复数空间的特征值 { a​1​​+b​1​​i,⋯,a​n​​+b​n​​i }，它们的模为实部与虚部的平方和的开方，而“谱半径”就是最大模。 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1063（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1063-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1063（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1063（乙级）"># Pat_1063（乙级）
+
+1063 计算谱半径 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805267860930560)
+
+在数学中，矩阵的“谱半径”是指其特征值的模集合的上确界。换言之，对于给定的 n 个复数空间的特征值 { a​1​​+b​1​​i,⋯,a​n​​+b​n​​i }，它们的模为实部与虚部的平方和的开方，而“谱半径”就是最大模。 现在给定一些复数空间的特征值，请你计算并输出这些特征值的谱半径。
+
+### 输入格式：
+
+输入第一行给出正整数 N（≤ 10 000）是输入的特征值的个数。随后 N 行，每行给出 1 个特征值的实部和虚部，其间以空格分隔。注意：题目保证实部和虚部均为绝对值不超过 1000 的整数。
+
+### 输出格式：
+
+在一行中输出谱半径，四舍五入保留小数点后 2 位。
+
+### 输入样例：
+
+    5
+    0 1
+    2 0
+    -1 0
+    3 3
+    0 -3
+    
+
+### 输出样例：
+
+    4.24
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;math.h&gt;
+#include&lt;cstdio&gt;
+
+using namespace std;
+
+int main(){
+    int num;
+    float R=0;
+    cin&gt;&gt;num;
+    for(int i=0;i&lt;num;i++){
+        int a,b;
+        cin&gt;&gt;a&gt;&gt;b;
+        if(sqrt(a\*a+b\*b) &gt; R){
+            R = sqrt(a\*a+b\*b);
+        }
+    }
+    printf(&quot;%.2f&quot;,R);
+    return 0;
+}
+```
+</textarea></div><article><p>1063 计算谱半径 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805267860930560" rel="noreferrer">原文地址</a></p>
+<p>在数学中，矩阵的“谱半径”是指其特征值的模集合的上确界。换言之，对于给定的 n 个复数空间的特征值 { a​1​​+b​1​​i,⋯,a​n​​+b​n​​i }，它们的模为实部与虚部的平方和的开方，而“谱半径”就是最大模。 现在给定一些复数空间的特征值，请你计算并输出这些特征值的谱半径。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出正整数 N（≤ 10 000）是输入的特征值的个数。随后 N 行，每行给出 1 个特征值的实部和虚部，其间以空格分隔。注意：题目保证实部和虚部均为绝对值不超过 1000 的整数。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出谱半径，四舍五入保留小数点后 2 位。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>5
+0 1
+2 0
+-1 0
+3 3
+0 -3
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>4.24
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;math.h&gt;<br>#include&lt;cstdio&gt;<br><br>using namespace std;<br><br>int main(){<br>    int num;<br>    float R=0;<br>    cin&gt;&gt;num;<br>    for(int i=0;i&lt;num;i++){<br>        int a,b;<br>        cin&gt;&gt;a&gt;&gt;b;<br>        if(sqrt(a\*a+b\*b) &gt; R){<br>            R = sqrt(a\*a+b\*b);<br>        }<br>    }<br>    printf("%.2f",R);<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1064-yi-ji-1/index.html">Pat_1064（乙级） ↗</a><a href="../../../../2019/03/18/pat-1062-yi-ji-1/index.html">Pat_1062（乙级） ↗</a><a href="../../../../2019/03/18/pat-1065-yi-ji-1/index.html">Pat_1065（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

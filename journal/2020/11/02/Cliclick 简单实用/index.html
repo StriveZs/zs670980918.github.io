@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Cliclick 简单实用 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/11/02/Cliclick%20%E7%AE%80%E5%8D%95%E5%AE%9E%E7%94%A8/">
+<meta name="description" content="Cliclick 简单实用 · Python、鼠标单击、Cliclick。Cliclick 简单实用 好久没发东西，最近课程实在是太多了，太忙了。忙晕了害 最近需要用到模拟鼠标单击的东西，因此找了找感觉这个还可以简单易用，介绍一下。 ¶ 安装 ¶ Homebrew Homebrew包管理器 : brew in">
+<meta property="og:title" content="Cliclick 简单实用 · StriveZs 的研究手记">
+<meta property="og:description" content="Cliclick 简单实用 · Python、鼠标单击、Cliclick。Cliclick 简单实用 好久没发东西，最近课程实在是太多了，太忙了。忙晕了害 最近需要用到模拟鼠标单击的东西，因此找了找感觉这个还可以简单易用，介绍一下。 ¶ 安装 ¶ Homebrew Homebrew包管理器 : brew in">
+<meta property="og:url" content="https://strivezs.com/2020/11/02/Cliclick%20%E7%AE%80%E5%8D%95%E5%AE%9E%E7%94%A8/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Cliclick 简单实用 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cliclick 简单实用 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Cliclick 简单实用 · Python、鼠标单击、Cliclick。Cliclick 简单实用 好久没发东西，最近课程实在是太多了，太忙了。忙晕了害 最近需要用到模拟鼠标单击的东西，因此找了找感觉这个还可以简单易用，介绍一下。 ¶ 安装 ¶ Homebrew Homebrew包管理器 : brew in">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/11/02/Cliclick%20%E7%AE%80%E5%8D%95%E5%AE%9E%E7%94%A8/","name":"Cliclick 简单实用 · StriveZs 的研究手记","description":"Cliclick 简单实用 · Python、鼠标单击、Cliclick。Cliclick 简单实用 好久没发东西，最近课程实在是太多了，太忙了。忙晕了害 最近需要用到模拟鼠标单击的东西，因此找了找感觉这个还可以简单易用，介绍一下。 ¶ 安装 ¶ Homebrew Homebrew包管理器 : brew in","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Cliclick 简单实用","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/11/02/Cliclick%20%E7%AE%80%E5%8D%95%E5%AE%9E%E7%94%A8/","datePublished":"2020-11-02"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.11.02　 /　 Python · 鼠标单击 · Cliclick</div><h1>Cliclick 简单实用</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Cliclick 简单实用"># Cliclick 简单实用
+好久没发东西，最近课程实在是太多了，太忙了。忙晕了害
+最近需要用到模拟鼠标单击的东西，因此找了找感觉这个还可以简单易用，介绍一下。  
+
+## 安装
+### Homebrew
+Homebrew包管理器 : brew install cliclick  
+
+### 官网下载
+也可以直接去官网下载安装包，进行下载安装包:  
+[https://www.bluem.net/en/projects/cliclick/](https://www.bluem.net/en/projects/cliclick/)  
+
+## 简单使用
+打开终端，进入cliclick所在文件夹下，输入：
+
+```
+./cliclick -h
+```
+可以查看帮助。
+
+### 打印当前鼠标的位置坐标
+注意鼠标要事先放在你想要知道坐标的位置。  
+```
+./cliclick p
+```
+
+就可以得到一个坐标，
+
+### 执行单击事件
+```
+./cliclick c:x,y 其中x和y分别为横坐标和纵坐标
+```
+
+在命令行输入该命令，鼠标就会自动平移过去执行单击事件了。
+
+## 示例:
+以下是我用python执行命令行来实现的固定位置的单击操作：，这样做的好处是可以重复的执行单击操作。
+
+```
+import os
+import time
+
+cmd1 = &quot;./cliclick c:789,867&quot;
+cmd2 = &quot;./cliclick c:669,792&quot;
+for i in range(1000):
+    mess1 = os.system(cmd1)
+    print(mess1)
+    time.sleep(10)
+    mess2 = os.system(cmd2)
+    print(mess2)
+    print(&#x27;----&#x27; + str(i+1) + &#x27;------&#x27;)
+    time.sleep(100)
+```
+</textarea></div><article><h1>Cliclick 简单实用</h1>
+<p>好久没发东西，最近课程实在是太多了，太忙了。忙晕了害<br>
+最近需要用到模拟鼠标单击的东西，因此找了找感觉这个还可以简单易用，介绍一下。</p>
+<h2><a>¶</a>安装</h2>
+<h3><a>¶</a>Homebrew</h3>
+<p>Homebrew包管理器 : brew install cliclick</p>
+<h3><a>¶</a>官网下载</h3>
+<p>也可以直接去官网下载安装包，进行下载安装包:<br>
+<a href="https://www.bluem.net/en/projects/cliclick/" rel="noreferrer">https://www.bluem.net/en/projects/cliclick/</a></p>
+<h2><a>¶</a>简单使用</h2>
+<p>打开终端，进入cliclick所在文件夹下，输入：</p>
+<figure><table><tr><td><pre>./cliclick -h<br></pre></td></tr></table></figure>
+<p>可以查看帮助。</p>
+<h3><a>¶</a>打印当前鼠标的位置坐标</h3>
+<p>注意鼠标要事先放在你想要知道坐标的位置。</p>
+<figure><table><tr><td><pre>./cliclick p<br></pre></td></tr></table></figure>
+<p>就可以得到一个坐标，</p>
+<h3><a>¶</a>执行单击事件</h3>
+<figure><table><tr><td><pre>./cliclick c:x,y 其中x和y分别为横坐标和纵坐标<br></pre></td></tr></table></figure>
+<p>在命令行输入该命令，鼠标就会自动平移过去执行单击事件了。</p>
+<h2><a>¶</a>示例:</h2>
+<p>以下是我用python执行命令行来实现的固定位置的单击操作：，这样做的好处是可以重复的执行单击操作。</p>
+<figure><table><tr><td><pre>import os<br>import time<br><br>cmd1 = "./cliclick c:789,867"<br>cmd2 = "./cliclick c:669,792"<br>for i in range(1000):<br>    mess1 = os.system(cmd1)<br>    print(mess1)<br>    time.sleep(10)<br>    mess2 = os.system(cmd2)<br>    print(mess2)<br>    print('----' + str(i+1) + '------')<br>    time.sleep(100)<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7">开发工具</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=%E9%BC%A0%E6%A0%87%E5%8D%95%E5%87%BB">鼠标单击</a><a href="../../../../archive.html?tag=Cliclick">Cliclick</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2020/01/13/Anaconda%E5%9C%A8%E6%96%B0%E5%BB%BA%E4%B8%80%E4%B8%AA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E5%90%8E%E5%AE%89%E8%A3%85pip%E5%B9%B6%E8%A7%A3%E5%86%B3%E7%9B%B8%E5%85%B3%E9%97%AE%E9%A2%98/index.html">Anaconda`s problem of pip ↗</a><a href="../../../../2021/02/07/MAC%2BAnaconda%2BScrapy%E5%AE%89%E8%A3%85.md/index.html">MAC+Anaconda+Scrapy安装以及简单使用 ↗</a><a href="../../../../2018/11/08/pycharm-shang-shi-yong-graphviz-1/index.html">PyCharm上使用Graphviz ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

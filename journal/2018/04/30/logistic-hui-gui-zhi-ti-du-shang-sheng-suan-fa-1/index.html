@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>logistic回归之梯度上升算法 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/04/30/logistic-hui-gui-zhi-ti-du-shang-sheng-suan-fa-1/">
+<meta name="description" content="logistic回归之梯度上升算法 · 机器学习、算法、Logistic。查看原文配图（旧图床）↗ 梯度 ：在微积分里面，对多元函数的参数求∂偏导数，把求得的各个参数的偏导数以向量的形式写出来，就是梯度。 它几何上的意义是：函数变化增加最快的地方。也就是在（x，y）点处沿梯度方向就是增长最快的地方 回归系数的">
+<meta property="og:title" content="logistic回归之梯度上升算法 · StriveZs 的研究手记">
+<meta property="og:description" content="logistic回归之梯度上升算法 · 机器学习、算法、Logistic。查看原文配图（旧图床）↗ 梯度 ：在微积分里面，对多元函数的参数求∂偏导数，把求得的各个参数的偏导数以向量的形式写出来，就是梯度。 它几何上的意义是：函数变化增加最快的地方。也就是在（x，y）点处沿梯度方向就是增长最快的地方 回归系数的">
+<meta property="og:url" content="https://strivezs.com/2018/04/30/logistic-hui-gui-zhi-ti-du-shang-sheng-suan-fa-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="logistic回归之梯度上升算法 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="logistic回归之梯度上升算法 · StriveZs 的研究手记">
+<meta name="twitter:description" content="logistic回归之梯度上升算法 · 机器学习、算法、Logistic。查看原文配图（旧图床）↗ 梯度 ：在微积分里面，对多元函数的参数求∂偏导数，把求得的各个参数的偏导数以向量的形式写出来，就是梯度。 它几何上的意义是：函数变化增加最快的地方。也就是在（x，y）点处沿梯度方向就是增长最快的地方 回归系数的">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/04/30/logistic-hui-gui-zhi-ti-du-shang-sheng-suan-fa-1/","name":"logistic回归之梯度上升算法 · StriveZs 的研究手记","description":"logistic回归之梯度上升算法 · 机器学习、算法、Logistic。查看原文配图（旧图床）↗ 梯度 ：在微积分里面，对多元函数的参数求∂偏导数，把求得的各个参数的偏导数以向量的形式写出来，就是梯度。 它几何上的意义是：函数变化增加最快的地方。也就是在（x，y）点处沿梯度方向就是增长最快的地方 回归系数的","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"logistic回归之梯度上升算法","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/04/30/logistic-hui-gui-zhi-ti-du-shang-sheng-suan-fa-1/","datePublished":"2018-04-30"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.04.30　 /　 机器学习 · 算法 · Logistic · 梯度上升算法</div><h1>logistic回归之梯度上升算法</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="logistic回归之梯度上升算法"># logistic回归之梯度上升算法
+
+（旧站配图链接已移除） **梯度**：在微积分里面，对多元函数的参数求∂偏导数，把求得的各个参数的偏导数以向量的形式写出来，就是梯度。 它几何上的意义是：函数变化增加最快的地方。也就是在（x，y）点处沿梯度方向就是增长最快的地方 回归系数的确定： 基于最优化方法的最佳回归系数确定的算法： **梯度上升法算法** 梯度上升的思想是：要找到某函数的最大值，最好的方法是沿着该函数的梯度方向探寻。 如果记梯度为▽则函数f（x，y）的梯度由 （旧站配图链接已移除）表达。   这个式子不是要去懂是如何去实现的，要了解这些符号的意思： （旧站配图链接已移除）表示的是要在沿x的方向上移动（旧站配图链接已移除） （旧站配图链接已移除）表示的是在沿y的方向上移动（旧站配图链接已移除） 其中f（x，y）必须要在计算的点上有定义且可微。 一个具体的例子： 梯度上升算法是每到达一个点就重新估计运行的方向。 （旧站配图链接已移除） 在从P0点开始，计算完该点的梯度，函数会根据该点的梯度继续移动，在到达P1点时再次重新计算在P1点梯度，然后沿着该梯度向P2点移动，直到运行到满足条件的位置。 这样就能确保每次都是沿着最佳的方向移动。   梯度算子总是指向函数值增长最快的方向。移动量的大小称为步长，记为α。 迭代公式为：（旧站配图链接已移除） 该公式一直被迭代使用，直到满足特定的条件为止。 训练算法：使用梯度上升找到最佳参数 梯度上升的伪代码： 每个回归系数初始化为1 重复R次： 计算整个数据集的梯度 使用alpha*gradient更新回归系数的向量 返回回归系数   梯度上升算法的局限性：他只能处理100左右的数据集，但是要是涉及成千上万次的特征值时，使用该算法的时间复杂度就会很高。
+```
+import numpy as np
+
+
+
+#数据读取和处理函数
+def loadDataSet():
+    dataMat = \[\]
+    labelMat = \[\]
+    fr = open(&#x27;testSet.txt&#x27;)
+    for line in fr.readlines():
+        lineArr = line.strip().split()
+        dataMat.append(\[2.0,float(lineArr\[0\]),float(lineArr\[1\])\])   #读取前两个字符作为X1和X2
+        labelMat.append(int(lineArr\[2\]))  #读取后面的标签
+    return dataMat,labelMat
+
+#sigmoid 函数
+def sigmoid(inX):
+    return 1.0/(1 + np.exp(-inX)) #公式
+
+#梯度上升优化算法
+def gradAscent(dataMatIn,classLabels):
+    #dataMatIn是一个二维numpy数组每一列分别代表每个不同的特征，每行则代表每个训练样本
+    dataMatrix = np.mat(dataMatIn)
+    labelMat = np.mat(classLabels).transpose()
+    #上面是将数据转换为numpy矩阵
+    m,n = np.shape(dataMatrix)
+    alpha = 0.001  #是步长
+    maxCycle = 500  #迭代次数
+    weight = np.ones((n,1)) #初始化最佳参数 numpy矩阵的n是dataMatrix中的列数也就是每个数据特征值的个数
+    #矩阵相乘
+    for k in range(maxCycle): #进行maxCycle词迭代
+        example = dataMatrix * weight  #实现的是三个特征值乘以weight然后相加
+        h = sigmoid(dataMatrix * weight)  #调用sigmoid函数得到每个数据通过使用sigmoid计算得到的值 位于0-1之间
+        error = (labelMat - h)  #通过计算原值和分类值的差值
+        example1 = dataMatrix.transpose()  #矩阵转置
+        weight = weight + alpha * dataMatrix.transpose() * error  #按照差值的重新调整回归系数
+return weight  #返回新的回归系数
+
+ 
+
+import logRegres
+
+dataArr,labelMat = logRegres.loadDataSet()
+print(dataArr,labelMat)
+print(logRegres.gradAscent(dataArr,labelMat))
+```
+  结果： （旧站配图链接已移除） 详细的代码运行过程，可以通过debug自行去了解，这里我推荐使用spyder 它的debug调试过程能够清楚的看到每个数据。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> <strong>梯度</strong>：在微积分里面，对多元函数的参数求∂偏导数，把求得的各个参数的偏导数以向量的形式写出来，就是梯度。 它几何上的意义是：函数变化增加最快的地方。也就是在（x，y）点处沿梯度方向就是增长最快的地方 回归系数的确定： 基于最优化方法的最佳回归系数确定的算法： <strong>梯度上升法算法</strong> 梯度上升的思想是：要找到某函数的最大值，最好的方法是沿着该函数的梯度方向探寻。 如果记梯度为▽则函数f（x，y）的梯度由 <span class="oldimage">（旧站配图链接已移除）</span>表达。   这个式子不是要去懂是如何去实现的，要了解这些符号的意思： <span class="oldimage">（旧站配图链接已移除）</span>表示的是要在沿x的方向上移动<span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span>表示的是在沿y的方向上移动<span class="oldimage">（旧站配图链接已移除）</span> 其中f（x，y）必须要在计算的点上有定义且可微。 一个具体的例子： 梯度上升算法是每到达一个点就重新估计运行的方向。 <span class="oldimage">（旧站配图链接已移除）</span> 在从P0点开始，计算完该点的梯度，函数会根据该点的梯度继续移动，在到达P1点时再次重新计算在P1点梯度，然后沿着该梯度向P2点移动，直到运行到满足条件的位置。 这样就能确保每次都是沿着最佳的方向移动。   梯度算子总是指向函数值增长最快的方向。移动量的大小称为步长，记为α。 迭代公式为：<span class="oldimage">（旧站配图链接已移除）</span> 该公式一直被迭代使用，直到满足特定的条件为止。 训练算法：使用梯度上升找到最佳参数 梯度上升的伪代码： 每个回归系数初始化为1 重复R次： 计算整个数据集的梯度 使用alpha*gradient更新回归系数的向量 返回回归系数   梯度上升算法的局限性：他只能处理100左右的数据集，但是要是涉及成千上万次的特征值时，使用该算法的时间复杂度就会很高。</p>
+<figure><table><tr><td><pre>import numpy as np<br><br><br><br>#数据读取和处理函数<br>def loadDataSet():<br>    dataMat = \[\]<br>    labelMat = \[\]<br>    fr = open('testSet.txt')<br>    for line in fr.readlines():<br>        lineArr = line.strip().split()<br>        dataMat.append(\[2.0,float(lineArr\[0\]),float(lineArr\[1\])\])   #读取前两个字符作为X1和X2<br>        labelMat.append(int(lineArr\[2\]))  #读取后面的标签<br>    return dataMat,labelMat<br><br>#sigmoid 函数<br>def sigmoid(inX):<br>    return 1.0/(1 + np.exp(-inX)) #公式<br><br>#梯度上升优化算法<br>def gradAscent(dataMatIn,classLabels):<br>    #dataMatIn是一个二维numpy数组每一列分别代表每个不同的特征，每行则代表每个训练样本<br>    dataMatrix = np.mat(dataMatIn)<br>    labelMat = np.mat(classLabels).transpose()<br>    #上面是将数据转换为numpy矩阵<br>    m,n = np.shape(dataMatrix)<br>    alpha = 0.001  #是步长<br>    maxCycle = 500  #迭代次数<br>    weight = np.ones((n,1)) #初始化最佳参数 numpy矩阵的n是dataMatrix中的列数也就是每个数据特征值的个数<br>    #矩阵相乘<br>    for k in range(maxCycle): #进行maxCycle词迭代<br>        example = dataMatrix * weight  #实现的是三个特征值乘以weight然后相加<br>        h = sigmoid(dataMatrix * weight)  #调用sigmoid函数得到每个数据通过使用sigmoid计算得到的值 位于0-1之间<br>        error = (labelMat - h)  #通过计算原值和分类值的差值<br>        example1 = dataMatrix.transpose()  #矩阵转置<br>        weight = weight + alpha * dataMatrix.transpose() * error  #按照差值的重新调整回归系数<br>return weight  #返回新的回归系数<br><br> <br><br>import logRegres<br><br>dataArr,labelMat = logRegres.loadDataSet()<br>print(dataArr,labelMat)<br>print(logRegres.gradAscent(dataArr,labelMat))<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span> 详细的代码运行过程，可以通过debug自行去了解，这里我推荐使用spyder 它的debug调试过程能够清楚的看到每个数据。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a href="../../../../archive.html?tag=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a href="../../../../archive.html?tag=%E7%AE%97%E6%B3%95">算法</a><a href="../../../../archive.html?tag=Logistic">Logistic</a><a href="../../../../archive.html?tag=%E6%A2%AF%E5%BA%A6%E4%B8%8A%E5%8D%87%E7%AE%97%E6%B3%95">梯度上升算法</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/29/ji-qi-xue-xi-zhi-logistic-hui-gui-1/index.html">机器学习之Logistic回归 ↗</a><a href="../../../../2018/04/23/ji-qi-xue-xi-zhi-pu-su-bei-ye-si-1/index.html">机器学习之朴素贝叶斯 ↗</a><a href="../../../../2018/04/19/ji-qi-xue-xi-zhi-jue-ce-shu-si-1/index.html">机器学习之决策树（四） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

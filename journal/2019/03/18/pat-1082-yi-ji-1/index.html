@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1082（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1082-yi-ji-1/">
+<meta name="description" content="Pat_1082（乙级） · PAT。1082 射击比赛 （20 分) 原文地址 本题目给出的射击比赛的规则非常简单，谁打的弹洞距离靶心最近，谁就是冠军；谁差得最远，谁就是菜鸟。本题给出一系列弹洞的平面坐标(x,y)，请你编写程序找出冠军和菜鸟。我们假设靶心在原点(0,0)。 ¶ 输入格式： 输入在第一行中给">
+<meta property="og:title" content="Pat_1082（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1082（乙级） · PAT。1082 射击比赛 （20 分) 原文地址 本题目给出的射击比赛的规则非常简单，谁打的弹洞距离靶心最近，谁就是冠军；谁差得最远，谁就是菜鸟。本题给出一系列弹洞的平面坐标(x,y)，请你编写程序找出冠军和菜鸟。我们假设靶心在原点(0,0)。 ¶ 输入格式： 输入在第一行中给">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1082-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1082（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1082（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1082（乙级） · PAT。1082 射击比赛 （20 分) 原文地址 本题目给出的射击比赛的规则非常简单，谁打的弹洞距离靶心最近，谁就是冠军；谁差得最远，谁就是菜鸟。本题给出一系列弹洞的平面坐标(x,y)，请你编写程序找出冠军和菜鸟。我们假设靶心在原点(0,0)。 ¶ 输入格式： 输入在第一行中给">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1082-yi-ji-1/","name":"Pat_1082（乙级） · StriveZs 的研究手记","description":"Pat_1082（乙级） · PAT。1082 射击比赛 （20 分) 原文地址 本题目给出的射击比赛的规则非常简单，谁打的弹洞距离靶心最近，谁就是冠军；谁差得最远，谁就是菜鸟。本题给出一系列弹洞的平面坐标(x,y)，请你编写程序找出冠军和菜鸟。我们假设靶心在原点(0,0)。 ¶ 输入格式： 输入在第一行中给","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1082（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1082-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1082（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1082（乙级）"># Pat_1082（乙级）
+
+1082 射击比赛 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805260990660608)
+
+本题目给出的射击比赛的规则非常简单，谁打的弹洞距离靶心最近，谁就是冠军；谁差得最远，谁就是菜鸟。本题给出一系列弹洞的平面坐标(x,y)，请你编写程序找出冠军和菜鸟。我们假设靶心在原点(0,0)。
+
+### 输入格式：
+
+输入在第一行中给出一个正整数 N（≤ 10 000）。随后 N 行，每行按下列格式给出：
+
+    ID x y
+    
+
+其中 `ID` 是运动员的编号（由 4 位数字组成）；`x` 和 `y` 是其打出的弹洞的平面坐标(`x`,`y`)，均为整数，且 0 ≤ |`x`|, |`y`| ≤ 100。题目保证每个运动员的编号不重复，且每人只打 1 枪。
+
+### 输出格式：
+
+输出冠军和菜鸟的编号，中间空 1 格。题目保证他们是唯一的。
+
+### 输入样例：
+
+    3
+    0001 5 7
+    1020 -1 3
+    0233 0 -1
+    
+
+### 输出样例：
+
+    0233 0001
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;math.h&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+
+struct Player{
+    string name;
+    float distance;
+};
+
+bool cmp(Player a,Player b){
+    return a.distance &gt; b.distance;
+}
+
+int main(){
+    int num;
+    cin&gt;&gt;num;
+    Player players\[num\];
+    for(int i=0;i&lt;num;i++){
+        string s1;
+        cin&gt;&gt;s1;
+        float t1,t2;
+        cin&gt;&gt;t1&gt;&gt;t2;
+        float ds = sqrt(t1\*t1 + t2\*t2);
+        players\[i\].name = s1;
+        players\[i\].distance = ds;
+    }
+    sort(players,players+num,cmp);
+    cout&lt;&lt;players\[num-1\].name&lt;&lt;&quot; &quot;&lt;&lt;players\[0\].name&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1082 射击比赛 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805260990660608" rel="noreferrer">原文地址</a></p>
+<p>本题目给出的射击比赛的规则非常简单，谁打的弹洞距离靶心最近，谁就是冠军；谁差得最远，谁就是菜鸟。本题给出一系列弹洞的平面坐标(x,y)，请你编写程序找出冠军和菜鸟。我们假设靶心在原点(0,0)。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在第一行中给出一个正整数 N（≤ 10 000）。随后 N 行，每行按下列格式给出：</p>
+<pre><code>ID x y
+</code></pre>
+<p>其中 <code>ID</code> 是运动员的编号（由 4 位数字组成）；<code>x</code> 和 <code>y</code> 是其打出的弹洞的平面坐标(<code>x</code>,<code>y</code>)，均为整数，且 0 ≤ |<code>x</code>|, |<code>y</code>| ≤ 100。题目保证每个运动员的编号不重复，且每人只打 1 枪。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>输出冠军和菜鸟的编号，中间空 1 格。题目保证他们是唯一的。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>3
+0001 5 7
+1020 -1 3
+0233 0 -1
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>0233 0001
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;math.h&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br><br>struct Player{<br>    string name;<br>    float distance;<br>};<br><br>bool cmp(Player a,Player b){<br>    return a.distance &gt; b.distance;<br>}<br><br>int main(){<br>    int num;<br>    cin&gt;&gt;num;<br>    Player players\[num\];<br>    for(int i=0;i&lt;num;i++){<br>        string s1;<br>        cin&gt;&gt;s1;<br>        float t1,t2;<br>        cin&gt;&gt;t1&gt;&gt;t2;<br>        float ds = sqrt(t1\*t1 + t2\*t2);<br>        players\[i\].name = s1;<br>        players\[i\].distance = ds;<br>    }<br>    sort(players,players+num,cmp);<br>    cout&lt;&lt;players\[num-1\].name&lt;&lt;" "&lt;&lt;players\[0\].name&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1083-yi-ji-1/index.html">Pat_1083（乙级） ↗</a><a href="../../../../2019/03/18/pat-1081-yi-ji-1/index.html">Pat_1081（乙级） ↗</a><a href="../../../../2019/03/18/pat-1084-yi-ji-1/index.html">Pat_1084（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

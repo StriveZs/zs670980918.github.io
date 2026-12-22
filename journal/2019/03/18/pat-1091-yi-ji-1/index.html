@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1091（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1091-yi-ji-1/">
+<meta name="description" content="Pat_1091（乙级） · PAT。1091 N-自守数 （15 分) 原文地址 如果某个数 K 的平方乘以 N 以后，结果的末尾几位数等于 K，那么就称这个数为“N-自守数”。例如 3×92​2​​=25392，而 25392 的末尾两位正好是 92，所以 92 是一个 3-自守数。 本题就请你编写程序判">
+<meta property="og:title" content="Pat_1091（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1091（乙级） · PAT。1091 N-自守数 （15 分) 原文地址 如果某个数 K 的平方乘以 N 以后，结果的末尾几位数等于 K，那么就称这个数为“N-自守数”。例如 3×92​2​​=25392，而 25392 的末尾两位正好是 92，所以 92 是一个 3-自守数。 本题就请你编写程序判">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1091-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1091（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1091（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1091（乙级） · PAT。1091 N-自守数 （15 分) 原文地址 如果某个数 K 的平方乘以 N 以后，结果的末尾几位数等于 K，那么就称这个数为“N-自守数”。例如 3×92​2​​=25392，而 25392 的末尾两位正好是 92，所以 92 是一个 3-自守数。 本题就请你编写程序判">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1091-yi-ji-1/","name":"Pat_1091（乙级） · StriveZs 的研究手记","description":"Pat_1091（乙级） · PAT。1091 N-自守数 （15 分) 原文地址 如果某个数 K 的平方乘以 N 以后，结果的末尾几位数等于 K，那么就称这个数为“N-自守数”。例如 3×92​2​​=25392，而 25392 的末尾两位正好是 92，所以 92 是一个 3-自守数。 本题就请你编写程序判","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1091（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1091-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1091（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1091（乙级）"># Pat_1091（乙级）
+
+1091 N-自守数 （15 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/1071785664454127616)
+
+如果某个数 K 的平方乘以 N 以后，结果的末尾几位数等于 K，那么就称这个数为“N-自守数”。例如 3×92​2​​=25392，而 25392 的末尾两位正好是 92，所以 92 是一个 3-自守数。 本题就请你编写程序判断一个给定的数字是否关于某个 N 是 N-自守数。
+
+### 输入格式：
+
+输入在第一行中给出正整数 M（≤20），随后一行给出 M 个待检测的、不超过 1000 的正整数。
+
+### 输出格式：
+
+对每个需要检测的数字，如果它是 N-自守数就在一行中输出最小的 N 和 NK​2​​ 的值，以一个空格隔开；否则输出 `No`。注意题目保证 N&lt;10。
+
+### 输入样例：
+
+    3
+    92 5 233
+    
+
+### 输出样例：
+
+    3 25392
+    1 25
+    No
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+//思想：这里采用了大数乘法 按照题目要求计算result 然后使用reverse进行结果逆转 然后使用find进行匹配如果为0则证明以temp结尾
+string BigNumberMult(string s1,string s2){
+    string s(10000,&#x27;0&#x27;);
+    reverse(s1.begin(),s1.end());
+    reverse(s2.begin(),s2.end());
+    for(int i=0;i&lt;s1.length();i++){
+        for(int j=0;j&lt;s2.length();j++){
+            int temp = (s1\[i\] - &#x27;0&#x27;) * (s2\[j\] - &#x27;0&#x27;);
+            s\[i+j+1\] = s\[i+j+1\] - &#x27;0&#x27; + (s\[i+j\] - &#x27;0&#x27; + temp) / 10 + &#x27;0&#x27;;
+            s\[i+j\] = (s\[i+j\] - &#x27;0&#x27; + temp) % 10 + &#x27;0&#x27;;
+        }
+    }
+    reverse(s.begin(),s.end());
+    if(s.find\_first\_not_of(&#x27;0&#x27;) == string::npos){
+        return &quot;0&quot;;
+    }
+    else{
+        return s.substr(s.find\_first\_not_of(&#x27;0&#x27;));
+    }
+}
+//匹配函数
+bool judge(string s1,string s2){
+    reverse(s1.begin(),s1.end());
+    reverse(s2.begin(),s2.end());
+    if(s1.find(s2) == 0){
+        return true;
+    }
+    return false;
+}
+
+int main(){
+    int num;
+    cin&gt;&gt;num;
+    string tt\[num\];
+    for(int i=0;i&lt;num;i++){
+        cin&gt;&gt;tt\[i\];
+    }
+    for(int i=0;i&lt;num;i++){
+        string temp,result;
+        temp = BigNumberMult(tt\[i\],tt\[i\]);
+        result = temp;
+        int counts = 0;
+        bool flag = true;
+        while(counts &lt; 10){
+            string t = &quot;&quot;;
+            t += (counts + 1 + &#x27;0&#x27;);
+            result = BigNumberMult(temp,t);
+            if(judge(result,tt\[i\])){
+                flag = false;
+                break;
+            }
+            counts++;
+        }
+        if(flag){
+            cout&lt;&lt;&quot;No&quot;&lt;&lt;endl;
+        }
+        else{
+            cout&lt;&lt;counts+1&lt;&lt;&quot; &quot;&lt;&lt;result&lt;&lt;endl;
+        }
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1091 N-自守数 （15 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/1071785664454127616" rel="noreferrer">原文地址</a></p>
+<p>如果某个数 K 的平方乘以 N 以后，结果的末尾几位数等于 K，那么就称这个数为“N-自守数”。例如 3×92​2​​=25392，而 25392 的末尾两位正好是 92，所以 92 是一个 3-自守数。 本题就请你编写程序判断一个给定的数字是否关于某个 N 是 N-自守数。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在第一行中给出正整数 M（≤20），随后一行给出 M 个待检测的、不超过 1000 的正整数。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>对每个需要检测的数字，如果它是 N-自守数就在一行中输出最小的 N 和 NK​2​​ 的值，以一个空格隔开；否则输出 <code>No</code>。注意题目保证 N&lt;10。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>3
+92 5 233
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>3 25392
+1 25
+No
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br>//思想：这里采用了大数乘法 按照题目要求计算result 然后使用reverse进行结果逆转 然后使用find进行匹配如果为0则证明以temp结尾<br>string BigNumberMult(string s1,string s2){<br>    string s(10000,'0');<br>    reverse(s1.begin(),s1.end());<br>    reverse(s2.begin(),s2.end());<br>    for(int i=0;i&lt;s1.length();i++){<br>        for(int j=0;j&lt;s2.length();j++){<br>            int temp = (s1\[i\] - '0') * (s2\[j\] - '0');<br>            s\[i+j+1\] = s\[i+j+1\] - '0' + (s\[i+j\] - '0' + temp) / 10 + '0';<br>            s\[i+j\] = (s\[i+j\] - '0' + temp) % 10 + '0';<br>        }<br>    }<br>    reverse(s.begin(),s.end());<br>    if(s.find\_first\_not_of('0') == string::npos){<br>        return "0";<br>    }<br>    else{<br>        return s.substr(s.find\_first\_not_of('0'));<br>    }<br>}<br>//匹配函数<br>bool judge(string s1,string s2){<br>    reverse(s1.begin(),s1.end());<br>    reverse(s2.begin(),s2.end());<br>    if(s1.find(s2) == 0){<br>        return true;<br>    }<br>    return false;<br>}<br><br>int main(){<br>    int num;<br>    cin&gt;&gt;num;<br>    string tt\[num\];<br>    for(int i=0;i&lt;num;i++){<br>        cin&gt;&gt;tt\[i\];<br>    }<br>    for(int i=0;i&lt;num;i++){<br>        string temp,result;<br>        temp = BigNumberMult(tt\[i\],tt\[i\]);<br>        result = temp;<br>        int counts = 0;<br>        bool flag = true;<br>        while(counts &lt; 10){<br>            string t = "";<br>            t += (counts + 1 + '0');<br>            result = BigNumberMult(temp,t);<br>            if(judge(result,tt\[i\])){<br>                flag = false;<br>                break;<br>            }<br>            counts++;<br>        }<br>        if(flag){<br>            cout&lt;&lt;"No"&lt;&lt;endl;<br>        }<br>        else{<br>            cout&lt;&lt;counts+1&lt;&lt;" "&lt;&lt;result&lt;&lt;endl;<br>        }<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1092-yi-ji-1/index.html">Pat_1092（乙级） ↗</a><a href="../../../../2019/03/18/pat-1090-yi-ji-1/index.html">Pat_1090（乙级） ↗</a><a href="../../../../2019/03/18/pat-1093-yi-ji-1/index.html">Pat_1093（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

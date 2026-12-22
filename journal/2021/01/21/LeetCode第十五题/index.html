@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.14 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/01/21/LeetCode%E7%AC%AC%E5%8D%81%E4%BA%94%E9%A2%98/">
+<meta name="description" content="LeetCode No.14 · 编程、LeetCode、OJ。LeetCode第十五题 ¶ 题目描述 给你一个包含 n 个整数的数组 nums，判断 nums 中是否存在三个元素 a，b，c ，使得 a + b + c = 0 ？请你找出所有和为 0 且不重复的三元组。 注意：答案中不可以包含重复的三元组。">
+<meta property="og:title" content="LeetCode No.14 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.14 · 编程、LeetCode、OJ。LeetCode第十五题 ¶ 题目描述 给你一个包含 n 个整数的数组 nums，判断 nums 中是否存在三个元素 a，b，c ，使得 a + b + c = 0 ？请你找出所有和为 0 且不重复的三元组。 注意：答案中不可以包含重复的三元组。">
+<meta property="og:url" content="https://strivezs.com/2021/01/21/LeetCode%E7%AC%AC%E5%8D%81%E4%BA%94%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.14 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.14 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.14 · 编程、LeetCode、OJ。LeetCode第十五题 ¶ 题目描述 给你一个包含 n 个整数的数组 nums，判断 nums 中是否存在三个元素 a，b，c ，使得 a + b + c = 0 ？请你找出所有和为 0 且不重复的三元组。 注意：答案中不可以包含重复的三元组。">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/01/21/LeetCode%E7%AC%AC%E5%8D%81%E4%BA%94%E9%A2%98/","name":"LeetCode No.14 · StriveZs 的研究手记","description":"LeetCode No.14 · 编程、LeetCode、OJ。LeetCode第十五题 ¶ 题目描述 给你一个包含 n 个整数的数组 nums，判断 nums 中是否存在三个元素 a，b，c ，使得 a + b + c = 0 ？请你找出所有和为 0 且不重复的三元组。 注意：答案中不可以包含重复的三元组。","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.14","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/01/21/LeetCode%E7%AC%AC%E5%8D%81%E4%BA%94%E9%A2%98/","datePublished":"2021-01-21"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.01.21　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.14</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.14"># LeetCode No.14
+
+# LeetCode第十五题
+## 题目描述
+给你一个包含 n 个整数的数组 nums，判断 nums 中是否存在三个元素 a，b，c ，使得 a + b + c = 0 ？请你找出所有和为 0 且不重复的三元组。
+
+注意：答案中不可以包含重复的三元组。
+
+ 
+```
+示例 1：
+
+输入：nums = [-1,0,1,2,-1,-4]
+输出：[[-1,-1,2],[-1,0,1]]
+示例 2：
+
+输入：nums = []
+输出：[]
+示例 3：
+
+输入：nums = [0]
+输出：[]
+ 
+
+提示：
+
+0 &lt;= nums.length &lt;= 3000
+-105 &lt;= nums[i] &lt;= 105
+```
+
+## 代码
+### 超时版本
+直接使用三个大循环
+```
+class Solution(object):
+    def threeSum(self, nums):
+        &quot;&quot;&quot;
+        :type nums: List[int]
+        :rtype: List[List[int]]
+        &quot;&quot;&quot;
+        nums = sorted(nums)
+        result = []
+        if len(nums) &lt;=2:
+            return result
+        for i in range(len(nums)):
+            temp = []
+            j = i+1
+            while j &lt; len(nums):
+                k = j+1
+                while k &lt; len(nums):
+                    if nums[i] + nums[j] + nums[k] == 0:
+                        temp.append(nums[i])
+                        temp.append(nums[j])
+                        temp.append(nums[k])
+                        if sorted(temp) in result:
+                            pass
+                        else:
+                            result.append(sorted(temp))
+                        temp = []
+                    k += 1
+                j += 1
+        
+        return result
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.threeSum([-1,0,1,2,-1,-4]))
+```
+
+### 改正后的版本
+```
+    def threeSum(self, nums):
+        &quot;&quot;&quot;
+        :type nums: List[int]
+        :rtype: List[List[int]]
+        尝试使用双向指针的方式来进行查找，这样可以去除一个循环，关键点是进行边界的收缩
+        &quot;&quot;&quot;
+        nums.sort()
+        result = []
+        for i in range(len(nums)):
+            l = i + 1
+            r = len(nums) - 1
+            while l &lt; r:
+                s = nums[i] + nums[l] + nums[r]
+                if s == 0:
+                    temp = [nums[i], nums[l], nums[r]]
+                    # 去重
+                    if temp in result:
+                        pass
+                    else:
+                        result.append(temp)
+                    l += 1
+                    r -= 1
+                    # 剪枝操作 目的是收缩边界
+                    while l &lt; r and nums[l] == nums[l - 1]:
+                        l += 1
+                    while r &gt; l and nums[r] == nums[r + 1]:
+                        r -= 1
+                elif s &gt; 0:
+                    r -= 1
+                else:
+                    l += 1
+        return result
+```
+</textarea></div><article><h1>LeetCode第十五题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给你一个包含 n 个整数的数组 nums，判断 nums 中是否存在三个元素 a，b，c ，使得 a + b + c = 0 ？请你找出所有和为 0 且不重复的三元组。</p>
+<p>注意：答案中不可以包含重复的三元组。</p>
+<p></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：nums = [-1,0,1,2,-1,-4]<br>输出：[[-1,-1,2],[-1,0,1]]<br>示例 2：<br><br>输入：nums = []<br>输出：[]<br>示例 3：<br><br>输入：nums = [0]<br>输出：[]<br> <br><br>提示：<br><br>0 &lt;= nums.length &lt;= 3000<br>-105 &lt;= nums[i] &lt;= 105<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<h3><a>¶</a>超时版本</h3>
+<p>直接使用三个大循环</p>
+<figure><table><tr><td><pre>class Solution(object):<br>    def threeSum(self, nums):<br>        """<br>        :type nums: List[int]<br>        :rtype: List[List[int]]<br>        """<br>        nums = sorted(nums)<br>        result = []<br>        if len(nums) &lt;=2:<br>            return result<br>        for i in range(len(nums)):<br>            temp = []<br>            j = i+1<br>            while j &lt; len(nums):<br>                k = j+1<br>                while k &lt; len(nums):<br>                    if nums[i] + nums[j] + nums[k] == 0:<br>                        temp.append(nums[i])<br>                        temp.append(nums[j])<br>                        temp.append(nums[k])<br>                        if sorted(temp) in result:<br>                            pass<br>                        else:<br>                            result.append(sorted(temp))<br>                        temp = []<br>                    k += 1<br>                j += 1<br>        <br>        return result<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.threeSum([-1,0,1,2,-1,-4]))<br></pre></td></tr></table></figure>
+<h3><a>¶</a>改正后的版本</h3>
+<figure><table><tr><td><pre>def threeSum(self, nums):<br>    """<br>    :type nums: List[int]<br>    :rtype: List[List[int]]<br>    尝试使用双向指针的方式来进行查找，这样可以去除一个循环，关键点是进行边界的收缩<br>    """<br>    nums.sort()<br>    result = []<br>    for i in range(len(nums)):<br>        l = i + 1<br>        r = len(nums) - 1<br>        while l &lt; r:<br>            s = nums[i] + nums[l] + nums[r]<br>            if s == 0:<br>                temp = [nums[i], nums[l], nums[r]]<br>                # 去重<br>                if temp in result:<br>                    pass<br>                else:<br>                    result.append(temp)<br>                l += 1<br>                r -= 1<br>                # 剪枝操作 目的是收缩边界<br>                while l &lt; r and nums[l] == nums[l - 1]:<br>                    l += 1<br>                while r &gt; l and nums[r] == nums[r + 1]:<br>                    r -= 1<br>            elif s &gt; 0:<br>                r -= 1<br>            else:<br>                l += 1<br>    return result<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/01/22/LeetCode%E7%AC%AC%E5%8D%81%E5%85%AD%E9%A2%98/index.html">LeetCode No.16 ↗</a><a href="../../../../2021/01/20/LeetCode%E7%AC%AC%E5%8D%81%E5%9B%9B%E9%A2%98/index.html">LeetCode No.14 ↗</a><a href="../../../../2021/01/22/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.17 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

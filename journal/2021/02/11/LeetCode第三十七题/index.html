@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.37 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/02/11/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%B8%83%E9%A2%98/">
+<meta name="description" content="LeetCode No.37 · 编程、LeetCode、OJ。LeetCode第三十七题 今天三十了，新年快乐哈。 ¶ 题目描述 编写一个程序，通过填充空格来解决数独问题。 一个数独的解法需遵循如下规则： 数字 1-9 在每一行只能出现一次。 数字 1-9 在每一列只能出现一次。 数字 1-9 在每一个以粗">
+<meta property="og:title" content="LeetCode No.37 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.37 · 编程、LeetCode、OJ。LeetCode第三十七题 今天三十了，新年快乐哈。 ¶ 题目描述 编写一个程序，通过填充空格来解决数独问题。 一个数独的解法需遵循如下规则： 数字 1-9 在每一行只能出现一次。 数字 1-9 在每一列只能出现一次。 数字 1-9 在每一个以粗">
+<meta property="og:url" content="https://strivezs.com/2021/02/11/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%B8%83%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.37 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.37 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.37 · 编程、LeetCode、OJ。LeetCode第三十七题 今天三十了，新年快乐哈。 ¶ 题目描述 编写一个程序，通过填充空格来解决数独问题。 一个数独的解法需遵循如下规则： 数字 1-9 在每一行只能出现一次。 数字 1-9 在每一列只能出现一次。 数字 1-9 在每一个以粗">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/02/11/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%B8%83%E9%A2%98/","name":"LeetCode No.37 · StriveZs 的研究手记","description":"LeetCode No.37 · 编程、LeetCode、OJ。LeetCode第三十七题 今天三十了，新年快乐哈。 ¶ 题目描述 编写一个程序，通过填充空格来解决数独问题。 一个数独的解法需遵循如下规则： 数字 1-9 在每一行只能出现一次。 数字 1-9 在每一列只能出现一次。 数字 1-9 在每一个以粗","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.37","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/02/11/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%B8%83%E9%A2%98/","datePublished":"2021-02-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.02.11　 /　 编程 · LeetCode · OJ · 回溯</div><h1>LeetCode No.37</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.37"># LeetCode No.37
+
+# LeetCode第三十七题
+今天三十了，新年快乐哈。  
+
+## 题目描述
+编写一个程序，通过填充空格来解决数独问题。
+
+一个数独的解法需遵循如下规则：
+
+数字 1-9 在每一行只能出现一次。
+数字 1-9 在每一列只能出现一次。
+数字 1-9 在每一个以粗实线分隔的 3x3 宫内只能出现一次。
+空白格用 &#x27;.&#x27; 表示。
+
+![figure.1](http://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Sudoku-by-L2G-20050714.svg/250px-Sudoku-by-L2G-20050714.svg.png)
+
+一个数独。
+
+![figure.2](http://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Sudoku-by-L2G-20050714_solution.svg/250px-Sudoku-by-L2G-20050714_solution.svg.png)
+
+答案被标成红色。
+
+提示：
+
+给定的数独序列只包含数字 1-9 和字符 &#x27;.&#x27; 。
+你可以假设给定的数独只有唯一解。
+给定数独永远是 9x9 形式的。
+
+## 回撤法
+回撤法标准框架:
+```
+        def backtrack(path, selected):
+            if 满足停止条件：
+                res.append(path)
+            for 选择 in 选择列表：
+                做出选择
+                递归执行backtrack
+                    满足则return True
+                如果不满足要求就撤销选择
+```
+
+## 代码
+```
+class Solution(object):
+    # 检查选择要填充的数字是否在一行/一列/九个格子里面出现
+    def check(self, board, row, col, c):
+        for i in range(9):
+            if board[row][i] == c:
+                return False
+            if board[i][col] == c:
+                return False
+            if board[(row//3)*3 + i // 3][(col//3)*3 + i % 3] == c:
+                return False
+        return True
+
+    # 回溯法
+    def backtrack(self,board,i,j):
+        # 停止条件
+        ## 一行访问完之后跳转到下一行
+        if j == 9:
+            return self.backtrack(board,i+1,0)
+        ## 所有行访问完之后，返回True
+        if i == 9:
+            return True
+        ## 如果不为.，则不用管,继续访问下一列
+        if board[i][j] != &#x27;.&#x27;:
+            return self.backtrack(board,i,j+1)
+
+        # 选择操作
+        ## 遍历选择列表，此处的选择是，给空白处填 &quot;1&quot; - &quot;9&quot; 中之一
+        for k in range(1,10):
+            c = str(k)
+            if not self.check(board, i, j, c):  # 判断选择的字符是否满足要求（不与其他位置冲突）
+                continue
+            board[i][j] = c  # 做出选择
+            if self.backtrack(board, i, j + 1):  # 递归调用，直接return是因为只需要一个可行解，而不需要所有可行解
+                return True
+            board[i][j] = &#x27;.&#x27;  # 撤销选择
+
+    def solveSudoku(self, board):
+        &quot;&quot;&quot;
+        :type board: List[List[str]]
+        :rtype: None Do not return anything, modify board in-place instead.
+        核心思想：采用回溯法
+
+        回溯法的标准框架
+        def backtrack(path, selected):
+            if 满足停止条件：
+                res.append(path)
+            for 选择 in 选择列表：
+                做出选择
+                递归执行backtrack
+                    满足则return True
+                如果不满足要求就撤销选择
+        &quot;&quot;&quot;
+        self.backtrack(board,0,0)
+        return board
+
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.solveSudoku([[&quot;5&quot;,&quot;3&quot;,&quot;.&quot;,&quot;.&quot;,&quot;7&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;],[&quot;6&quot;,&quot;.&quot;,&quot;.&quot;,&quot;1&quot;,&quot;9&quot;,&quot;5&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;],[&quot;.&quot;,&quot;9&quot;,&quot;8&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;6&quot;,&quot;.&quot;],[&quot;8&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;6&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;3&quot;],[&quot;4&quot;,&quot;.&quot;,&quot;.&quot;,&quot;8&quot;,&quot;.&quot;,&quot;3&quot;,&quot;.&quot;,&quot;.&quot;,&quot;1&quot;],[&quot;7&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;2&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;6&quot;],[&quot;.&quot;,&quot;6&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;2&quot;,&quot;8&quot;,&quot;.&quot;],[&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;4&quot;,&quot;1&quot;,&quot;9&quot;,&quot;.&quot;,&quot;.&quot;,&quot;5&quot;],[&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;8&quot;,&quot;.&quot;,&quot;.&quot;,&quot;7&quot;,&quot;9&quot;]]))
+
+```
+</textarea></div><article><h1>LeetCode第三十七题</h1>
+<p>今天三十了，新年快乐哈。</p>
+<h2><a>¶</a>题目描述</h2>
+<p>编写一个程序，通过填充空格来解决数独问题。</p>
+<p>一个数独的解法需遵循如下规则：</p>
+<p>数字 1-9 在每一行只能出现一次。<br>
+数字 1-9 在每一列只能出现一次。<br>
+数字 1-9 在每一个以粗实线分隔的 3x3 宫内只能出现一次。<br>
+空白格用 ‘.’ 表示。</p>
+<p><a class="oldimage" rel="noreferrer" href="http://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Sudoku-by-L2G-20050714.svg/250px-Sudoku-by-L2G-20050714.svg.png">查看figure.1（旧图床）↗</a></p>
+<p>一个数独。</p>
+<p><a class="oldimage" rel="noreferrer" href="http://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Sudoku-by-L2G-20050714_solution.svg/250px-Sudoku-by-L2G-20050714_solution.svg.png">查看figure.2（旧图床）↗</a></p>
+<p>答案被标成红色。</p>
+<p>提示：</p>
+<p>给定的数独序列只包含数字 1-9 和字符 ‘.’ 。<br>
+你可以假设给定的数独只有唯一解。<br>
+给定数独永远是 9x9 形式的。</p>
+<h2><a>¶</a>回撤法</h2>
+<p>回撤法标准框架:</p>
+<figure><table><tr><td><pre>def backtrack(path, selected):<br>    if 满足停止条件：<br>        res.append(path)<br>    for 选择 in 选择列表：<br>        做出选择<br>        递归执行backtrack<br>            满足则return True<br>        如果不满足要求就撤销选择<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    # 检查选择要填充的数字是否在一行/一列/九个格子里面出现<br>    def check(self, board, row, col, c):<br>        for i in range(9):<br>            if board[row][i] == c:<br>                return False<br>            if board[i][col] == c:<br>                return False<br>            if board[(row//3)*3 + i // 3][(col//3)*3 + i % 3] == c:<br>                return False<br>        return True<br><br>    # 回溯法<br>    def backtrack(self,board,i,j):<br>        # 停止条件<br>        ## 一行访问完之后跳转到下一行<br>        if j == 9:<br>            return self.backtrack(board,i+1,0)<br>        ## 所有行访问完之后，返回True<br>        if i == 9:<br>            return True<br>        ## 如果不为.，则不用管,继续访问下一列<br>        if board[i][j] != '.':<br>            return self.backtrack(board,i,j+1)<br><br>        # 选择操作<br>        ## 遍历选择列表，此处的选择是，给空白处填 "1" - "9" 中之一<br>        for k in range(1,10):<br>            c = str(k)<br>            if not self.check(board, i, j, c):  # 判断选择的字符是否满足要求（不与其他位置冲突）<br>                continue<br>            board[i][j] = c  # 做出选择<br>            if self.backtrack(board, i, j + 1):  # 递归调用，直接return是因为只需要一个可行解，而不需要所有可行解<br>                return True<br>            board[i][j] = '.'  # 撤销选择<br><br>    def solveSudoku(self, board):<br>        """<br>        :type board: List[List[str]]<br>        :rtype: None Do not return anything, modify board in-place instead.<br>        核心思想：采用回溯法<br><br>        回溯法的标准框架<br>        def backtrack(path, selected):<br>            if 满足停止条件：<br>                res.append(path)<br>            for 选择 in 选择列表：<br>                做出选择<br>                递归执行backtrack<br>                    满足则return True<br>                如果不满足要求就撤销选择<br>        """<br>        self.backtrack(board,0,0)<br>        return board<br><br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.solveSudoku([["5","3",".",".","7",".",".",".","."],["6",".",".","1","9","5",".",".","."],[".","9","8",".",".",".",".","6","."],["8",".",".",".","6",".",".",".","3"],["4",".",".","8",".","3",".",".","1"],["7",".",".",".","2",".",".",".","6"],[".","6",".",".",".",".","2","8","."],[".",".",".","4","1","9",".",".","5"],[".",".",".",".","8",".",".","7","9"]]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E5%9B%9E%E6%BA%AF">回溯</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/02/14/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%B9%9D%E9%A2%98/index.html">LeetCode No.39 ↗</a><a href="../../../../2021/02/14/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E9%A2%98/index.html">LeetCode No.40 ↗</a><a href="../../../../2021/03/06/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%85%AD%E9%A2%98/index.html">LeetCode No.46 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

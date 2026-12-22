@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Python中下划线的5种含义 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/04/21/python-zhong-xia-hua-xian-de-5-zhong-han-yi-1/">
+<meta name="description" content="Python中下划线的5种含义 · Python、Knowledge。查看原文配图（旧图床）↗ 在Python中单下划线和双下划线之间有不同的区别，不仅是在代表的意思上不同，方法名称上也有不同的含义。 下面是五种下划线模式和命名： 单前导下划线：_var 单末尾下划线：var_ 双前导下划线：__var 双前">
+<meta property="og:title" content="Python中下划线的5种含义 · StriveZs 的研究手记">
+<meta property="og:description" content="Python中下划线的5种含义 · Python、Knowledge。查看原文配图（旧图床）↗ 在Python中单下划线和双下划线之间有不同的区别，不仅是在代表的意思上不同，方法名称上也有不同的含义。 下面是五种下划线模式和命名： 单前导下划线：_var 单末尾下划线：var_ 双前导下划线：__var 双前">
+<meta property="og:url" content="https://strivezs.com/2018/04/21/python-zhong-xia-hua-xian-de-5-zhong-han-yi-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Python中下划线的5种含义 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python中下划线的5种含义 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Python中下划线的5种含义 · Python、Knowledge。查看原文配图（旧图床）↗ 在Python中单下划线和双下划线之间有不同的区别，不仅是在代表的意思上不同，方法名称上也有不同的含义。 下面是五种下划线模式和命名： 单前导下划线：_var 单末尾下划线：var_ 双前导下划线：__var 双前">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/04/21/python-zhong-xia-hua-xian-de-5-zhong-han-yi-1/","name":"Python中下划线的5种含义 · StriveZs 的研究手记","description":"Python中下划线的5种含义 · Python、Knowledge。查看原文配图（旧图床）↗ 在Python中单下划线和双下划线之间有不同的区别，不仅是在代表的意思上不同，方法名称上也有不同的含义。 下面是五种下划线模式和命名： 单前导下划线：_var 单末尾下划线：var_ 双前导下划线：__var 双前","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Python中下划线的5种含义","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/04/21/python-zhong-xia-hua-xian-de-5-zhong-han-yi-1/","datePublished":"2018-04-21"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.04.21　 /　 Python · Knowledge</div><h1>Python中下划线的5种含义</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Python中下划线的5种含义"># Python中下划线的5种含义
+
+（旧站配图链接已移除） 在Python中单下划线和双下划线之间有不同的区别，不仅是在代表的意思上不同，方法名称上也有不同的含义。 下面是五种下划线模式和命名：
+
+*   单前导下划线：_var
+*   单末尾下划线：var_
+*   双前导下划线：__var
+*   双前导和末尾下划线：\_\_var\_\_
+*   单下划线：_
+
+首先是单前导下划线： 当涉及到变量和方法名称时，单个下划线前缀有一个约定俗成的含义。 它是对程序员的一个提示 \- 意味着Python一致认为它应该是什么意思，但程序的行为不受影响。 下划线前缀的含义是告知其他程序员：以单个下划线开头的变量或方法仅供内部使用。 该约定在PEP 8中有定义。 具体形式： （旧站配图链接已移除）（旧站配图链接已移除） 接下来是单末尾下划线： 有时候，一个变量的最合适的名称已经被一个关键字所占用。 因此，像class或def这样的名称不能用作Python中的变量名称。 在这种情况下，你可以附加一个下划线来解决命名冲突： 具体来讲就是用来解决函数或者变量命名之间冲突的问题。 具体如下： （旧站配图链接已移除）（旧站配图链接已移除） 然后是双前导下划线： 双下划线前缀会导致Python解释器重写属性名称，以避免子类中的命名冲突。 这也叫做名称修饰（name mangling） - 解释器更改变量的名称，以便在类被扩展的时候不容易产生冲突。 实质上就是对函数的的重载。 具体例子： （旧站配图链接已移除）（旧站配图链接已移除） 上面的例子就是对\_\_init\_\_（）进行了重载 ，否则在调用该类时，解释器会默认使用自带的init（初始化）函数。 下面是系统自带的对象属性的列表： （旧站配图链接已移除）（旧站配图链接已移除） 可以看到这上面出现了自己当初重载\_\_init\_\_中的变量：test\_match,testmatch 这就是\_\_双下划线的对对象属性的修改 接来下是双前导和末尾下划线： 一个名字同时以双下划线开始和结束，则不会应用名称修饰。由双下划线前缀和后缀包围的变量不会被Python解释器修改， 但是Python保留了有双前导和双末尾下划线的名称，用于特殊用途。   最后是单下划线_： 单个独立下划线是用作一个名字，来表示某个变量是临时的或无关紧要的。 这里的_i就是一个临时变量，表示的是一个不关心的变量名称任意。 这个含义只是“依照约定”，并不会在Python解释器中触发特殊的行为。 单个下划线仅仅是一个有效的变量名称，会有这个用途而已。   总结：一张图解释一切！ （旧站配图链接已移除）（旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 在Python中单下划线和双下划线之间有不同的区别，不仅是在代表的意思上不同，方法名称上也有不同的含义。 下面是五种下划线模式和命名：</p>
+<ul>
+<li>单前导下划线：_var</li>
+<li>单末尾下划线：var_</li>
+<li>双前导下划线：__var</li>
+<li>双前导和末尾下划线：__var__</li>
+<li>单下划线：_</li>
+</ul>
+<p>首先是单前导下划线： 当涉及到变量和方法名称时，单个下划线前缀有一个约定俗成的含义。 它是对程序员的一个提示 - 意味着Python一致认为它应该是什么意思，但程序的行为不受影响。 下划线前缀的含义是告知其他程序员：以单个下划线开头的变量或方法仅供内部使用。 该约定在PEP 8中有定义。 具体形式： <span class="oldimage">（旧站配图链接已移除）</span><span class="oldimage">（旧站配图链接已移除）</span> 接下来是单末尾下划线： 有时候，一个变量的最合适的名称已经被一个关键字所占用。 因此，像class或def这样的名称不能用作Python中的变量名称。 在这种情况下，你可以附加一个下划线来解决命名冲突： 具体来讲就是用来解决函数或者变量命名之间冲突的问题。 具体如下： <span class="oldimage">（旧站配图链接已移除）</span><span class="oldimage">（旧站配图链接已移除）</span> 然后是双前导下划线： 双下划线前缀会导致Python解释器重写属性名称，以避免子类中的命名冲突。 这也叫做名称修饰（name mangling） - 解释器更改变量的名称，以便在类被扩展的时候不容易产生冲突。 实质上就是对函数的的重载。 具体例子： <span class="oldimage">（旧站配图链接已移除）</span><span class="oldimage">（旧站配图链接已移除）</span> 上面的例子就是对__init__（）进行了重载 ，否则在调用该类时，解释器会默认使用自带的init（初始化）函数。 下面是系统自带的对象属性的列表： <span class="oldimage">（旧站配图链接已移除）</span><span class="oldimage">（旧站配图链接已移除）</span> 可以看到这上面出现了自己当初重载__init__中的变量：test_match,testmatch 这就是__双下划线的对对象属性的修改 接来下是双前导和末尾下划线： 一个名字同时以双下划线开始和结束，则不会应用名称修饰。由双下划线前缀和后缀包围的变量不会被Python解释器修改， 但是Python保留了有双前导和双末尾下划线的名称，用于特殊用途。   最后是单下划线_： 单个独立下划线是用作一个名字，来表示某个变量是临时的或无关紧要的。 这里的_i就是一个临时变量，表示的是一个不关心的变量名称任意。 这个含义只是“依照约定”，并不会在Python解释器中触发特殊的行为。 单个下划线仅仅是一个有效的变量名称，会有这个用途而已。   总结：一张图解释一切！ <span class="oldimage">（旧站配图链接已移除）</span><span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=Knowledge">Knowledge</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/05/29/%E5%90%91%E9%87%8F%E7%82%B9%E4%B9%98%E5%92%8C%E5%8F%89%E4%B9%98/index.html">向量点乘和叉乘 ↗</a><a href="../../../../2021/07/02/TensorFlow-%E9%9D%99%E6%80%81%E5%9B%BE%E5%92%8CPyTorch-%E5%8A%A8%E6%80%81%E5%9B%BE%E5%8C%BA%E5%88%AB/index.html">TensorFlow-静态图和PyTorch-动态图区别 ↗</a><a href="../../../../2018/04/20/python-ding-shi-guan-ji-ruan-jian-1/index.html">Python定时关机软件 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

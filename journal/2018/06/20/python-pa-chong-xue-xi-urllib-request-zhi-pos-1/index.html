@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Python爬虫学习urllib.request之Post · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/06/20/python-pa-chong-xue-xi-urllib-request-zhi-pos-1/">
+<meta name="description" content="Python爬虫学习urllib.request之Post · 查看原文配图（旧图床）↗ Post请求分析 实现思路： 设置好URL网址 构建表单数据，并使用parse.urlencode对数据进行编码处理 创建Request对象，参数包括URL地址和要传递的数据 使用add_header（）添加头信息，模拟">
+<meta property="og:title" content="Python爬虫学习urllib.request之Post · StriveZs 的研究手记">
+<meta property="og:description" content="Python爬虫学习urllib.request之Post · 查看原文配图（旧图床）↗ Post请求分析 实现思路： 设置好URL网址 构建表单数据，并使用parse.urlencode对数据进行编码处理 创建Request对象，参数包括URL地址和要传递的数据 使用add_header（）添加头信息，模拟">
+<meta property="og:url" content="https://strivezs.com/2018/06/20/python-pa-chong-xue-xi-urllib-request-zhi-pos-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Python爬虫学习urllib.request之Post · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python爬虫学习urllib.request之Post · StriveZs 的研究手记">
+<meta name="twitter:description" content="Python爬虫学习urllib.request之Post · 查看原文配图（旧图床）↗ Post请求分析 实现思路： 设置好URL网址 构建表单数据，并使用parse.urlencode对数据进行编码处理 创建Request对象，参数包括URL地址和要传递的数据 使用add_header（）添加头信息，模拟">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/06/20/python-pa-chong-xue-xi-urllib-request-zhi-pos-1/","name":"Python爬虫学习urllib.request之Post · StriveZs 的研究手记","description":"Python爬虫学习urllib.request之Post · 查看原文配图（旧图床）↗ Post请求分析 实现思路： 设置好URL网址 构建表单数据，并使用parse.urlencode对数据进行编码处理 创建Request对象，参数包括URL地址和要传递的数据 使用add_header（）添加头信息，模拟","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Python爬虫学习urllib.request之Post","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/06/20/python-pa-chong-xue-xi-urllib-request-zhi-pos-1/","datePublished":"2018-06-20"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.06.20　 /　 </div><h1>Python爬虫学习urllib.request之Post</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Python爬虫学习urllib.request之Post"># Python爬虫学习urllib.request之Post
+
+（旧站配图链接已移除） **Post请求分析** 实现思路：
+
+*   设置好URL网址
+*   构建表单数据，并使用parse.urlencode对数据进行编码处理
+*   创建Request对象，参数包括URL地址和要传递的数据
+*   使用add_header（）添加头信息，模拟浏览器进行爬取
+*   使用request.urlopen（）打开对应的Request对象，完成信息的传递
+*   后续处理，比如读取内容，将内容写入文件
+
+代码：
+
+import urllib.request
+import urllib.parse
+
+url = &quot;https://www.zhihu.com/sign&quot;
+data={&quot;username&quot;:&quot;reader@example.com&quot;,&quot;password&quot;:&quot;example-password&quot;}
+postdata = urllib.parse.urlencode(data).encode(&#x27;utf-8&#x27;)
+headers = \[&#x27;User-Agent&#x27;, &#x27;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36&#x27;\]
+req = urllib.request.Request(url,postdata)
+req.add_header(headers\[0\],headers\[1\])
+data = urllib.request.urlopen(req).read()
+filename  = open(&quot;F:/a.html&quot;,&quot;wb&quot;)
+filename.write(data)
+filename.close()
+
+post主要用于进行网页提交信息时候用，或者在登陆网站上面使用。后面会介绍使用cookie进行登陆。   **post请求时，在\_data，\_full_data,data 中都可以看到请求的参数，然后这些参数可以设置对应格式的字典，对字典进行编码后可以使用post进行提交。** （旧站配图链接已移除） post信息可以在网页界面按F12键 network中进行查看。如果不想用也可以使用fiddler进行获取。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> <strong>Post请求分析</strong> 实现思路：</p>
+<ul>
+<li>设置好URL网址</li>
+<li>构建表单数据，并使用parse.urlencode对数据进行编码处理</li>
+<li>创建Request对象，参数包括URL地址和要传递的数据</li>
+<li>使用add_header（）添加头信息，模拟浏览器进行爬取</li>
+<li>使用request.urlopen（）打开对应的Request对象，完成信息的传递</li>
+<li>后续处理，比如读取内容，将内容写入文件</li>
+</ul>
+<p>代码：</p>
+<p>import urllib.request<br>
+import urllib.parse</p>
+<p>url = “<a href="https://www.zhihu.com/sign" rel="noreferrer">https://www.zhihu.com/sign</a>”<br>
+data={“username":"reader@example.com”,“password”:“example-password”}<br>
+postdata = urllib.parse.urlencode(data).encode(‘utf-8’)<br>
+headers = [‘User-Agent’, ‘Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36’]<br>
+req = urllib.request.Request(url,postdata)<br>
+req.add_header(headers[0],headers[1])<br>
+data = urllib.request.urlopen(req).read()<br>
+filename  = open(“F:/a.html”,“wb”)<br>
+filename.write(data)<br>
+filename.close()</p>
+<p>post主要用于进行网页提交信息时候用，或者在登陆网站上面使用。后面会介绍使用cookie进行登陆。   <strong>post请求时，在_data，_full_data,data 中都可以看到请求的参数，然后这些参数可以设置对应格式的字典，对字典进行编码后可以使用post进行提交。</strong> <span class="oldimage">（旧站配图链接已移除）</span> post信息可以在网页界面按F12键 network中进行查看。如果不想用也可以使用fiddler进行获取。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/06/21/shu-ju-ku-sql-yu-ju-yu-fa-yi-ji-li-zi-1/index.html">数据库SQL语句语法以及例子 ↗</a><a href="../../../../2018/06/19/python-pa-chong-xue-xi-urllib-request-zhi-get-1/index.html">Python爬虫学习urllib.request之Get ↗</a><a href="../../../../2018/07/05/sqlserversetting-1/index.html">SQLServerWindows用户登陆转为混合登陆 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

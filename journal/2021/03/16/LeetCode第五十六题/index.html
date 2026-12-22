@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.56 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/03/16/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E5%85%AD%E9%A2%98/">
+<meta name="description" content="LeetCode No.56 · 编程、LeetCode、OJ。LeetCode第五十六题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 以数组 intervals 表示若干个区间的集合，其中单个区间为 intervals[i] = [starti, endi] 。请">
+<meta property="og:title" content="LeetCode No.56 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.56 · 编程、LeetCode、OJ。LeetCode第五十六题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 以数组 intervals 表示若干个区间的集合，其中单个区间为 intervals[i] = [starti, endi] 。请">
+<meta property="og:url" content="https://strivezs.com/2021/03/16/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E5%85%AD%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.56 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.56 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.56 · 编程、LeetCode、OJ。LeetCode第五十六题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 以数组 intervals 表示若干个区间的集合，其中单个区间为 intervals[i] = [starti, endi] 。请">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/03/16/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E5%85%AD%E9%A2%98/","name":"LeetCode No.56 · StriveZs 的研究手记","description":"LeetCode No.56 · 编程、LeetCode、OJ。LeetCode第五十六题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 以数组 intervals 表示若干个区间的集合，其中单个区间为 intervals[i] = [starti, endi] 。请","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.56","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/03/16/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E5%85%AD%E9%A2%98/","datePublished":"2021-03-16"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.03.16　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.56</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.56"># LeetCode No.56
+
+# LeetCode第五十六题
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+以数组 intervals 表示若干个区间的集合，其中单个区间为 intervals[i] = [starti, endi] 。请你合并所有重叠的区间，并返回一个不重叠的区间数组，该数组需恰好覆盖输入中的所有区间。
+
+ 
+```
+示例 1：
+输入：intervals = [[1,3],[2,6],[8,10],[15,18]]
+输出：[[1,6],[8,10],[15,18]]
+解释：区间 [1,3] 和 [2,6] 重叠, 将它们合并为 [1,6].
+示例 2：
+
+输入：intervals = [[1,4],[4,5]]
+输出：[[1,5]]
+解释：区间 [1,4] 和 [4,5] 可被视为重叠区间。
+ 
+
+提示：
+
+1 &lt;= intervals.length &lt;= 104
+intervals[i].length == 2
+0 &lt;= starti &lt;= endi &lt;= 104
+```
+
+## 代码
+```
+class Solution(object):
+    def merge(self, intervals):
+        &quot;&quot;&quot;
+        :type intervals: List[List[int]]
+        :rtype: List[List[int]]
+
+        核心思想：
+                依次判断:
+                 1. 有交集且全包含的情况 A包含B和B包含A
+                 2. 有交集且左包含的情况 [1,4] [0,1]  这个可以先对初始情况进行排序来解决
+                 3. 有交集且右包含的情况 [0,2] [1,3]
+                 3.如果两个区间没有交集，则放入result
+        &quot;&quot;&quot;
+        intervals = sorted(intervals)
+        result = []
+        temp = intervals[0]
+        i = 1
+        while i &lt; len(intervals):
+            # 有交集且全包含的情况 A包含B
+            if temp[0] &gt;= intervals[i][0] and temp[1] &lt;= intervals[i][1]:
+                temp = intervals[i]
+                i += 1
+            # 有交集且全包含的情况 B包含A
+            elif temp[0] &lt;= intervals[i][0] and temp[1] &gt;= intervals[i][1]:
+                i += 1
+            # 有交集且右包含
+            elif temp[1] &gt;= intervals[i][0]:
+                tt = []
+                tt.append(temp[0])
+                tt.append(intervals[i][1])
+                temp = tt
+                i += 1
+            else: # 下一个
+                result.append(temp)
+                temp = intervals[i]
+                i += 1
+        result.append(temp)
+        return result
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.merge(intervals = [[1,4],[0,1]]))
+```
+</textarea></div><article><h1>LeetCode第五十六题</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>以数组 intervals 表示若干个区间的集合，其中单个区间为 intervals[i] = [starti, endi] 。请你合并所有重叠的区间，并返回一个不重叠的区间数组，该数组需恰好覆盖输入中的所有区间。</p>
+<p></p>
+<figure><table><tr><td><pre>示例 1：<br>输入：intervals = [[1,3],[2,6],[8,10],[15,18]]<br>输出：[[1,6],[8,10],[15,18]]<br>解释：区间 [1,3] 和 [2,6] 重叠, 将它们合并为 [1,6].<br>示例 2：<br><br>输入：intervals = [[1,4],[4,5]]<br>输出：[[1,5]]<br>解释：区间 [1,4] 和 [4,5] 可被视为重叠区间。<br> <br><br>提示：<br><br>1 &lt;= intervals.length &lt;= 104<br>intervals[i].length == 2<br>0 &lt;= starti &lt;= endi &lt;= 104<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def merge(self, intervals):<br>        """<br>        :type intervals: List[List[int]]<br>        :rtype: List[List[int]]<br><br>        核心思想：<br>                依次判断:<br>                 1. 有交集且全包含的情况 A包含B和B包含A<br>                 2. 有交集且左包含的情况 [1,4] [0,1]  这个可以先对初始情况进行排序来解决<br>                 3. 有交集且右包含的情况 [0,2] [1,3]<br>                 3.如果两个区间没有交集，则放入result<br>        """<br>        intervals = sorted(intervals)<br>        result = []<br>        temp = intervals[0]<br>        i = 1<br>        while i &lt; len(intervals):<br>            # 有交集且全包含的情况 A包含B<br>            if temp[0] &gt;= intervals[i][0] and temp[1] &lt;= intervals[i][1]:<br>                temp = intervals[i]<br>                i += 1<br>            # 有交集且全包含的情况 B包含A<br>            elif temp[0] &lt;= intervals[i][0] and temp[1] &gt;= intervals[i][1]:<br>                i += 1<br>            # 有交集且右包含<br>            elif temp[1] &gt;= intervals[i][0]:<br>                tt = []<br>                tt.append(temp[0])<br>                tt.append(intervals[i][1])<br>                temp = tt<br>                i += 1<br>            else: # 下一个<br>                result.append(temp)<br>                temp = intervals[i]<br>                i += 1<br>        result.append(temp)<br>        return result<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.merge(intervals = [[1,4],[0,1]]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/03/18/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E5%85%AB%E9%A2%98/index.html">LeetCode No.58 ↗</a><a href="../../../../2021/03/15/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E4%BA%94%E9%A2%98/index.html">LeetCode No.55 ↗</a><a href="../../../../2021/03/18/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.57 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

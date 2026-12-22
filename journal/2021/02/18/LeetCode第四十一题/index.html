@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.41 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/02/18/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%80%E9%A2%98/">
+<meta name="description" content="LeetCode No.41 · 编程、LeetCode、OJ。LeetCode第四十一题 ¶ 题目描述 给你一个未排序的整数数组 nums ，请你找出其中没有出现的最小的正整数。 进阶：你可以实现时间复杂度为 O(n) 并且只使用常数级别额外空间的解决方案吗？ 示例 1： 输入：nums = [1,2,0]">
+<meta property="og:title" content="LeetCode No.41 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.41 · 编程、LeetCode、OJ。LeetCode第四十一题 ¶ 题目描述 给你一个未排序的整数数组 nums ，请你找出其中没有出现的最小的正整数。 进阶：你可以实现时间复杂度为 O(n) 并且只使用常数级别额外空间的解决方案吗？ 示例 1： 输入：nums = [1,2,0]">
+<meta property="og:url" content="https://strivezs.com/2021/02/18/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%80%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.41 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.41 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.41 · 编程、LeetCode、OJ。LeetCode第四十一题 ¶ 题目描述 给你一个未排序的整数数组 nums ，请你找出其中没有出现的最小的正整数。 进阶：你可以实现时间复杂度为 O(n) 并且只使用常数级别额外空间的解决方案吗？ 示例 1： 输入：nums = [1,2,0]">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/02/18/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%80%E9%A2%98/","name":"LeetCode No.41 · StriveZs 的研究手记","description":"LeetCode No.41 · 编程、LeetCode、OJ。LeetCode第四十一题 ¶ 题目描述 给你一个未排序的整数数组 nums ，请你找出其中没有出现的最小的正整数。 进阶：你可以实现时间复杂度为 O(n) 并且只使用常数级别额外空间的解决方案吗？ 示例 1： 输入：nums = [1,2,0]","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.41","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/02/18/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%80%E9%A2%98/","datePublished":"2021-02-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.02.18　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.41</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.41"># LeetCode No.41
+
+# LeetCode第四十一题
+## 题目描述
+
+给你一个未排序的整数数组 nums ，请你找出其中没有出现的最小的正整数。
+
+ 
+
+进阶：你可以实现时间复杂度为 O(n) 并且只使用常数级别额外空间的解决方案吗？
+
+```
+示例 1：
+
+输入：nums = [1,2,0]
+输出：3
+示例 2：
+
+输入：nums = [3,4,-1,1]
+输出：2
+示例 3：
+
+输入：nums = [7,8,9,11,12]
+输出：1
+ 
+
+提示：
+
+0 &lt;= nums.length &lt;= 300
+-231 &lt;= nums[i] &lt;= 231 - 1
+```
+
+## 代码
+```
+class Solution(object):
+    def firstMissingPositive(self, nums):
+        &quot;&quot;&quot;
+        :type nums: List[int]
+        :rtype: int
+        核心思想:
+                对列表进行遍历，然后对大于等于0的正整数创建字典, 没出现的正整数键值对应的为1
+                然后从1开始访问字典，如果当前键值不存在则为没有出现的最小的正整数
+        &quot;&quot;&quot;
+        temp = []
+        maxNum = -1 # 最大值正整数
+        for i in range(len(nums)):
+            if nums[i] &gt; 0:
+                temp.append(nums[i])
+                if nums[i] &gt; maxNum:
+                    maxNum = nums[i]
+        # 解决 最大正整数过大的情况
+        if maxNum &gt;= len(temp):
+            maxNum = len(temp)
+        # 解决无正整数的情况
+        if temp == []:
+            return 1
+        keyList = [i for i in range(maxNum+2)]  # 键值列表
+        valueList = []  # 键值对应值的列表
+        for i in range(maxNum+2):
+            if i not in temp:
+                valueList.append(-1)
+            else:
+                valueList.append(i)
+
+        numsDict = dict(zip(keyList,valueList)) # 对应的字典
+        #print(numsDict)
+        index = -1
+        for i in range(1,maxNum+2):
+            if numsDict[i] == -1:
+                index = i
+                break
+        return index
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.firstMissingPositive(nums = [1,2,3,10,2147483647,9]))
+
+```
+</textarea></div><article><h1>LeetCode第四十一题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给你一个未排序的整数数组 nums ，请你找出其中没有出现的最小的正整数。</p>
+<p>进阶：你可以实现时间复杂度为 O(n) 并且只使用常数级别额外空间的解决方案吗？</p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：nums = [1,2,0]<br>输出：3<br>示例 2：<br><br>输入：nums = [3,4,-1,1]<br>输出：2<br>示例 3：<br><br>输入：nums = [7,8,9,11,12]<br>输出：1<br> <br><br>提示：<br><br>0 &lt;= nums.length &lt;= 300<br>-231 &lt;= nums[i] &lt;= 231 - 1<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def firstMissingPositive(self, nums):<br>        """<br>        :type nums: List[int]<br>        :rtype: int<br>        核心思想:<br>                对列表进行遍历，然后对大于等于0的正整数创建字典, 没出现的正整数键值对应的为1<br>                然后从1开始访问字典，如果当前键值不存在则为没有出现的最小的正整数<br>        """<br>        temp = []<br>        maxNum = -1 # 最大值正整数<br>        for i in range(len(nums)):<br>            if nums[i] &gt; 0:<br>                temp.append(nums[i])<br>                if nums[i] &gt; maxNum:<br>                    maxNum = nums[i]<br>        # 解决 最大正整数过大的情况<br>        if maxNum &gt;= len(temp):<br>            maxNum = len(temp)<br>        # 解决无正整数的情况<br>        if temp == []:<br>            return 1<br>        keyList = [i for i in range(maxNum+2)]  # 键值列表<br>        valueList = []  # 键值对应值的列表<br>        for i in range(maxNum+2):<br>            if i not in temp:<br>                valueList.append(-1)<br>            else:<br>                valueList.append(i)<br><br>        numsDict = dict(zip(keyList,valueList)) # 对应的字典<br>        #print(numsDict)<br>        index = -1<br>        for i in range(1,maxNum+2):<br>            if numsDict[i] == -1:<br>                index = i<br>                break<br>        return index<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.firstMissingPositive(nums = [1,2,3,10,2147483647,9]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/02/18/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.42 ↗</a><a href="../../../../2021/02/14/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E9%A2%98/index.html">LeetCode No.40 ↗</a><a href="../../../../2021/02/21/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%89%E9%A2%98/index.html">LeetCode No.43 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

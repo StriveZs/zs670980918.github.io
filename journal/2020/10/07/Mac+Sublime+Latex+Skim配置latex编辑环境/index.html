@@ -1,0 +1,149 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Mac+Sublime+Latex+Skim配置latex编辑环境 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/10/07/Mac%2BSublime%2BLatex%2BSkim%E9%85%8D%E7%BD%AElatex%E7%BC%96%E8%BE%91%E7%8E%AF%E5%A2%83/">
+<meta name="description" content="Mac+Sublime+Latex+Skim配置latex编辑环境 · macOS、Sublime、Skim。Sublime+Latex+Skim配置latex编辑环境 ¶ 安装步骤 ¶ 安装Sublime Text 首先需要安装Sublime Text 2/3和Package Control，这个有大把的帖">
+<meta property="og:title" content="Mac+Sublime+Latex+Skim配置latex编辑环境 · StriveZs 的研究手记">
+<meta property="og:description" content="Mac+Sublime+Latex+Skim配置latex编辑环境 · macOS、Sublime、Skim。Sublime+Latex+Skim配置latex编辑环境 ¶ 安装步骤 ¶ 安装Sublime Text 首先需要安装Sublime Text 2/3和Package Control，这个有大把的帖">
+<meta property="og:url" content="https://strivezs.com/2020/10/07/Mac%2BSublime%2BLatex%2BSkim%E9%85%8D%E7%BD%AElatex%E7%BC%96%E8%BE%91%E7%8E%AF%E5%A2%83/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Mac+Sublime+Latex+Skim配置latex编辑环境 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac+Sublime+Latex+Skim配置latex编辑环境 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Mac+Sublime+Latex+Skim配置latex编辑环境 · macOS、Sublime、Skim。Sublime+Latex+Skim配置latex编辑环境 ¶ 安装步骤 ¶ 安装Sublime Text 首先需要安装Sublime Text 2/3和Package Control，这个有大把的帖">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/10/07/Mac%2BSublime%2BLatex%2BSkim%E9%85%8D%E7%BD%AElatex%E7%BC%96%E8%BE%91%E7%8E%AF%E5%A2%83/","name":"Mac+Sublime+Latex+Skim配置latex编辑环境 · StriveZs 的研究手记","description":"Mac+Sublime+Latex+Skim配置latex编辑环境 · macOS、Sublime、Skim。Sublime+Latex+Skim配置latex编辑环境 ¶ 安装步骤 ¶ 安装Sublime Text 首先需要安装Sublime Text 2/3和Package Control，这个有大把的帖","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Mac+Sublime+Latex+Skim配置latex编辑环境","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/10/07/Mac%2BSublime%2BLatex%2BSkim%E9%85%8D%E7%BD%AElatex%E7%BC%96%E8%BE%91%E7%8E%AF%E5%A2%83/","datePublished":"2020-10-07"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.10.07　 /　 macOS · Sublime · Skim · LaTeX</div><h1>Mac+Sublime+Latex+Skim配置latex编辑环境</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Mac+Sublime+Latex+Skim配置latex编辑环境"># Mac+Sublime+Latex+Skim配置latex编辑环境
+
+# Sublime+Latex+Skim配置latex编辑环境
+## 安装步骤
+### 安装Sublime Text
+首先需要安装Sublime Text 2/3和Package Control，这个有大把的帖子。  
+
+### 安装MacTex
+MacTex现在是一个2G+的大包子，其实里面很多东西我们不需要，所以本着节约精神，我们安装MacTex_Basic包就行了，现在的版本大概是100M以内。这个安装也是傻瓜的。  
+
+### 配置
+在Sublime Text里Command+Shift+P调出命令窗口，输入Install，之后选择LaTexTools，网络OK的话，很快就完成了插件安装。  
+
+LaTexTools插件会在编译你的Tex文件后，调用Skim这个PDF阅读器打开编译出的PDF文件，因此你还需要安装Skim.  
+
+#### 配置Skim
+运行一下Skim，进入偏好设置——同步，在PDF-Tex同步支持那里选择自定义，输入 **/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl** 第二行不用动。这样，当你在Sublime Text里修改tex文件时，Skim预览也会相应变更。  
+
+### 测试
+完成上面所有步骤，其实就已经搭建完成基本环境。创建一个test.tex文档，保存一下以后，Sublime Text会自动套用LaTex语法显示和编译。贴上我后面附的测试代码，一般来说Command+B应该可能会报fontspec错误；如果能正常编译，则会调用Skim显示一个PDF文档了。只是中间的中文不见了。  
+
+### 中文环境
+让我们最后来修改编译和中文环境：
+打开终端，运行：
+```
+sudo tlmgr update --self
+sudo tlmgr install latexmk
+```
+
+在ST里打开LaTeXTools.sublime-settings（也就是LaTeXTools的用户设置    
+
+如果你是从旧版本升级上来或者担心这个配置文件出现问题，可以依次点击Preferences——Package Settings——LaTeXTools——Reconfigure LaTeXTools and migrate settings重建配置文件），在builder-settings下面新增两项配置：
+```
+&quot;program&quot; : &quot;xelatex&quot;,
+&quot;command&quot; : [&quot;latexmk&quot;, &quot;-cd&quot;, &quot;-e&quot;, &quot;$pdflatex = &#x27;xelatex -interaction=nonstopmode -synctex=1 %S %O&#x27;&quot;, &quot;-f&quot;, &quot;-pdf&quot;],
+```
+
+另外注意之前应该有&quot;builder&quot;: &quot;default&quot;（或直接设置为空或”traditional”）。
+
+
+保存配置文件后关闭，重新编译一下，中文正常啦！
+
+#### 简单的中文设置方法
+仅需要将在tex文件前面添加上如下代码即可：
+
+```
+%!TEX program = xelatex
+%!TEX TS-program = xelatex
+%!TEX encoding = UTF-8 Unicode
+```
+
+以及添加 ctex包
+```
+\usepackage[UTF8]{ctex}
+```
+
+## 总结
+
+LaTeXTools默认调用Skim来打开生成的PDF文件，如果你更喜欢使用OS X自带的“预览”，现在可以直接在用户设置中增加：
+&quot;viewer&quot;: &quot;preview&quot;,
+目前还不支持其他PDF工具。
+
+附上我的配置文件：https://pan.baidu.com/s/1pKGYHfX 密码：b27u
+
+测试代码
+```
+\documentclass{article}
+\usepackage{xeCJK, fontspec, xunicode, xltxtra}  
+\setCJKmainfont{Hiragino Sans GB}  
+
+\title{Title}
+\author{}
+
+\begin{document}
+
+\maketitle{}
+
+\section{Introduction}
+
+This is where you will write your content. 在这里写上内容。
+
+\end{document}
+```
+
+LATEX的其他选择
+如果觉得修改设置看起来很复杂，可以在每篇文档前增加%!TEX program = xelatex，这会强制使用xelatex，也是解决中文的一个方法。
+
+如果只是偶尔需要输入公式，这里介绍一个在线的LaTex公式编辑器  [http://www.codecogs.com/latex/eqneditor.php](http://www.codecogs.com/latex/eqneditor.php)
+</textarea></div><article><h1>Sublime+Latex+Skim配置latex编辑环境</h1>
+<h2><a>¶</a>安装步骤</h2>
+<h3><a>¶</a>安装Sublime Text</h3>
+<p>首先需要安装Sublime Text 2/3和Package Control，这个有大把的帖子。</p>
+<h3><a>¶</a>安装MacTex</h3>
+<p>MacTex现在是一个2G+的大包子，其实里面很多东西我们不需要，所以本着节约精神，我们安装MacTex_Basic包就行了，现在的版本大概是100M以内。这个安装也是傻瓜的。</p>
+<h3><a>¶</a>配置</h3>
+<p>在Sublime Text里Command+Shift+P调出命令窗口，输入Install，之后选择LaTexTools，网络OK的话，很快就完成了插件安装。</p>
+<p>LaTexTools插件会在编译你的Tex文件后，调用Skim这个PDF阅读器打开编译出的PDF文件，因此你还需要安装Skim.</p>
+<h4><a>¶</a>配置Skim</h4>
+<p>运行一下Skim，进入偏好设置——同步，在PDF-Tex同步支持那里选择自定义，输入 <strong>/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl</strong> 第二行不用动。这样，当你在Sublime Text里修改tex文件时，Skim预览也会相应变更。</p>
+<h3><a>¶</a>测试</h3>
+<p>完成上面所有步骤，其实就已经搭建完成基本环境。创建一个test.tex文档，保存一下以后，Sublime Text会自动套用LaTex语法显示和编译。贴上我后面附的测试代码，一般来说Command+B应该可能会报fontspec错误；如果能正常编译，则会调用Skim显示一个PDF文档了。只是中间的中文不见了。</p>
+<h3><a>¶</a>中文环境</h3>
+<p>让我们最后来修改编译和中文环境：<br>
+打开终端，运行：</p>
+<figure><table><tr><td><pre>sudo tlmgr update --self<br>sudo tlmgr install latexmk<br></pre></td></tr></table></figure>
+<p>在ST里打开LaTeXTools.sublime-settings（也就是LaTeXTools的用户设置</p>
+<p>如果你是从旧版本升级上来或者担心这个配置文件出现问题，可以依次点击Preferences——Package Settings——LaTeXTools——Reconfigure LaTeXTools and migrate settings重建配置文件），在builder-settings下面新增两项配置：</p>
+<figure><table><tr><td><pre>"program" : "xelatex",<br>"command" : ["latexmk", "-cd", "-e", "$pdflatex = 'xelatex -interaction=nonstopmode -synctex=1 %S %O'", "-f", "-pdf"],<br></pre></td></tr></table></figure>
+<p>另外注意之前应该有"builder": “default”（或直接设置为空或”traditional”）。</p>
+<p>保存配置文件后关闭，重新编译一下，中文正常啦！</p>
+<h4><a>¶</a>简单的中文设置方法</h4>
+<p>仅需要将在tex文件前面添加上如下代码即可：</p>
+<figure><table><tr><td><pre>%!TEX program = xelatex<br>%!TEX TS-program = xelatex<br>%!TEX encoding = UTF-8 Unicode<br></pre></td></tr></table></figure>
+<p>以及添加 ctex包</p>
+<figure><table><tr><td><pre>\usepackage[UTF8]{ctex}<br></pre></td></tr></table></figure>
+<h2><a>¶</a>总结</h2>
+<p>LaTeXTools默认调用Skim来打开生成的PDF文件，如果你更喜欢使用OS X自带的“预览”，现在可以直接在用户设置中增加：<br>
+“viewer”: “preview”,<br>
+目前还不支持其他PDF工具。</p>
+<p>附上我的配置文件：<a href="https://pan.baidu.com/s/1pKGYHfX" rel="noreferrer">https://pan.baidu.com/s/1pKGYHfX</a> 密码：b27u</p>
+<p>测试代码</p>
+<figure><table><tr><td><pre>\documentclass{article}<br>\usepackage{xeCJK, fontspec, xunicode, xltxtra}  <br>\setCJKmainfont{Hiragino Sans GB}  <br><br>\title{Title}<br>\author{}<br><br>\begin{document}<br><br>\maketitle{}<br><br>\section{Introduction}<br><br>This is where you will write your content. 在这里写上内容。<br><br>\end{document}<br></pre></td></tr></table></figure>
+<p>LATEX的其他选择<br>
+如果觉得修改设置看起来很复杂，可以在每篇文档前增加%!TEX program = xelatex，这会强制使用xelatex，也是解决中文的一个方法。</p>
+<p>如果只是偶尔需要输入公式，这里介绍一个在线的LaTex公式编辑器  <a href="http://www.codecogs.com/latex/eqneditor.php" rel="noreferrer">http://www.codecogs.com/latex/eqneditor.php</a></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7">开发工具</a><a href="../../../../archive.html?tag=macOS">macOS</a><a href="../../../../archive.html?tag=Sublime">Sublime</a><a href="../../../../archive.html?tag=Skim">Skim</a><a href="../../../../archive.html?tag=LaTeX">LaTeX</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2020/08/19/MAC%E5%BF%AB%E6%8D%B7%E9%94%AE%E4%BD%8D%E8%AE%B0%E5%BD%95/index.html">MAC快捷键位记录 ↗</a><a href="../../../../2021/02/07/MAC%2BAnaconda%2BScrapy%E5%AE%89%E8%A3%85.md/index.html">MAC+Anaconda+Scrapy安装以及简单使用 ↗</a><a href="../../../../2021/07/09/MAC%2BVSCode%2BLatex%20%E9%85%8D%E7%BD%AELatex%E7%BC%96%E5%86%99%E7%8E%AF%E5%A2%83/index.html">MAC+VSCode+Latex 配置Latex编写环境 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.28 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AB%E9%A2%98/">
+<meta name="description" content="LeetCode No.28 · 编程、LeetCode、OJ。LeetCode第二十八题 ¶ 题目描述 实现 strStr() 函数。 给定一个 haystack 字符串和一个 needle 字符串，在 haystack 字符串中找出 needle 字符串出现的第一个位置 (从0开始)。如果不存在，则返回 ">
+<meta property="og:title" content="LeetCode No.28 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.28 · 编程、LeetCode、OJ。LeetCode第二十八题 ¶ 题目描述 实现 strStr() 函数。 给定一个 haystack 字符串和一个 needle 字符串，在 haystack 字符串中找出 needle 字符串出现的第一个位置 (从0开始)。如果不存在，则返回 ">
+<meta property="og:url" content="https://strivezs.com/2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AB%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.28 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.28 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.28 · 编程、LeetCode、OJ。LeetCode第二十八题 ¶ 题目描述 实现 strStr() 函数。 给定一个 haystack 字符串和一个 needle 字符串，在 haystack 字符串中找出 needle 字符串出现的第一个位置 (从0开始)。如果不存在，则返回 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AB%E9%A2%98/","name":"LeetCode No.28 · StriveZs 的研究手记","description":"LeetCode No.28 · 编程、LeetCode、OJ。LeetCode第二十八题 ¶ 题目描述 实现 strStr() 函数。 给定一个 haystack 字符串和一个 needle 字符串，在 haystack 字符串中找出 needle 字符串出现的第一个位置 (从0开始)。如果不存在，则返回 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.28","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AB%E9%A2%98/","datePublished":"2021-02-01"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.02.01　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.28</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.28"># LeetCode No.28
+
+# LeetCode第二十八题
+## 题目描述
+实现 strStr() 函数。
+
+给定一个 haystack 字符串和一个 needle 字符串，在 haystack 字符串中找出 needle 字符串出现的第一个位置 (从0开始)。如果不存在，则返回  -1。
+```
+示例 1:
+
+输入: haystack = &quot;hello&quot;, needle = &quot;ll&quot;
+输出: 2
+示例 2:
+
+输入: haystack = &quot;aaaaa&quot;, needle = &quot;bba&quot;
+输出: -1
+说明:
+
+当 needle 是空字符串时，我们应当返回什么值呢？这是一个在面试中很好的问题。
+
+对于本题而言，当 needle 是空字符串时我们应当返回 0 。这与C语言的 strstr() 以及 Java的 indexOf() 定义相符。
+```
+
+## 代码
+```
+class Solution(object):
+    def strStr(self, haystack, needle):
+        &quot;&quot;&quot;
+        :type haystack: str
+        :type needle: str
+        :rtype: int
+        &quot;&quot;&quot;
+        if haystack == &quot;&quot; and needle == &quot;&quot;:
+            return 0
+        index = -1
+        for i in range(len(haystack)):
+            if i + len(needle) &gt; len(haystack):
+                break
+            if haystack[i:i+len(needle)] == needle:
+                index = i
+                break
+        return index
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.strStr(haystack = &quot;hello&quot;, needle = &quot;ll&quot;))
+```
+</textarea></div><article><h1>LeetCode第二十八题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>实现 strStr() 函数。</p>
+<p>给定一个 haystack 字符串和一个 needle 字符串，在 haystack 字符串中找出 needle 字符串出现的第一个位置 (从0开始)。如果不存在，则返回  -1。</p>
+<figure><table><tr><td><pre>示例 1:<br><br>输入: haystack = "hello", needle = "ll"<br>输出: 2<br>示例 2:<br><br>输入: haystack = "aaaaa", needle = "bba"<br>输出: -1<br>说明:<br><br>当 needle 是空字符串时，我们应当返回什么值呢？这是一个在面试中很好的问题。<br><br>对于本题而言，当 needle 是空字符串时我们应当返回 0 。这与C语言的 strstr() 以及 Java的 indexOf() 定义相符。<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def strStr(self, haystack, needle):<br>        """<br>        :type haystack: str<br>        :type needle: str<br>        :rtype: int<br>        """<br>        if haystack == "" and needle == "":<br>            return 0<br>        index = -1<br>        for i in range(len(haystack)):<br>            if i + len(needle) &gt; len(haystack):<br>                break<br>            if haystack[i:i+len(needle)] == needle:<br>                index = i<br>                break<br>        return index<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.strStr(haystack = "hello", needle = "ll"))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B9%9D%E9%A2%98/index.html">LeetCode No.29 ↗</a><a href="../../../../2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.27 ↗</a><a href="../../../../2021/02/02/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E9%A2%98/index.html">LeetCode No.30 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

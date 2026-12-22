@@ -1,0 +1,80 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Mac+PyCharm+Anaconda配置QtDesigner.md · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/06/17/Mac%2BPyCharm%2BAnaconda%E9%85%8D%E7%BD%AEQtDesigner.md/">
+<meta name="description" content="Mac+PyCharm+Anaconda配置QtDesigner.md · Mac+PyCharm+Anaconda配置QtDesigner 打开Pycharm-&gt;Perference-&gt;Tools-&gt;ExternalTools 添加下面两个外部工具。 ¶ 配置QtDesigner 首先说明一下由于我这里是使">
+<meta property="og:title" content="Mac+PyCharm+Anaconda配置QtDesigner.md · StriveZs 的研究手记">
+<meta property="og:description" content="Mac+PyCharm+Anaconda配置QtDesigner.md · Mac+PyCharm+Anaconda配置QtDesigner 打开Pycharm-&gt;Perference-&gt;Tools-&gt;ExternalTools 添加下面两个外部工具。 ¶ 配置QtDesigner 首先说明一下由于我这里是使">
+<meta property="og:url" content="https://strivezs.com/2020/06/17/Mac%2BPyCharm%2BAnaconda%E9%85%8D%E7%BD%AEQtDesigner.md/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Mac+PyCharm+Anaconda配置QtDesigner.md · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mac+PyCharm+Anaconda配置QtDesigner.md · StriveZs 的研究手记">
+<meta name="twitter:description" content="Mac+PyCharm+Anaconda配置QtDesigner.md · Mac+PyCharm+Anaconda配置QtDesigner 打开Pycharm-&gt;Perference-&gt;Tools-&gt;ExternalTools 添加下面两个外部工具。 ¶ 配置QtDesigner 首先说明一下由于我这里是使">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/06/17/Mac%2BPyCharm%2BAnaconda%E9%85%8D%E7%BD%AEQtDesigner.md/","name":"Mac+PyCharm+Anaconda配置QtDesigner.md · StriveZs 的研究手记","description":"Mac+PyCharm+Anaconda配置QtDesigner.md · Mac+PyCharm+Anaconda配置QtDesigner 打开Pycharm->Perference->Tools->ExternalTools 添加下面两个外部工具。 ¶ 配置QtDesigner 首先说明一下由于我这里是使","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Mac+PyCharm+Anaconda配置QtDesigner.md","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/06/17/Mac%2BPyCharm%2BAnaconda%E9%85%8D%E7%BD%AEQtDesigner.md/","datePublished":"2020-06-17"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.06.17　 /　 </div><h1>Mac+PyCharm+Anaconda配置QtDesigner.md</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Mac+PyCharm+Anaconda配置QtDesigner.md"># Mac+PyCharm+Anaconda配置QtDesigner.md
+
+# Mac+PyCharm+Anaconda配置QtDesigner
+打开Pycharm-&gt;Perference-&gt;Tools-&gt;ExternalTools 添加下面两个外部工具。
+
+## 配置QtDesigner
+首先说明一下由于我这里是使用Anaconda进行配置的，因此我的路径可能和你默认使用的路径不同，下面我给出两种路径:
+```
+Anaconda:
+~opt/anaconda3/bin/Designer.app
+
+Mac默认路径：
+/usr/localCellar/qt/5.10.1/libexec
+```
+
+下面是QtDesigner的配置信息，按照下图配置即可：
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/H2IeEC.png)
+
+## 配置PyUIC
+下面添加将.ui文件转换为.py文件的外部工具。
+
+具体配置如下图：
+
+![figure.2](https://gitee.com/zyp521/upload_image/raw/master/GQ8xLh.png)
+
+- Program：选择python就可以了地址为：~/opt/anaconda3/bin/python3.7
+- Arguments：-m PyQt5.uic.pyuic $FileName$ -o $FileNameWithoutExtension$.py
+- Working directory：$ProjectFileDir$
+
+## 启动
+直接在Tools-&gt;Externel Tools中选择QtDesigner。  
+
+![figure.3](https://gitee.com/zyp521/upload_image/raw/master/d0dsHg.png)
+
+保存的文件一定要放在工作目录下，然后在选择PyUIC外部工具将ui选择为py文件。
+</textarea></div><article><h1>Mac+PyCharm+Anaconda配置QtDesigner</h1>
+<p>打开Pycharm-&gt;Perference-&gt;Tools-&gt;ExternalTools 添加下面两个外部工具。</p>
+<h2><a>¶</a>配置QtDesigner</h2>
+<p>首先说明一下由于我这里是使用Anaconda进行配置的，因此我的路径可能和你默认使用的路径不同，下面我给出两种路径:</p>
+<figure><table><tr><td><pre>Anaconda:<br>~opt/anaconda3/bin/Designer.app<br><br>Mac默认路径：<br>/usr/localCellar/qt/5.10.1/libexec<br></pre></td></tr></table></figure>
+<p>下面是QtDesigner的配置信息，按照下图配置即可：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/H2IeEC.png" alt="figure.1"></p>
+<h2><a>¶</a>配置PyUIC</h2>
+<p>下面添加将.ui文件转换为.py文件的外部工具。</p>
+<p>具体配置如下图：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/GQ8xLh.png" alt="figure.2"></p>
+<ul>
+<li>Program：选择python就可以了地址为：~/opt/anaconda3/bin/python3.7</li>
+<li>Arguments：-m PyQt5.uic.pyuic $FileName$ -o $<a href="http://FileNameWithoutExtension$.py" rel="noreferrer">FileNameWithoutExtension$.py</a></li>
+<li>Working directory：$ProjectFileDir$</li>
+</ul>
+<h2><a>¶</a>启动</h2>
+<p>直接在Tools-&gt;Externel Tools中选择QtDesigner。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/d0dsHg.png" alt="figure.3"></p>
+<p>保存的文件一定要放在工作目录下，然后在选择PyUIC外部工具将ui选择为py文件。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/05/13/zhuang-shi-mo-shi-bian-cheng-shi-xian-1/index.html">装饰模式编程实现 ↗</a><a href="../../../../2019/05/08/shi-pei-qi-mo-shi-bian-cheng-shi-xian-1/index.html">适配器模式编程实现 ↗</a><a href="../../../../2019/05/06/sheng-cheng-qi-mo-shi-he-yuan-xing-mo-shi-bian-cheng-shi-xian-1/index.html">生成器模式和原型模式编程实现 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

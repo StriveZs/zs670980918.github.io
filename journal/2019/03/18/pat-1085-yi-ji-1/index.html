@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1085（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1085-yi-ji-1/">
+<meta name="description" content="Pat_1085（乙级） · PAT。1085 PAT单位排行 （25 分) 原文地址 每次 PAT 考试结束后，考试中心都会发布一个考生单位排行榜。本题就请你实现这个功能。 ¶ 输入格式： 输入第一行给出一个正整数 N（≤10​5​​），即考生人数。随后 N 行，每行按下列格式给出一个考生的信息： 准考证号">
+<meta property="og:title" content="Pat_1085（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1085（乙级） · PAT。1085 PAT单位排行 （25 分) 原文地址 每次 PAT 考试结束后，考试中心都会发布一个考生单位排行榜。本题就请你实现这个功能。 ¶ 输入格式： 输入第一行给出一个正整数 N（≤10​5​​），即考生人数。随后 N 行，每行按下列格式给出一个考生的信息： 准考证号">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1085-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1085（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1085（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1085（乙级） · PAT。1085 PAT单位排行 （25 分) 原文地址 每次 PAT 考试结束后，考试中心都会发布一个考生单位排行榜。本题就请你实现这个功能。 ¶ 输入格式： 输入第一行给出一个正整数 N（≤10​5​​），即考生人数。随后 N 行，每行按下列格式给出一个考生的信息： 准考证号">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1085-yi-ji-1/","name":"Pat_1085（乙级） · StriveZs 的研究手记","description":"Pat_1085（乙级） · PAT。1085 PAT单位排行 （25 分) 原文地址 每次 PAT 考试结束后，考试中心都会发布一个考生单位排行榜。本题就请你实现这个功能。 ¶ 输入格式： 输入第一行给出一个正整数 N（≤10​5​​），即考生人数。随后 N 行，每行按下列格式给出一个考生的信息： 准考证号","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1085（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1085-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1085（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1085（乙级）"># Pat_1085（乙级）
+
+1085 PAT单位排行 （25 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805260353126400)
+
+每次 PAT 考试结束后，考试中心都会发布一个考生单位排行榜。本题就请你实现这个功能。
+
+### 输入格式：
+
+输入第一行给出一个正整数 N（≤10​5​​），即考生人数。随后 N 行，每行按下列格式给出一个考生的信息：
+
+    准考证号 得分 学校
+    
+
+其中`准考证号`是由 6 个字符组成的字符串，其首字母表示考试的级别：`B`代表乙级，`A`代表甲级，`T`代表顶级；`得分`是 \[0, 100\] 区间内的整数；`学校`是由不超过 6 个英文字母组成的单位码（大小写无关）。注意：题目保证每个考生的准考证号是不同的。
+
+### 输出格式：
+
+首先在一行中输出单位个数。随后按以下格式非降序输出单位的排行榜：
+
+    排名 学校 加权总分 考生人数
+    
+
+其中`排名`是该单位的排名（从 1 开始）；`学校`是全部按小写字母输出的单位码；`加权总分`定义为`乙级总分/1.5 + 甲级总分 + 顶级总分*1.5`的**整数部分**；`考生人数`是该属于单位的考生的总人数。 学校首先按加权总分排行。如有并列，则应对应相同的排名，并按考生人数升序输出。如果仍然并列，则按单位码的字典序输出。
+
+### 输入样例：
+
+    10
+    A57908 85 Au
+    B57908 54 LanX
+    A37487 60 au
+    T28374 67 CMU
+    T32486 24 hypu
+    A66734 92 cmu
+    B76378 71 AU
+    A47780 45 lanx
+    A72809 100 pku
+    A03274 45 hypu
+    
+
+### 输出样例：
+
+    5
+    1 cmu 192 2
+    1 au 192 3
+    3 pku 100 1
+    4 hypu 81 2
+    4 lanx 81 2
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string&gt;
+#include&lt;algorithm&gt;
+#include&lt;map&gt;
+#include&lt;set&gt;
+using namespace std;
+struct school {
+	string id;   //再次存入id方便后来从map转入set
+	map&lt;char, int&gt; mark;    //这里用map记录各级比赛的成绩
+	int num = 0, sum = 0;   //num记录该校人数，sum为总分
+};
+struct cmp {         //自定义set的比较方式
+	bool operator()(const school&amp;a, const school &amp;b) {
+		if (a.sum == b.sum) {
+			if (a.num == b.num)
+				return a.id &lt; b.id;
+			return a.num &lt; b.num;
+		}
+		return a.sum &gt; b.sum;
+	}
+};
+int main() {
+	map&lt;string, school&gt; k;
+	int n, t, count = 1;
+	cin &gt;&gt; n;
+	string id, name;
+	while (n--) {             //录入数据
+		cin &gt;&gt; id &gt;&gt; t &gt;&gt; name;
+		transform(name.begin(), name.end(), name.begin(), ::tolower);    //将学校的字符化为小写
+		k\[name\].mark\[id\[0\]\] += t;         //记住这里的+=，因为可能存在同一学校的不同学生参加了同级比赛。
+		k\[name\].id = name;
+		k\[name\].num++;        //该校人数计数器
+	}
+	set&lt;school, cmp&gt; rk;
+	for (auto it = k.begin(); it != k.end(); it++) {    //在计算总分后将结构体插到set里面
+		it-&gt;second.sum = (double)it-&gt;second.mark\[&#x27;B&#x27;\] / 1.5 + it-&gt;second.mark\[&#x27;A&#x27;\] + (double)it-&gt;second.mark\[&#x27;T&#x27;\] * 1.5;
+		rk.insert(it-&gt;second);
+	}
+	cout &lt;&lt; rk.size() &lt;&lt; endl;
+	school pre;    //这里用前驱进行比较
+	auto it = rk.begin();
+	cout &lt;&lt; count &lt;&lt; &quot; &quot; &lt;&lt; it-&gt;id &lt;&lt; &quot; &quot; &lt;&lt; it-&gt;sum &lt;&lt; &quot; &quot; &lt;&lt; it-&gt;num &lt;&lt; endl;
+	pre = *it;
+	it++;
+	int m = 2;
+	for (; it != rk.end(); m++, it++) {
+		if (it-&gt;sum != pre.sum)   //当前后的得分不同时，更新count
+			count = m;
+		printf(&quot;%d %s %d %d\\n&quot;, count, it-&gt;id.c_str(), it-&gt;sum, it-&gt;num);
+		pre = *it;
+	}
+	return 0;
+}
+```
+</textarea></div><article><p>1085 PAT单位排行 （25 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805260353126400" rel="noreferrer">原文地址</a></p>
+<p>每次 PAT 考试结束后，考试中心都会发布一个考生单位排行榜。本题就请你实现这个功能。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出一个正整数 N（≤10​5​​），即考生人数。随后 N 行，每行按下列格式给出一个考生的信息：</p>
+<pre><code>准考证号 得分 学校
+</code></pre>
+<p>其中<code>准考证号</code>是由 6 个字符组成的字符串，其首字母表示考试的级别：<code>B</code>代表乙级，<code>A</code>代表甲级，<code>T</code>代表顶级；<code>得分</code>是 [0, 100] 区间内的整数；<code>学校</code>是由不超过 6 个英文字母组成的单位码（大小写无关）。注意：题目保证每个考生的准考证号是不同的。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>首先在一行中输出单位个数。随后按以下格式非降序输出单位的排行榜：</p>
+<pre><code>排名 学校 加权总分 考生人数
+</code></pre>
+<p>其中<code>排名</code>是该单位的排名（从 1 开始）；<code>学校</code>是全部按小写字母输出的单位码；<code>加权总分</code>定义为<code>乙级总分/1.5 + 甲级总分 + 顶级总分*1.5</code>的<strong>整数部分</strong>；<code>考生人数</code>是该属于单位的考生的总人数。 学校首先按加权总分排行。如有并列，则应对应相同的排名，并按考生人数升序输出。如果仍然并列，则按单位码的字典序输出。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>10
+A57908 85 Au
+B57908 54 LanX
+A37487 60 au
+T28374 67 CMU
+T32486 24 hypu
+A66734 92 cmu
+B76378 71 AU
+A47780 45 lanx
+A72809 100 pku
+A03274 45 hypu
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>5
+1 cmu 192 2
+1 au 192 3
+3 pku 100 1
+4 hypu 81 2
+4 lanx 81 2
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string&gt;<br>#include&lt;algorithm&gt;<br>#include&lt;map&gt;<br>#include&lt;set&gt;<br>using namespace std;<br>struct school {<br>	string id;   //再次存入id方便后来从map转入set<br>	map&lt;char, int&gt; mark;    //这里用map记录各级比赛的成绩<br>	int num = 0, sum = 0;   //num记录该校人数，sum为总分<br>};<br>struct cmp {         //自定义set的比较方式<br>	bool operator()(const school&amp;a, const school &amp;b) {<br>		if (a.sum == b.sum) {<br>			if (a.num == b.num)<br>				return a.id &lt; b.id;<br>			return a.num &lt; b.num;<br>		}<br>		return a.sum &gt; b.sum;<br>	}<br>};<br>int main() {<br>	map&lt;string, school&gt; k;<br>	int n, t, count = 1;<br>	cin &gt;&gt; n;<br>	string id, name;<br>	while (n--) {             //录入数据<br>		cin &gt;&gt; id &gt;&gt; t &gt;&gt; name;<br>		transform(name.begin(), name.end(), name.begin(), ::tolower);    //将学校的字符化为小写<br>		k\[name\].mark\[id\[0\]\] += t;         //记住这里的+=，因为可能存在同一学校的不同学生参加了同级比赛。<br>		k\[name\].id = name;<br>		k\[name\].num++;        //该校人数计数器<br>	}<br>	set&lt;school, cmp&gt; rk;<br>	for (auto it = k.begin(); it != k.end(); it++) {    //在计算总分后将结构体插到set里面<br>		it-&gt;second.sum = (double)it-&gt;second.mark\['B'\] / 1.5 + it-&gt;second.mark\['A'\] + (double)it-&gt;second.mark\['T'\] * 1.5;<br>		rk.insert(it-&gt;second);<br>	}<br>	cout &lt;&lt; rk.size() &lt;&lt; endl;<br>	school pre;    //这里用前驱进行比较<br>	auto it = rk.begin();<br>	cout &lt;&lt; count &lt;&lt; " " &lt;&lt; it-&gt;id &lt;&lt; " " &lt;&lt; it-&gt;sum &lt;&lt; " " &lt;&lt; it-&gt;num &lt;&lt; endl;<br>	pre = *it;<br>	it++;<br>	int m = 2;<br>	for (; it != rk.end(); m++, it++) {<br>		if (it-&gt;sum != pre.sum)   //当前后的得分不同时，更新count<br>			count = m;<br>		printf("%d %s %d %d\\n", count, it-&gt;id.c_str(), it-&gt;sum, it-&gt;num);<br>		pre = *it;<br>	}<br>	return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1086-yi-ji-1/index.html">Pat_1086（乙级） ↗</a><a href="../../../../2019/03/18/pat-1084-yi-ji-1/index.html">Pat_1084（乙级） ↗</a><a href="../../../../2019/03/18/pat-1083-yi-ji-1/index.html">Pat_1083（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

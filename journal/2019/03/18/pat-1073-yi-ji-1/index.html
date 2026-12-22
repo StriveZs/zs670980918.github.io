@@ -1,0 +1,226 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1073（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1073-yi-ji-1/">
+<meta name="description" content="Pat_1073（乙级） · PAT。1073 多选题常见计分法 （20 分) 原文地址 批改多选题是比较麻烦的事情，有很多不同的计分方法。有一种最常见的计分方法是：如果考生选择了部分正确选项，并且没有选择任何错误选项，则得到 50% 分数；如果考生选择了任何一个错误的选项，则不能得分。本题就请你写个程序帮助">
+<meta property="og:title" content="Pat_1073（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1073（乙级） · PAT。1073 多选题常见计分法 （20 分) 原文地址 批改多选题是比较麻烦的事情，有很多不同的计分方法。有一种最常见的计分方法是：如果考生选择了部分正确选项，并且没有选择任何错误选项，则得到 50% 分数；如果考生选择了任何一个错误的选项，则不能得分。本题就请你写个程序帮助">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1073-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1073（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1073（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1073（乙级） · PAT。1073 多选题常见计分法 （20 分) 原文地址 批改多选题是比较麻烦的事情，有很多不同的计分方法。有一种最常见的计分方法是：如果考生选择了部分正确选项，并且没有选择任何错误选项，则得到 50% 分数；如果考生选择了任何一个错误的选项，则不能得分。本题就请你写个程序帮助">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1073-yi-ji-1/","name":"Pat_1073（乙级） · StriveZs 的研究手记","description":"Pat_1073（乙级） · PAT。1073 多选题常见计分法 （20 分) 原文地址 批改多选题是比较麻烦的事情，有很多不同的计分方法。有一种最常见的计分方法是：如果考生选择了部分正确选项，并且没有选择任何错误选项，则得到 50% 分数；如果考生选择了任何一个错误的选项，则不能得分。本题就请你写个程序帮助","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1073（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1073-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1073（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1073（乙级）"># Pat_1073（乙级）
+
+1073 多选题常见计分法 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805263624683520)
+
+批改多选题是比较麻烦的事情，有很多不同的计分方法。有一种最常见的计分方法是：如果考生选择了部分正确选项，并且没有选择任何错误选项，则得到 50% 分数；如果考生选择了任何一个错误的选项，则不能得分。本题就请你写个程序帮助老师批改多选题，并且指出哪道题的哪个选项错的人最多。
+
+### 输入格式：
+
+输入在第一行给出两个正整数 N（≤1000）和 M（≤100），分别是学生人数和多选题的个数。随后 M 行，每行顺次给出一道题的满分值（不超过 5 的正整数）、选项个数（不少于 2 且不超过 5 的正整数）、正确选项个数（不超过选项个数的正整数）、所有正确选项。注意每题的选项从小写英文字母 a 开始顺次排列。各项间以 1 个空格分隔。最后 N 行，每行给出一个学生的答题情况，其每题答案格式为 `(选中的选项个数 选项1 ……)`，按题目顺序给出。注意：题目保证学生的答题情况是合法的，即不存在选中的选项数超过实际选项数的情况。
+
+### 输出格式：
+
+按照输入的顺序给出每个学生的得分，每个分数占一行，输出小数点后 1 位。最后输出错得最多的题目选项的信息，格式为：`错误次数 题目编号（题目按照输入的顺序从1开始编号）-选项号`。如果有并列，则每行一个选项，按题目编号递增顺序输出；再并列则按选项号递增顺序输出。行首尾不得有多余空格。如果所有题目都没有人错，则在最后一行输出 `Too simple`。
+
+### 输入样例 1：
+
+    3 4 
+    3 4 2 a c
+    2 5 1 b
+    5 3 2 b c
+    1 5 4 a b d e
+    (2 a c) (3 b d e) (2 a c) (3 a b e)
+    (2 a c) (1 b) (2 a b) (4 a b d e)
+    (2 b d) (1 e) (1 c) (4 a b c d)
+    
+
+### 输出样例 1：
+
+    3.5
+    6.0
+    2.5
+    2 2-e
+    2 3-a
+    2 3-b
+    
+
+### 输入样例 2：
+
+    2 2 
+    3 4 2 a c
+    2 5 1 b
+    (2 a c) (1 b)
+    (2 a c) (1 b)
+    
+
+### 输出样例 2：
+
+    5.0
+    5.0
+    Too simple
+
+代码（本题和之前的一题十分类似）：
+```
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;iomanip&gt;
+#include &lt;string.h&gt;
+
+using namespace std;
+
+const int LEN = 5;
+
+struct ques {
+	int score;
+	int ans\[LEN\]; //答案向量，1表示含此答案，0表示不含此答案
+	int ansCount;
+	int wrongNum\[LEN\];//答错向量
+};
+
+int main() {
+
+	int n, m;
+	cin&gt;&gt;n&gt;&gt;m;
+	ques qu\[m\];
+	for(int i=0; i&lt;m; i++) {
+		memset(qu\[i\].ans, 0, sizeof(qu\[i\].ans));
+		memset(qu\[i\].wrongNum, 0, sizeof(qu\[i\].wrongNum));
+		qu\[i\].ansCount = 0;
+	}
+
+	double stuScore\[n\] = {0};
+
+	for(int i=0; i&lt;m; i++) {
+		cin&gt;&gt;qu\[i\].score;
+		int t, c;
+		cin&gt;&gt;t&gt;&gt;c;
+		for(int j=0; j&lt;c; j++) {
+			char ch;
+			cin&gt;&gt;ch;
+			qu\[i\].ans\[ch-&#x27;a&#x27;\] = 1;
+			qu\[i\].ansCount++;
+		}
+	}
+
+	string s1;
+	getline(cin, s1);
+	int maxWrongNum = 0;
+	for(int i=0; i&lt;n; i++) {
+		getline(cin, s1);
+		string s2;
+		//remove blank
+		for(int j=0; j&lt;s1.length(); j++) {
+			if(s1.at(j)!=&#x27; &#x27;) {
+				s2 += s1.at(j);
+			}
+		}
+		for(int j=0; j&lt;m; j++) {
+			//find one answer
+			int start = s2.find(&quot;(&quot;);
+			int end = s2.find(&quot;)&quot;);
+			string tmp = s2.substr(start, end-start+1);
+			int tmpAns\[LEN\] = {0};
+			for(int k=0; k&lt;tmp.at(1)-&#x27;0&#x27;; k++) {
+				tmpAns\[tmp.at(2+k)-&#x27;a&#x27;\] = 1; //该学生选了此选项，tmp.at(2+k)是该选项，-&#x27;a&#x27;是把字母变成数字
+
+			}
+			//judge whether correct
+			bool flag = true;
+			int tmpCount = 0;
+			for(int k=0; k&lt;LEN; k++) {
+				if(tmpAns\[k\]==1) {
+					tmpCount++;
+				}
+				if(tmpAns\[k\]==0 &amp;&amp; qu\[j\].ans\[k\]==1) {
+					qu\[j\].wrongNum\[k\]++;
+					if(qu\[j\].wrongNum\[k\]&gt;maxWrongNum) {
+						maxWrongNum = qu\[j\].wrongNum\[k\];
+					}
+				} else if(tmpAns\[k\]==1 &amp;&amp; qu\[j\].ans\[k\]==0) {
+					qu\[j\].wrongNum\[k\]++;
+					flag = false;
+					if(qu\[j\].wrongNum\[k\]&gt;maxWrongNum) {
+						maxWrongNum = qu\[j\].wrongNum\[k\];
+					}
+				}
+			}
+			//correct or semi-correct
+			if(flag &amp;&amp; tmpCount==qu\[j\].ansCount) {
+				stuScore\[i\] += qu\[j\].score;
+			} else if(flag) {
+				stuScore\[i\] += qu\[j\].score/2.0;
+			}
+
+			s2 = s2.substr(end+1);
+		}
+	}
+
+	for(int i=0; i&lt;n; i++) {
+		cout&lt;&lt;setiosflags(ios::fixed)&lt;&lt;setprecision(1)&lt;&lt;stuScore\[i\]&lt;&lt;endl;
+	}
+	if(maxWrongNum&gt;0) {
+		for(int j=0; j&lt;m; j++) {
+			for(int k=0; k&lt;LEN; k++) {
+				if(qu\[j\].wrongNum\[k\]==maxWrongNum) {
+					cout&lt;&lt;maxWrongNum&lt;&lt;&quot; &quot;&lt;&lt;(j+1)&lt;&lt;&quot;-&quot;&lt;&lt;(char)(k+&#x27;a&#x27;)&lt;&lt;endl;
+				}
+			}
+		}
+	} else {
+		cout&lt;&lt;&quot;Too simple&quot;&lt;&lt;endl;
+	}
+
+	return 0;
+}
+```
+</textarea></div><article><p>1073 多选题常见计分法 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805263624683520" rel="noreferrer">原文地址</a></p>
+<p>批改多选题是比较麻烦的事情，有很多不同的计分方法。有一种最常见的计分方法是：如果考生选择了部分正确选项，并且没有选择任何错误选项，则得到 50% 分数；如果考生选择了任何一个错误的选项，则不能得分。本题就请你写个程序帮助老师批改多选题，并且指出哪道题的哪个选项错的人最多。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在第一行给出两个正整数 N（≤1000）和 M（≤100），分别是学生人数和多选题的个数。随后 M 行，每行顺次给出一道题的满分值（不超过 5 的正整数）、选项个数（不少于 2 且不超过 5 的正整数）、正确选项个数（不超过选项个数的正整数）、所有正确选项。注意每题的选项从小写英文字母 a 开始顺次排列。各项间以 1 个空格分隔。最后 N 行，每行给出一个学生的答题情况，其每题答案格式为 <code>(选中的选项个数 选项1 ……)</code>，按题目顺序给出。注意：题目保证学生的答题情况是合法的，即不存在选中的选项数超过实际选项数的情况。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>按照输入的顺序给出每个学生的得分，每个分数占一行，输出小数点后 1 位。最后输出错得最多的题目选项的信息，格式为：<code>错误次数 题目编号（题目按照输入的顺序从1开始编号）-选项号</code>。如果有并列，则每行一个选项，按题目编号递增顺序输出；再并列则按选项号递增顺序输出。行首尾不得有多余空格。如果所有题目都没有人错，则在最后一行输出 <code>Too simple</code>。</p>
+<h3><a>¶</a>输入样例 1：</h3>
+<pre><code>3 4 
+3 4 2 a c
+2 5 1 b
+5 3 2 b c
+1 5 4 a b d e
+(2 a c) (3 b d e) (2 a c) (3 a b e)
+(2 a c) (1 b) (2 a b) (4 a b d e)
+(2 b d) (1 e) (1 c) (4 a b c d)
+</code></pre>
+<h3><a>¶</a>输出样例 1：</h3>
+<pre><code>3.5
+6.0
+2.5
+2 2-e
+2 3-a
+2 3-b
+</code></pre>
+<h3><a>¶</a>输入样例 2：</h3>
+<pre><code>2 2 
+3 4 2 a c
+2 5 1 b
+(2 a c) (1 b)
+(2 a c) (1 b)
+</code></pre>
+<h3><a>¶</a>输出样例 2：</h3>
+<pre><code>5.0
+5.0
+Too simple
+</code></pre>
+<p>代码（本题和之前的一题十分类似）：</p>
+<figure><table><tr><td><pre>#include &lt;iostream&gt;<br>#include &lt;vector&gt;<br>#include &lt;iomanip&gt;<br>#include &lt;string.h&gt;<br><br>using namespace std;<br><br>const int LEN = 5;<br><br>struct ques {<br>	int score;<br>	int ans\[LEN\]; //答案向量，1表示含此答案，0表示不含此答案<br>	int ansCount;<br>	int wrongNum\[LEN\];//答错向量<br>};<br><br>int main() {<br><br>	int n, m;<br>	cin&gt;&gt;n&gt;&gt;m;<br>	ques qu\[m\];<br>	for(int i=0; i&lt;m; i++) {<br>		memset(qu\[i\].ans, 0, sizeof(qu\[i\].ans));<br>		memset(qu\[i\].wrongNum, 0, sizeof(qu\[i\].wrongNum));<br>		qu\[i\].ansCount = 0;<br>	}<br><br>	double stuScore\[n\] = {0};<br><br>	for(int i=0; i&lt;m; i++) {<br>		cin&gt;&gt;qu\[i\].score;<br>		int t, c;<br>		cin&gt;&gt;t&gt;&gt;c;<br>		for(int j=0; j&lt;c; j++) {<br>			char ch;<br>			cin&gt;&gt;ch;<br>			qu\[i\].ans\[ch-'a'\] = 1;<br>			qu\[i\].ansCount++;<br>		}<br>	}<br><br>	string s1;<br>	getline(cin, s1);<br>	int maxWrongNum = 0;<br>	for(int i=0; i&lt;n; i++) {<br>		getline(cin, s1);<br>		string s2;<br>		//remove blank<br>		for(int j=0; j&lt;s1.length(); j++) {<br>			if(s1.at(j)!=' ') {<br>				s2 += s1.at(j);<br>			}<br>		}<br>		for(int j=0; j&lt;m; j++) {<br>			//find one answer<br>			int start = s2.find("(");<br>			int end = s2.find(")");<br>			string tmp = s2.substr(start, end-start+1);<br>			int tmpAns\[LEN\] = {0};<br>			for(int k=0; k&lt;tmp.at(1)-'0'; k++) {<br>				tmpAns\[tmp.at(2+k)-'a'\] = 1; //该学生选了此选项，tmp.at(2+k)是该选项，-'a'是把字母变成数字<br><br>			}<br>			//judge whether correct<br>			bool flag = true;<br>			int tmpCount = 0;<br>			for(int k=0; k&lt;LEN; k++) {<br>				if(tmpAns\[k\]==1) {<br>					tmpCount++;<br>				}<br>				if(tmpAns\[k\]==0 &amp;&amp; qu\[j\].ans\[k\]==1) {<br>					qu\[j\].wrongNum\[k\]++;<br>					if(qu\[j\].wrongNum\[k\]&gt;maxWrongNum) {<br>						maxWrongNum = qu\[j\].wrongNum\[k\];<br>					}<br>				} else if(tmpAns\[k\]==1 &amp;&amp; qu\[j\].ans\[k\]==0) {<br>					qu\[j\].wrongNum\[k\]++;<br>					flag = false;<br>					if(qu\[j\].wrongNum\[k\]&gt;maxWrongNum) {<br>						maxWrongNum = qu\[j\].wrongNum\[k\];<br>					}<br>				}<br>			}<br>			//correct or semi-correct<br>			if(flag &amp;&amp; tmpCount==qu\[j\].ansCount) {<br>				stuScore\[i\] += qu\[j\].score;<br>			} else if(flag) {<br>				stuScore\[i\] += qu\[j\].score/2.0;<br>			}<br><br>			s2 = s2.substr(end+1);<br>		}<br>	}<br><br>	for(int i=0; i&lt;n; i++) {<br>		cout&lt;&lt;setiosflags(ios::fixed)&lt;&lt;setprecision(1)&lt;&lt;stuScore\[i\]&lt;&lt;endl;<br>	}<br>	if(maxWrongNum&gt;0) {<br>		for(int j=0; j&lt;m; j++) {<br>			for(int k=0; k&lt;LEN; k++) {<br>				if(qu\[j\].wrongNum\[k\]==maxWrongNum) {<br>					cout&lt;&lt;maxWrongNum&lt;&lt;" "&lt;&lt;(j+1)&lt;&lt;"-"&lt;&lt;(char)(k+'a')&lt;&lt;endl;<br>				}<br>			}<br>		}<br>	} else {<br>		cout&lt;&lt;"Too simple"&lt;&lt;endl;<br>	}<br><br>	return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1074-yi-ji-1/index.html">Pat_1074（乙级） ↗</a><a href="../../../../2019/03/18/pat-1072-yi-ji-1/index.html">Pat_1072（乙级） ↗</a><a href="../../../../2019/03/18/pat-1075-yi-ji-1/index.html">Pat_1075（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

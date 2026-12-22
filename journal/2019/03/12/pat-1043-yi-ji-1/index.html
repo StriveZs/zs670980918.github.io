@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1043（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1043-yi-ji-1/">
+<meta name="description" content="Pat_1043（乙级） · PAT。1043 输出PATest （20 分） 原文地址 给定一个长度不超过 10​4​​ 的、仅由英文字母构成的字符串。请将字符重新调整顺序，按 PATestPATest.... 这样的顺序输出，并忽略其它字符。当然，六种字符的个数不一定是一样多的，若某种字符已经输出完，则余">
+<meta property="og:title" content="Pat_1043（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1043（乙级） · PAT。1043 输出PATest （20 分） 原文地址 给定一个长度不超过 10​4​​ 的、仅由英文字母构成的字符串。请将字符重新调整顺序，按 PATestPATest.... 这样的顺序输出，并忽略其它字符。当然，六种字符的个数不一定是一样多的，若某种字符已经输出完，则余">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1043-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1043（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1043（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1043（乙级） · PAT。1043 输出PATest （20 分） 原文地址 给定一个长度不超过 10​4​​ 的、仅由英文字母构成的字符串。请将字符重新调整顺序，按 PATestPATest.... 这样的顺序输出，并忽略其它字符。当然，六种字符的个数不一定是一样多的，若某种字符已经输出完，则余">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1043-yi-ji-1/","name":"Pat_1043（乙级） · StriveZs 的研究手记","description":"Pat_1043（乙级） · PAT。1043 输出PATest （20 分） 原文地址 给定一个长度不超过 10​4​​ 的、仅由英文字母构成的字符串。请将字符重新调整顺序，按 PATestPATest.... 这样的顺序输出，并忽略其它字符。当然，六种字符的个数不一定是一样多的，若某种字符已经输出完，则余","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1043（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1043-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1043（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1043（乙级）"># Pat_1043（乙级）
+
+1043 输出PATest （20 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805280074743808)
+
+给定一个长度不超过 10​4​​ 的、仅由英文字母构成的字符串。请将字符重新调整顺序，按 `PATestPATest....` 这样的顺序输出，并忽略其它字符。当然，六种字符的个数不一定是一样多的，若某种字符已经输出完，则余下的字符仍按 PATest 的顺序打印，直到所有字符都被输出。
+
+### 输入格式：
+
+输入在一行中给出一个长度不超过 10​4​​ 的、仅由英文字母构成的非空字符串。
+
+### 输出格式：
+
+在一行中按题目要求输出排序后的字符串。题目保证输出非空。
+
+### 输入样例：
+
+    redlesPayBestPATTopTeePHPereatitAPPT
+    
+
+### 输出样例：
+
+    PATestPATestPTetPTePePee
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+
+using namespace std;
+
+int main(){
+    string s1;
+    cin&gt;&gt;s1;
+    int num\_P=0,num\_A=0,num\_T=0,num\_e=0,num\_s=0,num\_t=0;
+    for(int i=0;i&lt;s1.length();i++){
+        if(s1\[i\] == &#x27;P&#x27;){
+            num_P++;
+        }
+        else if(s1\[i\] == &#x27;A&#x27;){
+            num_A++;
+        }
+        else if(s1\[i\] == &#x27;T&#x27;){
+            num_T++;
+        }
+        else if(s1\[i\] == &#x27;e&#x27;){
+            num_e++;
+        }
+        else if(s1\[i\] == &#x27;s&#x27;){
+            num_s++;
+        }
+        else if(s1\[i\] == &#x27;t&#x27;){
+            num_t++;
+        }
+    }
+    while(num\_P!=0 || num\_A!=0 || num\_T!=0 || num\_e!=0 || num\_s!=0 || num\_t!=0){
+        if(num_P &gt; 0){
+            cout&lt;&lt;&quot;P&quot;;
+            num_P--;
+        }
+        if(num_A &gt; 0){
+            cout&lt;&lt;&quot;A&quot;;
+            num_A--;
+        }
+        if(num_T &gt; 0){
+            cout&lt;&lt;&quot;T&quot;;
+            num_T--;
+        }
+        if(num_e &gt; 0){
+            cout&lt;&lt;&quot;e&quot;;
+            num_e--;
+        }
+        if(num_s &gt; 0){
+            cout&lt;&lt;&quot;s&quot;;
+            num_s--;
+        }
+        if(num_t &gt; 0){
+            cout&lt;&lt;&quot;t&quot;;
+            num_t--;
+        }
+    }
+    cout&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1043 输出PATest （20 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805280074743808" rel="noreferrer">原文地址</a></p>
+<p>给定一个长度不超过 10​4​​ 的、仅由英文字母构成的字符串。请将字符重新调整顺序，按 <code>PATestPATest....</code> 这样的顺序输出，并忽略其它字符。当然，六种字符的个数不一定是一样多的，若某种字符已经输出完，则余下的字符仍按 PATest 的顺序打印，直到所有字符都被输出。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在一行中给出一个长度不超过 10​4​​ 的、仅由英文字母构成的非空字符串。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中按题目要求输出排序后的字符串。题目保证输出非空。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>redlesPayBestPATTopTeePHPereatitAPPT
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>PATestPATestPTetPTePePee
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br><br>using namespace std;<br><br>int main(){<br>    string s1;<br>    cin&gt;&gt;s1;<br>    int num\_P=0,num\_A=0,num\_T=0,num\_e=0,num\_s=0,num\_t=0;<br>    for(int i=0;i&lt;s1.length();i++){<br>        if(s1\[i\] == 'P'){<br>            num_P++;<br>        }<br>        else if(s1\[i\] == 'A'){<br>            num_A++;<br>        }<br>        else if(s1\[i\] == 'T'){<br>            num_T++;<br>        }<br>        else if(s1\[i\] == 'e'){<br>            num_e++;<br>        }<br>        else if(s1\[i\] == 's'){<br>            num_s++;<br>        }<br>        else if(s1\[i\] == 't'){<br>            num_t++;<br>        }<br>    }<br>    while(num\_P!=0 || num\_A!=0 || num\_T!=0 || num\_e!=0 || num\_s!=0 || num\_t!=0){<br>        if(num_P &gt; 0){<br>            cout&lt;&lt;"P";<br>            num_P--;<br>        }<br>        if(num_A &gt; 0){<br>            cout&lt;&lt;"A";<br>            num_A--;<br>        }<br>        if(num_T &gt; 0){<br>            cout&lt;&lt;"T";<br>            num_T--;<br>        }<br>        if(num_e &gt; 0){<br>            cout&lt;&lt;"e";<br>            num_e--;<br>        }<br>        if(num_s &gt; 0){<br>            cout&lt;&lt;"s";<br>            num_s--;<br>        }<br>        if(num_t &gt; 0){<br>            cout&lt;&lt;"t";<br>            num_t--;<br>        }<br>    }<br>    cout&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1044-yi-ji-1/index.html">Pat_1044（乙级） ↗</a><a href="../../../../2019/03/12/pat-1042-yi-ji-1/index.html">Pat_1042（乙级） ↗</a><a href="../../../../2019/03/12/pat-1045-yi-ji-1/index.html">Pat_1045（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

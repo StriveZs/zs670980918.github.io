@@ -1,0 +1,134 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.92 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/04/24/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E4%BA%8C%E9%A2%98/">
+<meta name="description" content="LeetCode No.92 · 编程、LeetCode、OJ。LeetCode第九十二题—反转链表II ¶ 题目描述 给你单链表的头指针 head 和两个整数 left 和 right ，其中 left &lt;= right 。请你反转从位置 left 到位置 right 的链表节点，返回 反转后的链表 。 示">
+<meta property="og:title" content="LeetCode No.92 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.92 · 编程、LeetCode、OJ。LeetCode第九十二题—反转链表II ¶ 题目描述 给你单链表的头指针 head 和两个整数 left 和 right ，其中 left &lt;= right 。请你反转从位置 left 到位置 right 的链表节点，返回 反转后的链表 。 示">
+<meta property="og:url" content="https://strivezs.com/2021/04/24/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E4%BA%8C%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.92 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.92 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.92 · 编程、LeetCode、OJ。LeetCode第九十二题—反转链表II ¶ 题目描述 给你单链表的头指针 head 和两个整数 left 和 right ，其中 left &lt;= right 。请你反转从位置 left 到位置 right 的链表节点，返回 反转后的链表 。 示">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/04/24/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E4%BA%8C%E9%A2%98/","name":"LeetCode No.92 · StriveZs 的研究手记","description":"LeetCode No.92 · 编程、LeetCode、OJ。LeetCode第九十二题—反转链表II ¶ 题目描述 给你单链表的头指针 head 和两个整数 left 和 right ，其中 left \u003c= right 。请你反转从位置 left 到位置 right 的链表节点，返回 反转后的链表 。 示","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.92","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/04/24/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E4%BA%8C%E9%A2%98/","datePublished":"2021-04-24"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.04.24　 /　 编程 · LeetCode · OJ · 链表</div><h1>LeetCode No.92</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.92"># LeetCode No.92
+
+# LeetCode第九十二题—反转链表II
+## 题目描述
+给你单链表的头指针 head 和两个整数 left 和 right ，其中 left &lt;= right 。请你反转从位置 left 到位置 right 的链表节点，返回 反转后的链表 。
+ 
+![figure.1](https://assets.leetcode.com/uploads/2021/02/19/rev2ex2.jpg)
+
+```
+示例 1：
+
+输入：head = [1,2,3,4,5], left = 2, right = 4
+输出：[1,4,3,2,5]
+示例 2：
+
+输入：head = [5], left = 1, right = 1
+输出：[5]
+ 
+提示：
+
+链表中节点数目为 n
+1 &lt;= n &lt;= 500
+-500 &lt;= Node.val &lt;= 500
+1 &lt;= left &lt;= right &lt;= n
+```
+
+## 代码
+```
+# Definition for singly-linked list.
+class ListNode(object):
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+class Solution(object):
+    def reverseBetween(self, head, left, right):
+        &quot;&quot;&quot;
+        :type head: ListNode
+        :type left: int
+        :type right: int
+        :rtype: ListNode
+
+            核心思想：
+                    使用一个额外的链表来存储翻转后的结果
+                    对于原链表沿分别记录需要反转部分前后的node
+        &quot;&quot;&quot;
+        # 处理特殊情况
+        if left == right:
+            return head
+        # 反转部分前后的Node
+        leftPart = ListNode()
+        rightPart = ListNode()
+
+        # 新出链表存储反转后的结果
+        newHead = ListNode()
+        last = ListNode()
+
+        num = 0 # 计数菌
+        temp = head # 访问Node
+        flag = True
+        while temp != None and flag:
+            num += 1
+            # 记录左右边界
+            if num == left-1:
+                leftPart = temp
+            if num == right+1:
+                rightPart = temp
+                flag = False # 结束标志
+            # 反转
+            if num &gt;= left and num &lt;= right:
+                tt = ListNode(val=temp.val)
+                tt.next = newHead.next
+                newHead.next = tt
+                if num == left:
+                    last = tt # 记录尾结点
+                    # print(&#x27;---&#x27; + str(last.val))
+            temp = temp.next
+        # 单独处理头尾反转特殊情况
+        if left == 1 and num==right:
+            return newHead.next
+        elif left == 1:
+            last.next = rightPart  # 右边连接
+            return newHead.next
+        elif num == right:
+            leftPart.next = newHead.next  # 左边连接
+            return head
+
+        # 链表链接
+        leftPart.next = newHead.next # 左边连接
+        last.next = rightPart  # 右边连接
+        return head
+
+if __name__ == &#x27;__main__&#x27;:
+    a1 = ListNode(3)
+    a2 = ListNode(5)
+
+    a1.next = a2
+
+    s = Solution()
+    head = s.reverseBetween(a1,1,2)
+    while head != None:
+        print(str(head.val)+&#x27; &#x27;)
+        head = head.next
+```
+</textarea></div><article><h1>LeetCode第九十二题—反转链表II</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给你单链表的头指针 head 和两个整数 left 和 right ，其中 left &lt;= right 。请你反转从位置 left 到位置 right 的链表节点，返回 反转后的链表 。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2021/02/19/rev2ex2.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：head = [1,2,3,4,5], left = 2, right = 4<br>输出：[1,4,3,2,5]<br>示例 2：<br><br>输入：head = [5], left = 1, right = 1<br>输出：[5]<br> <br>提示：<br><br>链表中节点数目为 n<br>1 &lt;= n &lt;= 500<br>-500 &lt;= Node.val &lt;= 500<br>1 &lt;= left &lt;= right &lt;= n<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre># Definition for singly-linked list.<br>class ListNode(object):<br>    def __init__(self, val=0, next=None):<br>        self.val = val<br>        self.next = next<br><br>class Solution(object):<br>    def reverseBetween(self, head, left, right):<br>        """<br>        :type head: ListNode<br>        :type left: int<br>        :type right: int<br>        :rtype: ListNode<br><br>            核心思想：<br>                    使用一个额外的链表来存储翻转后的结果<br>                    对于原链表沿分别记录需要反转部分前后的node<br>        """<br>        # 处理特殊情况<br>        if left == right:<br>            return head<br>        # 反转部分前后的Node<br>        leftPart = ListNode()<br>        rightPart = ListNode()<br><br>        # 新出链表存储反转后的结果<br>        newHead = ListNode()<br>        last = ListNode()<br><br>        num = 0 # 计数菌<br>        temp = head # 访问Node<br>        flag = True<br>        while temp != None and flag:<br>            num += 1<br>            # 记录左右边界<br>            if num == left-1:<br>                leftPart = temp<br>            if num == right+1:<br>                rightPart = temp<br>                flag = False # 结束标志<br>            # 反转<br>            if num &gt;= left and num &lt;= right:<br>                tt = ListNode(val=temp.val)<br>                tt.next = newHead.next<br>                newHead.next = tt<br>                if num == left:<br>                    last = tt # 记录尾结点<br>                    # print('---' + str(last.val))<br>            temp = temp.next<br>        # 单独处理头尾反转特殊情况<br>        if left == 1 and num==right:<br>            return newHead.next<br>        elif left == 1:<br>            last.next = rightPart  # 右边连接<br>            return newHead.next<br>        elif num == right:<br>            leftPart.next = newHead.next  # 左边连接<br>            return head<br><br>        # 链表链接<br>        leftPart.next = newHead.next # 左边连接<br>        last.next = rightPart  # 右边连接<br>        return head<br><br>if __name__ == '__main__':<br>    a1 = ListNode(3)<br>    a2 = ListNode(5)<br><br>    a1.next = a2<br><br>    s = Solution()<br>    head = s.reverseBetween(a1,1,2)<br>    while head != None:<br>        print(str(head.val)+' ')<br>        head = head.next<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E9%93%BE%E8%A1%A8">链表</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/04/17/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AD%E9%A2%98/index.html">LeetCode No.86 ↗</a><a href="../../../../2021/04/13/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%B8%89%E9%A2%98/index.html">LeetCode No.83 ↗</a><a href="../../../../2021/04/12/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.82 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

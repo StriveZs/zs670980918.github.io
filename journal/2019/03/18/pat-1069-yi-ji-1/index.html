@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1069（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1069-yi-ji-1/">
+<meta name="description" content="Pat_1069（乙级） · PAT。1069 微博转发抽奖 （20 分) 原文地址 小明 PAT 考了满分，高兴之余决定发起微博转发抽奖活动，从转发的网友中按顺序每隔 N 个人就发出一个红包。请你编写程序帮助他确定中奖名单。 ¶ 输入格式： 输入第一行给出三个正整数 M（≤ 1000）、N 和 S，分别是转">
+<meta property="og:title" content="Pat_1069（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1069（乙级） · PAT。1069 微博转发抽奖 （20 分) 原文地址 小明 PAT 考了满分，高兴之余决定发起微博转发抽奖活动，从转发的网友中按顺序每隔 N 个人就发出一个红包。请你编写程序帮助他确定中奖名单。 ¶ 输入格式： 输入第一行给出三个正整数 M（≤ 1000）、N 和 S，分别是转">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1069-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1069（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1069（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1069（乙级） · PAT。1069 微博转发抽奖 （20 分) 原文地址 小明 PAT 考了满分，高兴之余决定发起微博转发抽奖活动，从转发的网友中按顺序每隔 N 个人就发出一个红包。请你编写程序帮助他确定中奖名单。 ¶ 输入格式： 输入第一行给出三个正整数 M（≤ 1000）、N 和 S，分别是转">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1069-yi-ji-1/","name":"Pat_1069（乙级） · StriveZs 的研究手记","description":"Pat_1069（乙级） · PAT。1069 微博转发抽奖 （20 分) 原文地址 小明 PAT 考了满分，高兴之余决定发起微博转发抽奖活动，从转发的网友中按顺序每隔 N 个人就发出一个红包。请你编写程序帮助他确定中奖名单。 ¶ 输入格式： 输入第一行给出三个正整数 M（≤ 1000）、N 和 S，分别是转","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1069（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1069-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1069（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1069（乙级）"># Pat_1069（乙级）
+
+1069 微博转发抽奖 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805265159798784)
+
+小明 PAT 考了满分，高兴之余决定发起微博转发抽奖活动，从转发的网友中按顺序每隔 N 个人就发出一个红包。请你编写程序帮助他确定中奖名单。
+
+### 输入格式：
+
+输入第一行给出三个正整数 M（≤ 1000）、N 和 S，分别是转发的总量、小明决定的中奖间隔、以及第一位中奖者的序号（编号从 1 开始）。随后 M 行，顺序给出转发微博的网友的昵称（不超过 20 个字符、不包含空格回车的非空字符串）。 注意：可能有人转发多次，但不能中奖多次。所以如果处于当前中奖位置的网友已经中过奖，则跳过他顺次取下一位。
+
+### 输出格式：
+
+按照输入的顺序输出中奖名单，每个昵称占一行。如果没有人中奖，则输出 `Keep going...`。
+
+### 输入样例 1：
+
+    9 3 2
+    Imgonnawin!
+    PickMe
+    PickMeMeMeee
+    LookHere
+    Imgonnawin!
+    TryAgainAgain
+    TryAgainAgain
+    Imgonnawin!
+    TryAgainAgain
+    
+
+### 输出样例 1：
+
+    PickMe
+    Imgonnawin!
+    TryAgainAgain
+    
+
+### 输入样例 2：
+
+    2 3 5
+    Imgonnawin!
+    PickMe
+    
+
+### 输出样例 2：
+
+    Keep going...
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+
+int main(){
+    int M,N,S,index = 0;
+    cin&gt;&gt;M&gt;&gt;N&gt;&gt;S;
+    string nameList\[M\];
+    string winList\[M\]=&quot;&quot;;
+    for(int i=0;i&lt;M;i++){
+        cin&gt;&gt;nameList\[i\];
+    }
+    if(S &gt;= M){
+        cout&lt;&lt;&quot;Keep going...&quot;&lt;&lt;endl;
+    }
+    else{
+        while(S &lt;= M){
+            if(count(winList,winList+M,nameList\[S-1\]) == 0){
+                cout&lt;&lt;nameList\[S-1\]&lt;&lt;endl;
+                winList\[index++\] = nameList\[S-1\];
+                S += N;
+            }
+            else{
+                S++;
+            }
+        }
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1069 微博转发抽奖 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805265159798784" rel="noreferrer">原文地址</a></p>
+<p>小明 PAT 考了满分，高兴之余决定发起微博转发抽奖活动，从转发的网友中按顺序每隔 N 个人就发出一个红包。请你编写程序帮助他确定中奖名单。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出三个正整数 M（≤ 1000）、N 和 S，分别是转发的总量、小明决定的中奖间隔、以及第一位中奖者的序号（编号从 1 开始）。随后 M 行，顺序给出转发微博的网友的昵称（不超过 20 个字符、不包含空格回车的非空字符串）。 注意：可能有人转发多次，但不能中奖多次。所以如果处于当前中奖位置的网友已经中过奖，则跳过他顺次取下一位。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>按照输入的顺序输出中奖名单，每个昵称占一行。如果没有人中奖，则输出 <code>Keep going...</code>。</p>
+<h3><a>¶</a>输入样例 1：</h3>
+<pre><code>9 3 2
+Imgonnawin!
+PickMe
+PickMeMeMeee
+LookHere
+Imgonnawin!
+TryAgainAgain
+TryAgainAgain
+Imgonnawin!
+TryAgainAgain
+</code></pre>
+<h3><a>¶</a>输出样例 1：</h3>
+<pre><code>PickMe
+Imgonnawin!
+TryAgainAgain
+</code></pre>
+<h3><a>¶</a>输入样例 2：</h3>
+<pre><code>2 3 5
+Imgonnawin!
+PickMe
+</code></pre>
+<h3><a>¶</a>输出样例 2：</h3>
+<pre><code>Keep going...
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br><br>int main(){<br>    int M,N,S,index = 0;<br>    cin&gt;&gt;M&gt;&gt;N&gt;&gt;S;<br>    string nameList\[M\];<br>    string winList\[M\]="";<br>    for(int i=0;i&lt;M;i++){<br>        cin&gt;&gt;nameList\[i\];<br>    }<br>    if(S &gt;= M){<br>        cout&lt;&lt;"Keep going..."&lt;&lt;endl;<br>    }<br>    else{<br>        while(S &lt;= M){<br>            if(count(winList,winList+M,nameList\[S-1\]) == 0){<br>                cout&lt;&lt;nameList\[S-1\]&lt;&lt;endl;<br>                winList\[index++\] = nameList\[S-1\];<br>                S += N;<br>            }<br>            else{<br>                S++;<br>            }<br>        }<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1070-yi-ji-1/index.html">Pat_1070（乙级） ↗</a><a href="../../../../2019/03/18/pat-1068-yi-ji-1/index.html">Pat_1068（乙级） ↗</a><a href="../../../../2019/03/18/pat-1071-yi-ji-1/index.html">Pat_1071（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1076（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1076-yi-ji-1/">
+<meta name="description" content="Pat_1076（乙级） · PAT。1076 Wifi密码 （15 分) 原文地址 下面是微博上流传的一张照片：“各位亲爱的同学们，鉴于大家有时需要使用 wifi，又怕耽误亲们的学习，现将 wifi 密码设置为下列数学题答案：A-1；B-2；C-3；D-4；请同学们自己作答，每两日一换。谢谢合作！！~”——">
+<meta property="og:title" content="Pat_1076（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1076（乙级） · PAT。1076 Wifi密码 （15 分) 原文地址 下面是微博上流传的一张照片：“各位亲爱的同学们，鉴于大家有时需要使用 wifi，又怕耽误亲们的学习，现将 wifi 密码设置为下列数学题答案：A-1；B-2；C-3；D-4；请同学们自己作答，每两日一换。谢谢合作！！~”——">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1076-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1076（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1076（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1076（乙级） · PAT。1076 Wifi密码 （15 分) 原文地址 下面是微博上流传的一张照片：“各位亲爱的同学们，鉴于大家有时需要使用 wifi，又怕耽误亲们的学习，现将 wifi 密码设置为下列数学题答案：A-1；B-2；C-3；D-4；请同学们自己作答，每两日一换。谢谢合作！！~”——">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1076-yi-ji-1/","name":"Pat_1076（乙级） · StriveZs 的研究手记","description":"Pat_1076（乙级） · PAT。1076 Wifi密码 （15 分) 原文地址 下面是微博上流传的一张照片：“各位亲爱的同学们，鉴于大家有时需要使用 wifi，又怕耽误亲们的学习，现将 wifi 密码设置为下列数学题答案：A-1；B-2；C-3；D-4；请同学们自己作答，每两日一换。谢谢合作！！~”——","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1076（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1076-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1076（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1076（乙级）"># Pat_1076（乙级）
+
+1076 Wifi密码 （15 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805262622244864)
+
+下面是微博上流传的一张照片：“各位亲爱的同学们，鉴于大家有时需要使用 wifi，又怕耽误亲们的学习，现将 wifi 密码设置为下列数学题答案：A-1；B-2；C-3；D-4；请同学们自己作答，每两日一换。谢谢合作！！~”—— 老师们为了促进学生学习也是拼了…… 本题就要求你写程序把一系列题目的答案按照卷子上给出的对应关系翻译成 wifi 的密码。这里简单假设每道选择题都有 4 个选项，有且只有 1 个正确答案。 ![wifi.jpg](https://images.ptausercontent.com/7e56be3f-caba-45f1-b9cb-38a96d44de76.jpg)
+
+### 输入格式：
+
+输入第一行给出一个正整数 N（≤ 100），随后 N 行，每行按照 `编号-答案` 的格式给出一道题的 4 个选项，`T` 表示正确选项，`F` 表示错误选项。选项间用空格分隔。
+
+### 输出格式：
+
+在一行中输出 wifi 密码。
+
+### 输入样例：
+
+    8
+    A-T B-F C-F D-F
+    C-T B-F A-F D-F
+    A-F D-F C-F B-T
+    B-T A-F C-F D-F
+    B-F D-T A-F C-F
+    A-T C-F B-F D-F
+    D-T B-F C-F A-F
+    C-T A-F B-F D-F
+    
+
+### 输出样例：
+
+    13224143
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;map&gt;
+using namespace std;
+
+int main(){
+    map&lt;char,char&gt; dir;
+    dir\[&#x27;A&#x27;\] = &#x27;1&#x27;; dir\[&#x27;B&#x27;\] = &#x27;2&#x27;; dir\[&#x27;C&#x27;\] = &#x27;3&#x27;; dir\[&#x27;D&#x27;\] = &#x27;4&#x27;;
+    int num;
+    cin&gt;&gt;num;
+    string wifi_password=&quot;&quot;;
+    for(int i=0;i&lt;num;i++){
+        for(int j=0;j&lt;4;j++){
+            string temp;
+            cin&gt;&gt;temp;
+            if(temp\[2\] == &#x27;T&#x27;){
+                wifi_password += dir\[temp\[0\]\];
+            }
+        }
+    }
+    cout&lt;&lt;wifi_password&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1076 Wifi密码 （15 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805262622244864" rel="noreferrer">原文地址</a></p>
+<p>下面是微博上流传的一张照片：“各位亲爱的同学们，鉴于大家有时需要使用 wifi，又怕耽误亲们的学习，现将 wifi 密码设置为下列数学题答案：A-1；B-2；C-3；D-4；请同学们自己作答，每两日一换。谢谢合作！！~”—— 老师们为了促进学生学习也是拼了…… 本题就要求你写程序把一系列题目的答案按照卷子上给出的对应关系翻译成 wifi 的密码。这里简单假设每道选择题都有 4 个选项，有且只有 1 个正确答案。 <img loading="lazy" referrerpolicy="no-referrer" src="https://images.ptausercontent.com/7e56be3f-caba-45f1-b9cb-38a96d44de76.jpg" alt="wifi.jpg"></p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出一个正整数 N（≤ 100），随后 N 行，每行按照 <code>编号-答案</code> 的格式给出一道题的 4 个选项，<code>T</code> 表示正确选项，<code>F</code> 表示错误选项。选项间用空格分隔。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出 wifi 密码。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>8
+A-T B-F C-F D-F
+C-T B-F A-F D-F
+A-F D-F C-F B-T
+B-T A-F C-F D-F
+B-F D-T A-F C-F
+A-T C-F B-F D-F
+D-T B-F C-F A-F
+C-T A-F B-F D-F
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>13224143
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;map&gt;<br>using namespace std;<br><br>int main(){<br>    map&lt;char,char&gt; dir;<br>    dir\['A'\] = '1'; dir\['B'\] = '2'; dir\['C'\] = '3'; dir\['D'\] = '4';<br>    int num;<br>    cin&gt;&gt;num;<br>    string wifi_password="";<br>    for(int i=0;i&lt;num;i++){<br>        for(int j=0;j&lt;4;j++){<br>            string temp;<br>            cin&gt;&gt;temp;<br>            if(temp\[2\] == 'T'){<br>                wifi_password += dir\[temp\[0\]\];<br>            }<br>        }<br>    }<br>    cout&lt;&lt;wifi_password&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1077-yi-ji-1/index.html">Pat_1077（乙级） ↗</a><a href="../../../../2019/03/18/pat-1075-yi-ji-1/index.html">Pat_1075（乙级） ↗</a><a href="../../../../2019/03/18/pat-1078-yi-ji-1/index.html">Pat_1078（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

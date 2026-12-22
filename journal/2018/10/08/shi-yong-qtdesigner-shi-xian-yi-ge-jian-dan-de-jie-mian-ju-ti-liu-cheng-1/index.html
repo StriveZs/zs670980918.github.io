@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>使用QtDesigner实现一个简单的界面（具体流程） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/10/08/shi-yong-qtdesigner-shi-xian-yi-ge-jian-dan-de-jie-mian-ju-ti-liu-cheng-1/">
+<meta name="description" content="使用QtDesigner实现一个简单的界面（具体流程） · Python、QtDesigner、PyQt5。查看原文配图（旧图床）↗ 之前教大家如何给PyCharm安装QtDesigner，今天我就说一下使用它的具体流程，（\( o )/~） 首先打开主界面，如弹出如下界面 查看原文配图（旧图床）↗ 正常情况">
+<meta property="og:title" content="使用QtDesigner实现一个简单的界面（具体流程） · StriveZs 的研究手记">
+<meta property="og:description" content="使用QtDesigner实现一个简单的界面（具体流程） · Python、QtDesigner、PyQt5。查看原文配图（旧图床）↗ 之前教大家如何给PyCharm安装QtDesigner，今天我就说一下使用它的具体流程，（\( o )/~） 首先打开主界面，如弹出如下界面 查看原文配图（旧图床）↗ 正常情况">
+<meta property="og:url" content="https://strivezs.com/2018/10/08/shi-yong-qtdesigner-shi-xian-yi-ge-jian-dan-de-jie-mian-ju-ti-liu-cheng-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="使用QtDesigner实现一个简单的界面（具体流程） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="使用QtDesigner实现一个简单的界面（具体流程） · StriveZs 的研究手记">
+<meta name="twitter:description" content="使用QtDesigner实现一个简单的界面（具体流程） · Python、QtDesigner、PyQt5。查看原文配图（旧图床）↗ 之前教大家如何给PyCharm安装QtDesigner，今天我就说一下使用它的具体流程，（\( o )/~） 首先打开主界面，如弹出如下界面 查看原文配图（旧图床）↗ 正常情况">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/10/08/shi-yong-qtdesigner-shi-xian-yi-ge-jian-dan-de-jie-mian-ju-ti-liu-cheng-1/","name":"使用QtDesigner实现一个简单的界面（具体流程） · StriveZs 的研究手记","description":"使用QtDesigner实现一个简单的界面（具体流程） · Python、QtDesigner、PyQt5。查看原文配图（旧图床）↗ 之前教大家如何给PyCharm安装QtDesigner，今天我就说一下使用它的具体流程，（\\( o )/~） 首先打开主界面，如弹出如下界面 查看原文配图（旧图床）↗ 正常情况","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"使用QtDesigner实现一个简单的界面（具体流程）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/10/08/shi-yong-qtdesigner-shi-xian-yi-ge-jian-dan-de-jie-mian-ju-ti-liu-cheng-1/","datePublished":"2018-10-08"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.10.08　 /　 Python · QtDesigner · PyQt5</div><h1>使用QtDesigner实现一个简单的界面（具体流程）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="使用QtDesigner实现一个简单的界面（具体流程）"># 使用QtDesigner实现一个简单的界面（具体流程）
+
+（旧站配图链接已移除） 之前教大家如何给PyCharm安装QtDesigner，今天我就说一下使用它的具体流程，（\\(^o^)/~） 首先打开主界面，如弹出如下界面 （旧站配图链接已移除） 正常情况下我们应该选择MainWindow 作为主要窗口，至于其他的Dialog窗口等我们在以后的界面跳转时会介绍。 单击Create后会出现如下操作界面： （旧站配图链接已移除） 以上大概介绍了一些常用的控件，由于我也是初学者所以好多控件也不是很了解，希望大家见谅。 首先应该将一个frame框架 拖入主窗口，目的是能够将一些小控件放到上面在，然后就可以对整个frame进行，而不需要仅仅对一个控件进行操作，而且frame在以后的多界面切换也有很大的作用。 然后尝试在上面放置一些pushButton、Label和lineEdit 修改Label的字体颜色的等属性： （旧站配图链接已移除） 点击change rich text之后会跳出一下界面 （旧站配图链接已移除） 然后大家就可以修改相关字体的一些信息了。 下面是我快速创建的一个小界面： （旧站配图链接已移除） 然后将该文件保存，并且将该文件用PyCharm打开，会得到如下.xml文件 （旧站配图链接已移除） 然后使用之前添加的PyUIC来将该.xml文件转换为.py文件 （旧站配图链接已移除） 就会生成如下文件： （旧站配图链接已移除） 运行： 首先创建一个文件并且import该之前生成的UI文件 然后书写如下代码即可调用该UI文件：
+```
+from test import *
+import sys
+from PyQt5.QtWidgets import QApplication, QMainWindow
+
+class testWindow(QMainWindow,Ui_MainWindow):
+    def \_\_init\_\_(self,parent=None):
+        super(testWindow, self).\_\_init\_\_(parent)
+        self.setupUi(self)
+
+if \_\_name\_\_ == &#x27;\_\_main\_\_&#x27;:
+    app = QApplication(sys.argv)
+    myWin = testWindow()
+    myWin.show()
+    sys.exit(app.exec_())
+```
+运行结果： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 之前教大家如何给PyCharm安装QtDesigner，今天我就说一下使用它的具体流程，（\(<sup>o</sup>)/~） 首先打开主界面，如弹出如下界面 <span class="oldimage">（旧站配图链接已移除）</span> 正常情况下我们应该选择MainWindow 作为主要窗口，至于其他的Dialog窗口等我们在以后的界面跳转时会介绍。 单击Create后会出现如下操作界面： <span class="oldimage">（旧站配图链接已移除）</span> 以上大概介绍了一些常用的控件，由于我也是初学者所以好多控件也不是很了解，希望大家见谅。 首先应该将一个frame框架 拖入主窗口，目的是能够将一些小控件放到上面在，然后就可以对整个frame进行，而不需要仅仅对一个控件进行操作，而且frame在以后的多界面切换也有很大的作用。 然后尝试在上面放置一些pushButton、Label和lineEdit 修改Label的字体颜色的等属性： <span class="oldimage">（旧站配图链接已移除）</span> 点击change rich text之后会跳出一下界面 <span class="oldimage">（旧站配图链接已移除）</span> 然后大家就可以修改相关字体的一些信息了。 下面是我快速创建的一个小界面： <span class="oldimage">（旧站配图链接已移除）</span> 然后将该文件保存，并且将该文件用PyCharm打开，会得到如下.xml文件 <span class="oldimage">（旧站配图链接已移除）</span> 然后使用之前添加的PyUIC来将该.xml文件转换为.py文件 <span class="oldimage">（旧站配图链接已移除）</span> 就会生成如下文件： <span class="oldimage">（旧站配图链接已移除）</span> 运行： 首先创建一个文件并且import该之前生成的UI文件 然后书写如下代码即可调用该UI文件：</p>
+<figure><table><tr><td><pre>from test import *<br>import sys<br>from PyQt5.QtWidgets import QApplication, QMainWindow<br><br>class testWindow(QMainWindow,Ui_MainWindow):<br>    def \_\_init\_\_(self,parent=None):<br>        super(testWindow, self).\_\_init\_\_(parent)<br>        self.setupUi(self)<br><br>if \_\_name\_\_ == '\_\_main\_\_':<br>    app = QApplication(sys.argv)<br>    myWin = testWindow()<br>    myWin.show()<br>    sys.exit(app.exec_())<br></pre></td></tr></table></figure>
+<p>运行结果： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=QtDesigner">QtDesigner</a><a href="../../../../archive.html?tag=PyQt5">PyQt5</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/09/28/gei-pycharm-an-zhuang-qtdesigner-1/index.html">给PyCharm安装QtDesigner ↗</a><a href="../../../../2018/04/14/pyqt5-xue-xi-bi-ji-qi-1/index.html">PyQt5学习笔记（七） ↗</a><a href="../../../../2018/03/31/pyqt5-xue-xi-bi-ji-liu-1/index.html">PyQt5学习笔记（六） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

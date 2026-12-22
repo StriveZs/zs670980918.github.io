@@ -1,0 +1,183 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1014（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/11/pat-1014-yi-ji-1/">
+<meta name="description" content="Pat_1014（乙级） · PAT。1014 福尔摩斯的约会 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805308755394560 大侦探福尔摩斯接到一张奇怪的字条： 我们约会吧！ 3485djDkx">
+<meta property="og:title" content="Pat_1014（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1014（乙级） · PAT。1014 福尔摩斯的约会 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805308755394560 大侦探福尔摩斯接到一张奇怪的字条： 我们约会吧！ 3485djDkx">
+<meta property="og:url" content="https://strivezs.com/2019/03/11/pat-1014-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1014（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1014（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1014（乙级） · PAT。1014 福尔摩斯的约会 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805308755394560 大侦探福尔摩斯接到一张奇怪的字条： 我们约会吧！ 3485djDkx">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/11/pat-1014-yi-ji-1/","name":"Pat_1014（乙级） · StriveZs 的研究手记","description":"Pat_1014（乙级） · PAT。1014 福尔摩斯的约会 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805308755394560 大侦探福尔摩斯接到一张奇怪的字条： 我们约会吧！ 3485djDkx","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1014（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/11/pat-1014-yi-ji-1/","datePublished":"2019-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.11　 /　 PAT</div><h1>Pat_1014（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1014（乙级）"># Pat_1014（乙级）
+
+1014 福尔摩斯的约会 （20 分） 地址：https://pintia.cn/problem-sets/994805260223102976/problems/994805308755394560
+
+大侦探福尔摩斯接到一张奇怪的字条：`我们约会吧！ 3485djDkxh4hhGE 2984akDfkkkkggEdsb s&amp;hgsfdk d&amp;Hyscvnm`。大侦探很快就明白了，字条上奇怪的乱码实际上就是约会的时间`星期四 14:04`，因为前面两字符串中第 1 对相同的大写英文字母（大小写有区分）是第 4 个字母 `D`，代表星期四；第 2 对相同的字符是 `E` ，那是第 5 个英文字母，代表一天里的第 14 个钟头（于是一天的 0 点到 23 点由数字 0 到 9、以及大写字母 `A` 到 `N` 表示）；后面两字符串第 1 对相同的英文字母 `s` 出现在第 4 个位置（从 0 开始计数）上，代表第 4 分钟。现给定两对字符串，请帮助福尔摩斯解码得到约会的时间。
+
+### 输入格式：
+
+输入在 4 行中分别给出 4 个非空、不包含空格、且长度不超过 60 的字符串。
+
+### 输出格式：
+
+在一行中输出约会的时间，格式为 `DAY HH:MM`，其中 `DAY` 是某星期的 3 字符缩写，即 `MON` 表示星期一，`TUE` 表示星期二，`WED` 表示星期三，`THU` 表示星期四，`FRI` 表示星期五，`SAT` 表示星期六，`SUN` 表示星期日。题目输入保证每个测试存在唯一解。
+
+### 输入样例：
+
+    3485djDkxh4hhGE 
+    2984akDfkkkkggEdsb 
+    s&amp;hgsfdk 
+    d&amp;Hyscvnm
+    
+
+### 输出样例：
+
+    THU 14:04
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+
+using namespace std;
+
+string findDay(char s1){
+    switch(s1){
+        case &#x27;A&#x27;:return &quot;MON&quot;;break;
+        case &#x27;B&#x27;:return &quot;TUE&quot;;break;
+        case &#x27;C&#x27;:return &quot;WED&quot;;break;
+        case &#x27;D&#x27;:return &quot;THU&quot;;break;
+        case &#x27;E&#x27;:return &quot;FRI&quot;;break;
+        case &#x27;F&#x27;:return &quot;SAT&quot;;break;
+        case &#x27;G&#x27;:return &quot;SUN&quot;;break;
+    }
+}
+
+string findHour(char s1){
+    switch(s1){
+        case &#x27;0&#x27;:return &quot;00:&quot;;break;
+        case &#x27;1&#x27;:return &quot;01:&quot;;break;
+        case &#x27;2&#x27;:return &quot;02:&quot;;break;
+        case &#x27;3&#x27;:return &quot;03:&quot;;break;
+        case &#x27;4&#x27;:return &quot;04:&quot;;break;
+        case &#x27;5&#x27;:return &quot;05:&quot;;break;
+        case &#x27;6&#x27;:return &quot;06:&quot;;break;
+        case &#x27;7&#x27;:return &quot;07:&quot;;break;
+        case &#x27;8&#x27;:return &quot;08:&quot;;break;
+        case &#x27;9&#x27;:return &quot;09:&quot;;break;
+        case &#x27;A&#x27;:return &quot;10:&quot;;break;
+        case &#x27;B&#x27;:return &quot;11:&quot;;break;
+        case &#x27;C&#x27;:return &quot;12:&quot;;break;
+        case &#x27;D&#x27;:return &quot;13:&quot;;break;
+        case &#x27;E&#x27;:return &quot;14:&quot;;break;
+        case &#x27;F&#x27;:return &quot;15:&quot;;break;
+        case &#x27;G&#x27;:return &quot;16:&quot;;break;
+        case &#x27;H&#x27;:return &quot;17:&quot;;break;
+        case &#x27;I&#x27;:return &quot;18:&quot;;break;
+        case &#x27;J&#x27;:return &quot;19:&quot;;break;
+        case &#x27;K&#x27;:return &quot;20:&quot;;break;
+        case &#x27;L&#x27;:return &quot;21:&quot;;break;
+        case &#x27;M&#x27;:return &quot;22:&quot;;break;
+        case &#x27;N&#x27;:return &quot;23:&quot;;break;
+    }
+}
+
+string findMinu(int num){
+    if(num&gt;=10){
+        string s1,s2,s3;
+        int temp,temp1;
+        temp = num%10;
+        temp1 = num/10;
+        s2 = temp1 + &#x27;0&#x27;;
+        s3 = temp + &#x27;0&#x27;;
+        s1 = s2 + s3;
+        return s1;
+    }
+    else{
+    switch(num){
+        case 0:return &quot;00&quot;;break;
+        case 1:return &quot;01&quot;;break;
+        case 2:return &quot;02&quot;;break;
+        case 3:return &quot;03&quot;;break;
+        case 4:return &quot;04&quot;;break;
+        case 5:return &quot;05&quot;;break;
+        case 6:return &quot;06&quot;;break;
+        case 7:return &quot;07&quot;;break;
+        case 8:return &quot;08&quot;;break;
+        case 9:return &quot;09&quot;;break;
+    }
+    }
+}
+
+int main(){
+    string s1,s2,s3,s4,day,hour,minu;
+    bool flag = false;
+    cin&gt;&gt;s1&gt;&gt;s2&gt;&gt;s3&gt;&gt;s4;
+    int len;
+    if(s1.length()&gt;s2.length()){
+        len = s2.length();
+    }
+    else{
+        len = s1.length();
+    }
+    for(int i=0;i&lt;len;i++){
+        if(s1\[i\] == s2\[i\] &amp;&amp; s1\[i\]&gt;=&#x27;A&#x27; &amp;&amp; s1\[i\]&lt;=&#x27;G&#x27; &amp;&amp; flag == false){
+            day = findDay(s1\[i\]);
+            cout&lt;&lt;day&lt;&lt;&quot; &quot;;
+            flag = true;
+            continue;
+        }
+        if(flag){
+          if(s1\[i\] == s2\[i\] &amp;&amp; ((s1\[i\]&gt;=&#x27;A&#x27; &amp;&amp; s1\[i\]&lt;=&#x27;N&#x27;)||(s1\[i\]&gt;=&#x27;0&#x27; &amp;&amp; s1\[i\]&lt;=&#x27;9&#x27;))){
+            hour = findHour(s1\[i\]);
+            cout&lt;&lt;hour;
+            break;
+          }
+        }
+    }
+    if(s3.length()&gt;s4.length()){
+        len = s4.length();
+    }
+    else{
+        len = s3.length();
+    }
+    for(int i=0;i&lt;len;i++){
+        if(s3\[i\] == s4\[i\] &amp;&amp; ((s3\[i\]&gt;=&#x27;a&#x27; &amp;&amp; s4\[i\]&lt;=&#x27;z&#x27;)||(s3\[i\]&gt;=&#x27;A&#x27; &amp;&amp; s4\[i\]&lt;=&#x27;Z&#x27;))){
+            minu = findMinu(i);
+            cout&lt;&lt;minu&lt;&lt;endl;
+            break;
+        }
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1014 福尔摩斯的约会 （20 分） 地址：<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805308755394560" rel="noreferrer">https://pintia.cn/problem-sets/994805260223102976/problems/994805308755394560</a></p>
+<p>大侦探福尔摩斯接到一张奇怪的字条：<code>我们约会吧！ 3485djDkxh4hhGE 2984akDfkkkkggEdsb s&amp;hgsfdk d&amp;Hyscvnm</code>。大侦探很快就明白了，字条上奇怪的乱码实际上就是约会的时间<code>星期四 14:04</code>，因为前面两字符串中第 1 对相同的大写英文字母（大小写有区分）是第 4 个字母 <code>D</code>，代表星期四；第 2 对相同的字符是 <code>E</code> ，那是第 5 个英文字母，代表一天里的第 14 个钟头（于是一天的 0 点到 23 点由数字 0 到 9、以及大写字母 <code>A</code> 到 <code>N</code> 表示）；后面两字符串第 1 对相同的英文字母 <code>s</code> 出现在第 4 个位置（从 0 开始计数）上，代表第 4 分钟。现给定两对字符串，请帮助福尔摩斯解码得到约会的时间。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在 4 行中分别给出 4 个非空、不包含空格、且长度不超过 60 的字符串。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出约会的时间，格式为 <code>DAY HH:MM</code>，其中 <code>DAY</code> 是某星期的 3 字符缩写，即 <code>MON</code> 表示星期一，<code>TUE</code> 表示星期二，<code>WED</code> 表示星期三，<code>THU</code> 表示星期四，<code>FRI</code> 表示星期五，<code>SAT</code> 表示星期六，<code>SUN</code> 表示星期日。题目输入保证每个测试存在唯一解。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>3485djDkxh4hhGE 
+2984akDfkkkkggEdsb 
+s&amp;hgsfdk 
+d&amp;Hyscvnm
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>THU 14:04
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br><br>using namespace std;<br><br>string findDay(char s1){<br>    switch(s1){<br>        case 'A':return "MON";break;<br>        case 'B':return "TUE";break;<br>        case 'C':return "WED";break;<br>        case 'D':return "THU";break;<br>        case 'E':return "FRI";break;<br>        case 'F':return "SAT";break;<br>        case 'G':return "SUN";break;<br>    }<br>}<br><br>string findHour(char s1){<br>    switch(s1){<br>        case '0':return "00:";break;<br>        case '1':return "01:";break;<br>        case '2':return "02:";break;<br>        case '3':return "03:";break;<br>        case '4':return "04:";break;<br>        case '5':return "05:";break;<br>        case '6':return "06:";break;<br>        case '7':return "07:";break;<br>        case '8':return "08:";break;<br>        case '9':return "09:";break;<br>        case 'A':return "10:";break;<br>        case 'B':return "11:";break;<br>        case 'C':return "12:";break;<br>        case 'D':return "13:";break;<br>        case 'E':return "14:";break;<br>        case 'F':return "15:";break;<br>        case 'G':return "16:";break;<br>        case 'H':return "17:";break;<br>        case 'I':return "18:";break;<br>        case 'J':return "19:";break;<br>        case 'K':return "20:";break;<br>        case 'L':return "21:";break;<br>        case 'M':return "22:";break;<br>        case 'N':return "23:";break;<br>    }<br>}<br><br>string findMinu(int num){<br>    if(num&gt;=10){<br>        string s1,s2,s3;<br>        int temp,temp1;<br>        temp = num%10;<br>        temp1 = num/10;<br>        s2 = temp1 + '0';<br>        s3 = temp + '0';<br>        s1 = s2 + s3;<br>        return s1;<br>    }<br>    else{<br>    switch(num){<br>        case 0:return "00";break;<br>        case 1:return "01";break;<br>        case 2:return "02";break;<br>        case 3:return "03";break;<br>        case 4:return "04";break;<br>        case 5:return "05";break;<br>        case 6:return "06";break;<br>        case 7:return "07";break;<br>        case 8:return "08";break;<br>        case 9:return "09";break;<br>    }<br>    }<br>}<br><br>int main(){<br>    string s1,s2,s3,s4,day,hour,minu;<br>    bool flag = false;<br>    cin&gt;&gt;s1&gt;&gt;s2&gt;&gt;s3&gt;&gt;s4;<br>    int len;<br>    if(s1.length()&gt;s2.length()){<br>        len = s2.length();<br>    }<br>    else{<br>        len = s1.length();<br>    }<br>    for(int i=0;i&lt;len;i++){<br>        if(s1\[i\] == s2\[i\] &amp;&amp; s1\[i\]&gt;='A' &amp;&amp; s1\[i\]&lt;='G' &amp;&amp; flag == false){<br>            day = findDay(s1\[i\]);<br>            cout&lt;&lt;day&lt;&lt;" ";<br>            flag = true;<br>            continue;<br>        }<br>        if(flag){<br>          if(s1\[i\] == s2\[i\] &amp;&amp; ((s1\[i\]&gt;='A' &amp;&amp; s1\[i\]&lt;='N')||(s1\[i\]&gt;='0' &amp;&amp; s1\[i\]&lt;='9'))){<br>            hour = findHour(s1\[i\]);<br>            cout&lt;&lt;hour;<br>            break;<br>          }<br>        }<br>    }<br>    if(s3.length()&gt;s4.length()){<br>        len = s4.length();<br>    }<br>    else{<br>        len = s3.length();<br>    }<br>    for(int i=0;i&lt;len;i++){<br>        if(s3\[i\] == s4\[i\] &amp;&amp; ((s3\[i\]&gt;='a' &amp;&amp; s4\[i\]&lt;='z')||(s3\[i\]&gt;='A' &amp;&amp; s4\[i\]&lt;='Z'))){<br>            minu = findMinu(i);<br>            cout&lt;&lt;minu&lt;&lt;endl;<br>            break;<br>        }<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/11/pat-1015-yi-ji-1/index.html">Pat_1015（乙级） ↗</a><a href="../../../../2019/03/11/pat-1013-yi-ji-1/index.html">Pat_1013（乙级） ↗</a><a href="../../../../2019/03/11/pat-1016-yi-ji-1/index.html">Pat_1016（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

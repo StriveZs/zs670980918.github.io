@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>PyQt5学习笔记（三） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/03/12/pyqt5-xue-xi-bi-ji-san-1/">
+<meta name="description" content="PyQt5学习笔记（三） · Python、PyQt5、学习笔记。查看原文配图（旧图床）↗ 偶哈呦，敏娜！ O(∩_∩)O~ 今天继续发PyQt5的学习笔记，最近比较忙只能发一些自己写的以前的东西了，请见谅( ▽ )~ 查看原文配图（旧图床）↗ 框布局控制： 创建水平布局： hbox = QHBoxLayou">
+<meta property="og:title" content="PyQt5学习笔记（三） · StriveZs 的研究手记">
+<meta property="og:description" content="PyQt5学习笔记（三） · Python、PyQt5、学习笔记。查看原文配图（旧图床）↗ 偶哈呦，敏娜！ O(∩_∩)O~ 今天继续发PyQt5的学习笔记，最近比较忙只能发一些自己写的以前的东西了，请见谅( ▽ )~ 查看原文配图（旧图床）↗ 框布局控制： 创建水平布局： hbox = QHBoxLayou">
+<meta property="og:url" content="https://strivezs.com/2018/03/12/pyqt5-xue-xi-bi-ji-san-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="PyQt5学习笔记（三） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PyQt5学习笔记（三） · StriveZs 的研究手记">
+<meta name="twitter:description" content="PyQt5学习笔记（三） · Python、PyQt5、学习笔记。查看原文配图（旧图床）↗ 偶哈呦，敏娜！ O(∩_∩)O~ 今天继续发PyQt5的学习笔记，最近比较忙只能发一些自己写的以前的东西了，请见谅( ▽ )~ 查看原文配图（旧图床）↗ 框布局控制： 创建水平布局： hbox = QHBoxLayou">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/03/12/pyqt5-xue-xi-bi-ji-san-1/","name":"PyQt5学习笔记（三） · StriveZs 的研究手记","description":"PyQt5学习笔记（三） · Python、PyQt5、学习笔记。查看原文配图（旧图床）↗ 偶哈呦，敏娜！ O(∩_∩)O~ 今天继续发PyQt5的学习笔记，最近比较忙只能发一些自己写的以前的东西了，请见谅( ▽ )~ 查看原文配图（旧图床）↗ 框布局控制： 创建水平布局： hbox = QHBoxLayou","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"PyQt5学习笔记（三）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/03/12/pyqt5-xue-xi-bi-ji-san-1/","datePublished":"2018-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.03.12　 /　 Python · PyQt5 · 学习笔记</div><h1>PyQt5学习笔记（三）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="PyQt5学习笔记（三）"># PyQt5学习笔记（三）
+
+（旧站配图链接已移除） 偶哈呦，敏娜！ O(∩_∩)O~   今天继续发PyQt5的学习笔记，最近比较忙只能发一些自己写的以前的东西了，请见谅(*^▽^*)~   （旧站配图链接已移除） 框布局控制： 创建水平布局： hbox = QHBoxLayout() 添加水平布局的伸展因子和添加按钮 hbox.addStretch(1) hbox.addWidget(okButton)   创建竖直布局： vbox = QVBoxLayout() 添加竖直布局的伸展因子 vbox.addStretch(1) 将水平布局添加到竖直布局中 vbox.addLayout(hbox)   设置窗口的布局界面： self.setLayout(vbox)   效果图： （旧站配图链接已移除）   接下来是： 表格布局控制：  import QGridLayout 创建表格布局： grid = QGridLayout()   给表格布局添加元素 grid.addWidget()   设置到窗口上： self.setLayout(grid)   表格布局形式以坐标定位i，j  添加按钮： grid.addWidget(button,*position) postion为坐标 （旧站配图链接已移除）   End！ （旧站配图链接已移除） **ヾ(ToT)Bye~Bye~** 代码记录三（旧站附件链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 偶哈呦，敏娜！ O(∩_∩)O~   今天继续发PyQt5的学习笔记，最近比较忙只能发一些自己写的以前的东西了，请见谅(<em><sup>▽</sup></em>)~   <span class="oldimage">（旧站配图链接已移除）</span> 框布局控制： 创建水平布局： hbox = QHBoxLayout() 添加水平布局的伸展因子和添加按钮 hbox.addStretch(1) hbox.addWidget(okButton)   创建竖直布局： vbox = QVBoxLayout() 添加竖直布局的伸展因子 vbox.addStretch(1) 将水平布局添加到竖直布局中 vbox.addLayout(hbox)   设置窗口的布局界面： self.setLayout(vbox)   效果图： <span class="oldimage">（旧站配图链接已移除）</span>   接下来是： 表格布局控制：  import QGridLayout 创建表格布局： grid = QGridLayout()   给表格布局添加元素 grid.addWidget()   设置到窗口上： self.setLayout(grid)   表格布局形式以坐标定位i，j  添加按钮： grid.addWidget(button,*position) postion为坐标 <span class="oldimage">（旧站配图链接已移除）</span>   End！ <span class="oldimage">（旧站配图链接已移除）</span> <strong>ヾ(ToT)Bye<sub>Bye</sub></strong> 代码记录三（旧站附件链接已移除）</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=PyQt5">PyQt5</a><a href="../../../../archive.html?tag=%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0">学习笔记</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/03/18/pyqt5-xue-xi-bi-ji-si-1/index.html">PyQt5学习笔记（四） ↗</a><a href="../../../../2018/03/20/pyqt-xue-xi-bi-ji-wu-1/index.html">PyQt学习笔记（五） ↗</a><a href="../../../../2018/03/31/pyqt5-xue-xi-bi-ji-liu-1/index.html">PyQt5学习笔记（六） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

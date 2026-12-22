@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.112 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/05/18/LeetCode%E7%AC%AC112%E9%A2%98/">
+<meta name="description" content="LeetCode No.112 · 编程、LeetCode、OJ。LeetCode第112题—路径总和 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你二叉树的根节点 root 和一个表示目标和的整数 targetSum ，判断该树中是否存在 根节点到叶子节点 的路">
+<meta property="og:title" content="LeetCode No.112 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.112 · 编程、LeetCode、OJ。LeetCode第112题—路径总和 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你二叉树的根节点 root 和一个表示目标和的整数 targetSum ，判断该树中是否存在 根节点到叶子节点 的路">
+<meta property="og:url" content="https://strivezs.com/2021/05/18/LeetCode%E7%AC%AC112%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.112 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.112 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.112 · 编程、LeetCode、OJ。LeetCode第112题—路径总和 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你二叉树的根节点 root 和一个表示目标和的整数 targetSum ，判断该树中是否存在 根节点到叶子节点 的路">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/05/18/LeetCode%E7%AC%AC112%E9%A2%98/","name":"LeetCode No.112 · StriveZs 的研究手记","description":"LeetCode No.112 · 编程、LeetCode、OJ。LeetCode第112题—路径总和 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你二叉树的根节点 root 和一个表示目标和的整数 targetSum ，判断该树中是否存在 根节点到叶子节点 的路","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.112","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/05/18/LeetCode%E7%AC%AC112%E9%A2%98/","datePublished":"2021-05-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.05.18　 /　 编程 · LeetCode · OJ · 二叉树</div><h1>LeetCode No.112</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.112"># LeetCode No.112
+
+# LeetCode第112题—路径总和
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给你二叉树的根节点 root 和一个表示目标和的整数 targetSum ，判断该树中是否存在 根节点到叶子节点 的路径，这条路径上所有节点值相加等于目标和 targetSum 。
+
+叶子节点 是指没有子节点的节点。
+
+![figure.1](https://assets.leetcode.com/uploads/2021/01/18/pathsum1.jpg)
+ 
+```
+示例 1：
+
+输入：root = [5,4,8,11,null,13,4,7,2,null,null,null,1], targetSum = 22
+输出：true
+```
+
+![figure.2](https://assets.leetcode.com/uploads/2021/01/18/pathsum2.jpg)
+
+```
+示例 2：
+
+输入：root = [1,2,3], targetSum = 5
+输出：false
+
+示例 3：
+
+输入：root = [1,2], targetSum = 0
+输出：false
+ 
+提示：
+
+树中节点的数目在范围 [0, 5000] 内
+-1000 &lt;= Node.val &lt;= 1000
+-1000 &lt;= targetSum &lt;= 1000
+```
+
+## 代码
+执行用时：44 ms, 在所有 Python3 提交中击败了94.71%的用户内存消耗：16.6 MB, 在所有 Python3 提交中击败了47.96%的用户
+```
+# Definition for a binary tree node.
+class TreeNode(object):
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+class Solution(object):
+    flag = False # 全局标志：表示是否存在一条路径数值加和等于目标值
+    def sumPath(self, node, curSum, targetSum):
+        &quot;&quot;&quot;
+        :param node: 当前节点
+        :param curSum: 到当前节点之前的节点数值总和
+        :param targetSum: 目标总和
+        :return:
+        &quot;&quot;&quot;
+        if node == None:
+            return
+        # 如果到达叶子节点，则进行总和判断
+        if node.left == None and node.right == None:
+            if curSum + node.val == targetSum:
+                self.flag = True
+        self.sumPath(node.left,curSum+node.val,targetSum)
+        self.sumPath(node.right, curSum + node.val, targetSum)
+
+    def hasPathSum(self, root, targetSum):
+        &quot;&quot;&quot;
+        :type root: TreeNode
+        :type targetSum: int
+        :rtype: bool
+
+        核心思想：
+            采用DFS，每当遇到叶子结点，就去计算当前路径总和，如果等于targetSum就将全局标志flag设置为True
+        &quot;&quot;&quot;
+        self.sumPath(root,0,targetSum)
+        return self.flag
+```
+</textarea></div><article><h1>LeetCode第112题—路径总和</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给你二叉树的根节点 root 和一个表示目标和的整数 targetSum ，判断该树中是否存在 根节点到叶子节点 的路径，这条路径上所有节点值相加等于目标和 targetSum 。</p>
+<p>叶子节点 是指没有子节点的节点。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2021/01/18/pathsum1.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：root = [5,4,8,11,null,13,4,7,2,null,null,null,1], targetSum = 22<br>输出：true<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2021/01/18/pathsum2.jpg" alt="figure.2"></p>
+<figure><table><tr><td><pre>示例 2：<br><br>输入：root = [1,2,3], targetSum = 5<br>输出：false<br><br>示例 3：<br><br>输入：root = [1,2], targetSum = 0<br>输出：false<br> <br>提示：<br><br>树中节点的数目在范围 [0, 5000] 内<br>-1000 &lt;= Node.val &lt;= 1000<br>-1000 &lt;= targetSum &lt;= 1000<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>执行用时：44 ms, 在所有 Python3 提交中击败了94.71%的用户内存消耗：16.6 MB, 在所有 Python3 提交中击败了47.96%的用户</p>
+<figure><table><tr><td><pre># Definition for a binary tree node.<br>class TreeNode(object):<br>    def __init__(self, val=0, left=None, right=None):<br>        self.val = val<br>        self.left = left<br>        self.right = right<br>class Solution(object):<br>    flag = False # 全局标志：表示是否存在一条路径数值加和等于目标值<br>    def sumPath(self, node, curSum, targetSum):<br>        """<br>        :param node: 当前节点<br>        :param curSum: 到当前节点之前的节点数值总和<br>        :param targetSum: 目标总和<br>        :return:<br>        """<br>        if node == None:<br>            return<br>        # 如果到达叶子节点，则进行总和判断<br>        if node.left == None and node.right == None:<br>            if curSum + node.val == targetSum:<br>                self.flag = True<br>        self.sumPath(node.left,curSum+node.val,targetSum)<br>        self.sumPath(node.right, curSum + node.val, targetSum)<br><br>    def hasPathSum(self, root, targetSum):<br>        """<br>        :type root: TreeNode<br>        :type targetSum: int<br>        :rtype: bool<br><br>        核心思想：<br>            采用DFS，每当遇到叶子结点，就去计算当前路径总和，如果等于targetSum就将全局标志flag设置为True<br>        """<br>        self.sumPath(root,0,targetSum)<br>        return self.flag<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E4%BA%8C%E5%8F%89%E6%A0%91">二叉树</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/05/19/LeetCode%E7%AC%AC113%E9%A2%98/index.html">LeetCode No.113 ↗</a><a href="../../../../2021/05/17/LeetCode%E7%AC%AC111%E9%A2%98/index.html">LeetCode No.111 ↗</a><a href="../../../../2021/05/21/LeetCode%E7%AC%AC114%E9%A2%98/index.html">LeetCode No.114 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

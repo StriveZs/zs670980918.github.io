@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1040（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1040-yi-ji-1/">
+<meta name="description" content="Pat_1040（乙级） · PAT。1040 有几个PAT （25 分） 原文地址 字符串 APPAPT 中包含了两个单词 PAT ，其中第一个 PAT 是第 2 位( P )，第 4 位( A )，第 6 位( T )；第二个 PAT 是第 3 位( P )，第 4 位( A )，第 6 位( T )。 ">
+<meta property="og:title" content="Pat_1040（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1040（乙级） · PAT。1040 有几个PAT （25 分） 原文地址 字符串 APPAPT 中包含了两个单词 PAT ，其中第一个 PAT 是第 2 位( P )，第 4 位( A )，第 6 位( T )；第二个 PAT 是第 3 位( P )，第 4 位( A )，第 6 位( T )。 ">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1040-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1040（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1040（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1040（乙级） · PAT。1040 有几个PAT （25 分） 原文地址 字符串 APPAPT 中包含了两个单词 PAT ，其中第一个 PAT 是第 2 位( P )，第 4 位( A )，第 6 位( T )；第二个 PAT 是第 3 位( P )，第 4 位( A )，第 6 位( T )。 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1040-yi-ji-1/","name":"Pat_1040（乙级） · StriveZs 的研究手记","description":"Pat_1040（乙级） · PAT。1040 有几个PAT （25 分） 原文地址 字符串 APPAPT 中包含了两个单词 PAT ，其中第一个 PAT 是第 2 位( P )，第 4 位( A )，第 6 位( T )；第二个 PAT 是第 3 位( P )，第 4 位( A )，第 6 位( T )。 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1040（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1040-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1040（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1040（乙级）"># Pat_1040（乙级）
+
+1040 有几个PAT （25 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805282389999616)
+
+字符串 `APPAPT` 中包含了两个单词 `PAT`，其中第一个 `PAT` 是第 2 位(`P`)，第 4 位(`A`)，第 6 位(`T`)；第二个 `PAT` 是第 3 位(`P`)，第 4 位(`A`)，第 6 位(`T`)。 现给定字符串，问一共可以形成多少个 `PAT`？
+
+### 输入格式：
+
+输入只有一行，包含一个字符串，长度不超过10​5​​，只包含 `P`、`A`、`T` 三种字母。
+
+### 输出格式：
+
+在一行中输出给定字符串中包含多少个 `PAT`。由于结果可能比较大，只输出对 1000000007 取余数的结果。
+
+### 输入样例：
+
+    APPAPT
+    
+
+### 输出样例：
+
+    2
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+
+using namespace std;
+
+int main(){
+    string s1;
+    cin&gt;&gt;s1;
+    long int sum=0,num1=0,num2=0;
+    for(int i=s1.length()-1;i&gt;=0;i--){
+        if(s1\[i\] == &#x27;T&#x27;){
+            num2++;
+        }
+        else if(s1\[i\] == &#x27;A&#x27;){
+            num1 = num1+num2;
+        }
+        else if(s1\[i\] == &#x27;P&#x27;){
+            sum = num1 + sum;
+        }
+    }
+    cout&lt;&lt;sum%1000000007&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1040 有几个PAT （25 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805282389999616" rel="noreferrer">原文地址</a></p>
+<p>字符串 <code>APPAPT</code> 中包含了两个单词 <code>PAT</code>，其中第一个 <code>PAT</code> 是第 2 位(<code>P</code>)，第 4 位(<code>A</code>)，第 6 位(<code>T</code>)；第二个 <code>PAT</code> 是第 3 位(<code>P</code>)，第 4 位(<code>A</code>)，第 6 位(<code>T</code>)。 现给定字符串，问一共可以形成多少个 <code>PAT</code>？</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入只有一行，包含一个字符串，长度不超过10​5​​，只包含 <code>P</code>、<code>A</code>、<code>T</code> 三种字母。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出给定字符串中包含多少个 <code>PAT</code>。由于结果可能比较大，只输出对 1000000007 取余数的结果。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>APPAPT
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>2
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br><br>using namespace std;<br><br>int main(){<br>    string s1;<br>    cin&gt;&gt;s1;<br>    long int sum=0,num1=0,num2=0;<br>    for(int i=s1.length()-1;i&gt;=0;i--){<br>        if(s1\[i\] == 'T'){<br>            num2++;<br>        }<br>        else if(s1\[i\] == 'A'){<br>            num1 = num1+num2;<br>        }<br>        else if(s1\[i\] == 'P'){<br>            sum = num1 + sum;<br>        }<br>    }<br>    cout&lt;&lt;sum%1000000007&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1041-yi-ji-1/index.html">Pat_1041（乙级） ↗</a><a href="../../../../2019/03/12/pat-1039-yi-ji-1/index.html">Pat_1039（乙级） ↗</a><a href="../../../../2019/03/12/pat-1042-yi-ji-1/index.html">Pat_1042（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

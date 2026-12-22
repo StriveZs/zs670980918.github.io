@@ -1,0 +1,246 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1012（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/11/pat-1012-yi-ji-1/">
+<meta name="description" content="Pat_1012（乙级） · PAT。1012 数字分类 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805311146147840 给定一系列正整数，请按要求对数字进行分类，并输出以下 5 个数字： A​1">
+<meta property="og:title" content="Pat_1012（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1012（乙级） · PAT。1012 数字分类 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805311146147840 给定一系列正整数，请按要求对数字进行分类，并输出以下 5 个数字： A​1">
+<meta property="og:url" content="https://strivezs.com/2019/03/11/pat-1012-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1012（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1012（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1012（乙级） · PAT。1012 数字分类 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805311146147840 给定一系列正整数，请按要求对数字进行分类，并输出以下 5 个数字： A​1">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/11/pat-1012-yi-ji-1/","name":"Pat_1012（乙级） · StriveZs 的研究手记","description":"Pat_1012（乙级） · PAT。1012 数字分类 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805311146147840 给定一系列正整数，请按要求对数字进行分类，并输出以下 5 个数字： A​1","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1012（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/11/pat-1012-yi-ji-1/","datePublished":"2019-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.11　 /　 PAT</div><h1>Pat_1012（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1012（乙级）"># Pat_1012（乙级）
+
+1012 数字分类 （20 分） 地址：https://pintia.cn/problem-sets/994805260223102976/problems/994805311146147840
+
+给定一系列正整数，请按要求对数字进行分类，并输出以下 5 个数字：
+
+*   A​1​​ = 能被 5 整除的数字中所有偶数的和；
+*   A​2​​ = 将被 5 除后余 1 的数字按给出顺序进行交错求和，即计算 n​1​​−n​2​​+n​3​​−n​4​​⋯；
+*   A​3​​ = 被 5 除后余 2 的数字的个数；
+*   A​4​​ = 被 5 除后余 3 的数字的平均数，精确到小数点后 1 位；
+*   A​5​​ = 被 5 除后余 4 的数字中最大数字。
+
+### 输入格式：
+
+每个输入包含 1 个测试用例。每个测试用例先给出一个不超过 1000 的正整数 N，随后给出 N 个不超过 1000 的待分类的正整数。数字间以空格分隔。
+
+### 输出格式：
+
+对给定的 N 个正整数，按题目要求计算 A​1​​~A​5​​ 并在一行中顺序输出。数字间以空格分隔，但行末不得有多余空格。 若其中某一类数字不存在，则在相应位置输出 `N`。
+
+### 输入样例 1：
+
+    13 1 2 3 4 5 6 7 8 9 10 20 16 18
+    
+
+### 输出样例 1：
+
+    30 11 2 9.7 9
+    
+
+### 输入样例 2：
+
+    8 1 2 4 5 6 7 9 16
+    
+
+### 输出样例 2：
+
+    N 11 2 N 9
+
+代码：（有一个测试点一直通不过）
+```
+#include&lt;iostream&gt;
+#include&lt;iomanip&gt;
+
+using namespace std;
+
+int main(){
+    int qwe,temp,num=0,A1=0,A2=0,A3=0,A5=0,sum=0,r1=0,r2=0;
+    float A4=0,t=0;
+    cin&gt;&gt;qwe;
+    while(qwe&gt;0){
+        qwe--;
+        cin&gt;&gt;temp;
+        r1 = temp/5;
+        r2 = temp - r1*5;
+        if(r2==0 &amp;&amp; temp%2==0){
+            A1 += temp;
+        }
+        else if(r2==1){
+            if(num%2==0){
+                A2 += temp;
+                num++;
+            }
+            else{
+                A2 -= temp;
+                num++;
+            }
+        }
+        else if(r2==2){
+            A3++;
+        }
+        else if(r2==3){
+            A4 += temp;
+            t++;
+        }
+        else if(r2==4){
+            if(temp&gt;A5){
+                A5=temp;
+            }
+        }
+        else{
+            sum++;
+        }
+
+    }
+    if(A1 == 0){
+        cout&lt;&lt;&quot;N &quot;;
+    }
+    else{
+        cout&lt;&lt;A1&lt;&lt;&quot; &quot;;
+    }
+    if(A2 == 0){
+        cout&lt;&lt;&quot;N &quot;;
+    }
+    else{
+        cout&lt;&lt;A2&lt;&lt;&quot; &quot;;
+    }
+    if(A3 == 0){
+        cout&lt;&lt;&quot;N &quot;;
+    }
+    else{
+        cout&lt;&lt;A3&lt;&lt;&quot; &quot;;
+    }
+    if(A4 == 0){
+        cout&lt;&lt;&quot;N &quot;;
+    }
+    else{
+        float q = A4/t;
+        cout&lt;&lt;setiosflags(ios::fixed)&lt;&lt;setprecision(1)&lt;&lt;q&lt;&lt;&quot; &quot;;
+    }
+    if(A5 == 0){
+        cout&lt;&lt;&quot;N&quot;&lt;&lt;endl;
+    }
+    else{
+        cout&lt;&lt;A5&lt;&lt;endl;
+    }
+    return 0;
+}
+```
+参考别人后改正的：
+```
+#include&lt;iostream&gt;
+#include&lt;iomanip&gt;
+#include&lt;typeinfo&gt;
+
+using namespace std;
+
+int main()
+{
+    int N, A\[5\] = { 0 }, j = 1, num = 0, max = 0, dig\[5\] = { 0 };
+
+    cin &gt;&gt; N;
+
+    int *p = new int\[N\];
+
+    for (int i = 0; i &lt; N; i++)
+    {
+        cin &gt;&gt; p\[i\];
+
+        switch (p\[i\] % 5)
+        {
+        case 0:
+            if ((p\[i\] &amp; 1) == 0)
+            {
+                A\[0\] += p\[i\];
+                dig\[0\] = 1;
+            }
+            break;
+        case 1:
+            A\[1\] += p\[i\] * j;
+            j = -j;
+            dig\[1\] = 1;
+            break;
+        case 2:
+            A\[2\]++;
+            dig\[2\] = 1;
+            break;
+        case 3:
+            A\[3\] += p\[i\];
+            num++;
+            dig\[3\] = 1;
+            break;
+        case 4:
+            if (p\[i\] &gt; max)
+                max = p\[i\];
+            dig\[4\] = 1;
+            break;
+        default:break;
+        }
+    }
+
+    A\[4\] = max;
+
+    for (int i = 0; i &lt; 5; i++)
+    {
+        if (dig\[i\])
+        {
+            if (i != 3)
+                cout &lt;&lt; A\[i\];
+            else
+                cout &lt;&lt; fixed &lt;&lt; setprecision(1) &lt;&lt; static_cast&lt;double&gt;(A\[3\]) / num;
+        }
+        else
+            cout &lt;&lt; &quot;N&quot;;
+
+        if (i != 4)
+            cout &lt;&lt; &quot; &quot;;
+    }
+
+    delete\[\] p;
+
+    return 0;
+}
+```
+</textarea></div><article><p>1012 数字分类 （20 分） 地址：<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805311146147840" rel="noreferrer">https://pintia.cn/problem-sets/994805260223102976/problems/994805311146147840</a></p>
+<p>给定一系列正整数，请按要求对数字进行分类，并输出以下 5 个数字：</p>
+<ul>
+<li>A​1​​ = 能被 5 整除的数字中所有偶数的和；</li>
+<li>A​2​​ = 将被 5 除后余 1 的数字按给出顺序进行交错求和，即计算 n​1​​−n​2​​+n​3​​−n​4​​⋯；</li>
+<li>A​3​​ = 被 5 除后余 2 的数字的个数；</li>
+<li>A​4​​ = 被 5 除后余 3 的数字的平均数，精确到小数点后 1 位；</li>
+<li>A​5​​ = 被 5 除后余 4 的数字中最大数字。</li>
+</ul>
+<h3><a>¶</a>输入格式：</h3>
+<p>每个输入包含 1 个测试用例。每个测试用例先给出一个不超过 1000 的正整数 N，随后给出 N 个不超过 1000 的待分类的正整数。数字间以空格分隔。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>对给定的 N 个正整数，按题目要求计算 A​1​​~A​5​​ 并在一行中顺序输出。数字间以空格分隔，但行末不得有多余空格。 若其中某一类数字不存在，则在相应位置输出 <code>N</code>。</p>
+<h3><a>¶</a>输入样例 1：</h3>
+<pre><code>13 1 2 3 4 5 6 7 8 9 10 20 16 18
+</code></pre>
+<h3><a>¶</a>输出样例 1：</h3>
+<pre><code>30 11 2 9.7 9
+</code></pre>
+<h3><a>¶</a>输入样例 2：</h3>
+<pre><code>8 1 2 4 5 6 7 9 16
+</code></pre>
+<h3><a>¶</a>输出样例 2：</h3>
+<pre><code>N 11 2 N 9
+</code></pre>
+<p>代码：（有一个测试点一直通不过）</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;iomanip&gt;<br><br>using namespace std;<br><br>int main(){<br>    int qwe,temp,num=0,A1=0,A2=0,A3=0,A5=0,sum=0,r1=0,r2=0;<br>    float A4=0,t=0;<br>    cin&gt;&gt;qwe;<br>    while(qwe&gt;0){<br>        qwe--;<br>        cin&gt;&gt;temp;<br>        r1 = temp/5;<br>        r2 = temp - r1*5;<br>        if(r2==0 &amp;&amp; temp%2==0){<br>            A1 += temp;<br>        }<br>        else if(r2==1){<br>            if(num%2==0){<br>                A2 += temp;<br>                num++;<br>            }<br>            else{<br>                A2 -= temp;<br>                num++;<br>            }<br>        }<br>        else if(r2==2){<br>            A3++;<br>        }<br>        else if(r2==3){<br>            A4 += temp;<br>            t++;<br>        }<br>        else if(r2==4){<br>            if(temp&gt;A5){<br>                A5=temp;<br>            }<br>        }<br>        else{<br>            sum++;<br>        }<br><br>    }<br>    if(A1 == 0){<br>        cout&lt;&lt;"N ";<br>    }<br>    else{<br>        cout&lt;&lt;A1&lt;&lt;" ";<br>    }<br>    if(A2 == 0){<br>        cout&lt;&lt;"N ";<br>    }<br>    else{<br>        cout&lt;&lt;A2&lt;&lt;" ";<br>    }<br>    if(A3 == 0){<br>        cout&lt;&lt;"N ";<br>    }<br>    else{<br>        cout&lt;&lt;A3&lt;&lt;" ";<br>    }<br>    if(A4 == 0){<br>        cout&lt;&lt;"N ";<br>    }<br>    else{<br>        float q = A4/t;<br>        cout&lt;&lt;setiosflags(ios::fixed)&lt;&lt;setprecision(1)&lt;&lt;q&lt;&lt;" ";<br>    }<br>    if(A5 == 0){<br>        cout&lt;&lt;"N"&lt;&lt;endl;<br>    }<br>    else{<br>        cout&lt;&lt;A5&lt;&lt;endl;<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>参考别人后改正的：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;iomanip&gt;<br>#include&lt;typeinfo&gt;<br><br>using namespace std;<br><br>int main()<br>{<br>    int N, A\[5\] = { 0 }, j = 1, num = 0, max = 0, dig\[5\] = { 0 };<br><br>    cin &gt;&gt; N;<br><br>    int *p = new int\[N\];<br><br>    for (int i = 0; i &lt; N; i++)<br>    {<br>        cin &gt;&gt; p\[i\];<br><br>        switch (p\[i\] % 5)<br>        {<br>        case 0:<br>            if ((p\[i\] &amp; 1) == 0)<br>            {<br>                A\[0\] += p\[i\];<br>                dig\[0\] = 1;<br>            }<br>            break;<br>        case 1:<br>            A\[1\] += p\[i\] * j;<br>            j = -j;<br>            dig\[1\] = 1;<br>            break;<br>        case 2:<br>            A\[2\]++;<br>            dig\[2\] = 1;<br>            break;<br>        case 3:<br>            A\[3\] += p\[i\];<br>            num++;<br>            dig\[3\] = 1;<br>            break;<br>        case 4:<br>            if (p\[i\] &gt; max)<br>                max = p\[i\];<br>            dig\[4\] = 1;<br>            break;<br>        default:break;<br>        }<br>    }<br><br>    A\[4\] = max;<br><br>    for (int i = 0; i &lt; 5; i++)<br>    {<br>        if (dig\[i\])<br>        {<br>            if (i != 3)<br>                cout &lt;&lt; A\[i\];<br>            else<br>                cout &lt;&lt; fixed &lt;&lt; setprecision(1) &lt;&lt; static_cast&lt;double&gt;(A\[3\]) / num;<br>        }<br>        else<br>            cout &lt;&lt; "N";<br><br>        if (i != 4)<br>            cout &lt;&lt; " ";<br>    }<br><br>    delete\[\] p;<br><br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/11/pat-1013-yi-ji-1/index.html">Pat_1013（乙级） ↗</a><a href="../../../../2019/03/11/pat-1011-yi-ji-1/index.html">Pat_1011（乙级） ↗</a><a href="../../../../2019/03/11/pat-1014-yi-ji-1/index.html">Pat_1014（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

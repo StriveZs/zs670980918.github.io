@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.134 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/07/01/LeetCode%E7%AC%AC135%E9%A2%98/">
+<meta name="description" content="LeetCode No.134 · 编程、LeetCode、OJ。LeetCode第135题—分发糖果 今天是建党100周年，祝愿祖国繁荣富强！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 老师想给孩子们分发糖果，有 N 个孩子站成了一条直线，老师会根据每个孩子的表">
+<meta property="og:title" content="LeetCode No.134 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.134 · 编程、LeetCode、OJ。LeetCode第135题—分发糖果 今天是建党100周年，祝愿祖国繁荣富强！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 老师想给孩子们分发糖果，有 N 个孩子站成了一条直线，老师会根据每个孩子的表">
+<meta property="og:url" content="https://strivezs.com/2021/07/01/LeetCode%E7%AC%AC135%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.134 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.134 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.134 · 编程、LeetCode、OJ。LeetCode第135题—分发糖果 今天是建党100周年，祝愿祖国繁荣富强！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 老师想给孩子们分发糖果，有 N 个孩子站成了一条直线，老师会根据每个孩子的表">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/07/01/LeetCode%E7%AC%AC135%E9%A2%98/","name":"LeetCode No.134 · StriveZs 的研究手记","description":"LeetCode No.134 · 编程、LeetCode、OJ。LeetCode第135题—分发糖果 今天是建党100周年，祝愿祖国繁荣富强！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 老师想给孩子们分发糖果，有 N 个孩子站成了一条直线，老师会根据每个孩子的表","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.134","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/07/01/LeetCode%E7%AC%AC135%E9%A2%98/","datePublished":"2021-07-01"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.07.01　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.134</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.134"># LeetCode No.134
+
+# LeetCode第135题—分发糖果
+今天是建党100周年，祝愿祖国繁荣富强！
+
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+老师想给孩子们分发糖果，有 N 个孩子站成了一条直线，老师会根据每个孩子的表现，预先给他们评分。
+
+你需要按照以下要求，帮助老师给这些孩子分发糖果：
+
+每个孩子至少分配到 1 个糖果。
+评分更高的孩子必须比他两侧的邻位孩子获得更多的糖果。
+那么这样下来，老师至少需要准备多少颗糖果呢？
+
+```
+示例 1：
+
+输入：[1,0,2]
+输出：5
+解释：你可以分别给这三个孩子分发 2、1、2 颗糖果。
+示例 2：
+
+输入：[1,2,2]
+输出：4
+解释：你可以分别给这三个孩子分发 1、2、1 颗糖果。
+     第三个孩子只得到 1 颗糖果，这已满足上述两个条件。
+```
+
+## 代码
+```
+class Solution(object):
+    def candy(self, ratings):
+        &quot;&quot;&quot;
+        题目分析:
+            N个孩子站成一条直线，每个孩子的评分提前给出
+            分配规则:
+            1.每个孩子至少分配到一个糖果
+            2.评分更高的孩子必须比他两侧的相邻的孩子获得更多地糖果, 但是如果这个孩子和旁边孩子分数相同，则它可以为1
+            3.如果一个孩子比他旁边的一个孩子分低，则只需要保证他分配的糖果比这个孩子少就行，同时保证比他另一个分低的孩子糖果多
+
+            相邻分配情况:
+            1. 分数相同: 1
+            2. 分数为3 1 2: 中间分配1个
+            3. 分数为3 2 1: 中间分配2个
+            4. 分数为1 3 2: 中间分配3个
+
+            需求:老师至少需要多少个糖果?
+        解题思路:
+            必然是秉持着贪心的思想来进行分配的，最小化分配的原则，默认初始所有人分配1个
+            分两个方向进行遍历，不要同时兼顾左边和右边，否则会顾此失彼
+            ① 正序遍历，先处理中间孩子和前面一个孩子进行比较
+            ② 倒序遍历，再处理中间孩子和后面一个孩子进行比较
+            如果中间孩子大于前面孩子则他的基础上+1，同理中间孩子如果大于后面孩子则他的基础上+1
+            其他小于等于均不作处理
+            在糖果个数本来就大的情况下，就不需要再加了
+        (还有一种暴力的方法，就是先处理分数最低的孩子，然后依次处理分数高得孩子，有点类似于对位处理，但是估计会超时)
+        :type ratings: List[int]
+        :rtype: int
+        &quot;&quot;&quot;
+        candies = [1] * len(ratings)
+        # 正序遍历
+        for i in range(1,len(ratings)):
+            # 在糖果个数本来就大的情况下，就不需要再加了
+            if ratings[i] &gt; ratings[i-1] and candies[i] &lt;= candies[i-1]:
+                candies[i] = candies[i-1] + 1
+
+        # 倒序遍历
+        for i in range(1, len(ratings)):
+            # # 在糖果个数本来就大的情况下，就不需要再加了
+            if ratings[len(ratings) - i] &lt; ratings[len(ratings) - i - 1] and candies[len(ratings) - i] &gt;= candies[len(ratings) - i - 1]:
+                candies[len(ratings) - i - 1] = candies[len(ratings) - i] + 1
+        #print(candies)
+        return sum(candies)
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.candy([1,0,2]))
+```
+</textarea></div><article><h1>LeetCode第135题—分发糖果</h1>
+<p>今天是建党100周年，祝愿祖国繁荣富强！</p>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>老师想给孩子们分发糖果，有 N 个孩子站成了一条直线，老师会根据每个孩子的表现，预先给他们评分。</p>
+<p>你需要按照以下要求，帮助老师给这些孩子分发糖果：</p>
+<p>每个孩子至少分配到 1 个糖果。<br>
+评分更高的孩子必须比他两侧的邻位孩子获得更多的糖果。<br>
+那么这样下来，老师至少需要准备多少颗糖果呢？</p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：[1,0,2]<br>输出：5<br>解释：你可以分别给这三个孩子分发 2、1、2 颗糖果。<br>示例 2：<br><br>输入：[1,2,2]<br>输出：4<br>解释：你可以分别给这三个孩子分发 1、2、1 颗糖果。<br>     第三个孩子只得到 1 颗糖果，这已满足上述两个条件。<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def candy(self, ratings):<br>        """<br>        题目分析:<br>            N个孩子站成一条直线，每个孩子的评分提前给出<br>            分配规则:<br>            1.每个孩子至少分配到一个糖果<br>            2.评分更高的孩子必须比他两侧的相邻的孩子获得更多地糖果, 但是如果这个孩子和旁边孩子分数相同，则它可以为1<br>            3.如果一个孩子比他旁边的一个孩子分低，则只需要保证他分配的糖果比这个孩子少就行，同时保证比他另一个分低的孩子糖果多<br><br>            相邻分配情况:<br>            1. 分数相同: 1<br>            2. 分数为3 1 2: 中间分配1个<br>            3. 分数为3 2 1: 中间分配2个<br>            4. 分数为1 3 2: 中间分配3个<br><br>            需求:老师至少需要多少个糖果?<br>        解题思路:<br>            必然是秉持着贪心的思想来进行分配的，最小化分配的原则，默认初始所有人分配1个<br>            分两个方向进行遍历，不要同时兼顾左边和右边，否则会顾此失彼<br>            ① 正序遍历，先处理中间孩子和前面一个孩子进行比较<br>            ② 倒序遍历，再处理中间孩子和后面一个孩子进行比较<br>            如果中间孩子大于前面孩子则他的基础上+1，同理中间孩子如果大于后面孩子则他的基础上+1<br>            其他小于等于均不作处理<br>            在糖果个数本来就大的情况下，就不需要再加了<br>        (还有一种暴力的方法，就是先处理分数最低的孩子，然后依次处理分数高得孩子，有点类似于对位处理，但是估计会超时)<br>        :type ratings: List[int]<br>        :rtype: int<br>        """<br>        candies = [1] * len(ratings)<br>        # 正序遍历<br>        for i in range(1,len(ratings)):<br>            # 在糖果个数本来就大的情况下，就不需要再加了<br>            if ratings[i] &gt; ratings[i-1] and candies[i] &lt;= candies[i-1]:<br>                candies[i] = candies[i-1] + 1<br><br>        # 倒序遍历<br>        for i in range(1, len(ratings)):<br>            # # 在糖果个数本来就大的情况下，就不需要再加了<br>            if ratings[len(ratings) - i] &lt; ratings[len(ratings) - i - 1] and candies[len(ratings) - i] &gt;= candies[len(ratings) - i - 1]:<br>                candies[len(ratings) - i - 1] = candies[len(ratings) - i] + 1<br>        #print(candies)<br>        return sum(candies)<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.candy([1,0,2]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/07/02/LeetCode%E7%AC%AC136%E9%A2%98/index.html">LeetCode No.136 ↗</a><a href="../../../../2021/06/30/LeetCode%E7%AC%AC134%E9%A2%98/index.html">LeetCode No.134 ↗</a><a href="../../../../2021/07/03/LeetCode%E7%AC%AC137%E9%A2%98/index.html">LeetCode No.137 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>使用java和javafx实现井字游戏 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/04/06/shi-yong-java-he-javafx-shi-xian-jing-zi-you-xi-1/">
+<meta name="description" content="使用java和javafx实现井字游戏 · Java、Game。查看原文配图（旧图床）↗ ¶ javafx简介： JavaFX是Oracle公司推出的图形和多媒体包，使开发人员能够设计、创建、测试、调试和部署富客户端应用程序，并在不同的平台上有致的运行效果。 相比于AWT，SWT, Swing等Java库，J">
+<meta property="og:title" content="使用java和javafx实现井字游戏 · StriveZs 的研究手记">
+<meta property="og:description" content="使用java和javafx实现井字游戏 · Java、Game。查看原文配图（旧图床）↗ ¶ javafx简介： JavaFX是Oracle公司推出的图形和多媒体包，使开发人员能够设计、创建、测试、调试和部署富客户端应用程序，并在不同的平台上有致的运行效果。 相比于AWT，SWT, Swing等Java库，J">
+<meta property="og:url" content="https://strivezs.com/2018/04/06/shi-yong-java-he-javafx-shi-xian-jing-zi-you-xi-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="使用java和javafx实现井字游戏 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="使用java和javafx实现井字游戏 · StriveZs 的研究手记">
+<meta name="twitter:description" content="使用java和javafx实现井字游戏 · Java、Game。查看原文配图（旧图床）↗ ¶ javafx简介： JavaFX是Oracle公司推出的图形和多媒体包，使开发人员能够设计、创建、测试、调试和部署富客户端应用程序，并在不同的平台上有致的运行效果。 相比于AWT，SWT, Swing等Java库，J">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/04/06/shi-yong-java-he-javafx-shi-xian-jing-zi-you-xi-1/","name":"使用java和javafx实现井字游戏 · StriveZs 的研究手记","description":"使用java和javafx实现井字游戏 · Java、Game。查看原文配图（旧图床）↗ ¶ javafx简介： JavaFX是Oracle公司推出的图形和多媒体包，使开发人员能够设计、创建、测试、调试和部署富客户端应用程序，并在不同的平台上有致的运行效果。 相比于AWT，SWT, Swing等Java库，J","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"使用java和javafx实现井字游戏","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/04/06/shi-yong-java-he-javafx-shi-xian-jing-zi-you-xi-1/","datePublished":"2018-04-06"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.04.06　 /　 Java · Game</div><h1>使用java和javafx实现井字游戏</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="使用java和javafx实现井字游戏"># 使用java和javafx实现井字游戏
+
+（旧站配图链接已移除）
+
+### javafx简介：
+
+JavaFX是Oracle公司推出的图形和多媒体包，使开发人员能够设计、创建、测试、调试和部署富客户端应用程序，并在不同的平台上有致的运行效果。   相比于AWT，SWT, Swing等Java库，JavaFX的控件种类和UI效果都要好得多，且已经默认集成在最新的JDK包中。因此，开发人员只要安装了最新的JDK，就可以直接使用常用的开发工具如Eclipse开发JavaFX应用了。 新手学习开发JavaFX请参考Oracle的官方说明： [http://docs.oracle.com/javase/8/javafx/get-started-tutorial/](http://docs.oracle.com/javase/8/javafx/get-started-tutorial/)   这里我用javafx编写了图形界面的井字游戏： （旧站配图链接已移除） （旧站配图链接已移除） （旧站配图链接已移除） （旧站配图链接已移除）   实际效果： （旧站配图链接已移除）   其实这个还可以进行改进比如： 可以将X和O换成你想要得图片，Image就可以办到。 同样显示谁胜利还可以采用提示框，可以增添一个重新开局的按钮，以及计时器等等。   代码文件：井字游戏 （旧站附件链接已移除） 这里我将代码放到了word文档中。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span></p>
+<h3><a>¶</a>javafx简介：</h3>
+<p>JavaFX是Oracle公司推出的图形和多媒体包，使开发人员能够设计、创建、测试、调试和部署富客户端应用程序，并在不同的平台上有致的运行效果。   相比于AWT，SWT, Swing等Java库，JavaFX的控件种类和UI效果都要好得多，且已经默认集成在最新的JDK包中。因此，开发人员只要安装了最新的JDK，就可以直接使用常用的开发工具如Eclipse开发JavaFX应用了。 新手学习开发JavaFX请参考Oracle的官方说明： <a href="http://docs.oracle.com/javase/8/javafx/get-started-tutorial/" rel="noreferrer">http://docs.oracle.com/javase/8/javafx/get-started-tutorial/</a>   这里我用javafx编写了图形界面的井字游戏： <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span>   实际效果： <span class="oldimage">（旧站配图链接已移除）</span>   其实这个还可以进行改进比如： 可以将X和O换成你想要得图片，Image就可以办到。 同样显示谁胜利还可以采用提示框，可以增添一个重新开局的按钮，以及计时器等等。   代码文件：井字游戏 （旧站附件链接已移除） 这里我将代码放到了word文档中。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Java">Java</a><a href="../../../../archive.html?tag=Game">Game</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/06/06/shi-yong-tkinter-shi-xian-dan-qiu-xiao-you-xi-1/index.html">使用tkinter实现弹球小游戏 ↗</a><a href="../../../../2018/07/04/java-an-zhuang-yi-ji-huan-jing-pei-zhi-1/index.html">Java安装以及环境配置 ↗</a><a href="../../../../2021/02/06/JAVA%E5%AD%A6%E5%89%8D%E7%9F%A5%E8%AF%86%E5%82%A8%E5%A4%87/index.html">JAVA学前知识储备 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

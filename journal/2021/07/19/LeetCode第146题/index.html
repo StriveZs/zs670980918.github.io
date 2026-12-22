@@ -1,0 +1,180 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.146 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/07/19/LeetCode%E7%AC%AC146%E9%A2%98/">
+<meta name="description" content="LeetCode No.146 · 编程、LeetCode、OJ。LeetCode第146题—LRU缓存机制 回家休息几天，搬宿舍心累。再回实验室就开始好好科研了！！！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 运用你所掌握的数据结构，设计和实现一个 LRU (最">
+<meta property="og:title" content="LeetCode No.146 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.146 · 编程、LeetCode、OJ。LeetCode第146题—LRU缓存机制 回家休息几天，搬宿舍心累。再回实验室就开始好好科研了！！！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 运用你所掌握的数据结构，设计和实现一个 LRU (最">
+<meta property="og:url" content="https://strivezs.com/2021/07/19/LeetCode%E7%AC%AC146%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.146 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.146 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.146 · 编程、LeetCode、OJ。LeetCode第146题—LRU缓存机制 回家休息几天，搬宿舍心累。再回实验室就开始好好科研了！！！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 运用你所掌握的数据结构，设计和实现一个 LRU (最">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/07/19/LeetCode%E7%AC%AC146%E9%A2%98/","name":"LeetCode No.146 · StriveZs 的研究手记","description":"LeetCode No.146 · 编程、LeetCode、OJ。LeetCode第146题—LRU缓存机制 回家休息几天，搬宿舍心累。再回实验室就开始好好科研了！！！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 运用你所掌握的数据结构，设计和实现一个 LRU (最","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.146","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/07/19/LeetCode%E7%AC%AC146%E9%A2%98/","datePublished":"2021-07-19"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.07.19　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.146</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.146"># LeetCode No.146
+
+# LeetCode第146题—LRU缓存机制
+回家休息几天，搬宿舍心累。再回实验室就开始好好科研了！！！
+
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+运用你所掌握的数据结构，设计和实现一个  LRU (最近最少使用) 缓存机制 。
+实现 LRUCache 类：
+
+LRUCache(int capacity) 以正整数作为容量 capacity 初始化 LRU 缓存
+int get(int key) 如果关键字 key 存在于缓存中，则返回关键字的值，否则返回 -1 。
+void put(int key, int value) 如果关键字已经存在，则变更其数据值；如果关键字不存在，则插入该组「关键字-值」。当缓存容量达到上限时，它应该在写入新数据之前删除最久未使用的数据值，从而为新的数据值留出空间。
+ 
+
+进阶：你是否可以在 O(1) 时间复杂度内完成这两种操作？
+
+```
+示例：
+
+输入
+[&quot;LRUCache&quot;, &quot;put&quot;, &quot;put&quot;, &quot;get&quot;, &quot;put&quot;, &quot;get&quot;, &quot;put&quot;, &quot;get&quot;, &quot;get&quot;, &quot;get&quot;]
+[[2], [1, 1], [2, 2], [1], [3, 3], [2], [4, 4], [1], [3], [4]]
+输出
+[null, null, null, 1, null, -1, null, -1, 3, 4]
+
+解释
+LRUCache lRUCache = new LRUCache(2);
+lRUCache.put(1, 1); // 缓存是 {1=1}
+lRUCache.put(2, 2); // 缓存是 {1=1, 2=2}
+lRUCache.get(1);    // 返回 1
+lRUCache.put(3, 3); // 该操作会使得关键字 2 作废，缓存是 {1=1, 3=3}
+lRUCache.get(2);    // 返回 -1 (未找到)
+lRUCache.put(4, 4); // 该操作会使得关键字 1 作废，缓存是 {4=4, 3=3}
+lRUCache.get(1);    // 返回 -1 (未找到)
+lRUCache.get(3);    // 返回 3
+lRUCache.get(4);    // 返回 4
+ 
+
+提示：
+
+1 &lt;= capacity &lt;= 3000
+0 &lt;= key &lt;= 10000
+0 &lt;= value &lt;= 105
+最多调用 2 * 105 次 get 和 put
+```
+
+## LRU缓存机制介绍
+LRU：最近最少使用缓存机制
+
+其设计的原则依据：如果一个数据在最近一段时间没有被访问到，那么在将来它被访问的可能性也很小。也就是说，当限定的空间已存满数据时，应当把最久没有被访问到的数据淘汰。
+假定系统为某进程分配了3个物理块，进程运行时的页面走向为 7 0 1 2 0 3 0 4，开始时3个物理块均为空，那么LRU算法是如下工作的：
+
+![figure.1](https://img-blog.csdnimg.cn/20191102105842382.png)
+
+## 代码
+### 自己写的
+效率和内存差了点，但是自己纯手工写的。QAQ  
+核心思想就是通过使用双向链表和字典来存储内容。  
+```
+class LRUCache(object):
+    &quot;&quot;&quot;
+    LRU 最近最少使用缓存机制：
+    [&quot;LRUCache&quot;, &quot;put&quot;, &quot;put&quot;, &quot;get&quot;, &quot;put&quot;, &quot;get&quot;, &quot;put&quot;, &quot;get&quot;, &quot;get&quot;, &quot;get&quot;]
+    [[2], [1, 1], [2, 2], [1], [3, 3], [2], [4, 4], [1], [3], [4]]
+    对上面例子分析:
+        1. LRUCache 2 表示：创建一个容量为2的LRU缓存
+        2. put表示执行put操作，把1放到LRU中，并设置它的使用次数为1 其他所有数值的使用次数-1
+        3. put 2，2表示：把2放到LRU中，并设置它的使用次数为1 其他所有数值的使用次数-1
+        4. get 1表示使用一次LRU中的1，并将它的使用次数+1  其他所有数值的使用次数-1
+        5. put 3，3表示：把3放入到LRU中，因为LRU已经满了，因此需要将使用次数最小的那个值(2)置换出来，把3放进入 其他所有数值的使用次数-1
+
+    使用字典来存储key-value
+    使用list作为双端链表来存储使用次数
+    &quot;&quot;&quot;
+    def __init__(self, capacity):
+        &quot;&quot;&quot;
+        :type capacity: int
+        &quot;&quot;&quot;
+        self.length = capacity
+        self.lru_cache = [] # 双端链表，头部表示最新使用的节点，尾部是最久没使用的节点
+        self.key_value = dict()
+
+    def get(self, key):
+        &quot;&quot;&quot;
+        :type key: int
+        :rtype: int
+        &quot;&quot;&quot;
+        if key not in self.key_value.keys():
+            return -1
+        else:
+            # 如果能够获取，将访问的node放置于链表最前头
+            self.lru_cache.remove(key)
+            self.lru_cache.insert(0,key) # 置于链表头部
+            return self.key_value[key]
+
+    def put(self, key, value):
+        &quot;&quot;&quot;
+        :type key: int
+        :type value: int
+        :rtype: None
+        &quot;&quot;&quot;
+        if key in self.key_value.keys():
+            self.key_value[key] = value  # 更新
+            # 如果能够获取，将访问的node放置于链表最前头
+            self.lru_cache.remove(key)
+            self.lru_cache.insert(0, key)  # 置于链表头部
+        else:
+            if len(self.key_value) &lt; self.length:
+                self.lru_cache.insert(0, key)  # 置于链表头部
+                self.key_value[key] = value
+            else:
+                # 链表末尾元素出链表
+                rm_key = self.lru_cache[-1]
+                self.lru_cache.pop()
+                self.key_value.pop(rm_key)
+
+                # 添加新的元素
+                self.lru_cache.insert(0, key)  # 置于链表头部
+                self.key_value[key] = value
+
+if __name__ == &#x27;__main__&#x27;:
+    t1 = [&quot;LRUCache&quot;,&quot;get&quot;,&quot;put&quot;,&quot;get&quot;,&quot;put&quot;,&quot;put&quot;,&quot;get&quot;,&quot;get&quot;]
+
+    t2 = [[2],[2],[2,6],[1],[1,5],[1,2],[1],[2]]
+    t = None
+    for i in range(len(t1)):
+        if t1[i] == &#x27;LRUCache&#x27;:
+            t = LRUCache(t2[i][0])
+            print(&#x27;None&#x27;)
+        elif t1[i] == &#x27;put&#x27;:
+            print(t.put(t2[i][0], t2[i][1]))
+        elif t1[i] == &#x27;get&#x27;:
+            print(t.get(t2[i][0]))
+```
+</textarea></div><article><h1>LeetCode第146题—LRU缓存机制</h1>
+<p>回家休息几天，搬宿舍心累。再回实验室就开始好好科研了！！！</p>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>运用你所掌握的数据结构，设计和实现一个  LRU (最近最少使用) 缓存机制 。<br>
+实现 LRUCache 类：</p>
+<p>LRUCache(int capacity) 以正整数作为容量 capacity 初始化 LRU 缓存<br>
+int get(int key) 如果关键字 key 存在于缓存中，则返回关键字的值，否则返回 -1 。<br>
+void put(int key, int value) 如果关键字已经存在，则变更其数据值；如果关键字不存在，则插入该组「关键字-值」。当缓存容量达到上限时，它应该在写入新数据之前删除最久未使用的数据值，从而为新的数据值留出空间。</p>
+<p>进阶：你是否可以在 O(1) 时间复杂度内完成这两种操作？</p>
+<figure><table><tr><td><pre>示例：<br><br>输入<br>["LRUCache", "put", "put", "get", "put", "get", "put", "get", "get", "get"]<br>[[2], [1, 1], [2, 2], [1], [3, 3], [2], [4, 4], [1], [3], [4]]<br>输出<br>[null, null, null, 1, null, -1, null, -1, 3, 4]<br><br>解释<br>LRUCache lRUCache = new LRUCache(2);<br>lRUCache.put(1, 1); // 缓存是 {1=1}<br>lRUCache.put(2, 2); // 缓存是 {1=1, 2=2}<br>lRUCache.get(1);    // 返回 1<br>lRUCache.put(3, 3); // 该操作会使得关键字 2 作废，缓存是 {1=1, 3=3}<br>lRUCache.get(2);    // 返回 -1 (未找到)<br>lRUCache.put(4, 4); // 该操作会使得关键字 1 作废，缓存是 {4=4, 3=3}<br>lRUCache.get(1);    // 返回 -1 (未找到)<br>lRUCache.get(3);    // 返回 3<br>lRUCache.get(4);    // 返回 4<br> <br><br>提示：<br><br>1 &lt;= capacity &lt;= 3000<br>0 &lt;= key &lt;= 10000<br>0 &lt;= value &lt;= 105<br>最多调用 2 * 105 次 get 和 put<br></pre></td></tr></table></figure>
+<h2><a>¶</a>LRU缓存机制介绍</h2>
+<p>LRU：最近最少使用缓存机制</p>
+<p>其设计的原则依据：如果一个数据在最近一段时间没有被访问到，那么在将来它被访问的可能性也很小。也就是说，当限定的空间已存满数据时，应当把最久没有被访问到的数据淘汰。<br>
+假定系统为某进程分配了3个物理块，进程运行时的页面走向为 7 0 1 2 0 3 0 4，开始时3个物理块均为空，那么LRU算法是如下工作的：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://img-blog.csdnimg.cn/20191102105842382.png" alt="figure.1"></p>
+<h2><a>¶</a>代码</h2>
+<h3><a>¶</a>自己写的</h3>
+<p>效率和内存差了点，但是自己纯手工写的。QAQ<br>
+核心思想就是通过使用双向链表和字典来存储内容。</p>
+<figure><table><tr><td><pre>class LRUCache(object):<br>    """<br>    LRU 最近最少使用缓存机制：<br>    ["LRUCache", "put", "put", "get", "put", "get", "put", "get", "get", "get"]<br>    [[2], [1, 1], [2, 2], [1], [3, 3], [2], [4, 4], [1], [3], [4]]<br>    对上面例子分析:<br>        1. LRUCache 2 表示：创建一个容量为2的LRU缓存<br>        2. put表示执行put操作，把1放到LRU中，并设置它的使用次数为1 其他所有数值的使用次数-1<br>        3. put 2，2表示：把2放到LRU中，并设置它的使用次数为1 其他所有数值的使用次数-1<br>        4. get 1表示使用一次LRU中的1，并将它的使用次数+1  其他所有数值的使用次数-1<br>        5. put 3，3表示：把3放入到LRU中，因为LRU已经满了，因此需要将使用次数最小的那个值(2)置换出来，把3放进入 其他所有数值的使用次数-1<br><br>    使用字典来存储key-value<br>    使用list作为双端链表来存储使用次数<br>    """<br>    def __init__(self, capacity):<br>        """<br>        :type capacity: int<br>        """<br>        self.length = capacity<br>        self.lru_cache = [] # 双端链表，头部表示最新使用的节点，尾部是最久没使用的节点<br>        self.key_value = dict()<br><br>    def get(self, key):<br>        """<br>        :type key: int<br>        :rtype: int<br>        """<br>        if key not in self.key_value.keys():<br>            return -1<br>        else:<br>            # 如果能够获取，将访问的node放置于链表最前头<br>            self.lru_cache.remove(key)<br>            self.lru_cache.insert(0,key) # 置于链表头部<br>            return self.key_value[key]<br><br>    def put(self, key, value):<br>        """<br>        :type key: int<br>        :type value: int<br>        :rtype: None<br>        """<br>        if key in self.key_value.keys():<br>            self.key_value[key] = value  # 更新<br>            # 如果能够获取，将访问的node放置于链表最前头<br>            self.lru_cache.remove(key)<br>            self.lru_cache.insert(0, key)  # 置于链表头部<br>        else:<br>            if len(self.key_value) &lt; self.length:<br>                self.lru_cache.insert(0, key)  # 置于链表头部<br>                self.key_value[key] = value<br>            else:<br>                # 链表末尾元素出链表<br>                rm_key = self.lru_cache[-1]<br>                self.lru_cache.pop()<br>                self.key_value.pop(rm_key)<br><br>                # 添加新的元素<br>                self.lru_cache.insert(0, key)  # 置于链表头部<br>                self.key_value[key] = value<br><br>if __name__ == '__main__':<br>    t1 = ["LRUCache","get","put","get","put","put","get","get"]<br><br>    t2 = [[2],[2],[2,6],[1],[1,5],[1,2],[1],[2]]<br>    t = None<br>    for i in range(len(t1)):<br>        if t1[i] == 'LRUCache':<br>            t = LRUCache(t2[i][0])<br>            print('None')<br>        elif t1[i] == 'put':<br>            print(t.put(t2[i][0], t2[i][1]))<br>        elif t1[i] == 'get':<br>            print(t.get(t2[i][0]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/07/20/LeetCode%E7%AC%AC147%E9%A2%98/index.html">LeetCode No.147 ↗</a><a href="../../../../2021/07/21/LeetCode%E7%AC%AC148%E9%A2%98/index.html">LeetCode No.148 ↗</a><a href="../../../../2021/07/18/LeetCode%E7%AC%AC145%E9%A2%98/index.html">LeetCode No.145 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

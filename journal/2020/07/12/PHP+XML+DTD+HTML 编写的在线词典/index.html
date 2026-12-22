@@ -1,0 +1,226 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>PHP+XML+DTD+HTML 编写的在线词典 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/07/12/PHP%2BXML%2BDTD%2BHTML%20%E7%BC%96%E5%86%99%E7%9A%84%E5%9C%A8%E7%BA%BF%E8%AF%8D%E5%85%B8/">
+<meta name="description" content="PHP+XML+DTD+HTML 编写的在线词典 · PHP、XML、DTD。PHP+XML+DTD+HTML 编写的在线词典 ¶ view ¶ 主界面 &lt;!DOCTYPE html&gt; &lt;html lang=&quot;en&quot;&gt; &lt;head&gt; &lt;meta charset=&quot;UTF-8&quot;&gt; &lt;title&gt;操作页面&lt;/ti">
+<meta property="og:title" content="PHP+XML+DTD+HTML 编写的在线词典 · StriveZs 的研究手记">
+<meta property="og:description" content="PHP+XML+DTD+HTML 编写的在线词典 · PHP、XML、DTD。PHP+XML+DTD+HTML 编写的在线词典 ¶ view ¶ 主界面 &lt;!DOCTYPE html&gt; &lt;html lang=&quot;en&quot;&gt; &lt;head&gt; &lt;meta charset=&quot;UTF-8&quot;&gt; &lt;title&gt;操作页面&lt;/ti">
+<meta property="og:url" content="https://strivezs.com/2020/07/12/PHP%2BXML%2BDTD%2BHTML%20%E7%BC%96%E5%86%99%E7%9A%84%E5%9C%A8%E7%BA%BF%E8%AF%8D%E5%85%B8/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="PHP+XML+DTD+HTML 编写的在线词典 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PHP+XML+DTD+HTML 编写的在线词典 · StriveZs 的研究手记">
+<meta name="twitter:description" content="PHP+XML+DTD+HTML 编写的在线词典 · PHP、XML、DTD。PHP+XML+DTD+HTML 编写的在线词典 ¶ view ¶ 主界面 &lt;!DOCTYPE html&gt; &lt;html lang=&quot;en&quot;&gt; &lt;head&gt; &lt;meta charset=&quot;UTF-8&quot;&gt; &lt;title&gt;操作页面&lt;/ti">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/07/12/PHP%2BXML%2BDTD%2BHTML%20%E7%BC%96%E5%86%99%E7%9A%84%E5%9C%A8%E7%BA%BF%E8%AF%8D%E5%85%B8/","name":"PHP+XML+DTD+HTML 编写的在线词典 · StriveZs 的研究手记","description":"PHP+XML+DTD+HTML 编写的在线词典 · PHP、XML、DTD。PHP+XML+DTD+HTML 编写的在线词典 ¶ view ¶ 主界面 \u003c!DOCTYPE html> \u003chtml lang=\"en\"> \u003chead> \u003cmeta charset=\"UTF-8\"> \u003ctitle>操作页面\u003c/ti","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"PHP+XML+DTD+HTML 编写的在线词典","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/07/12/PHP%2BXML%2BDTD%2BHTML%20%E7%BC%96%E5%86%99%E7%9A%84%E5%9C%A8%E7%BA%BF%E8%AF%8D%E5%85%B8/","datePublished":"2020-07-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.07.12　 /　 PHP · XML · DTD · 词典</div><h1>PHP+XML+DTD+HTML 编写的在线词典</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="PHP+XML+DTD+HTML 编写的在线词典"># PHP+XML+DTD+HTML 编写的在线词典
+## view
+### 主界面
+```
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;操作页面&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;查询单词&lt;/h1&gt;
+    &lt;form action=&quot;/study/XML学习/词典系统/control/search.php&quot; method=&quot;post&quot;&gt;
+        输入你要查询的英文的单词: &lt;input type=&quot;text&quot; name=&quot;english&quot;&gt;
+        &lt;br/&gt;
+        &lt;input type=&quot;submit&quot; value=&quot;查询&quot;&gt;
+    &lt;/form&gt;
+    &lt;h1&gt;添加单词&lt;/h1&gt;
+    &lt;form action=&quot;/XML学习/词典系统/control/addDict.php&quot; method=&quot;post&quot;&gt;
+        英文: &lt;input type=&quot;text&quot; name=&quot;eng&quot;&gt;
+        中文: &lt;input type=&quot;text&quot; name=&quot;chi&quot;&gt;
+        &lt;input type=&quot;submit&quot; value=&quot;提交&quot;&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+```
+
+### 查询成功界面
+```
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;查询结果页面&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;查询结果为&lt;?php echo $_GET[&#x27;chinese&#x27;]; ?&gt;&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+```
+
+### 查询失败界面
+```
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;查询结果失败页面&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;没有该单词!&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+```
+
+## control
+### 查询单词
+```
+&lt;?php
+    function getNodeValue(&amp;$myNode,$tagName){
+        return $myNode-&gt;getElementsByTagName($tagName)-&gt;item(0)-&gt;nodeValue;
+    }
+
+    $word = $_POST[&#x27;english&#x27;];
+
+    // 创建DOCDocument对象
+    $xmlDoc = new DOMDocument();
+    // 加载xml文件
+    $xmlDoc-&gt;load(&quot;/XML学习/词典系统/model/dict.xml&quot;);
+    // 查询单词
+    $wordList = $xmlDoc-&gt;getElementsByTagName(&quot;单词&quot;);
+    $index = -1;
+    for($i=0;$i&lt;$wordList-&gt;length;$i++){
+        $result = getNodeValue($wordList[$i],&quot;英文&quot;);
+        if($result == $word){
+            $index = $i;
+            break;
+        }
+    }
+    if($index == -1){
+        header(&quot;Location:/XML学习/词典系统/view/failed.html&quot;);
+    }
+    else{
+        $chinese= getNodeValue($wordList[$index],&quot;中文&quot;);
+        $encode = urlencode($chinese);
+        header(&quot;Location:/XML学习/词典系统/view/mess.php?chinese=$encode&quot;);
+    }
+
+?&gt;
+```
+
+### 添加单词
+```
+&lt;?php
+    function getNodeValue(&amp;$myNode,$tagName){
+        return $myNode-&gt;getElementsByTagName($tagName)-&gt;item(0)-&gt;nodeValue;
+    }
+    $eng = $_POST[&#x27;eng&#x27;];
+    $chi = $_POST[&#x27;chi&#x27;];
+
+    // 先判断单词是否存在，如果存在则不添加，并提示
+    // 创建DOCDocument对象
+    $xmlDoc = new DOMDocument();
+    // 加载xml文件
+    $xmlDoc-&gt;load(&quot;/XML学习/词典系统/model/dict.xml&quot;);
+    // 查询单词
+    $wordList = $xmlDoc-&gt;getElementsByTagName(&quot;单词&quot;);
+    $index = -1;
+    for($i=0;$i&lt;$wordList-&gt;length;$i++){
+        $result = getNodeValue($wordList[$i],&quot;英文&quot;);
+        if($result == $eng){
+            $index = $i;
+            break;
+        }
+    }
+    if($index != -1){
+        echo &quot;&lt;script&gt;window.alert(&#x27;单词已经存在! 添加失败&#x27;);history.back();&lt;/script&gt;&quot;;
+    }
+    else{
+        // 得到根节点n
+        $root = $xmlDoc-&gt;getElementsByTagName(&quot;词典&quot;)-&gt;item(0);
+        // 创建单词节点
+        $new_word = $xmlDoc-&gt;createElement(&quot;单词&quot;);
+        // 创建中文节点
+        $new_chi = $xmlDoc-&gt;createElement(&quot;中文&quot;);
+        $new_chi-&gt;nodeValue = $chi;
+        // 创建英文节点
+        $new_eng = $xmlDoc-&gt;createElement(&quot;英文&quot;);
+        $new_eng-&gt;nodeValue = $eng;
+
+        // 将节点挂载
+        $new_word-&gt;appendChild($new_eng);
+        $new_word-&gt;appendChild($new_chi);
+        $root-&gt;appendChild($new_word);
+
+        // 保存xml文件
+        $xmlDoc-&gt;save(&quot;/个人文件/study/XML学习/词典系统/model/dict.xml&quot;);
+        echo &quot;&lt;script&gt;window.alert(&#x27;单词保存成功!&#x27;);history.back();&lt;/script&gt;&quot;;
+    }
+?&gt;
+```
+
+## model
+### 存储单词文件
+xml文件
+```
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE 词典 SYSTEM &quot;dict.dtd&quot;&gt;
+&lt;!--引入dtd文件--&gt;
+&lt;!--班级 根元素--&gt;
+&lt;词典&gt;
+    &lt;单词&gt;
+        &lt;英文&gt;boy&lt;/英文&gt;
+        &lt;中文&gt;男孩&lt;/中文&gt;
+    &lt;/单词&gt;
+&lt;单词&gt;&lt;英文&gt;girls&lt;/英文&gt;&lt;中文&gt;女孩&lt;/中文&gt;&lt;/单词&gt;&lt;/词典&gt;
+
+```
+
+### DTD文件
+```
+&lt;!ELEMENT 词典 (单词+)&gt;
+    &lt;!ELEMENT 单词 (英文,中文)&gt;
+        &lt;!ELEMENT 英文 (#PCDATA)&gt;
+        &lt;!ELEMENT 中文 (#PCDATA)&gt;
+```
+
+## 展示
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/NkX3bj.png)
+
+![figure.2](https://gitee.com/zyp521/upload_image/raw/master/ilIfqN.png)
+
+![figure.3](https://gitee.com/zyp521/upload_image/raw/master/hjVnNG.png)
+
+![figure.4](https://gitee.com/zyp521/upload_image/raw/master/wKh5qo.png)
+
+![figure.5](https://gitee.com/zyp521/upload_image/raw/master/JI4NdI.png)
+</textarea></div><article><h1>PHP+XML+DTD+HTML 编写的在线词典</h1>
+<h2><a>¶</a>view</h2>
+<h3><a>¶</a>主界面</h3>
+<figure><table><tr><td><pre>&lt;!DOCTYPE html&gt;<br>&lt;html lang="en"&gt;<br>&lt;head&gt;<br>    &lt;meta charset="UTF-8"&gt;<br>    &lt;title&gt;操作页面&lt;/title&gt;<br>&lt;/head&gt;<br>&lt;body&gt;<br>    &lt;h1&gt;查询单词&lt;/h1&gt;<br>    &lt;form action="/study/XML学习/词典系统/control/search.php" method="post"&gt;<br>        输入你要查询的英文的单词: &lt;input type="text" name="english"&gt;<br>        &lt;br/&gt;<br>        &lt;input type="submit" value="查询"&gt;<br>    &lt;/form&gt;<br>    &lt;h1&gt;添加单词&lt;/h1&gt;<br>    &lt;form action="/XML学习/词典系统/control/addDict.php" method="post"&gt;<br>        英文: &lt;input type="text" name="eng"&gt;<br>        中文: &lt;input type="text" name="chi"&gt;<br>        &lt;input type="submit" value="提交"&gt;<br>    &lt;/form&gt;<br>&lt;/body&gt;<br>&lt;/html&gt;<br></pre></td></tr></table></figure>
+<h3><a>¶</a>查询成功界面</h3>
+<figure><table><tr><td><pre>&lt;!DOCTYPE html&gt;<br>&lt;html lang="en"&gt;<br>&lt;head&gt;<br>    &lt;meta charset="UTF-8"&gt;<br>    &lt;title&gt;查询结果页面&lt;/title&gt;<br>&lt;/head&gt;<br>&lt;body&gt;<br>&lt;h1&gt;查询结果为&lt;?php echo $_GET['chinese']; ?&gt;&lt;/h1&gt;<br>&lt;/body&gt;<br>&lt;/html&gt;<br></pre></td></tr></table></figure>
+<h3><a>¶</a>查询失败界面</h3>
+<figure><table><tr><td><pre>&lt;!DOCTYPE html&gt;<br>&lt;html lang="en"&gt;<br>&lt;head&gt;<br>    &lt;meta charset="UTF-8"&gt;<br>    &lt;title&gt;查询结果失败页面&lt;/title&gt;<br>&lt;/head&gt;<br>&lt;body&gt;<br>&lt;h1&gt;没有该单词!&lt;/h1&gt;<br>&lt;/body&gt;<br>&lt;/html&gt;<br></pre></td></tr></table></figure>
+<h2><a>¶</a>control</h2>
+<h3><a>¶</a>查询单词</h3>
+<figure><table><tr><td><pre>&lt;?php<br>    function getNodeValue(&amp;$myNode,$tagName){<br>        return $myNode-&gt;getElementsByTagName($tagName)-&gt;item(0)-&gt;nodeValue;<br>    }<br><br>    $word = $_POST['english'];<br><br>    // 创建DOCDocument对象<br>    $xmlDoc = new DOMDocument();<br>    // 加载xml文件<br>    $xmlDoc-&gt;load("/XML学习/词典系统/model/dict.xml");<br>    // 查询单词<br>    $wordList = $xmlDoc-&gt;getElementsByTagName("单词");<br>    $index = -1;<br>    for($i=0;$i&lt;$wordList-&gt;length;$i++){<br>        $result = getNodeValue($wordList[$i],"英文");<br>        if($result == $word){<br>            $index = $i;<br>            break;<br>        }<br>    }<br>    if($index == -1){<br>        header("Location:/XML学习/词典系统/view/failed.html");<br>    }<br>    else{<br>        $chinese= getNodeValue($wordList[$index],"中文");<br>        $encode = urlencode($chinese);<br>        header("Location:/XML学习/词典系统/view/mess.php?chinese=$encode");<br>    }<br><br>?&gt;<br></pre></td></tr></table></figure>
+<h3><a>¶</a>添加单词</h3>
+<figure><table><tr><td><pre>&lt;?php<br>    function getNodeValue(&amp;$myNode,$tagName){<br>        return $myNode-&gt;getElementsByTagName($tagName)-&gt;item(0)-&gt;nodeValue;<br>    }<br>    $eng = $_POST['eng'];<br>    $chi = $_POST['chi'];<br><br>    // 先判断单词是否存在，如果存在则不添加，并提示<br>    // 创建DOCDocument对象<br>    $xmlDoc = new DOMDocument();<br>    // 加载xml文件<br>    $xmlDoc-&gt;load("/XML学习/词典系统/model/dict.xml");<br>    // 查询单词<br>    $wordList = $xmlDoc-&gt;getElementsByTagName("单词");<br>    $index = -1;<br>    for($i=0;$i&lt;$wordList-&gt;length;$i++){<br>        $result = getNodeValue($wordList[$i],"英文");<br>        if($result == $eng){<br>            $index = $i;<br>            break;<br>        }<br>    }<br>    if($index != -1){<br>        echo "&lt;script&gt;window.alert('单词已经存在! 添加失败');history.back();&lt;/script&gt;";<br>    }<br>    else{<br>        // 得到根节点n<br>        $root = $xmlDoc-&gt;getElementsByTagName("词典")-&gt;item(0);<br>        // 创建单词节点<br>        $new_word = $xmlDoc-&gt;createElement("单词");<br>        // 创建中文节点<br>        $new_chi = $xmlDoc-&gt;createElement("中文");<br>        $new_chi-&gt;nodeValue = $chi;<br>        // 创建英文节点<br>        $new_eng = $xmlDoc-&gt;createElement("英文");<br>        $new_eng-&gt;nodeValue = $eng;<br><br>        // 将节点挂载<br>        $new_word-&gt;appendChild($new_eng);<br>        $new_word-&gt;appendChild($new_chi);<br>        $root-&gt;appendChild($new_word);<br><br>        // 保存xml文件<br>        $xmlDoc-&gt;save("/个人文件/study/XML学习/词典系统/model/dict.xml");<br>        echo "&lt;script&gt;window.alert('单词保存成功!');history.back();&lt;/script&gt;";<br>    }<br>?&gt;<br></pre></td></tr></table></figure>
+<h2><a>¶</a>model</h2>
+<h3><a>¶</a>存储单词文件</h3>
+<p>xml文件</p>
+<figure><table><tr><td><pre>&lt;?xml version="1.0" encoding="UTF-8"?&gt;<br>&lt;!DOCTYPE 词典 SYSTEM "dict.dtd"&gt;<br>&lt;!--引入dtd文件--&gt;<br>&lt;!--班级 根元素--&gt;<br>&lt;词典&gt;<br>    &lt;单词&gt;<br>        &lt;英文&gt;boy&lt;/英文&gt;<br>        &lt;中文&gt;男孩&lt;/中文&gt;<br>    &lt;/单词&gt;<br>&lt;单词&gt;&lt;英文&gt;girls&lt;/英文&gt;&lt;中文&gt;女孩&lt;/中文&gt;&lt;/单词&gt;&lt;/词典&gt;<br></pre></td></tr></table></figure>
+<h3><a>¶</a>DTD文件</h3>
+<figure><table><tr><td><pre>&lt;!ELEMENT 词典 (单词+)&gt;<br>    &lt;!ELEMENT 单词 (英文,中文)&gt;<br>        &lt;!ELEMENT 英文 (#PCDATA)&gt;<br>        &lt;!ELEMENT 中文 (#PCDATA)&gt;<br></pre></td></tr></table></figure>
+<h2><a>¶</a>展示</h2>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/NkX3bj.png" alt="figure.1"></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/ilIfqN.png" alt="figure.2"></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/hjVnNG.png" alt="figure.3"></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/wKh5qo.png" alt="figure.4"></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/JI4NdI.png" alt="figure.5"></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=PHP">PHP</a><a href="../../../../archive.html?tag=XML">XML</a><a href="../../../../archive.html?tag=DTD">DTD</a><a href="../../../../archive.html?tag=%E8%AF%8D%E5%85%B8">词典</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2020/05/06/MAC%2BXAMPP%2BPHPStorm%2BXDebug/index.html">MAC+XAMPP+PHPStorm+XDebug ↗</a><a href="../../../../2020/02/22/%E4%BD%BF%E7%94%A8CDN%E5%8A%A0%E9%80%9Fgithub%20page%E8%AE%BF%E9%97%AE/index.html">使用CDN加速github page访问 ↗</a><a href="../../../../2019/12/31/Hexo%E4%B8%AD%E5%BD%92%E6%A1%A3%E9%A1%B5%E7%BE%8E%E5%8C%96/index.html">Hexo中归档页美化 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

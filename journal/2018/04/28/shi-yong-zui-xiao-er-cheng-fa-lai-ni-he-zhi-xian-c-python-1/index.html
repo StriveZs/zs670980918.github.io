@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>使用最小二乘法来拟合直线（C++&amp;Python） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/04/28/shi-yong-zui-xiao-er-cheng-fa-lai-ni-he-zhi-xian-c-python-1/">
+<meta name="description" content="使用最小二乘法来拟合直线（C++&amp;Python） · C/C++、Python、数据分析。使用最小二乘法来拟合直线： 给定一个简单的直线模型y（a）=ax+b 这个问题称为直线回归。设变量y随自变量x变化，给出n组测试数据（xi，yi）用直线来拟合这些点，其中a，b是直线的斜率和截距。称为回归系数。 直线的拟">
+<meta property="og:title" content="使用最小二乘法来拟合直线（C++&amp;Python） · StriveZs 的研究手记">
+<meta property="og:description" content="使用最小二乘法来拟合直线（C++&amp;Python） · C/C++、Python、数据分析。使用最小二乘法来拟合直线： 给定一个简单的直线模型y（a）=ax+b 这个问题称为直线回归。设变量y随自变量x变化，给出n组测试数据（xi，yi）用直线来拟合这些点，其中a，b是直线的斜率和截距。称为回归系数。 直线的拟">
+<meta property="og:url" content="https://strivezs.com/2018/04/28/shi-yong-zui-xiao-er-cheng-fa-lai-ni-he-zhi-xian-c-python-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="使用最小二乘法来拟合直线（C++&amp;Python） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="使用最小二乘法来拟合直线（C++&amp;Python） · StriveZs 的研究手记">
+<meta name="twitter:description" content="使用最小二乘法来拟合直线（C++&amp;Python） · C/C++、Python、数据分析。使用最小二乘法来拟合直线： 给定一个简单的直线模型y（a）=ax+b 这个问题称为直线回归。设变量y随自变量x变化，给出n组测试数据（xi，yi）用直线来拟合这些点，其中a，b是直线的斜率和截距。称为回归系数。 直线的拟">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/04/28/shi-yong-zui-xiao-er-cheng-fa-lai-ni-he-zhi-xian-c-python-1/","name":"使用最小二乘法来拟合直线（C++&Python） · StriveZs 的研究手记","description":"使用最小二乘法来拟合直线（C++&Python） · C/C++、Python、数据分析。使用最小二乘法来拟合直线： 给定一个简单的直线模型y（a）=ax+b 这个问题称为直线回归。设变量y随自变量x变化，给出n组测试数据（xi，yi）用直线来拟合这些点，其中a，b是直线的斜率和截距。称为回归系数。 直线的拟","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"使用最小二乘法来拟合直线（C++&Python）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/04/28/shi-yong-zui-xiao-er-cheng-fa-lai-ni-he-zhi-xian-c-python-1/","datePublished":"2018-04-28"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.04.28　 /　 C/C++ · Python · 数据分析</div><h1>使用最小二乘法来拟合直线（C++&amp;Python）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="使用最小二乘法来拟合直线（C++&amp;Python）"># 使用最小二乘法来拟合直线（C++&amp;Python）
+
+使用最小二乘法来拟合直线：   给定一个简单的直线模型y（a）=ax+b 这个问题称为直线回归。设变量y随自变量x变化，给出n组测试数据（xi，yi）用直线来拟合这些点，其中a，b是直线的斜率和截距。称为回归系数。 直线的拟合在机器学习中logistic回归时对数据进行拟合时便用到了。因此在这里给出一个详细解释。   为了确定回归系数，通常采用最小二乘法来确定，只要使式子达到最小即可。 根据极值原理，a和b满足下列方程： 根据上面式子再整合，得到如下式子： （旧站配图链接已移除） 其实只需要记住上面的式子就好了。推导过程你不是数学专业的根本不需要知道。 上面的是式子就是求回归系数的主要依据。   C++实现：
+```
+#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+
+using namespace std;
+//直线拟合函数
+float lineFit(float points\[\]\[2\],int n)  //n为点的组数 格式为：(x,y)
+{
+    float avgX=0,avgY=0;
+    float lxx=0,lyy=0,lxy=0;
+    //计算xy的平均值
+    for(int i=0;i&lt;n;i++)
+    {
+        avgX += points\[i\]\[0\]/n;
+        avgY += points\[i\]\[1\]/n;
+    }
+    //计算出Lxx，Lyy，Lxy
+    for(int i=0;i&lt;n;i++)
+    {
+        lxx +=(points\[i\]\[0\]-avgX)*(points\[i\]\[0\]-avgX);
+        lyy +=(points\[i\]\[1\]-avgY)*(points\[i\]\[1\]-avgY);
+        lxy +=(points\[i\]\[0\]-avgX)*(points\[i\]\[1\]-avgY);
+    }
+    cout&lt;&lt;&quot;函数模型为：y=ax+b&quot;&lt;&lt;endl;
+    cout&lt;&lt;&quot;其中a=&quot;&lt;&lt;lxy/lxx&lt;&lt;&quot;  b=&quot;&lt;&lt;avgY-lxy*avgX/lxx&lt;&lt;endl;
+    float t=(lxy/sqrt(lxx*lyy));
+    return t;
+}
+
+int main()
+{
+    float a\[10\]\[2\]={6,10,14,20,26,30,33,40,46,50,54,60,67,70,75,80,84,90,100,100};//用于测试
+    float t=lineFit(a,10);
+    cout&lt;&lt;&quot;回归系数为：&quot;&lt;&lt;t&lt;&lt;endl;
+    return 0;
+}
+```
+  结果： （旧站配图链接已移除） python使用numpy实现：  numpy要好好学了。。搞了半天才弄好数组计算
+```
+import numpy as np
+import re
+import math
+
+#处理文本文件   信息格式为（x，y）
+def loadData():   
+    dataSet = \[\]
+    dataSave = open(&#x27;F:/StraightFitting.txt&#x27;)
+    for line in dataSave.readlines():
+        lineArr = re.compile(r&#x27;\[0-9\]*\[0-9\]+&#x27;)
+        save = lineArr.findall(line)
+        dataSet.append(save)
+    return dataSet
+
+def LineFit(dataSet):
+    dataMatrix = np.array(dataSet,dtype=np.int32)
+    m = np.shape(dataMatrix)\[0\]
+    n = np.ndim(dataMatrix)
+    avgX = sum((dataMatrix/n)\[0:m,0\])
+    avgY = sum((dataMatrix/n)\[0:m,1\])
+    lxx = sum((dataMatrix\[0:m,0\]-avgX)*(dataMatrix\[0:m,0\]-avgX))
+    lyy = sum((dataMatrix\[0:m,1\]-avgY)*(dataMatrix\[0:m,1\]-avgY))
+    lxy = sum((dataMatrix\[0:m,0\]-avgX)*(dataMatrix\[0:m,1\]-avgY))
+    a = lxy / lxx
+    b = avgY - lxy * avgX / lxx
+    t = lxy / math.sqrt(lxx * lyy)
+    return a,b,t
+    
+dataSet = loadData()
+a,b,t=LineFit(dataSet)
+print(a,b,t)
+```
+  结果： （旧站配图链接已移除）
+</textarea></div><article><p>使用最小二乘法来拟合直线：   给定一个简单的直线模型y（a）=ax+b 这个问题称为直线回归。设变量y随自变量x变化，给出n组测试数据（xi，yi）用直线来拟合这些点，其中a，b是直线的斜率和截距。称为回归系数。 直线的拟合在机器学习中logistic回归时对数据进行拟合时便用到了。因此在这里给出一个详细解释。   为了确定回归系数，通常采用最小二乘法来确定，只要使式子达到最小即可。 根据极值原理，a和b满足下列方程： 根据上面式子再整合，得到如下式子： <span class="oldimage">（旧站配图链接已移除）</span> 其实只需要记住上面的式子就好了。推导过程你不是数学专业的根本不需要知道。 上面的是式子就是求回归系数的主要依据。   C++实现：</p>
+<figure><table><tr><td><pre>#include &lt;iostream&gt;<br>#include &lt;cmath&gt;<br><br>using namespace std;<br>//直线拟合函数<br>float lineFit(float points\[\]\[2\],int n)  //n为点的组数 格式为：(x,y)<br>{<br>    float avgX=0,avgY=0;<br>    float lxx=0,lyy=0,lxy=0;<br>    //计算xy的平均值<br>    for(int i=0;i&lt;n;i++)<br>    {<br>        avgX += points\[i\]\[0\]/n;<br>        avgY += points\[i\]\[1\]/n;<br>    }<br>    //计算出Lxx，Lyy，Lxy<br>    for(int i=0;i&lt;n;i++)<br>    {<br>        lxx +=(points\[i\]\[0\]-avgX)*(points\[i\]\[0\]-avgX);<br>        lyy +=(points\[i\]\[1\]-avgY)*(points\[i\]\[1\]-avgY);<br>        lxy +=(points\[i\]\[0\]-avgX)*(points\[i\]\[1\]-avgY);<br>    }<br>    cout&lt;&lt;"函数模型为：y=ax+b"&lt;&lt;endl;<br>    cout&lt;&lt;"其中a="&lt;&lt;lxy/lxx&lt;&lt;"  b="&lt;&lt;avgY-lxy*avgX/lxx&lt;&lt;endl;<br>    float t=(lxy/sqrt(lxx*lyy));<br>    return t;<br>}<br><br>int main()<br>{<br>    float a\[10\]\[2\]={6,10,14,20,26,30,33,40,46,50,54,60,67,70,75,80,84,90,100,100};//用于测试<br>    float t=lineFit(a,10);<br>    cout&lt;&lt;"回归系数为："&lt;&lt;t&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span> python使用numpy实现：  numpy要好好学了。。搞了半天才弄好数组计算</p>
+<figure><table><tr><td><pre>import numpy as np<br>import re<br>import math<br><br>#处理文本文件   信息格式为（x，y）<br>def loadData():   <br>    dataSet = \[\]<br>    dataSave = open('F:/StraightFitting.txt')<br>    for line in dataSave.readlines():<br>        lineArr = re.compile(r'\[0-9\]*\[0-9\]+')<br>        save = lineArr.findall(line)<br>        dataSet.append(save)<br>    return dataSet<br><br>def LineFit(dataSet):<br>    dataMatrix = np.array(dataSet,dtype=np.int32)<br>    m = np.shape(dataMatrix)\[0\]<br>    n = np.ndim(dataMatrix)<br>    avgX = sum((dataMatrix/n)\[0:m,0\])<br>    avgY = sum((dataMatrix/n)\[0:m,1\])<br>    lxx = sum((dataMatrix\[0:m,0\]-avgX)*(dataMatrix\[0:m,0\]-avgX))<br>    lyy = sum((dataMatrix\[0:m,1\]-avgY)*(dataMatrix\[0:m,1\]-avgY))<br>    lxy = sum((dataMatrix\[0:m,0\]-avgX)*(dataMatrix\[0:m,1\]-avgY))<br>    a = lxy / lxx<br>    b = avgY - lxy * avgX / lxx<br>    t = lxy / math.sqrt(lxx * lyy)<br>    return a,b,t<br>    <br>dataSet = loadData()<br>a,b,t=LineFit(dataSet)<br>print(a,b,t)<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%95%B0%E5%AD%A6%E4%B8%8E%E4%BC%98%E5%8C%96">数学与优化</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90">数据分析</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/18/python-shu-ju-fen-xi-xue-xi-bi-ji-si-1/index.html">Python数据分析学习笔记（四） ↗</a><a href="../../../../2018/04/01/python-shu-ju-fen-xi-xue-xi-bi-ji-san-1/index.html">Python数据分析学习笔记（三） ↗</a><a href="../../../../2018/03/28/python-jiang-cai-se-tu-xiang-xiu-gai-wei-shou-hui-tu-xiang-1/index.html">Python将彩色图像修改为手绘图像 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1092（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1092-yi-ji-1/">
+<meta name="description" content="Pat_1092（乙级） · PAT。1092 最好吃的月饼 （20 分) 原文地址 月饼是久负盛名的中国传统糕点之一，自唐朝以来，已经发展出几百品种。 若想评比出一种“最好吃”的月饼，那势必在吃货界引发一场腥风血雨…… 在这里我们用数字说话，给出全国各地各种月饼的销量，要求你从中找出销量冠军，认定为最好吃的">
+<meta property="og:title" content="Pat_1092（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1092（乙级） · PAT。1092 最好吃的月饼 （20 分) 原文地址 月饼是久负盛名的中国传统糕点之一，自唐朝以来，已经发展出几百品种。 若想评比出一种“最好吃”的月饼，那势必在吃货界引发一场腥风血雨…… 在这里我们用数字说话，给出全国各地各种月饼的销量，要求你从中找出销量冠军，认定为最好吃的">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1092-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1092（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1092（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1092（乙级） · PAT。1092 最好吃的月饼 （20 分) 原文地址 月饼是久负盛名的中国传统糕点之一，自唐朝以来，已经发展出几百品种。 若想评比出一种“最好吃”的月饼，那势必在吃货界引发一场腥风血雨…… 在这里我们用数字说话，给出全国各地各种月饼的销量，要求你从中找出销量冠军，认定为最好吃的">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1092-yi-ji-1/","name":"Pat_1092（乙级） · StriveZs 的研究手记","description":"Pat_1092（乙级） · PAT。1092 最好吃的月饼 （20 分) 原文地址 月饼是久负盛名的中国传统糕点之一，自唐朝以来，已经发展出几百品种。 若想评比出一种“最好吃”的月饼，那势必在吃货界引发一场腥风血雨…… 在这里我们用数字说话，给出全国各地各种月饼的销量，要求你从中找出销量冠军，认定为最好吃的","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1092（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1092-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1092（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1092（乙级）"># Pat_1092（乙级）
+
+1092 最好吃的月饼 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/1071785779399028736)
+
+月饼是久负盛名的中国传统糕点之一，自唐朝以来，已经发展出几百品种。 ![mk.jpg](https://images.ptausercontent.com/fcb325a0-7090-4bf4-acb0-d4d7ea832f27.jpg) 若想评比出一种“最好吃”的月饼，那势必在吃货界引发一场腥风血雨…… 在这里我们用数字说话，给出全国各地各种月饼的销量，要求你从中找出销量冠军，认定为最好吃的月饼。
+
+### 输入格式：
+
+输入首先给出两个正整数 N（≤1000）和 M（≤100），分别为月饼的种类数（于是默认月饼种类从 1 到 N 编号）和参与统计的城市数量。 接下来 M 行，每行给出 N 个非负整数（均不超过 1 百万），其中第 i 个整数为第 i 种月饼的销量（块）。数字间以空格分隔。
+
+### 输出格式：
+
+在第一行中输出最大销量，第二行输出销量最大的月饼的种类编号。如果冠军不唯一，则按编号递增顺序输出并列冠军。数字间以 1 个空格分隔，行首尾不得有多余空格。
+
+### 输入样例：
+
+    5 3
+    1001 992 0 233 6
+    8 0 2018 0 2008
+    36 18 0 1024 4
+    
+
+### 输出样例：
+
+    2018
+    3 5
+
+代码：
+```
+#include&lt;stdio.h&gt;
+
+int main()
+{
+    int N, M, flag = 0, max = 0;
+    scanf(&quot;%d %d&quot;, &amp;N, &amp;M);
+    int sale\[N\];
+    for(int i = 0; i &lt; N; i++)    sale\[i\] = 0;
+    for(int i = 0; i &lt; M; i++){
+        for(int j = 0; j &lt; N; j++){
+            int s;
+            scanf(&quot;%d&quot;, &amp;s);
+            sale\[j\] += s;
+            if(max &lt; sale\[j\])     max = sale\[j\];    //当月饼销量统计完成后，也得到了最大销量
+        }
+    }
+    printf(&quot;%d\\n&quot;, max);
+    for(int i = 0; i &lt; N; i++){
+        if(sale\[i\] == max){
+            if(flag == 0)  flag = 1;
+            else           printf(&quot; &quot;);        //用flag来控制空格的输出
+            printf(&quot;%d&quot;, i+1);                 //注意i是从0开始的，而月饼种类是从1开始的
+        }
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1092 最好吃的月饼 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/1071785779399028736" rel="noreferrer">原文地址</a></p>
+<p>月饼是久负盛名的中国传统糕点之一，自唐朝以来，已经发展出几百品种。 <img loading="lazy" referrerpolicy="no-referrer" src="https://images.ptausercontent.com/fcb325a0-7090-4bf4-acb0-d4d7ea832f27.jpg" alt="mk.jpg"> 若想评比出一种“最好吃”的月饼，那势必在吃货界引发一场腥风血雨…… 在这里我们用数字说话，给出全国各地各种月饼的销量，要求你从中找出销量冠军，认定为最好吃的月饼。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入首先给出两个正整数 N（≤1000）和 M（≤100），分别为月饼的种类数（于是默认月饼种类从 1 到 N 编号）和参与统计的城市数量。 接下来 M 行，每行给出 N 个非负整数（均不超过 1 百万），其中第 i 个整数为第 i 种月饼的销量（块）。数字间以空格分隔。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在第一行中输出最大销量，第二行输出销量最大的月饼的种类编号。如果冠军不唯一，则按编号递增顺序输出并列冠军。数字间以 1 个空格分隔，行首尾不得有多余空格。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>5 3
+1001 992 0 233 6
+8 0 2018 0 2008
+36 18 0 1024 4
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>2018
+3 5
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;stdio.h&gt;<br><br>int main()<br>{<br>    int N, M, flag = 0, max = 0;<br>    scanf("%d %d", &amp;N, &amp;M);<br>    int sale\[N\];<br>    for(int i = 0; i &lt; N; i++)    sale\[i\] = 0;<br>    for(int i = 0; i &lt; M; i++){<br>        for(int j = 0; j &lt; N; j++){<br>            int s;<br>            scanf("%d", &amp;s);<br>            sale\[j\] += s;<br>            if(max &lt; sale\[j\])     max = sale\[j\];    //当月饼销量统计完成后，也得到了最大销量<br>        }<br>    }<br>    printf("%d\\n", max);<br>    for(int i = 0; i &lt; N; i++){<br>        if(sale\[i\] == max){<br>            if(flag == 0)  flag = 1;<br>            else           printf(" ");        //用flag来控制空格的输出<br>            printf("%d", i+1);                 //注意i是从0开始的，而月饼种类是从1开始的<br>        }<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1093-yi-ji-1/index.html">Pat_1093（乙级） ↗</a><a href="../../../../2019/03/18/pat-1091-yi-ji-1/index.html">Pat_1091（乙级） ↗</a><a href="../../../../2019/03/18/pat-1094-yi-ji-1/index.html">Pat_1094（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

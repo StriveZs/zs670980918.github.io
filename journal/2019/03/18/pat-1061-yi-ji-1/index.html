@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1061（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1061-yi-ji-1/">
+<meta name="description" content="Pat_1061（乙级） · PAT。1061 判断题 （15 分) 原文地址 判断题的评判很简单，本题就要求你写个简单的程序帮助老师判题并统计学生们判断题的得分。 ¶ 输入格式： 输入在第一行给出两个不超过 100 的正整数 N 和 M，分别是学生人数和判断题数量。第二行给出 M 个不超过 5 的正整数，是">
+<meta property="og:title" content="Pat_1061（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1061（乙级） · PAT。1061 判断题 （15 分) 原文地址 判断题的评判很简单，本题就要求你写个简单的程序帮助老师判题并统计学生们判断题的得分。 ¶ 输入格式： 输入在第一行给出两个不超过 100 的正整数 N 和 M，分别是学生人数和判断题数量。第二行给出 M 个不超过 5 的正整数，是">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1061-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1061（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1061（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1061（乙级） · PAT。1061 判断题 （15 分) 原文地址 判断题的评判很简单，本题就要求你写个简单的程序帮助老师判题并统计学生们判断题的得分。 ¶ 输入格式： 输入在第一行给出两个不超过 100 的正整数 N 和 M，分别是学生人数和判断题数量。第二行给出 M 个不超过 5 的正整数，是">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1061-yi-ji-1/","name":"Pat_1061（乙级） · StriveZs 的研究手记","description":"Pat_1061（乙级） · PAT。1061 判断题 （15 分) 原文地址 判断题的评判很简单，本题就要求你写个简单的程序帮助老师判题并统计学生们判断题的得分。 ¶ 输入格式： 输入在第一行给出两个不超过 100 的正整数 N 和 M，分别是学生人数和判断题数量。第二行给出 M 个不超过 5 的正整数，是","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1061（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1061-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1061（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1061（乙级）"># Pat_1061（乙级）
+
+1061 判断题 （15 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805268817231872)
+
+判断题的评判很简单，本题就要求你写个简单的程序帮助老师判题并统计学生们判断题的得分。
+
+### 输入格式：
+
+输入在第一行给出两个不超过 100 的正整数 N 和 M，分别是学生人数和判断题数量。第二行给出 M 个不超过 5 的正整数，是每道题的满分值。第三行给出每道题对应的正确答案，0 代表“非”，1 代表“是”。随后 N 行，每行给出一个学生的解答。数字间均以空格分隔。
+
+### 输出格式：
+
+按照输入的顺序输出每个学生的得分，每个分数占一行。
+
+### 输入样例：
+
+    3 6
+    2 1 3 3 4 5
+    0 0 1 0 1 1
+    0 1 1 0 0 1
+    1 0 1 0 1 0
+    1 1 0 0 1 1
+    
+
+### 输出样例：
+
+    13
+    11
+    12
+
+代码：
+```
+#include&lt;iostream&gt;
+
+using namespace std;
+
+struct Answer{
+    int fenzhi; //分值
+    int answer; //答案
+};
+
+int main(){
+    int N,M;
+    cin&gt;&gt;N&gt;&gt;M;
+    Answer ans\[M\];
+    for(int i=0;i&lt;M;i++){
+        int temp;
+        cin&gt;&gt;temp;
+        ans\[i\].fenzhi = temp;
+    }
+    for(int i=0;i&lt;M;i++){
+        int temp;
+        cin&gt;&gt;temp;
+        ans\[i\].answer = temp;
+    }
+    int student\[N\]={0}; //学生分值计数
+    for(int i=0;i&lt;N;i++){
+        for(int j=0;j&lt;M;j++){
+            int temp = 0;
+            cin&gt;&gt;temp;
+            if(ans\[j\].answer == temp){
+                student\[i\] += ans\[j\].fenzhi;
+            }
+        }
+    }
+    for(int i=0;i&lt;N;i++){
+        cout&lt;&lt;student\[i\]&lt;&lt;endl;
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1061 判断题 （15 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805268817231872" rel="noreferrer">原文地址</a></p>
+<p>判断题的评判很简单，本题就要求你写个简单的程序帮助老师判题并统计学生们判断题的得分。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在第一行给出两个不超过 100 的正整数 N 和 M，分别是学生人数和判断题数量。第二行给出 M 个不超过 5 的正整数，是每道题的满分值。第三行给出每道题对应的正确答案，0 代表“非”，1 代表“是”。随后 N 行，每行给出一个学生的解答。数字间均以空格分隔。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>按照输入的顺序输出每个学生的得分，每个分数占一行。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>3 6
+2 1 3 3 4 5
+0 0 1 0 1 1
+0 1 1 0 0 1
+1 0 1 0 1 0
+1 1 0 0 1 1
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>13
+11
+12
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br><br>using namespace std;<br><br>struct Answer{<br>    int fenzhi; //分值<br>    int answer; //答案<br>};<br><br>int main(){<br>    int N,M;<br>    cin&gt;&gt;N&gt;&gt;M;<br>    Answer ans\[M\];<br>    for(int i=0;i&lt;M;i++){<br>        int temp;<br>        cin&gt;&gt;temp;<br>        ans\[i\].fenzhi = temp;<br>    }<br>    for(int i=0;i&lt;M;i++){<br>        int temp;<br>        cin&gt;&gt;temp;<br>        ans\[i\].answer = temp;<br>    }<br>    int student\[N\]={0}; //学生分值计数<br>    for(int i=0;i&lt;N;i++){<br>        for(int j=0;j&lt;M;j++){<br>            int temp = 0;<br>            cin&gt;&gt;temp;<br>            if(ans\[j\].answer == temp){<br>                student\[i\] += ans\[j\].fenzhi;<br>            }<br>        }<br>    }<br>    for(int i=0;i&lt;N;i++){<br>        cout&lt;&lt;student\[i\]&lt;&lt;endl;<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1062-yi-ji-1/index.html">Pat_1062（乙级） ↗</a><a href="../../../../2019/03/18/pat-1060-yi-ji-1/index.html">Pat_1060（乙级） ↗</a><a href="../../../../2019/03/18/pat-1063-yi-ji-1/index.html">Pat_1063（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.80 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/04/10/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E9%A2%98/">
+<meta name="description" content="LeetCode No.80 · 编程、LeetCode、OJ。LeetCode第八十题—单词搜索 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个有序数组 nums ，请你 原地 删除重复出现的元素，使每个元素 最多出现两次 ，返回删除后数组的新长度。 不要使">
+<meta property="og:title" content="LeetCode No.80 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.80 · 编程、LeetCode、OJ。LeetCode第八十题—单词搜索 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个有序数组 nums ，请你 原地 删除重复出现的元素，使每个元素 最多出现两次 ，返回删除后数组的新长度。 不要使">
+<meta property="og:url" content="https://strivezs.com/2021/04/10/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.80 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.80 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.80 · 编程、LeetCode、OJ。LeetCode第八十题—单词搜索 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个有序数组 nums ，请你 原地 删除重复出现的元素，使每个元素 最多出现两次 ，返回删除后数组的新长度。 不要使">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/04/10/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E9%A2%98/","name":"LeetCode No.80 · StriveZs 的研究手记","description":"LeetCode No.80 · 编程、LeetCode、OJ。LeetCode第八十题—单词搜索 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个有序数组 nums ，请你 原地 删除重复出现的元素，使每个元素 最多出现两次 ，返回删除后数组的新长度。 不要使","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.80","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/04/10/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E9%A2%98/","datePublished":"2021-04-10"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.04.10　 /　 编程 · LeetCode · OJ · 双指针</div><h1>LeetCode No.80</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.80"># LeetCode No.80
+
+# LeetCode第八十题—单词搜索
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给你一个有序数组 nums ，请你 原地 删除重复出现的元素，使每个元素 最多出现两次 ，返回删除后数组的新长度。
+
+不要使用额外的数组空间，你必须在 原地 修改输入数组 并在使用 O(1) 额外空间的条件下完成。
+
+```
+
+说明：
+
+为什么返回数值是整数，但输出的答案是数组呢？
+
+请注意，输入数组是以「引用」方式传递的，这意味着在函数里修改输入数组对于调用者是可见的。
+
+你可以想象内部操作如下:
+
+// nums 是以“引用”方式传递的。也就是说，不对实参做任何拷贝
+int len = removeDuplicates(nums);
+
+// 在函数里修改输入数组对于调用者是可见的。
+// 根据你的函数返回的长度, 它会打印出数组中 该长度范围内 的所有元素。
+for (int i = 0; i &lt; len; i++) {
+    print(nums[i]);
+}
+ 
+
+示例 1：
+
+输入：nums = [1,1,1,2,2,3]
+输出：5, nums = [1,1,2,2,3]
+解释：函数应返回新长度 length = 5, 并且原数组的前五个元素被修改为 1, 1, 2, 2, 3 。 不需要考虑数组中超出新长度后面的元素。
+示例 2：
+
+输入：nums = [0,0,1,1,1,1,2,3,3]
+输出：7, nums = [0,0,1,1,2,3,3]
+解释：函数应返回新长度 length = 7, 并且原数组的前五个元素被修改为 0, 0, 1, 1, 2, 3, 3 。 不需要考虑数组中超出新长度后面的元素。
+ 
+
+提示：
+
+1 &lt;= nums.length &lt;= 3 * 104
+-104 &lt;= nums[i] &lt;= 104
+nums 已按升序排列
+```
+
+## 代码
+```
+class Solution(object):
+    def removeDuplicates(self, nums):
+        &quot;&quot;&quot;
+        :type nums: List[int]
+        :rtype: int
+
+        核心思想：
+                通过单指针加上条件判断实现
+        &quot;&quot;&quot;
+        index = 0 # 删除重复之后序列的长度
+        for i in range(len(nums)):
+            # 如果新序列的长度小于2，则新元素的加入必然不会和前面的元素重复
+            if index &lt; 2:
+                nums[index] = nums[i]
+                index += 1
+            # 排除上面情况之后，如果新元素加入，如果它不会前面两个元素的相同，即没有和它相同的两个元素（可能有1个或者0个）
+            elif nums[i] != nums[index-2]:
+                nums[index] = nums[i]
+                index += 1
+
+        return index
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.removeDuplicates(nums = [0,0,1,1,1,1,2,3,3]))
+```
+</textarea></div><article><h1>LeetCode第八十题—单词搜索</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给你一个有序数组 nums ，请你 原地 删除重复出现的元素，使每个元素 最多出现两次 ，返回删除后数组的新长度。</p>
+<p>不要使用额外的数组空间，你必须在 原地 修改输入数组 并在使用 O(1) 额外空间的条件下完成。</p>
+<figure><table><tr><td><pre><br>说明：<br><br>为什么返回数值是整数，但输出的答案是数组呢？<br><br>请注意，输入数组是以「引用」方式传递的，这意味着在函数里修改输入数组对于调用者是可见的。<br><br>你可以想象内部操作如下:<br><br>// nums 是以“引用”方式传递的。也就是说，不对实参做任何拷贝<br>int len = removeDuplicates(nums);<br><br>// 在函数里修改输入数组对于调用者是可见的。<br>// 根据你的函数返回的长度, 它会打印出数组中 该长度范围内 的所有元素。<br>for (int i = 0; i &lt; len; i++) {<br>    print(nums[i]);<br>}<br> <br><br>示例 1：<br><br>输入：nums = [1,1,1,2,2,3]<br>输出：5, nums = [1,1,2,2,3]<br>解释：函数应返回新长度 length = 5, 并且原数组的前五个元素被修改为 1, 1, 2, 2, 3 。 不需要考虑数组中超出新长度后面的元素。<br>示例 2：<br><br>输入：nums = [0,0,1,1,1,1,2,3,3]<br>输出：7, nums = [0,0,1,1,2,3,3]<br>解释：函数应返回新长度 length = 7, 并且原数组的前五个元素被修改为 0, 0, 1, 1, 2, 3, 3 。 不需要考虑数组中超出新长度后面的元素。<br> <br><br>提示：<br><br>1 &lt;= nums.length &lt;= 3 * 104<br>-104 &lt;= nums[i] &lt;= 104<br>nums 已按升序排列<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def removeDuplicates(self, nums):<br>        """<br>        :type nums: List[int]<br>        :rtype: int<br><br>        核心思想：<br>                通过单指针加上条件判断实现<br>        """<br>        index = 0 # 删除重复之后序列的长度<br>        for i in range(len(nums)):<br>            # 如果新序列的长度小于2，则新元素的加入必然不会和前面的元素重复<br>            if index &lt; 2:<br>                nums[index] = nums[i]<br>                index += 1<br>            # 排除上面情况之后，如果新元素加入，如果它不会前面两个元素的相同，即没有和它相同的两个元素（可能有1个或者0个）<br>            elif nums[i] != nums[index-2]:<br>                nums[index] = nums[i]<br>                index += 1<br><br>        return index<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.removeDuplicates(nums = [0,0,1,1,1,1,2,3,3]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E5%8F%8C%E6%8C%87%E9%92%88">双指针</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/04/05/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%BA%94%E9%A2%98/index.html">LeetCode No.75 ↗</a><a href="../../../../2021/04/20/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AB%E9%A2%98/index.html">LeetCode No.88 ↗</a><a href="../../../../2021/02/18/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.42 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

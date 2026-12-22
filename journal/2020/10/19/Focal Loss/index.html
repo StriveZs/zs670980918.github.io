@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Focal Loss · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/10/19/Focal%20Loss/">
+<meta name="description" content="Focal Loss · Focal Loss。Focal Loss ¶ 介绍 本质上讲，Focal Loss就是一个解决 分类问题中类别不平衡、分类难度差异 的一个Loss。该损失函数降低了大量的简单的负样本在训练中所占的权重。 CE为交叉熵Loss，而FL为Focal Loss ¶ Focal Loss—">
+<meta property="og:title" content="Focal Loss · StriveZs 的研究手记">
+<meta property="og:description" content="Focal Loss · Focal Loss。Focal Loss ¶ 介绍 本质上讲，Focal Loss就是一个解决 分类问题中类别不平衡、分类难度差异 的一个Loss。该损失函数降低了大量的简单的负样本在训练中所占的权重。 CE为交叉熵Loss，而FL为Focal Loss ¶ Focal Loss—">
+<meta property="og:url" content="https://strivezs.com/2020/10/19/Focal%20Loss/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Focal Loss · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Focal Loss · StriveZs 的研究手记">
+<meta name="twitter:description" content="Focal Loss · Focal Loss。Focal Loss ¶ 介绍 本质上讲，Focal Loss就是一个解决 分类问题中类别不平衡、分类难度差异 的一个Loss。该损失函数降低了大量的简单的负样本在训练中所占的权重。 CE为交叉熵Loss，而FL为Focal Loss ¶ Focal Loss—">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/10/19/Focal%20Loss/","name":"Focal Loss · StriveZs 的研究手记","description":"Focal Loss · Focal Loss。Focal Loss ¶ 介绍 本质上讲，Focal Loss就是一个解决 分类问题中类别不平衡、分类难度差异 的一个Loss。该损失函数降低了大量的简单的负样本在训练中所占的权重。 CE为交叉熵Loss，而FL为Focal Loss ¶ Focal Loss—","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Focal Loss","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/10/19/Focal%20Loss/","datePublished":"2020-10-19"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.10.19　 /　 Focal Loss</div><h1>Focal Loss</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Focal Loss"># Focal Loss
+## 介绍
+本质上讲，Focal Loss就是一个解决**分类问题中类别不平衡、分类难度差异**的一个Loss。该损失函数降低了大量的简单的负样本在训练中所占的权重。  
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/CycFSY.jpg)
+
+CE为交叉熵Loss，而FL为Focal Loss
+
+## Focal Loss——二分类
+Focal Loss的形式(没有引入权值`$\alpha$` )是:  
+
+$$L_{fl}=\left\{\begin{matrix}-(1-\hat{y})^{\gamma}log\: \hat{y},y=1 \\ -\hat{y}^{\gamma}log\:(1-\hat{y}),y=0 \end{matrix}\right.$$
+
+对于该式子 `$\hat{y}$`为预测值，而y为真实标签, `$\gamma$`的作用就是调节权重曲线的陡度。  
+`$L_{fl}$`实际上已经包含了对不均衡样本的解决办法，比如：负样本远比正样本多时，模型肯定会倾向于样本数目多的负类，这是如果负类的`$\hat{y}^{\gamma}$`比较小，而正类的`$(1-\hat{y})^{\gamma}$`比较大时，模型就会集中注意力关注正样本。  
+
+我们已知`$1-\sigma(x)=\sigma(-x)$`且`$\hat{y}=\sigma{x}$` 因此对上面的式子我们可以变换得到:  
+
+`$ L_{fl}=\left\{\begin{matrix}-\sigma^{\gamma}(-x)log\:\sigma{x},y=1 \\ -\sigma^{\gamma}{x}log\:\sigma(-x),y=0 \end{matrix}\right. $`
+
+同时，可以引入一个权重调整`$\alpha$`， 会对结果有微小的提升。  
+
+`$ L_{fl}=\left\{\begin{matrix}-\alpha\sigma^{\gamma}(-x)log\:\sigma{x},y=1 \\ -(1-\alpha)\sigma^{\gamma}{x}log\:\sigma(-x),y=0 \end{matrix}\right. $`
+
+在他的文章中，经过一系列调参得到了`$\alpha=0.25,\gamma=2$`对于他的模型来说效果是最好的。如果需要对需要对`$\alpha$`进行选择的话，需要使用大的训练样本和算力进行调参。如果要求不太高的话，可以把`$\alpha$`设置为0.5即可。  
+
+简单说一下这里如果是我进行调参的话，我会使用控制变量法，设定一个`$\alpha$`的衰减系数，然后给定一个初始的参数值进行训练，每经过一次完整的训练则将这个α对应的准确率记录下来，经过n次衰减后，对比记录得到的结果进行参数alpha的选择。
+
+## Focal Loss——多分类
+Focal Loss在多分类的形式可以根据二分类的形式得到:  
+`$ L_{fl}=-(1-\hat{y})^{\gamma}log\:\hat{y}_{t} $`
+
+其中`$\hat{y}_{t}$`为目标的的预测值，一般这个值是经过softmax之后结果。  
+
+如果我们引入权重值`$\alpha$`之后的样子是:  
+
+`$ L_{fl}=-\alpha_{t}(1-\hat{y})^{\gamma}log\:\hat{y}_{t} $`
+
+其中每个类别都有一个对应的`$\alpha_{t}$`，并且保证`$\sum_{t=1}^{n}\alpha_{t}=1$`, 即所有类别的α之和为1.
+</textarea></div><article><h1>Focal Loss</h1>
+<h2><a>¶</a>介绍</h2>
+<p>本质上讲，Focal Loss就是一个解决<strong>分类问题中类别不平衡、分类难度差异</strong>的一个Loss。该损失函数降低了大量的简单的负样本在训练中所占的权重。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/CycFSY.jpg" alt="figure.1"></p>
+<p>CE为交叉熵Loss，而FL为Focal Loss</p>
+<h2><a>¶</a>Focal Loss——二分类</h2>
+<p>Focal Loss的形式(没有引入权值<code>$\alpha$</code> )是:</p>
+<p>$$L_{fl}=\left{\begin{matrix}-(1-\hat{y})^{\gamma}log: \hat{y},y=1 \ -\hat{y}^{\gamma}log:(1-\hat{y}),y=0 \end{matrix}\right.$$</p>
+<p>对于该式子 <code>$\hat{y}$</code>为预测值，而y为真实标签, <code>$\gamma$</code>的作用就是调节权重曲线的陡度。<br>
+<code>$L_{fl}$</code>实际上已经包含了对不均衡样本的解决办法，比如：负样本远比正样本多时，模型肯定会倾向于样本数目多的负类，这是如果负类的<code>$\hat{y}^{\gamma}$</code>比较小，而正类的<code>$(1-\hat{y})^{\gamma}$</code>比较大时，模型就会集中注意力关注正样本。</p>
+<p>我们已知<code>$1-\sigma(x)=\sigma(-x)$</code>且<code>$\hat{y}=\sigma{x}$</code> 因此对上面的式子我们可以变换得到:</p>
+<p><code>$ L_{fl}=\left\{\begin{matrix}-\sigma^{\gamma}(-x)log\:\sigma{x},y=1 \\ -\sigma^{\gamma}{x}log\:\sigma(-x),y=0 \end{matrix}\right. $</code></p>
+<p>同时，可以引入一个权重调整<code>$\alpha$</code>， 会对结果有微小的提升。</p>
+<p><code>$ L_{fl}=\left\{\begin{matrix}-\alpha\sigma^{\gamma}(-x)log\:\sigma{x},y=1 \\ -(1-\alpha)\sigma^{\gamma}{x}log\:\sigma(-x),y=0 \end{matrix}\right. $</code></p>
+<p>在他的文章中，经过一系列调参得到了<code>$\alpha=0.25,\gamma=2$</code>对于他的模型来说效果是最好的。如果需要对需要对<code>$\alpha$</code>进行选择的话，需要使用大的训练样本和算力进行调参。如果要求不太高的话，可以把<code>$\alpha$</code>设置为0.5即可。</p>
+<p>简单说一下这里如果是我进行调参的话，我会使用控制变量法，设定一个<code>$\alpha$</code>的衰减系数，然后给定一个初始的参数值进行训练，每经过一次完整的训练则将这个α对应的准确率记录下来，经过n次衰减后，对比记录得到的结果进行参数alpha的选择。</p>
+<h2><a>¶</a>Focal Loss——多分类</h2>
+<p>Focal Loss在多分类的形式可以根据二分类的形式得到:<br>
+<code>$ L_{fl}=-(1-\hat{y})^{\gamma}log\:\hat{y}_{t} $</code></p>
+<p>其中<code>$\hat{y}_{t}$</code>为目标的的预测值，一般这个值是经过softmax之后结果。</p>
+<p>如果我们引入权重值<code>$\alpha$</code>之后的样子是:</p>
+<p><code>$ L_{fl}=-\alpha_{t}(1-\hat{y})^{\gamma}log\:\hat{y}_{t} $</code></p>
+<p>其中每个类别都有一个对应的<code>$\alpha_{t}$</code>，并且保证<code>$\sum_{t=1}^{n}\alpha_{t}=1$</code>, 即所有类别的α之和为1.</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89">计算机视觉</a><a href="../../../../archive.html?tag=Focal%20Loss">Focal Loss</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2020/08/04/%E7%9B%B8%E4%BC%BC%E5%9B%BE%E7%89%87%E6%90%9C%E7%B4%A2%E7%9A%84%E5%8E%9F%E7%90%86/index.html">相似图片搜索的原理 ↗</a><a href="../../../../2020/07/30/%E9%AB%98%E6%96%AF%E6%A8%A1%E7%B3%8A%28%E9%AB%98%E6%96%AF%E6%BB%A4%E6%B3%A2%29/index.html">高斯模糊(高斯滤波) ↗</a><a href="../../../../2020/07/19/offset%20max-pooling/index.html">offset max-pooling ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

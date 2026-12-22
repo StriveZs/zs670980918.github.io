@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>SQLServerWindows用户登陆转为混合登陆 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/07/05/sqlserversetting-1/">
+<meta name="description" content="SQLServerWindows用户登陆转为混合登陆 · SQLServer、Windows。查看原文配图（旧图床）↗ 今天来介绍一下SQLServer 如何将Windwos身份验证登陆转为混合验证登陆 。 为什么要进行这个设置呢？在对数据库进行操作时可以通过用户名和密码来连接数据库。 首先你先用Windwo">
+<meta property="og:title" content="SQLServerWindows用户登陆转为混合登陆 · StriveZs 的研究手记">
+<meta property="og:description" content="SQLServerWindows用户登陆转为混合登陆 · SQLServer、Windows。查看原文配图（旧图床）↗ 今天来介绍一下SQLServer 如何将Windwos身份验证登陆转为混合验证登陆 。 为什么要进行这个设置呢？在对数据库进行操作时可以通过用户名和密码来连接数据库。 首先你先用Windwo">
+<meta property="og:url" content="https://strivezs.com/2018/07/05/sqlserversetting-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="SQLServerWindows用户登陆转为混合登陆 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SQLServerWindows用户登陆转为混合登陆 · StriveZs 的研究手记">
+<meta name="twitter:description" content="SQLServerWindows用户登陆转为混合登陆 · SQLServer、Windows。查看原文配图（旧图床）↗ 今天来介绍一下SQLServer 如何将Windwos身份验证登陆转为混合验证登陆 。 为什么要进行这个设置呢？在对数据库进行操作时可以通过用户名和密码来连接数据库。 首先你先用Windwo">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/07/05/sqlserversetting-1/","name":"SQLServerWindows用户登陆转为混合登陆 · StriveZs 的研究手记","description":"SQLServerWindows用户登陆转为混合登陆 · SQLServer、Windows。查看原文配图（旧图床）↗ 今天来介绍一下SQLServer 如何将Windwos身份验证登陆转为混合验证登陆 。 为什么要进行这个设置呢？在对数据库进行操作时可以通过用户名和密码来连接数据库。 首先你先用Windwo","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"SQLServerWindows用户登陆转为混合登陆","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/07/05/sqlserversetting-1/","datePublished":"2018-07-05"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.07.05　 /　 SQLServer · Windows</div><h1>SQLServerWindows用户登陆转为混合登陆</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="SQLServerWindows用户登陆转为混合登陆"># SQLServerWindows用户登陆转为混合登陆
+
+（旧站配图链接已移除） **今天来介绍一下SQLServer 如何将Windwos身份验证登陆转为混合验证登陆**。 为什么要进行这个设置呢？在对数据库进行操作时可以通过用户名和密码来连接数据库。 首先你先用Windwos登陆验证登陆 （旧站配图链接已移除） 然后右键服务器点击属性 （旧站配图链接已移除） 在安全性一栏中将服务器身份验证改为SQL Server和Windwos身份验证模式 （旧站配图链接已移除） 接下来在安全性登录名你会发现sa上面是有一个红色的叉 （旧站配图链接已移除） 右键sa属性在状态一栏中将登录名启用 （旧站配图链接已移除） 然后在常规里面随便设置一个自己能记住的密码。 接下来新建一个查询将如下语句执行 ALTER LOGIN sa ENABLE; GO ALTER LOGIN sa WITH PASSWORD = &#x27;&lt;enterStrongPasswordHere&gt;&#x27;; 执行成功之后重新启动一下服务器 （旧站配图链接已移除） 启动完成后断开连接，重新登录在身份验证一栏中选择SQLServer身份验证，用户名为sa密码为你之前设置的密码。 单击连接即可登陆成功
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> <strong>今天来介绍一下SQLServer 如何将Windwos身份验证登陆转为混合验证登陆</strong>。 为什么要进行这个设置呢？在对数据库进行操作时可以通过用户名和密码来连接数据库。 首先你先用Windwos登陆验证登陆 <span class="oldimage">（旧站配图链接已移除）</span> 然后右键服务器点击属性 <span class="oldimage">（旧站配图链接已移除）</span> 在安全性一栏中将服务器身份验证改为SQL Server和Windwos身份验证模式 <span class="oldimage">（旧站配图链接已移除）</span> 接下来在安全性登录名你会发现sa上面是有一个红色的叉 <span class="oldimage">（旧站配图链接已移除）</span> 右键sa属性在状态一栏中将登录名启用 <span class="oldimage">（旧站配图链接已移除）</span> 然后在常规里面随便设置一个自己能记住的密码。 接下来新建一个查询将如下语句执行 ALTER LOGIN sa ENABLE; GO ALTER LOGIN sa WITH PASSWORD = ‘’; 执行成功之后重新启动一下服务器 <span class="oldimage">（旧站配图链接已移除）</span> 启动完成后断开连接，重新登录在身份验证一栏中选择SQLServer身份验证，用户名为sa密码为你之前设置的密码。 单击连接即可登陆成功</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=SQLServer">SQLServer</a><a href="../../../../archive.html?tag=Windows">Windows</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/03/06/ru-he-gei-wordpress-shang-chuan-zhu-ti-tt-1/index.html">如何给WordPress上传主题┗( T﹏T )┛ ↗</a><a href="../../../../2018/10/14/maven-chu-xian-wen-ti-de-jie-jue-ban-fa-1/index.html">maven出现问题的解决办法 ↗</a><a href="../../../../2019/04/17/windows-xia-pei-zhi-vscode-1/index.html">Windows下配置VSCode ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>IOU · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/07/01/IOU%28%E9%87%8D%E5%8F%A0%E5%BA%A6%29/">
+<meta name="description" content="IOU · IOU、目标检测。IOU 物体检测需要定位出物体的bounding box, 就像下面的图片一样，我们不仅要定位出车辆的bounding box，我们还要识别出bounding box里面的无力就是车辆. 对于bounding box的定位精度，有一个重要的概念：因为我们算法不可能百分百跟人工标注">
+<meta property="og:title" content="IOU · StriveZs 的研究手记">
+<meta property="og:description" content="IOU · IOU、目标检测。IOU 物体检测需要定位出物体的bounding box, 就像下面的图片一样，我们不仅要定位出车辆的bounding box，我们还要识别出bounding box里面的无力就是车辆. 对于bounding box的定位精度，有一个重要的概念：因为我们算法不可能百分百跟人工标注">
+<meta property="og:url" content="https://strivezs.com/2020/07/01/IOU%28%E9%87%8D%E5%8F%A0%E5%BA%A6%29/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="IOU · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IOU · StriveZs 的研究手记">
+<meta name="twitter:description" content="IOU · IOU、目标检测。IOU 物体检测需要定位出物体的bounding box, 就像下面的图片一样，我们不仅要定位出车辆的bounding box，我们还要识别出bounding box里面的无力就是车辆. 对于bounding box的定位精度，有一个重要的概念：因为我们算法不可能百分百跟人工标注">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/07/01/IOU%28%E9%87%8D%E5%8F%A0%E5%BA%A6%29/","name":"IOU · StriveZs 的研究手记","description":"IOU · IOU、目标检测。IOU 物体检测需要定位出物体的bounding box, 就像下面的图片一样，我们不仅要定位出车辆的bounding box，我们还要识别出bounding box里面的无力就是车辆. 对于bounding box的定位精度，有一个重要的概念：因为我们算法不可能百分百跟人工标注","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"IOU","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/07/01/IOU%28%E9%87%8D%E5%8F%A0%E5%BA%A6%29/","datePublished":"2020-07-01"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.07.01　 /　 IOU · 目标检测</div><h1>IOU</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="IOU"># IOU
+物体检测需要定位出物体的bounding box, 就像下面的图片一样，我们不仅要定位出车辆的bounding box，我们还要识别出bounding box里面的无力就是车辆.
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/tklIHI.png)
+
+对于bounding box的定位精度，有一个重要的概念：因为我们算法不可能百分百跟人工标注的数据完全匹配，因此就存在一个定位精度评价公式: IOU。  
+
+它定义了两个bounding box的重叠度，如下图所示:  
+
+![figure.2](https://gitee.com/zyp521/upload_image/raw/master/08cc3B.png)
+
+就是矩形A、B的重叠面积占A、B并集的面积比例。
+
+计算公式:
+
+`$ IOU = \frac{A \cap B}{A \cup B}$`
+</textarea></div><article><h1>IOU</h1>
+<p>物体检测需要定位出物体的bounding box, 就像下面的图片一样，我们不仅要定位出车辆的bounding box，我们还要识别出bounding box里面的无力就是车辆.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/tklIHI.png" alt="figure.1"></p>
+<p>对于bounding box的定位精度，有一个重要的概念：因为我们算法不可能百分百跟人工标注的数据完全匹配，因此就存在一个定位精度评价公式: IOU。</p>
+<p>它定义了两个bounding box的重叠度，如下图所示:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/08cc3B.png" alt="figure.2"></p>
+<p>就是矩形A、B的重叠面积占A、B并集的面积比例。</p>
+<p>计算公式:</p>
+<p><code>$ IOU = \frac{A \cap B}{A \cup B}$</code></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89">计算机视觉</a><a href="../../../../archive.html?tag=IOU">IOU</a><a href="../../../../archive.html?tag=%E7%9B%AE%E6%A0%87%E6%A3%80%E6%B5%8B">目标检测</a></div><section class="related"><h2>关联论文 · 目标检测中的区域重叠度</h2><a href="../../../../research.html#p-UeHWp8X0CEIC">TiG-BEV · 将激光雷达观测到的物体内部几何关系用于多相机三维目标检测。 ↗</a><h2>相关文章</h2><a href="../../../../2020/07/08/Non-Maximum%20Suppression%28NMS%29%20%E9%9D%9E%E6%9E%81%E5%A4%A7%E5%80%BC%E6%8A%91%E5%88%B6/index.html">Non-Maximum Suppression(NMS) ↗</a><a href="../../../../2020/07/19/offset%20max-pooling/index.html">offset max-pooling ↗</a><a href="../../../../2020/07/30/%E9%AB%98%E6%96%AF%E6%A8%A1%E7%B3%8A%28%E9%AB%98%E6%96%AF%E6%BB%A4%E6%B3%A2%29/index.html">高斯模糊(高斯滤波) ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

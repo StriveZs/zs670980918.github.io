@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1066（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1066-yi-ji-1/">
+<meta name="description" content="Pat_1066（乙级） · PAT。1066 图像过滤 （15 分) 原文地址 图像过滤是把图像中不重要的像素都染成背景色，使得重要部分被凸显出来。现给定一幅黑白图像，要求你将灰度值位于某指定区间内的所有像素颜色都用一种指定的颜色替换。 ¶ 输入格式： 输入在第一行给出一幅图像的分辨率，即两个正整数 M 和">
+<meta property="og:title" content="Pat_1066（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1066（乙级） · PAT。1066 图像过滤 （15 分) 原文地址 图像过滤是把图像中不重要的像素都染成背景色，使得重要部分被凸显出来。现给定一幅黑白图像，要求你将灰度值位于某指定区间内的所有像素颜色都用一种指定的颜色替换。 ¶ 输入格式： 输入在第一行给出一幅图像的分辨率，即两个正整数 M 和">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1066-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1066（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1066（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1066（乙级） · PAT。1066 图像过滤 （15 分) 原文地址 图像过滤是把图像中不重要的像素都染成背景色，使得重要部分被凸显出来。现给定一幅黑白图像，要求你将灰度值位于某指定区间内的所有像素颜色都用一种指定的颜色替换。 ¶ 输入格式： 输入在第一行给出一幅图像的分辨率，即两个正整数 M 和">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1066-yi-ji-1/","name":"Pat_1066（乙级） · StriveZs 的研究手记","description":"Pat_1066（乙级） · PAT。1066 图像过滤 （15 分) 原文地址 图像过滤是把图像中不重要的像素都染成背景色，使得重要部分被凸显出来。现给定一幅黑白图像，要求你将灰度值位于某指定区间内的所有像素颜色都用一种指定的颜色替换。 ¶ 输入格式： 输入在第一行给出一幅图像的分辨率，即两个正整数 M 和","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1066（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1066-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1066（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1066（乙级）"># Pat_1066（乙级）
+
+1066 图像过滤 （15 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805266514558976)
+
+图像过滤是把图像中不重要的像素都染成背景色，使得重要部分被凸显出来。现给定一幅黑白图像，要求你将灰度值位于某指定区间内的所有像素颜色都用一种指定的颜色替换。
+
+### 输入格式：
+
+输入在第一行给出一幅图像的分辨率，即两个正整数 M 和 N（0&lt;M,N≤500），另外是待过滤的灰度值区间端点 A 和 B（0≤A&lt;B≤255）、以及指定的替换灰度值。随后 M 行，每行给出 N个像素点的灰度值，其间以空格分隔。所有灰度值都在 \[0, 255\] 区间内。
+
+### 输出格式：
+
+输出按要求过滤后的图像。即输出 M 行，每行 N 个像素灰度值，每个灰度值占 3 位（例如黑色要显示为 `000`），其间以一个空格分隔。行首尾不得有多余空格。
+
+### 输入样例：
+
+    3 5 100 150 0
+    3 189 254 101 119
+    150 233 151 99 100
+    88 123 149 0 255
+    
+
+### 输出样例：
+
+    003 189 254 000 000
+    000 233 151 099 000
+    088 000 000 000 255
+
+代码：
+```
+#include&lt;iostream&gt;
+
+using namespace std;
+
+//统计如果小于100则需要补零的个数
+int countZero(int t){
+    if(t - 10 &lt; 0){
+        return 2;
+    }
+    else{
+        return 1;
+    }
+}
+
+int main(){
+    int N,M,A,B,T;
+    cin&gt;&gt;N&gt;&gt;M&gt;&gt;A&gt;&gt;B&gt;&gt;T;
+    int pic\[N\]\[M\];
+    int temp;
+    for(int i=0;i&lt;N;i++){
+        for(int j=0;j&lt;M;j++){
+            cin&gt;&gt;temp;
+            if(temp&gt;=A&amp;&amp;temp&lt;=B){
+                pic\[i\]\[j\] = T;
+            }
+            else{
+                pic\[i\]\[j\] = temp;
+            }
+        }
+    }
+    for(int i=0;i&lt;N;i++){
+        for(int j=0;j&lt;M;j++){
+            if(j != 0){
+                cout&lt;&lt;&quot; &quot;;
+            }
+            if(pic\[i\]\[j\] &lt; 100){
+                int m = countZero(pic\[i\]\[j\]);
+                for(int q=0;q&lt;m;q++){
+                    cout&lt;&lt;0;
+                }
+            }
+            cout&lt;&lt;pic\[i\]\[j\];
+        }
+        cout&lt;&lt;endl;
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1066 图像过滤 （15 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805266514558976" rel="noreferrer">原文地址</a></p>
+<p>图像过滤是把图像中不重要的像素都染成背景色，使得重要部分被凸显出来。现给定一幅黑白图像，要求你将灰度值位于某指定区间内的所有像素颜色都用一种指定的颜色替换。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在第一行给出一幅图像的分辨率，即两个正整数 M 和 N（0&lt;M,N≤500），另外是待过滤的灰度值区间端点 A 和 B（0≤A&lt;B≤255）、以及指定的替换灰度值。随后 M 行，每行给出 N个像素点的灰度值，其间以空格分隔。所有灰度值都在 [0, 255] 区间内。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>输出按要求过滤后的图像。即输出 M 行，每行 N 个像素灰度值，每个灰度值占 3 位（例如黑色要显示为 <code>000</code>），其间以一个空格分隔。行首尾不得有多余空格。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>3 5 100 150 0
+3 189 254 101 119
+150 233 151 99 100
+88 123 149 0 255
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>003 189 254 000 000
+000 233 151 099 000
+088 000 000 000 255
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br><br>using namespace std;<br><br>//统计如果小于100则需要补零的个数<br>int countZero(int t){<br>    if(t - 10 &lt; 0){<br>        return 2;<br>    }<br>    else{<br>        return 1;<br>    }<br>}<br><br>int main(){<br>    int N,M,A,B,T;<br>    cin&gt;&gt;N&gt;&gt;M&gt;&gt;A&gt;&gt;B&gt;&gt;T;<br>    int pic\[N\]\[M\];<br>    int temp;<br>    for(int i=0;i&lt;N;i++){<br>        for(int j=0;j&lt;M;j++){<br>            cin&gt;&gt;temp;<br>            if(temp&gt;=A&amp;&amp;temp&lt;=B){<br>                pic\[i\]\[j\] = T;<br>            }<br>            else{<br>                pic\[i\]\[j\] = temp;<br>            }<br>        }<br>    }<br>    for(int i=0;i&lt;N;i++){<br>        for(int j=0;j&lt;M;j++){<br>            if(j != 0){<br>                cout&lt;&lt;" ";<br>            }<br>            if(pic\[i\]\[j\] &lt; 100){<br>                int m = countZero(pic\[i\]\[j\]);<br>                for(int q=0;q&lt;m;q++){<br>                    cout&lt;&lt;0;<br>                }<br>            }<br>            cout&lt;&lt;pic\[i\]\[j\];<br>        }<br>        cout&lt;&lt;endl;<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1067-yi-ji-1/index.html">Pat_1067（乙级） ↗</a><a href="../../../../2019/03/18/pat-1065-yi-ji-1/index.html">Pat_1065（乙级） ↗</a><a href="../../../../2019/03/18/pat-1068-yi-ji-1/index.html">Pat_1068（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

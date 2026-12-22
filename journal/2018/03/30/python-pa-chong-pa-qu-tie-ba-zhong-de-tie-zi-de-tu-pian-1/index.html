@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Python爬虫爬取贴吧中的帖子的图片 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/03/30/python-pa-chong-pa-qu-tie-ba-zhong-de-tie-zi-de-tu-pian-1/">
+<meta name="description" content="Python爬虫爬取贴吧中的帖子的图片 · Python、爬虫。查看原文配图（旧图床）↗ Python爬虫的一些小程序： 网址： 壁纸 用谷歌浏览器的开发工具检查网页，可以发现其每一张图片都有如下格式 查看原文配图（旧图床）↗ 所有图片在代码中的相同点就是都以&lt;img class=&quot;BDE_Image&quot;开头且">
+<meta property="og:title" content="Python爬虫爬取贴吧中的帖子的图片 · StriveZs 的研究手记">
+<meta property="og:description" content="Python爬虫爬取贴吧中的帖子的图片 · Python、爬虫。查看原文配图（旧图床）↗ Python爬虫的一些小程序： 网址： 壁纸 用谷歌浏览器的开发工具检查网页，可以发现其每一张图片都有如下格式 查看原文配图（旧图床）↗ 所有图片在代码中的相同点就是都以&lt;img class=&quot;BDE_Image&quot;开头且">
+<meta property="og:url" content="https://strivezs.com/2018/03/30/python-pa-chong-pa-qu-tie-ba-zhong-de-tie-zi-de-tu-pian-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Python爬虫爬取贴吧中的帖子的图片 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python爬虫爬取贴吧中的帖子的图片 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Python爬虫爬取贴吧中的帖子的图片 · Python、爬虫。查看原文配图（旧图床）↗ Python爬虫的一些小程序： 网址： 壁纸 用谷歌浏览器的开发工具检查网页，可以发现其每一张图片都有如下格式 查看原文配图（旧图床）↗ 所有图片在代码中的相同点就是都以&lt;img class=&quot;BDE_Image&quot;开头且">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/03/30/python-pa-chong-pa-qu-tie-ba-zhong-de-tie-zi-de-tu-pian-1/","name":"Python爬虫爬取贴吧中的帖子的图片 · StriveZs 的研究手记","description":"Python爬虫爬取贴吧中的帖子的图片 · Python、爬虫。查看原文配图（旧图床）↗ Python爬虫的一些小程序： 网址： 壁纸 用谷歌浏览器的开发工具检查网页，可以发现其每一张图片都有如下格式 查看原文配图（旧图床）↗ 所有图片在代码中的相同点就是都以\u003cimg class=\"BDE_Image\"开头且","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Python爬虫爬取贴吧中的帖子的图片","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/03/30/python-pa-chong-pa-qu-tie-ba-zhong-de-tie-zi-de-tu-pian-1/","datePublished":"2018-03-30"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.03.30　 /　 Python · 爬虫</div><h1>Python爬虫爬取贴吧中的帖子的图片</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Python爬虫爬取贴吧中的帖子的图片"># Python爬虫爬取贴吧中的帖子的图片
+
+（旧站配图链接已移除） Python爬虫的一些小程序： 网址：[壁纸](https://tieba.baidu.com/p/4364768066) 用谷歌浏览器的开发工具检查网页，可以发现其每一张图片都有如下格式（旧站配图链接已移除） 所有图片在代码中的相同点就是都以&lt;img class=&quot;BDE_Image&quot;开头且都有相似的src。 图片的src可以通过正则表达式来获取 （旧站配图链接已移除） 解释：\[^”\]+. 多次匹配除”以外的所有字符，\\. 是转义 . (.是正则表达式的一种符号，要表达 . 必须转义) 知道了这些，就能获取到页面中的图片，下面用Python来实现这个网络爬虫。 每一句都有注释↓__↓ （旧站配图链接已移除） （旧站配图链接已移除）   代码文件：代码（旧站附件链接已移除）   （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> Python爬虫的一些小程序： 网址：<a href="https://tieba.baidu.com/p/4364768066" rel="noreferrer">壁纸</a> 用谷歌浏览器的开发工具检查网页，可以发现其每一张图片都有如下格式<span class="oldimage">（旧站配图链接已移除）</span> 所有图片在代码中的相同点就是都以&lt;img class="BDE_Image"开头且都有相似的src。 图片的src可以通过正则表达式来获取 <span class="oldimage">（旧站配图链接已移除）</span> 解释：[^”]+. 多次匹配除”以外的所有字符，\. 是转义 . (.是正则表达式的一种符号，要表达 . 必须转义) 知道了这些，就能获取到页面中的图片，下面用Python来实现这个网络爬虫。 每一句都有注释↓__↓ <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span>   代码文件：代码（旧站附件链接已移除）   <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=%E7%88%AC%E8%99%AB">爬虫</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/02/python-pa-chong-huo-de-shi-shi-zui-xin-dai-li-fu-wu-qi-1/index.html">Python爬虫获得实时最新代理ip ↗</a><a href="../../../../2018/03/26/python-pa-chong-de-ding-xiang-pa-qu-ji-shu-1/index.html">Python爬虫的定向爬取技术 ↗</a><a href="../../../../2018/05/26/python-pa-chong-xue-xi-bi-ji-1/index.html">Python爬虫学习笔记 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

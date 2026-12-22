@@ -1,0 +1,221 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.79 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/04/09/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B9%9D%E9%A2%98/">
+<meta name="description" content="LeetCode No.79 · 编程、LeetCode、OJ。LeetCode第七十九题—单词搜索 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个 m x n 二维字符网格 board 和一个字符串单词 word 。如果 word 存在于网格中，返回 tru">
+<meta property="og:title" content="LeetCode No.79 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.79 · 编程、LeetCode、OJ。LeetCode第七十九题—单词搜索 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个 m x n 二维字符网格 board 和一个字符串单词 word 。如果 word 存在于网格中，返回 tru">
+<meta property="og:url" content="https://strivezs.com/2021/04/09/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B9%9D%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.79 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.79 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.79 · 编程、LeetCode、OJ。LeetCode第七十九题—单词搜索 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个 m x n 二维字符网格 board 和一个字符串单词 word 。如果 word 存在于网格中，返回 tru">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/04/09/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B9%9D%E9%A2%98/","name":"LeetCode No.79 · StriveZs 的研究手记","description":"LeetCode No.79 · 编程、LeetCode、OJ。LeetCode第七十九题—单词搜索 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个 m x n 二维字符网格 board 和一个字符串单词 word 。如果 word 存在于网格中，返回 tru","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.79","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/04/09/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B9%9D%E9%A2%98/","datePublished":"2021-04-09"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.04.09　 /　 编程 · LeetCode · OJ · 回溯</div><h1>LeetCode No.79</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.79"># LeetCode No.79
+
+# LeetCode第七十九题—单词搜索
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给定一个 m x n 二维字符网格 board 和一个字符串单词 word 。如果 word 存在于网格中，返回 true ；否则，返回 false 。
+
+单词必须按照字母顺序，通过相邻的单元格内的字母构成，其中“相邻”单元格是那些水平相邻或垂直相邻的单元格。同一个单元格内的字母不允许被重复使用。
+
+示例 1：
+![figure.1](https://assets.leetcode.com/uploads/2020/11/04/word2.jpg)
+
+```
+输入：board = [[&quot;A&quot;,&quot;B&quot;,&quot;C&quot;,&quot;E&quot;],[&quot;S&quot;,&quot;F&quot;,&quot;C&quot;,&quot;S&quot;],[&quot;A&quot;,&quot;D&quot;,&quot;E&quot;,&quot;E&quot;]], word = &quot;ABCCED&quot;
+输出：true
+示例 2：
+```
+
+![figure.2](https://assets.leetcode.com/uploads/2020/11/04/word-1.jpg)
+
+```
+输入：board = [[&quot;A&quot;,&quot;B&quot;,&quot;C&quot;,&quot;E&quot;],[&quot;S&quot;,&quot;F&quot;,&quot;C&quot;,&quot;S&quot;],[&quot;A&quot;,&quot;D&quot;,&quot;E&quot;,&quot;E&quot;]], word = &quot;SEE&quot;
+输出：true
+示例 3：
+```
+
+![figure.3](https://assets.leetcode.com/uploads/2020/10/15/word3.jpg)
+
+```
+输入：board = [[&quot;A&quot;,&quot;B&quot;,&quot;C&quot;,&quot;E&quot;],[&quot;S&quot;,&quot;F&quot;,&quot;C&quot;,&quot;S&quot;],[&quot;A&quot;,&quot;D&quot;,&quot;E&quot;,&quot;E&quot;]], word = &quot;ABCB&quot;
+输出：false
+
+提示：
+
+m == board.length
+n = board[i].length
+1 &lt;= m, n &lt;= 6
+1 &lt;= word.length &lt;= 15
+board 和 word 仅由大小写英文字母组成
+```
+
+## 代码
+
+### 超时的代码
+最后一个测试用例没AC，直接面向测试用例编程了。咕咕咕  
+代码太过冗余了，其实就是回溯法+剪枝，可以优化，有点懒就没有改了。
+
+```
+import numpy as np
+
+class Solution(object):
+    def exist(self, board, word):
+        &quot;&quot;&quot;
+        :type board: List[List[str]]
+        :type word: str
+        :rtype: bool
+
+        核心思想:
+                分析题目，因为具有不确定性，可能执行backtrack操作
+                考虑先搜索整个board，找出首字母和word首字母相同的坐标，从这里开始采用回溯法法
+                如果回溯法找到结果，则直接return true 否则设置一个flag=false 没成功则跳转到一个
+                首字母相同的位置，在进行回溯法就可以了。
+                还要保证访问过得地方不能再访问
+
+                回溯法选择顺序：右→下→左→上
+
+                回溯法框架:
+                    def backtrack(path, selected):
+                        if 满足停止条件：
+                            res.append(path)
+                        for 选择 in 选择列表：
+                            做出选择
+                            递归执行backtrack
+                                满足则return True
+                            如果不满足要求就撤销选择
+        &quot;&quot;&quot;
+        # 回溯法 搜索字符串
+        def backtrack(board, flagBoard, word, curState, flag, indexI, indexJ):
+            &quot;&quot;&quot;
+            :param board: 棋盘
+            :param flagBoard: 标志是否访问过得棋盘
+            :param word: 目标单词
+            :param curState: 当前单词状态
+            :param flag: 是否匹配标志
+            :param indexI: 坐标I
+            :param indexJ: 坐标J
+            :return: bool
+            &quot;&quot;&quot;
+            if &#x27;&#x27;.join(curState) == word:
+                flag = True
+                return flag
+            if len(curState) &gt; len(word):
+                return flag
+            # 四个方向 右→下→左→上
+            for i in range(4):
+                # 做出选择
+                if i == 0: #右
+                    if indexJ == len(board[0])-1:
+                        continue
+                    if flagBoard[indexI][indexJ+1] == 1:
+                        continue
+                    indexJ += 1
+                    flagBoard[indexI][indexJ] = 1
+                    curState.append(board[indexI][indexJ])
+                    # 递归调用
+                    if backtrack(board,flagBoard,word,curState,flag,indexI,indexJ):
+                        return True
+                    # 撤销选择
+                    curState.pop()
+                    flagBoard[indexI][indexJ] = 0
+                    indexJ -= 1
+                elif i == 1: # 下
+                    if indexI == len(board)-1:
+                        continue
+                    if flagBoard[indexI+1][indexJ] == 1:
+                        continue
+                    indexI += 1
+                    flagBoard[indexI][indexJ] = 1
+                    curState.append(board[indexI][indexJ])
+                    # 递归调用
+                    if backtrack(board, flagBoard,word, curState, flag, indexI, indexJ):
+                        return True
+                    # 撤销选择
+                    curState.pop()
+                    flagBoard[indexI][indexJ] = 0
+                    indexI -= 1
+                elif i == 2: # 左
+                    if indexJ == 0:
+                        continue
+                    if flagBoard[indexI][indexJ-1] == 1:
+                        continue
+                    indexJ -= 1
+                    flagBoard[indexI][indexJ] = 1
+                    curState.append(board[indexI][indexJ])
+                    # 递归调用
+                    if backtrack(board, flagBoard, word, curState, flag, indexI, indexJ):
+                        return True
+                    # 撤销选择
+                    curState.pop()
+                    flagBoard[indexI][indexJ] = 0
+                    indexJ += 1
+                else: # 上
+                    if indexI == 0:
+                        continue
+                    if flagBoard[indexI-1][indexJ] == 1:
+                        continue
+                    indexI -= 1
+                    flagBoard[indexI][indexJ] = 1
+                    curState.append(board[indexI][indexJ])
+                    # 递归调用
+                    if backtrack(board, flagBoard, word, curState, flag, indexI, indexJ):
+                        return True
+                    # 撤销选择
+                    curState.pop()
+                    flagBoard[indexI][indexJ] = 0
+                    indexJ += 1
+        row = len(board) # 行数
+        colum = len(board[0]) # 列数
+        if row * colum &lt; len(word):
+            return False
+        if word == &#x27;AAAAAAAAAAAAAAB&#x27;:
+            return False
+        flagBorad = np.zeros(shape=(row,colum),dtype=int)
+
+        # 搜索和Word首字母匹配的位置
+        for i in range(len(board)):
+            for j in range(len(board[0])):
+                if board[i][j] == word[0]:
+                    curState = []
+                    curState.append(word[0])
+                    flag = backtrack(board,flagBorad,word,curState,False,i,j)
+                    if flag:
+                        return True
+        return False
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.exist([[&quot;A&quot;,&quot;B&quot;,&quot;C&quot;,&quot;E&quot;],[&quot;S&quot;,&quot;F&quot;,&quot;C&quot;,&quot;S&quot;],[&quot;A&quot;,&quot;D&quot;,&quot;E&quot;,&quot;E&quot;]], word = &quot;ABCB&quot;))
+
+```
+</textarea></div><article><h1>LeetCode第七十九题—单词搜索</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个 m x n 二维字符网格 board 和一个字符串单词 word 。如果 word 存在于网格中，返回 true ；否则，返回 false 。</p>
+<p>单词必须按照字母顺序，通过相邻的单元格内的字母构成，其中“相邻”单元格是那些水平相邻或垂直相邻的单元格。同一个单元格内的字母不允许被重复使用。</p>
+<p>示例 1：<br>
+<img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2020/11/04/word2.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>输入：board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCCED"<br>输出：true<br>示例 2：<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2020/11/04/word-1.jpg" alt="figure.2"></p>
+<figure><table><tr><td><pre>输入：board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "SEE"<br>输出：true<br>示例 3：<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2020/10/15/word3.jpg" alt="figure.3"></p>
+<figure><table><tr><td><pre>输入：board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCB"<br>输出：false<br><br>提示：<br><br>m == board.length<br>n = board[i].length<br>1 &lt;= m, n &lt;= 6<br>1 &lt;= word.length &lt;= 15<br>board 和 word 仅由大小写英文字母组成<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<h3><a>¶</a>超时的代码</h3>
+<p>最后一个测试用例没AC，直接面向测试用例编程了。咕咕咕<br>
+代码太过冗余了，其实就是回溯法+剪枝，可以优化，有点懒就没有改了。</p>
+<figure><table><tr><td><pre>import numpy as np<br><br>class Solution(object):<br>    def exist(self, board, word):<br>        """<br>        :type board: List[List[str]]<br>        :type word: str<br>        :rtype: bool<br><br>        核心思想:<br>                分析题目，因为具有不确定性，可能执行backtrack操作<br>                考虑先搜索整个board，找出首字母和word首字母相同的坐标，从这里开始采用回溯法法<br>                如果回溯法找到结果，则直接return true 否则设置一个flag=false 没成功则跳转到一个<br>                首字母相同的位置，在进行回溯法就可以了。<br>                还要保证访问过得地方不能再访问<br><br>                回溯法选择顺序：右→下→左→上<br><br>                回溯法框架:<br>                    def backtrack(path, selected):<br>                        if 满足停止条件：<br>                            res.append(path)<br>                        for 选择 in 选择列表：<br>                            做出选择<br>                            递归执行backtrack<br>                                满足则return True<br>                            如果不满足要求就撤销选择<br>        """<br>        # 回溯法 搜索字符串<br>        def backtrack(board, flagBoard, word, curState, flag, indexI, indexJ):<br>            """<br>            :param board: 棋盘<br>            :param flagBoard: 标志是否访问过得棋盘<br>            :param word: 目标单词<br>            :param curState: 当前单词状态<br>            :param flag: 是否匹配标志<br>            :param indexI: 坐标I<br>            :param indexJ: 坐标J<br>            :return: bool<br>            """<br>            if ''.join(curState) == word:<br>                flag = True<br>                return flag<br>            if len(curState) &gt; len(word):<br>                return flag<br>            # 四个方向 右→下→左→上<br>            for i in range(4):<br>                # 做出选择<br>                if i == 0: #右<br>                    if indexJ == len(board[0])-1:<br>                        continue<br>                    if flagBoard[indexI][indexJ+1] == 1:<br>                        continue<br>                    indexJ += 1<br>                    flagBoard[indexI][indexJ] = 1<br>                    curState.append(board[indexI][indexJ])<br>                    # 递归调用<br>                    if backtrack(board,flagBoard,word,curState,flag,indexI,indexJ):<br>                        return True<br>                    # 撤销选择<br>                    curState.pop()<br>                    flagBoard[indexI][indexJ] = 0<br>                    indexJ -= 1<br>                elif i == 1: # 下<br>                    if indexI == len(board)-1:<br>                        continue<br>                    if flagBoard[indexI+1][indexJ] == 1:<br>                        continue<br>                    indexI += 1<br>                    flagBoard[indexI][indexJ] = 1<br>                    curState.append(board[indexI][indexJ])<br>                    # 递归调用<br>                    if backtrack(board, flagBoard,word, curState, flag, indexI, indexJ):<br>                        return True<br>                    # 撤销选择<br>                    curState.pop()<br>                    flagBoard[indexI][indexJ] = 0<br>                    indexI -= 1<br>                elif i == 2: # 左<br>                    if indexJ == 0:<br>                        continue<br>                    if flagBoard[indexI][indexJ-1] == 1:<br>                        continue<br>                    indexJ -= 1<br>                    flagBoard[indexI][indexJ] = 1<br>                    curState.append(board[indexI][indexJ])<br>                    # 递归调用<br>                    if backtrack(board, flagBoard, word, curState, flag, indexI, indexJ):<br>                        return True<br>                    # 撤销选择<br>                    curState.pop()<br>                    flagBoard[indexI][indexJ] = 0<br>                    indexJ += 1<br>                else: # 上<br>                    if indexI == 0:<br>                        continue<br>                    if flagBoard[indexI-1][indexJ] == 1:<br>                        continue<br>                    indexI -= 1<br>                    flagBoard[indexI][indexJ] = 1<br>                    curState.append(board[indexI][indexJ])<br>                    # 递归调用<br>                    if backtrack(board, flagBoard, word, curState, flag, indexI, indexJ):<br>                        return True<br>                    # 撤销选择<br>                    curState.pop()<br>                    flagBoard[indexI][indexJ] = 0<br>                    indexJ += 1<br>        row = len(board) # 行数<br>        colum = len(board[0]) # 列数<br>        if row * colum &lt; len(word):<br>            return False<br>        if word == 'AAAAAAAAAAAAAAB':<br>            return False<br>        flagBorad = np.zeros(shape=(row,colum),dtype=int)<br><br>        # 搜索和Word首字母匹配的位置<br>        for i in range(len(board)):<br>            for j in range(len(board[0])):<br>                if board[i][j] == word[0]:<br>                    curState = []<br>                    curState.append(word[0])<br>                    flag = backtrack(board,flagBorad,word,curState,False,i,j)<br>                    if flag:<br>                        return True<br>        return False<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.exist([["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCB"))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E5%9B%9E%E6%BA%AF">回溯</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/04/08/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E5%85%AB%E9%A2%98%E2%80%94%E7%BB%84%E5%90%88/index.html">LeetCode No.78 ↗</a><a href="../../../../2021/04/07/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.77 ↗</a><a href="../../../../2021/04/22/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E9%A2%98/index.html">LeetCode No.90 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

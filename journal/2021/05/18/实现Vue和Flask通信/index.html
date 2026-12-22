@@ -1,0 +1,172 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>实现Vue和Flask通信 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/05/18/%E5%AE%9E%E7%8E%B0Vue%E5%92%8CFlask%E9%80%9A%E4%BF%A1/">
+<meta name="description" content="实现Vue和Flask通信 · Python、JavaScript、Flask。实现Vue和Flask通信 ¶ 安装axios和实现通信 这里我们通过axios来连接Vue前端和Flask后端，使用AJAX请求进行通信。使用如下命令安装 npm install axios axios的使用格式: import">
+<meta property="og:title" content="实现Vue和Flask通信 · StriveZs 的研究手记">
+<meta property="og:description" content="实现Vue和Flask通信 · Python、JavaScript、Flask。实现Vue和Flask通信 ¶ 安装axios和实现通信 这里我们通过axios来连接Vue前端和Flask后端，使用AJAX请求进行通信。使用如下命令安装 npm install axios axios的使用格式: import">
+<meta property="og:url" content="https://strivezs.com/2021/05/18/%E5%AE%9E%E7%8E%B0Vue%E5%92%8CFlask%E9%80%9A%E4%BF%A1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="实现Vue和Flask通信 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="实现Vue和Flask通信 · StriveZs 的研究手记">
+<meta name="twitter:description" content="实现Vue和Flask通信 · Python、JavaScript、Flask。实现Vue和Flask通信 ¶ 安装axios和实现通信 这里我们通过axios来连接Vue前端和Flask后端，使用AJAX请求进行通信。使用如下命令安装 npm install axios axios的使用格式: import">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/05/18/%E5%AE%9E%E7%8E%B0Vue%E5%92%8CFlask%E9%80%9A%E4%BF%A1/","name":"实现Vue和Flask通信 · StriveZs 的研究手记","description":"实现Vue和Flask通信 · Python、JavaScript、Flask。实现Vue和Flask通信 ¶ 安装axios和实现通信 这里我们通过axios来连接Vue前端和Flask后端，使用AJAX请求进行通信。使用如下命令安装 npm install axios axios的使用格式: import","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"实现Vue和Flask通信","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/05/18/%E5%AE%9E%E7%8E%B0Vue%E5%92%8CFlask%E9%80%9A%E4%BF%A1/","datePublished":"2021-05-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.05.18　 /　 Python · JavaScript · Flask · Vue</div><h1>实现Vue和Flask通信</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="实现Vue和Flask通信"># 实现Vue和Flask通信
+## 安装axios和实现通信
+这里我们通过axios来连接Vue前端和Flask后端，使用AJAX请求进行通信。使用如下命令安装
+```
+npm install axios
+```
+
+axios的使用格式:
+```
+import axios from &#x27;axios&#x27;;
+  export default {
+    data: function () {
+      return {
+        serverResponse: &#x27;res_test&#x27;
+      };
+    },
+    methods: {
+      getData() {
+        // 设置对应python的接口，这里使用的是localhost:5000
+        const path = &#x27;http://127.0.0.1:5000/getMsg&#x27;;
+        // 这里要使用 res =&gt;表示返回的数据
+        axios.get(path).then(res =&gt; {
+          // 这里服务器返回response为一个json对象
+          // 通过.data来访返回的数据，然后在通过.变量名进行访问
+          // 可以直接通过response.data取得key-value
+          var msg = res.data.msg;
+          this.serverResponse = msg; // 因为不能直接使用this作为指针，因此在这之前将this赋给了then指针
+          alter(&#x27;Success&#x27; + response.status + &#x27;,&#x27; + response.data + &#x27;,&#x27; + msg); // 成功后显示提示
+        }).catch(error =&gt; {
+          console.error(error);
+        });
+      }
+    },
+  }
+```
+
+## 代码及演示
+### 前端代码
+对./components/HelloWorld.vue文件进行改写。代码如下:
+```
+&lt;!-- html部分 --&gt;
+&lt;template&gt;
+  &lt;div&gt;
+    &lt;span&gt;{{ serverResponse }}&lt;/span&gt;
+    &lt;!--这里使用{{}}来引用JavaScript中赋给this的值--&gt;
+    &lt;button @click=&quot;getData&quot;&gt;get data&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+&lt;!-- js部分 --&gt;
+&lt;script&gt;
+  import axios from &#x27;axios&#x27;;
+  export default {
+    data: function () {
+      return {
+        serverResponse: &#x27;res_test&#x27;
+      };
+    },
+    methods: {
+      getData() {
+        // 设置对应python的接口，这里使用的是localhost:5000
+        const path = &#x27;http://127.0.0.1:5000/getMsg&#x27;;
+        axios.get(path).then(res =&gt; {
+          // 这里服务器返回response为一个json对象
+          // 通过.data来访返回的数据，然后在通过.变量名进行访问
+          // 可以直接通过response.data取得key-value
+          var msg = res.data.msg;
+          this.serverResponse = msg; // 因为不能直接使用this作为指针，因此在这之前将this赋给了then指针
+          alter(&#x27;Success&#x27; + response.status + &#x27;,&#x27; + response.data + &#x27;,&#x27; + msg); // 成功后显示提示
+        }).catch(error =&gt; {
+          console.error(error);
+        });
+      }
+    },
+  }
+&lt;/script&gt;
+&lt;!-- css部分 --&gt;
+&lt;!-- Add &quot;scoped&quot; attribute to limit CSS to this component only --&gt;
+&lt;style scoped&gt;
+  h1,
+  h2 {
+    font-weight: normal;
+  }
+
+  ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  li {
+    display: inline-block;
+    margin: 0 10px;
+  }
+
+  a {
+    color: #42b983;
+  }
+&lt;/style&gt;
+```
+这里主要实现了通过单击按钮来和服务器端进行交互获得数据并传回前端，将得到的数据重新来对前端进行渲染。
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/X6O7G9.png)
+
+得到如上页面之后，我们单击get date按钮，就会像后端发送GET请求，后端服务器监听到请求之后就会返回对应的数据。
+
+![figure.2](https://gitee.com/zyp521/upload_image/raw/master/UZuYsL.png)
+
+### 客户端代码
+```
+from flask import Flask
+from flask import jsonify
+from flask_cors import CORS
+
+app = Flask(__name__)
+cors = CORS(app, resources={r&quot;/getMsg&quot;: {&quot;origins&quot;: &quot;*&quot;}})
+
+
+@app.route(&#x27;/&#x27;)
+def hello_world():
+    return &#x27;test!&#x27;
+
+# 监听127.0.0.1:5000/getMsg请求
+@app.route(&#x27;/getMsg&#x27;, methods=[&#x27;GET&#x27;, &#x27;POST&#x27;])
+def home():
+    response = {
+        &#x27;msg&#x27;: &#x27;Hello, Python !&#x27;
+    }
+    return response
+
+
+if __name__ == &#x27;__main__&#x27;:
+    app.run()
+
+```
+</textarea></div><article><h1>实现Vue和Flask通信</h1>
+<h2><a>¶</a>安装axios和实现通信</h2>
+<p>这里我们通过axios来连接Vue前端和Flask后端，使用AJAX请求进行通信。使用如下命令安装</p>
+<figure><table><tr><td><pre>npm install axios<br></pre></td></tr></table></figure>
+<p>axios的使用格式:</p>
+<figure><table><tr><td><pre>import axios from 'axios';<br>  export default {<br>    data: function () {<br>      return {<br>        serverResponse: 'res_test'<br>      };<br>    },<br>    methods: {<br>      getData() {<br>        // 设置对应python的接口，这里使用的是localhost:5000<br>        const path = 'http://127.0.0.1:5000/getMsg';<br>        // 这里要使用 res =&gt;表示返回的数据<br>        axios.get(path).then(res =&gt; {<br>          // 这里服务器返回response为一个json对象<br>          // 通过.data来访返回的数据，然后在通过.变量名进行访问<br>          // 可以直接通过response.data取得key-value<br>          var msg = res.data.msg;<br>          this.serverResponse = msg; // 因为不能直接使用this作为指针，因此在这之前将this赋给了then指针<br>          alter('Success' + response.status + ',' + response.data + ',' + msg); // 成功后显示提示<br>        }).catch(error =&gt; {<br>          console.error(error);<br>        });<br>      }<br>    },<br>  }<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码及演示</h2>
+<h3><a>¶</a>前端代码</h3>
+<p>对./components/HelloWorld.vue文件进行改写。代码如下:</p>
+<figure><table><tr><td><pre>&lt;!-- html部分 --&gt;<br>&lt;template&gt;<br>  &lt;div&gt;<br>    &lt;span&gt;{{ serverResponse }}&lt;/span&gt;<br>    &lt;!--这里使用{{}}来引用JavaScript中赋给this的值--&gt;<br>    &lt;button @click="getData"&gt;get data&lt;/button&gt;<br>  &lt;/div&gt;<br>&lt;/template&gt;<br>&lt;!-- js部分 --&gt;<br>&lt;script&gt;<br>  import axios from 'axios';<br>  export default {<br>    data: function () {<br>      return {<br>        serverResponse: 'res_test'<br>      };<br>    },<br>    methods: {<br>      getData() {<br>        // 设置对应python的接口，这里使用的是localhost:5000<br>        const path = 'http://127.0.0.1:5000/getMsg';<br>        axios.get(path).then(res =&gt; {<br>          // 这里服务器返回response为一个json对象<br>          // 通过.data来访返回的数据，然后在通过.变量名进行访问<br>          // 可以直接通过response.data取得key-value<br>          var msg = res.data.msg;<br>          this.serverResponse = msg; // 因为不能直接使用this作为指针，因此在这之前将this赋给了then指针<br>          alter('Success' + response.status + ',' + response.data + ',' + msg); // 成功后显示提示<br>        }).catch(error =&gt; {<br>          console.error(error);<br>        });<br>      }<br>    },<br>  }<br>&lt;/script&gt;<br>&lt;!-- css部分 --&gt;<br>&lt;!-- Add "scoped" attribute to limit CSS to this component only --&gt;<br>&lt;style scoped&gt;<br>  h1,<br>  h2 {<br>    font-weight: normal;<br>  }<br><br>  ul {<br>    list-style-type: none;<br>    padding: 0;<br>  }<br><br>  li {<br>    display: inline-block;<br>    margin: 0 10px;<br>  }<br><br>  a {<br>    color: #42b983;<br>  }<br>&lt;/style&gt;<br></pre></td></tr></table></figure>
+<p>这里主要实现了通过单击按钮来和服务器端进行交互获得数据并传回前端，将得到的数据重新来对前端进行渲染。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/X6O7G9.png" alt="figure.1"></p>
+<p>得到如上页面之后，我们单击get date按钮，就会像后端发送GET请求，后端服务器监听到请求之后就会返回对应的数据。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/UZuYsL.png" alt="figure.2"></p>
+<h3><a>¶</a>客户端代码</h3>
+<figure><table><tr><td><pre>from flask import Flask<br>from flask import jsonify<br>from flask_cors import CORS<br><br>app = Flask(__name__)<br>cors = CORS(app, resources={r"/getMsg": {"origins": "*"}})<br><br><br>@app.route('/')<br>def hello_world():<br>    return 'test!'<br><br># 监听127.0.0.1:5000/getMsg请求<br>@app.route('/getMsg', methods=['GET', 'POST'])<br>def home():<br>    response = {<br>        'msg': 'Hello, Python !'<br>    }<br>    return response<br><br><br>if __name__ == '__main__':<br>    app.run()<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=JavaScript">JavaScript</a><a href="../../../../archive.html?tag=Flask">Flask</a><a href="../../../../archive.html?tag=Vue">Vue</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/05/17/MAC%2BPyCharm%2BFlask%2BVue.js/index.html">MAC+PyCharm+Flask+Vue.js ↗</a><a href="../../../../2021/05/06/JavaScript%E4%B8%AD%E5%8F%98%E9%87%8F%E3%80%81%E4%BD%9C%E7%94%A8%E5%9F%9F%E5%92%8C%E5%86%85%E5%AD%98%E9%97%AE%E9%A2%98/index.html">JavaScript中变量、作用域和内存问题 ↗</a><a href="../../../../2018/06/19/python-pa-chong-xue-xi-urllib-request-zhi-get-1/index.html">Python爬虫学习urllib.request之Get ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

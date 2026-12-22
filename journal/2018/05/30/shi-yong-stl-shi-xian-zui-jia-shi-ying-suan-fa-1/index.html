@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>使用STL实现最佳适应算法 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/30/shi-yong-stl-shi-xian-zui-jia-shi-ying-suan-fa-1/">
+<meta name="description" content="使用STL实现最佳适应算法 · C/C++、STL、最佳适应算法。查看原文配图（旧图床）↗ 介绍： 它从全部空闲区中找出能满足作业要求的、且大小最小的空闲分区，这种方法能使碎片尽量小。为适应此算法，空闲 分区表 （空闲区链）中的空闲分区要按从小到大进行排序，自表头开始查找到第一个满足要求的自由分区分配。该算法">
+<meta property="og:title" content="使用STL实现最佳适应算法 · StriveZs 的研究手记">
+<meta property="og:description" content="使用STL实现最佳适应算法 · C/C++、STL、最佳适应算法。查看原文配图（旧图床）↗ 介绍： 它从全部空闲区中找出能满足作业要求的、且大小最小的空闲分区，这种方法能使碎片尽量小。为适应此算法，空闲 分区表 （空闲区链）中的空闲分区要按从小到大进行排序，自表头开始查找到第一个满足要求的自由分区分配。该算法">
+<meta property="og:url" content="https://strivezs.com/2018/05/30/shi-yong-stl-shi-xian-zui-jia-shi-ying-suan-fa-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="使用STL实现最佳适应算法 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="使用STL实现最佳适应算法 · StriveZs 的研究手记">
+<meta name="twitter:description" content="使用STL实现最佳适应算法 · C/C++、STL、最佳适应算法。查看原文配图（旧图床）↗ 介绍： 它从全部空闲区中找出能满足作业要求的、且大小最小的空闲分区，这种方法能使碎片尽量小。为适应此算法，空闲 分区表 （空闲区链）中的空闲分区要按从小到大进行排序，自表头开始查找到第一个满足要求的自由分区分配。该算法">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/30/shi-yong-stl-shi-xian-zui-jia-shi-ying-suan-fa-1/","name":"使用STL实现最佳适应算法 · StriveZs 的研究手记","description":"使用STL实现最佳适应算法 · C/C++、STL、最佳适应算法。查看原文配图（旧图床）↗ 介绍： 它从全部空闲区中找出能满足作业要求的、且大小最小的空闲分区，这种方法能使碎片尽量小。为适应此算法，空闲 分区表 （空闲区链）中的空闲分区要按从小到大进行排序，自表头开始查找到第一个满足要求的自由分区分配。该算法","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"使用STL实现最佳适应算法","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/30/shi-yong-stl-shi-xian-zui-jia-shi-ying-suan-fa-1/","datePublished":"2018-05-30"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.30　 /　 C/C++ · STL · 最佳适应算法</div><h1>使用STL实现最佳适应算法</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="使用STL实现最佳适应算法"># 使用STL实现最佳适应算法
+
+（旧站配图链接已移除） 介绍： 它从全部空闲区中找出能满足作业要求的、且大小最小的空闲分区，这种方法能使碎片尽量小。为适应此算法，空闲[分区表](https://baike.baidu.com/item/%E5%88%86%E5%8C%BA%E8%A1%A8)（空闲区链）中的空闲分区要按从小到大进行排序，自表头开始查找到第一个满足要求的自由分区分配。该算法保留大的空闲区，但造成许多小的空闲区。 思想： 首先我先定义好一个空间说明表，然后根据空间长度的大小**从小到大进行排序**，接下来输入需求空间值大小，根据输入的需求空间值的大小遍历整个空间说明表，**由于已经事先对空间说名表排好序**所以当碰到合适的空间时，根据输入的大小和占用的大小做差，当差小于一定值时，则该存储整个被占用（这里我设置的值是小于等于1），如果大于1则根据该空间的首地址+输入的大小来划分出来一块空间然后剩余的空间的首地址更新一下，以及剩余空间的长度更新一下即可。需要注意的是在进行删除操作时，要清空所有数据。   主要算法代码：
+```
+bool BF()
+{
+    cout&lt;&lt;&quot;注意当你想要结束的时候输入-1即可结束输入&quot;&lt;&lt;endl;
+    cout&lt;&lt;&quot;输入你想要存储内存大小（单位为K）：&quot;;
+    flag2=0;
+    cin&gt;&gt;k;
+    bool flag=true;
+    if(k==-1)
+    {
+        flag1=1;
+        return false;
+    }
+    for(pos=Q.begin();pos!=Q.end();pos++)
+    {
+        if((*pos).Length&gt;=k)
+        {
+            if(((*pos).Length-k)&lt;=1)  //这里设置如何存储内存后剩余空间小于等于1则将状态改为已分配
+            {
+                (*pos).State=&#x27;F&#x27;;
+                cout&lt;&lt;endl;
+                cout&lt;&lt;&quot;如下模块已经被分配：&quot;&lt;&lt;endl;
+                cout&lt;&lt;(\*pos).Start&lt;&lt;&quot;K         &quot;&lt;&lt;(\*pos).Length&lt;&lt;&quot;K       &quot;;
+                if(((*pos).State)==&#x27;F&#x27;)
+                    cout&lt;&lt;&quot;已分配&quot;&lt;&lt;endl;
+                for(int i=0;i&lt;n;i++)
+                    if(mode\[i\].Start == (*pos).Start)
+                    {
+                        jilu\[x\]=i+1;
+                        break;
+                    }
+                Q.erase(pos);
+            }
+            else
+            {
+                (*pos).Start += k;
+                (*pos).Length -=k;
+            }
+            flag=false;
+            break;
+        }
+    }
+    if(flag == true)
+    {
+        cout&lt;&lt;&quot;该需要存储的模块在内存中没有找到合适的模块来存储！&quot;&lt;&lt;endl;
+        flag2=1;
+        return false;
+    }
+    cout&lt;&lt;&quot;该模块已经成功存储！&quot;&lt;&lt;endl;
+    return true;
+}
+```
+数据结构、初始化函数以及一些数据：
+```
+#include&lt;iostream&gt;
+#include&lt;deque&gt;
+
+using namespace std;
+
+#define numUse 10  //定义空闲区说明表最多有十个可用存储空间
+
+struct Mode{  //定义空闲区说明表
+    int Start;  //起始地址
+    int Length;  //长度
+    char State;  //状态 R为未分配 F为以分配
+}mode\[numUse\];
+
+deque&lt;Mode&gt; Q;  //创建一个空的deque队列用来存储可能空闲空间
+deque&lt;Mode&gt;::iterator pos;  //创建迭代器
+int jilu\[numUse\];  //记录已经分类的模块号
+int x=0;  //记录数组的下标
+
+int n=5; //这里定义五个可用空间
+int q=0;
+void Init()  //初始化
+{
+    int start\[5\] = {10,25,40,60,90};  //这里事先定义初始地址
+    int length\[5\] = {10,3,15,20,25}; //这里事先定义长度
+    for(int i=0;i&lt;n;i++)
+    {
+        mode\[i\].Start = start\[i\];
+        mode\[i\].Length = length\[i\];
+        mode\[i\].State = &#x27;R&#x27;;
+        Q.push_back(mode\[i\]);
+    }
+}
+```
+结果： （旧站配图链接已移除） （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 介绍： 它从全部空闲区中找出能满足作业要求的、且大小最小的空闲分区，这种方法能使碎片尽量小。为适应此算法，空闲<a href="https://baike.baidu.com/item/%E5%88%86%E5%8C%BA%E8%A1%A8" rel="noreferrer">分区表</a>（空闲区链）中的空闲分区要按从小到大进行排序，自表头开始查找到第一个满足要求的自由分区分配。该算法保留大的空闲区，但造成许多小的空闲区。 思想： 首先我先定义好一个空间说明表，然后根据空间长度的大小<strong>从小到大进行排序</strong>，接下来输入需求空间值大小，根据输入的需求空间值的大小遍历整个空间说明表，<strong>由于已经事先对空间说名表排好序</strong>所以当碰到合适的空间时，根据输入的大小和占用的大小做差，当差小于一定值时，则该存储整个被占用（这里我设置的值是小于等于1），如果大于1则根据该空间的首地址+输入的大小来划分出来一块空间然后剩余的空间的首地址更新一下，以及剩余空间的长度更新一下即可。需要注意的是在进行删除操作时，要清空所有数据。   主要算法代码：</p>
+<figure><table><tr><td><pre>bool BF()<br>{<br>    cout&lt;&lt;"注意当你想要结束的时候输入-1即可结束输入"&lt;&lt;endl;<br>    cout&lt;&lt;"输入你想要存储内存大小（单位为K）：";<br>    flag2=0;<br>    cin&gt;&gt;k;<br>    bool flag=true;<br>    if(k==-1)<br>    {<br>        flag1=1;<br>        return false;<br>    }<br>    for(pos=Q.begin();pos!=Q.end();pos++)<br>    {<br>        if((*pos).Length&gt;=k)<br>        {<br>            if(((*pos).Length-k)&lt;=1)  //这里设置如何存储内存后剩余空间小于等于1则将状态改为已分配<br>            {<br>                (*pos).State='F';<br>                cout&lt;&lt;endl;<br>                cout&lt;&lt;"如下模块已经被分配："&lt;&lt;endl;<br>                cout&lt;&lt;(\*pos).Start&lt;&lt;"K         "&lt;&lt;(\*pos).Length&lt;&lt;"K       ";<br>                if(((*pos).State)=='F')<br>                    cout&lt;&lt;"已分配"&lt;&lt;endl;<br>                for(int i=0;i&lt;n;i++)<br>                    if(mode\[i\].Start == (*pos).Start)<br>                    {<br>                        jilu\[x\]=i+1;<br>                        break;<br>                    }<br>                Q.erase(pos);<br>            }<br>            else<br>            {<br>                (*pos).Start += k;<br>                (*pos).Length -=k;<br>            }<br>            flag=false;<br>            break;<br>        }<br>    }<br>    if(flag == true)<br>    {<br>        cout&lt;&lt;"该需要存储的模块在内存中没有找到合适的模块来存储！"&lt;&lt;endl;<br>        flag2=1;<br>        return false;<br>    }<br>    cout&lt;&lt;"该模块已经成功存储！"&lt;&lt;endl;<br>    return true;<br>}<br></pre></td></tr></table></figure>
+<p>数据结构、初始化函数以及一些数据：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;deque&gt;<br><br>using namespace std;<br><br>#define numUse 10  //定义空闲区说明表最多有十个可用存储空间<br><br>struct Mode{  //定义空闲区说明表<br>    int Start;  //起始地址<br>    int Length;  //长度<br>    char State;  //状态 R为未分配 F为以分配<br>}mode\[numUse\];<br><br>deque&lt;Mode&gt; Q;  //创建一个空的deque队列用来存储可能空闲空间<br>deque&lt;Mode&gt;::iterator pos;  //创建迭代器<br>int jilu\[numUse\];  //记录已经分类的模块号<br>int x=0;  //记录数组的下标<br><br>int n=5; //这里定义五个可用空间<br>int q=0;<br>void Init()  //初始化<br>{<br>    int start\[5\] = {10,25,40,60,90};  //这里事先定义初始地址<br>    int length\[5\] = {10,3,15,20,25}; //这里事先定义长度<br>    for(int i=0;i&lt;n;i++)<br>    {<br>        mode\[i\].Start = start\[i\];<br>        mode\[i\].Length = length\[i\];<br>        mode\[i\].State = 'R';<br>        Q.push_back(mode\[i\]);<br>    }<br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%BD%91%E7%BB%9C">系统与网络</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=STL">STL</a><a href="../../../../archive.html?tag=%E6%9C%80%E4%BD%B3%E9%80%82%E5%BA%94%E7%AE%97%E6%B3%95">最佳适应算法</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/29/shi-yong-stl-shi-xian-shou-ci-shi-ying-suan-fa-1/index.html">使用STL实现首次适应算法 ↗</a><a href="../../../../2018/06/01/stl-shi-xian-zui-huai-shi-ying-suan-fa-1/index.html">STL实现最坏适应算法 ↗</a><a href="../../../../2018/05/20/stl-zhi-set-1/index.html">STL之set ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>MAC连接实验室远程服务器 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/04/10/MAC%E8%BF%9E%E6%8E%A5%E5%AE%9E%E9%AA%8C%E5%AE%A4%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/">
+<meta name="description" content="MAC连接实验室远程服务器 · macOS、服务器。MAC连接实验室远程服务器 首先要确保路由器没有问题，因为我连别人的路由器就不能登陆，而自己的就可以 ¶ 挂空天院专用VPN 首先打开系统偏好设置中的网络 创建VPN 选择L2TP 填写服务器地址和账户名 点击连接认证，设置密码和预设密钥 可以勾选上在菜单栏">
+<meta property="og:title" content="MAC连接实验室远程服务器 · StriveZs 的研究手记">
+<meta property="og:description" content="MAC连接实验室远程服务器 · macOS、服务器。MAC连接实验室远程服务器 首先要确保路由器没有问题，因为我连别人的路由器就不能登陆，而自己的就可以 ¶ 挂空天院专用VPN 首先打开系统偏好设置中的网络 创建VPN 选择L2TP 填写服务器地址和账户名 点击连接认证，设置密码和预设密钥 可以勾选上在菜单栏">
+<meta property="og:url" content="https://strivezs.com/2021/04/10/MAC%E8%BF%9E%E6%8E%A5%E5%AE%9E%E9%AA%8C%E5%AE%A4%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="MAC连接实验室远程服务器 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MAC连接实验室远程服务器 · StriveZs 的研究手记">
+<meta name="twitter:description" content="MAC连接实验室远程服务器 · macOS、服务器。MAC连接实验室远程服务器 首先要确保路由器没有问题，因为我连别人的路由器就不能登陆，而自己的就可以 ¶ 挂空天院专用VPN 首先打开系统偏好设置中的网络 创建VPN 选择L2TP 填写服务器地址和账户名 点击连接认证，设置密码和预设密钥 可以勾选上在菜单栏">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/04/10/MAC%E8%BF%9E%E6%8E%A5%E5%AE%9E%E9%AA%8C%E5%AE%A4%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/","name":"MAC连接实验室远程服务器 · StriveZs 的研究手记","description":"MAC连接实验室远程服务器 · macOS、服务器。MAC连接实验室远程服务器 首先要确保路由器没有问题，因为我连别人的路由器就不能登陆，而自己的就可以 ¶ 挂空天院专用VPN 首先打开系统偏好设置中的网络 创建VPN 选择L2TP 填写服务器地址和账户名 点击连接认证，设置密码和预设密钥 可以勾选上在菜单栏","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"MAC连接实验室远程服务器","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/04/10/MAC%E8%BF%9E%E6%8E%A5%E5%AE%9E%E9%AA%8C%E5%AE%A4%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/","datePublished":"2021-04-10"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.04.10　 /　 macOS · 服务器</div><h1>MAC连接实验室远程服务器</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="MAC连接实验室远程服务器"># MAC连接实验室远程服务器
+- 首先要确保路由器没有问题，因为我连别人的路由器就不能登陆，而自己的就可以
+
+## 挂空天院专用VPN
+- 首先打开系统偏好设置中的网络
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/MPuDkF.png)
+
+- 创建VPN 选择L2TP
+
+![figure.2](https://gitee.com/zyp521/upload_image/raw/master/VVyMj1.png)
+
+- 填写服务器地址和账户名
+
+![figure.3](https://gitee.com/zyp521/upload_image/raw/master/bOlkGK.png)
+
+- 点击连接认证，设置密码和预设密钥
+
+![figure.4](https://gitee.com/zyp521/upload_image/raw/master/AOIdTM.png)
+
+- 可以勾选上在菜单栏中显示VPN状态一栏，方面在桌面操作
+
+## 使用终端访问服务器
+使用如下命令:
+```
+ssh 用户名@主机地址 -p 端口号
+```
+
+然后提示要求输入密码之后，再输入密码就可以了。
+</textarea></div><article><h1>MAC连接实验室远程服务器</h1>
+<ul>
+<li>首先要确保路由器没有问题，因为我连别人的路由器就不能登陆，而自己的就可以</li>
+</ul>
+<h2><a>¶</a>挂空天院专用VPN</h2>
+<ul>
+<li>首先打开系统偏好设置中的网络</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/MPuDkF.png" alt="figure.1"></p>
+<ul>
+<li>创建VPN 选择L2TP</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/VVyMj1.png" alt="figure.2"></p>
+<ul>
+<li>填写服务器地址和账户名</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/bOlkGK.png" alt="figure.3"></p>
+<ul>
+<li>点击连接认证，设置密码和预设密钥</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/AOIdTM.png" alt="figure.4"></p>
+<ul>
+<li>可以勾选上在菜单栏中显示VPN状态一栏，方面在桌面操作</li>
+</ul>
+<h2><a>¶</a>使用终端访问服务器</h2>
+<p>使用如下命令:</p>
+<figure><table><tr><td><pre>ssh 用户名@主机地址 -p 端口号<br></pre></td></tr></table></figure>
+<p>然后提示要求输入密码之后，再输入密码就可以了。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%BD%91%E7%BB%9C">系统与网络</a><a href="../../../../archive.html?tag=macOS">macOS</a><a href="../../../../archive.html?tag=%E6%9C%8D%E5%8A%A1%E5%99%A8">服务器</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/06/10/PyCharm%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/index.html">PyCharm连接远程服务器 ↗</a><a href="../../../../2021/06/30/%E7%BB%99%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%8A%E7%9A%84Jupyter%20Lab%E5%AE%89%E8%A3%85Kite%E8%BF%9B%E8%A1%8C%E8%87%AA%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A1%A5%E5%85%A8%E8%AE%BE%E7%BD%AE/index.html">给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 ↗</a><a href="../../../../2019/12/30/%E4%BD%BF%E7%94%A8FileZilla%E8%AE%BF%E9%97%AE%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8ESC%EF%BC%88Centos%EF%BC%89/index.html">使用FileZilla通过sftp连接以Linux为内核的云服务器 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

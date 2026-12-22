@@ -1,0 +1,369 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>正则表达式基础 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/03/27/zheng-ze-biao-da-shi-ji-chu-1/">
+<meta name="description" content="正则表达式基础 · Python、Regular Expression。¶ 查看原文配图（旧图床）↗ ¶ 正则表达式：又称规则表达式**。**（英语：Regular Expression，在代码中常简写为regex、regexp或RE），计算机科学的一个概念。正则表达式通常被用来检索、替换那些符合某个模式(规">
+<meta property="og:title" content="正则表达式基础 · StriveZs 的研究手记">
+<meta property="og:description" content="正则表达式基础 · Python、Regular Expression。¶ 查看原文配图（旧图床）↗ ¶ 正则表达式：又称规则表达式**。**（英语：Regular Expression，在代码中常简写为regex、regexp或RE），计算机科学的一个概念。正则表达式通常被用来检索、替换那些符合某个模式(规">
+<meta property="og:url" content="https://strivezs.com/2018/03/27/zheng-ze-biao-da-shi-ji-chu-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="正则表达式基础 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="正则表达式基础 · StriveZs 的研究手记">
+<meta name="twitter:description" content="正则表达式基础 · Python、Regular Expression。¶ 查看原文配图（旧图床）↗ ¶ 正则表达式：又称规则表达式**。**（英语：Regular Expression，在代码中常简写为regex、regexp或RE），计算机科学的一个概念。正则表达式通常被用来检索、替换那些符合某个模式(规">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/03/27/zheng-ze-biao-da-shi-ji-chu-1/","name":"正则表达式基础 · StriveZs 的研究手记","description":"正则表达式基础 · Python、Regular Expression。¶ 查看原文配图（旧图床）↗ ¶ 正则表达式：又称规则表达式**。**（英语：Regular Expression，在代码中常简写为regex、regexp或RE），计算机科学的一个概念。正则表达式通常被用来检索、替换那些符合某个模式(规","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"正则表达式基础","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/03/27/zheng-ze-biao-da-shi-ji-chu-1/","datePublished":"2018-03-27"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.03.27　 /　 Python · Regular Expression</div><h1>正则表达式基础</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="正则表达式基础"># 正则表达式基础
+
+### （旧站配图链接已移除）
+
+### 正则表达式：又称规则表达式**。**（英语：Regular Expression，在代码中常简写为regex、regexp或RE），计算机科学的一个概念。正则表达式通常被用来检索、替换那些符合某个模式(规则)的文本。
+
+正则表达式是对字符串操作的一种逻辑公式，就是用事先定义好的一些特定字符、及这些特定字符的组合，组成一个“规则字符串”，这个“规则字符串”用来表达对字符串的一种过滤逻辑。
+
+它一般配合re库使用，来对爬虫爬取的网页信息进行筛选。
+
+它可以进行数据的提取。
+
+表达式规则：
+
+字符
+
+描述
+
+\
+
+将下一个字符标记为一个特殊字符、或一个原义字符、或一个向后引用、或一个八进制转义符。例如，“n”匹配字符“n”。“\\n”匹配一个换行符。串行“\\\”匹配“\\”而“\\(”则匹配“(”。
+
+^
+
+匹配输入字符串的开始位置。如果设置了RegExp对象的Multiline属性，^也匹配“\\n”或“\\r”之后的位置。
+
+$
+
+匹配输入字符串的结束位置。如果设置了RegExp对象的Multiline属性，$也匹配“\\n”或“\\r”之前的位置。
+
+*
+
+匹配前面的子表达式零次或多次。
+
++
+
+匹配前面的子表达式一次或多次。
+
+?
+
+匹配前面的子表达式零次或一次。
+
+{n}
+
+n是一个非负整数。匹配确定的n次。
+
+{n,}
+
+n是一个非负整数。至少匹配n次。
+
+{n,m}
+
+m和n均为非负整数，其中n&lt;=m。最少匹配n次且最多匹配m次。
+
+?
+
+当该字符紧跟在任何一个其他限制符（*,+,?，{n}，{n,}，{n,m}）后面时，匹配模式是非贪婪的。非贪婪模式尽可能少的匹配所搜索的字符串，而默认的贪婪模式则尽可能多的匹配所搜索的字符串。
+
+.
+
+匹配除“\\n”之外的任何单个字符。要匹配包括“\\n”在内的任何字符，请使用像“（.|\\n）”的模式。
+
+(pattern)
+
+匹配pattern并获取这一匹配。所获取的匹配可以从产生的Matches集合得到，在VBScript中使用SubMatches集合，在JScript中则使用$0…$9属性。要匹配圆括号字符，请使用“\\(”或“\\)”。
+
+(?:pattern)
+
+匹配pattern但不获取匹配结果，也就是说这是一个非获取匹配，不进行存储供以后使用。这在使用或字符“(|)”来组合一个模式的各个部分是很有用。
+
+(?=pattern)
+
+正向肯定预查，在任何匹配pattern的字符串开始处匹配查找字符串。这是一个非获取匹配，也就是说，该匹配不需要获取供以后使用。
+
+(?!pattern)
+
+正向否定预查，在任何不匹配pattern的字符串开始处匹配查找字符串。这是一个非获取匹配，也就是说，该匹配不需要获取供以后使用。
+
+(?&lt;=pattern)
+
+反向肯定预查，与正向肯定预查类拟，只是方向相反。
+
+(?&lt;!pattern)
+
+反向否定预查，与正向否定预查类拟，只是方向相反。
+
+x|y
+
+匹配x或y。
+
+\[xyz\]
+
+字符集合。匹配所包含的任意一个字符。
+
+\[^xyz\]
+
+负值字符集合。匹配未包含的任意字符。
+
+\[a-z\]
+
+字符范围。匹配指定范围内的任意字符。
+
+\[^a-z\]
+
+负值字符范围。匹配任何不在指定范围内的任意字符。
+
+\\b
+
+匹配一个单词边界，也就是指单词和空格间的位置。
+
+\\B
+
+匹配非单词边界。“er\\B”能匹配“verb”中的“er”，但不能匹配“never”中的“er”。
+
+\\cx
+
+匹配由x指明的控制字符。
+
+\\d
+
+匹配一个数字字符。等价于\[0-9\]。
+
+\\D
+
+匹配一个非数字字符。等价于\[^0-9\]。
+
+\\f
+
+匹配一个换页符。等价于\\x0c和\\cL。
+
+\\n
+
+匹配一个换行符。等价于\\x0a和\\cJ。
+
+\\r
+
+匹配一个回车符。等价于\\x0d和\\cM。
+
+\\s
+
+匹配任何空白字符，包括空格、制表符、换页符等等。等价于\[ \\f\\n\\r\\t\\v\]。
+
+\\S
+
+匹配任何非空白字符。等价于\[^ \\f\\n\\r\\t\\v\]。
+
+\\t
+
+匹配一个制表符。等价于\\x09和\\cI。
+
+\\v
+
+匹配一个垂直制表符。等价于\\x0b和\\cK。
+
+\\w
+
+匹配包括下划线的任何单词字符。
+
+\\W
+
+匹配任何非单词字符。
+
+\\xn
+
+匹配n，其中n为十六进制转义值。十六进制转义值必须为确定的两个数字长。正则表达式中可以使用ASCII编码。.
+
+\\num
+
+匹配num，其中num是一个正整数。对所获取的匹配的引用。
+
+\\n
+
+标识一个八进制转义值或一个向后引用。如果\\n之前至少n个获取的子表达式，则n为向后引用。否则，如果n为八进制数字（0-7），则n为一个八进制转义值。
+
+\\nm
+
+标识一个八进制转义值或一个向后引用。如果\\nm之前至少有nm个获得子表达式，则nm为向后引用。如果\\nm之前至少有n个获取，则n为一个后跟文字m的向后引用。如果前面的条件都不满足，若n和m均为八进制数字（0-7），则\\nm将匹配八进制转义值nm。
+
+\\nml
+
+如果n为八进制数字（0-3），且m和l均为八进制数字（0-7），则匹配八进制转义值nml。
+
+\\un
+
+匹配n，其中n是一个用四个十六进制数字表示的Unicode字符。例如，\\u00A9匹配版权符号（©）。
+
+常用正则表达式
+-------
+
+用户名
+
+/^\[a-z0-9_-\]{3,16}$/
+
+密码
+
+/^\[a-z0-9_-\]{6,18}$/
+
+十六进制值
+
+/^#?(\[a-f0-9\]{6}|\[a-f0-9\]{3})$/
+
+电子邮箱
+
+/^(\[a-z0-9_\\.-\]+)@(\[\\da-z\\.-\]+)\\.(\[a-z\\.\]{2,6})$/ /^\[a-z\\d\]+(\\.\[a-z\\d\]+)*@(\[\\da-z\](-\[\\da-z\])?)+(\\.{1,2}\[a-z\]+)+$/
+
+URL
+
+/^(https?:\\/\\/)?(\[\\da-z\\.-\]+)\\.(\[a-z\\.\]{2,6})(\[\\/\\w \\.-\]*)*\\/?$/
+
+IP 地址
+
+/((2\[0-4\]\\d|25\[0-5\]|\[01\]?\\d\\d?)\\.){3}(2\[0-4\]\\d|25\[0-5\]|\[01\]?\\d\\d?)/ /^(?:(?:25\[0-5\]|2\[0-4\]\[0-9\]|\[01\]?\[0-9\]\[0-9\]?)\\.){3}(?:25\[0-5\]|2\[0-4\]\[0-9\]|\[01\]?\[0-9\]\[0-9\]?)$/
+
+HTML 标签
+
+/^&lt;(\[a-z\]+)(\[^&lt;\]+)*(?:&gt;(.*)&lt;\\/\\1&gt;|\\s+\\/&gt;)$/
+
+删除代码\\\注释
+
+(?&lt;!http:|\\S)//.*$
+
+Unicode编码中的汉字范围
+
+/^\[\\u2E80-\\u9FFF\]+$/
+
+一些例子：
+
+（旧站配图链接已移除）
+</textarea></div><article><h3><a>¶</a><span class="oldimage">（旧站配图链接已移除）</span></h3>
+<h3><a>¶</a>正则表达式：又称规则表达式**。**（英语：Regular Expression，在代码中常简写为regex、regexp或RE），计算机科学的一个概念。正则表达式通常被用来检索、替换那些符合某个模式(规则)的文本。</h3>
+<p>正则表达式是对字符串操作的一种逻辑公式，就是用事先定义好的一些特定字符、及这些特定字符的组合，组成一个“规则字符串”，这个“规则字符串”用来表达对字符串的一种过滤逻辑。</p>
+<p>它一般配合re库使用，来对爬虫爬取的网页信息进行筛选。</p>
+<p>它可以进行数据的提取。</p>
+<p>表达式规则：</p>
+<p>字符</p>
+<p>描述</p>
+<p>\</p>
+<p>将下一个字符标记为一个特殊字符、或一个原义字符、或一个向后引用、或一个八进制转义符。例如，“n”匹配字符“n”。“\n”匹配一个换行符。串行“\\”匹配“\”而“\(”则匹配“(”。</p>
+<p>^</p>
+<p>匹配输入字符串的开始位置。如果设置了RegExp对象的Multiline属性，^也匹配“\n”或“\r”之后的位置。</p>
+<p>$</p>
+<p>匹配输入字符串的结束位置。如果设置了RegExp对象的Multiline属性，$也匹配“\n”或“\r”之前的位置。</p>
+<ul>
+<li></li>
+</ul>
+<p>匹配前面的子表达式零次或多次。</p>
+<ul>
+<li></li>
+</ul>
+<p>匹配前面的子表达式一次或多次。</p>
+<p>?</p>
+<p>匹配前面的子表达式零次或一次。</p>
+<p>{n}</p>
+<p>n是一个非负整数。匹配确定的n次。</p>
+<p>{n,}</p>
+<p>n是一个非负整数。至少匹配n次。</p>
+<p>{n,m}</p>
+<p>m和n均为非负整数，其中n&lt;=m。最少匹配n次且最多匹配m次。</p>
+<p>?</p>
+<p>当该字符紧跟在任何一个其他限制符（*,+,?，{n}，{n,}，{n,m}）后面时，匹配模式是非贪婪的。非贪婪模式尽可能少的匹配所搜索的字符串，而默认的贪婪模式则尽可能多的匹配所搜索的字符串。</p>
+<p>.</p>
+<p>匹配除“\n”之外的任何单个字符。要匹配包括“\n”在内的任何字符，请使用像“（.|\n）”的模式。</p>
+<p>(pattern)</p>
+<p>匹配pattern并获取这一匹配。所获取的匹配可以从产生的Matches集合得到，在VBScript中使用SubMatches集合，在JScript中则使用$0…$9属性。要匹配圆括号字符，请使用“\(”或“\)”。</p>
+<p>(?:pattern)</p>
+<p>匹配pattern但不获取匹配结果，也就是说这是一个非获取匹配，不进行存储供以后使用。这在使用或字符“(|)”来组合一个模式的各个部分是很有用。</p>
+<p>(?=pattern)</p>
+<p>正向肯定预查，在任何匹配pattern的字符串开始处匹配查找字符串。这是一个非获取匹配，也就是说，该匹配不需要获取供以后使用。</p>
+<p>(?!pattern)</p>
+<p>正向否定预查，在任何不匹配pattern的字符串开始处匹配查找字符串。这是一个非获取匹配，也就是说，该匹配不需要获取供以后使用。</p>
+<p>(?&lt;=pattern)</p>
+<p>反向肯定预查，与正向肯定预查类拟，只是方向相反。</p>
+<p>(?&lt;!pattern)</p>
+<p>反向否定预查，与正向否定预查类拟，只是方向相反。</p>
+<p>x|y</p>
+<p>匹配x或y。</p>
+<p>[xyz]</p>
+<p>字符集合。匹配所包含的任意一个字符。</p>
+<p>[^xyz]</p>
+<p>负值字符集合。匹配未包含的任意字符。</p>
+<p>[a-z]</p>
+<p>字符范围。匹配指定范围内的任意字符。</p>
+<p>[^a-z]</p>
+<p>负值字符范围。匹配任何不在指定范围内的任意字符。</p>
+<p>\b</p>
+<p>匹配一个单词边界，也就是指单词和空格间的位置。</p>
+<p>\B</p>
+<p>匹配非单词边界。“er\B”能匹配“verb”中的“er”，但不能匹配“never”中的“er”。</p>
+<p>\cx</p>
+<p>匹配由x指明的控制字符。</p>
+<p>\d</p>
+<p>匹配一个数字字符。等价于[0-9]。</p>
+<p>\D</p>
+<p>匹配一个非数字字符。等价于[^0-9]。</p>
+<p>\f</p>
+<p>匹配一个换页符。等价于\x0c和\cL。</p>
+<p>\n</p>
+<p>匹配一个换行符。等价于\x0a和\cJ。</p>
+<p>\r</p>
+<p>匹配一个回车符。等价于\x0d和\cM。</p>
+<p>\s</p>
+<p>匹配任何空白字符，包括空格、制表符、换页符等等。等价于[ \f\n\r\t\v]。</p>
+<p>\S</p>
+<p>匹配任何非空白字符。等价于[^ \f\n\r\t\v]。</p>
+<p>\t</p>
+<p>匹配一个制表符。等价于\x09和\cI。</p>
+<p>\v</p>
+<p>匹配一个垂直制表符。等价于\x0b和\cK。</p>
+<p>\w</p>
+<p>匹配包括下划线的任何单词字符。</p>
+<p>\W</p>
+<p>匹配任何非单词字符。</p>
+<p>\xn</p>
+<p>匹配n，其中n为十六进制转义值。十六进制转义值必须为确定的两个数字长。正则表达式中可以使用ASCII编码。.</p>
+<p>\num</p>
+<p>匹配num，其中num是一个正整数。对所获取的匹配的引用。</p>
+<p>\n</p>
+<p>标识一个八进制转义值或一个向后引用。如果\n之前至少n个获取的子表达式，则n为向后引用。否则，如果n为八进制数字（0-7），则n为一个八进制转义值。</p>
+<p>\nm</p>
+<p>标识一个八进制转义值或一个向后引用。如果\nm之前至少有nm个获得子表达式，则nm为向后引用。如果\nm之前至少有n个获取，则n为一个后跟文字m的向后引用。如果前面的条件都不满足，若n和m均为八进制数字（0-7），则\nm将匹配八进制转义值nm。</p>
+<p>\nml</p>
+<p>如果n为八进制数字（0-3），且m和l均为八进制数字（0-7），则匹配八进制转义值nml。</p>
+<p>\un</p>
+<p>匹配n，其中n是一个用四个十六进制数字表示的Unicode字符。例如，\u00A9匹配版权符号（©）。</p>
+<h2><a>¶</a>常用正则表达式</h2>
+<p>用户名</p>
+<p>/^[a-z0-9_-]{3,16}$/</p>
+<p>密码</p>
+<p>/^[a-z0-9_-]{6,18}$/</p>
+<p>十六进制值</p>
+<p>/^#?([a-f0-9]{6}|[a-f0-9]{3})$/</p>
+<p>电子邮箱</p>
+<p>/^([a-z0-9_\.-]+)@([\da-z\.-]+)\.([a-z\.]{2,6})$/ /^[a-z\d]+(\.[a-z\d]+)*@([\da-z](-[\da-z])?)+(\.{1,2}[a-z]+)+$/</p>
+<p>URL</p>
+<p>/^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]<em>)</em>\/?$/</p>
+<p>IP 地址</p>
+<p>/((2[0-4]\d|25[0-5]|[01]?\d\d?)\.){3}(2[0-4]\d|25[0-5]|[01]?\d\d?)/ /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/</p>
+<p>HTML 标签</p>
+<p>/<sup>&lt;([a-z]+)([</sup>&lt;]+)<em>(?:&gt;(.</em>)&lt;\/\1&gt;|\s+\/&gt;)$/</p>
+<p>删除代码\\注释</p>
+<p>(?&lt;!http:|\S)//.*$</p>
+<p>Unicode编码中的汉字范围</p>
+<p>/^[\u2E80-\u9FFF]+$/</p>
+<p>一些例子：</p>
+<p><span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=Regular%20Expression">Regular Expression</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/03/29/wxpython-kong-jian-xue-xi-zhi-filedialog-1/index.html">Wxpython控件学习之FileDialog ↗</a><a href="../../../../2018/03/31/pyqt5-xue-xi-bi-ji-liu-1/index.html">PyQt5学习笔记（六） ↗</a><a href="../../../../2018/03/20/pyqt-xue-xi-bi-ji-wu-1/index.html">PyQt学习笔记（五） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

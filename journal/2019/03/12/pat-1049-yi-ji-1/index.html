@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1049（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1049-yi-ji-1/">
+<meta name="description" content="Pat_1049（乙级） · PAT。1049 数列的片段和 （20 分） 原文地址 给定一个正数数列，我们可以从中截取任意的连续的几个数，称为片段。例如，给定数列 { 0.1, 0.2, 0.3, 0.4 }，我们有 (0.1) (0.1, 0.2) (0.1, 0.2, 0.3) (0.1, 0.2, 0">
+<meta property="og:title" content="Pat_1049（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1049（乙级） · PAT。1049 数列的片段和 （20 分） 原文地址 给定一个正数数列，我们可以从中截取任意的连续的几个数，称为片段。例如，给定数列 { 0.1, 0.2, 0.3, 0.4 }，我们有 (0.1) (0.1, 0.2) (0.1, 0.2, 0.3) (0.1, 0.2, 0">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1049-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1049（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1049（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1049（乙级） · PAT。1049 数列的片段和 （20 分） 原文地址 给定一个正数数列，我们可以从中截取任意的连续的几个数，称为片段。例如，给定数列 { 0.1, 0.2, 0.3, 0.4 }，我们有 (0.1) (0.1, 0.2) (0.1, 0.2, 0.3) (0.1, 0.2, 0">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1049-yi-ji-1/","name":"Pat_1049（乙级） · StriveZs 的研究手记","description":"Pat_1049（乙级） · PAT。1049 数列的片段和 （20 分） 原文地址 给定一个正数数列，我们可以从中截取任意的连续的几个数，称为片段。例如，给定数列 { 0.1, 0.2, 0.3, 0.4 }，我们有 (0.1) (0.1, 0.2) (0.1, 0.2, 0.3) (0.1, 0.2, 0","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1049（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1049-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1049（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1049（乙级）"># Pat_1049（乙级）
+
+1049 数列的片段和 （20 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805275792359424)
+
+给定一个正数数列，我们可以从中截取任意的连续的几个数，称为片段。例如，给定数列 { 0.1, 0.2, 0.3, 0.4 }，我们有 (0.1) (0.1, 0.2) (0.1, 0.2, 0.3) (0.1, 0.2, 0.3, 0.4) (0.2) (0.2, 0.3) (0.2, 0.3, 0.4) (0.3) (0.3, 0.4) (0.4) 这 10 个片段。 给定正整数数列，求出全部片段包含的所有的数之和。如本例中 10 个片段总和是 0.1 + 0.3 + 0.6 + 1.0 + 0.2 + 0.5 + 0.9 + 0.3 + 0.7 + 0.4 = 5.0。
+
+### 输入格式：
+
+输入第一行给出一个不超过 10​5​​ 的正整数 N，表示数列中数的个数，第二行给出 N 个不超过 1.0 的正数，是数列中的数，其间以空格分隔。
+
+### 输出格式：
+
+在一行中输出该序列所有片段包含的数之和，精确到小数点后 2 位。
+
+### 输入样例：
+
+    4
+    0.1 0.2 0.3 0.4
+    
+
+### 输出样例：
+
+    5.00
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;iomanip&gt;
+#include&lt;cstdio&gt;
+//思路：因为是累加可以考虑重复次数乘原来的数来得到累加纵向考虑
+/*例如: 1
+        1 2
+        1 2 3
+        1 2 3 4
+          2
+          2 3
+          2 3 4
+            3
+            3 4
+              4
+        1
+        1 2
+        1 2 3
+        1 2 3 4
+        1 2 3 4 5
+        1 2 3 4 5 6
+          2
+          2 3
+          2 3 4
+          2 3 4 5
+          2 3 4 5 6
+            3
+            3 4
+            3 4 5
+            3 4 5 6
+              4
+              4 5
+              4 5 6
+                5
+                5 6
+                  6
+                */
+using namespace std;
+
+int main(){
+    int num,m=0;
+    scanf(&quot;%d&quot;,&amp;num);
+    double list1\[num\];
+    double sum = 0;
+    for(int i=0;i&lt;num;i++){
+        cin&gt;&gt;list1\[i\];
+    }
+    for(int i=0;i&lt;num;i++){
+        sum += (double)(num - i) * (double)(i + 1) * list1\[i\]; //根据上面的规律总结出来的
+    }
+    cout&lt;&lt;setiosflags(ios::fixed)&lt;&lt;setprecision(2)&lt;&lt;sum&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1049 数列的片段和 （20 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805275792359424" rel="noreferrer">原文地址</a></p>
+<p>给定一个正数数列，我们可以从中截取任意的连续的几个数，称为片段。例如，给定数列 { 0.1, 0.2, 0.3, 0.4 }，我们有 (0.1) (0.1, 0.2) (0.1, 0.2, 0.3) (0.1, 0.2, 0.3, 0.4) (0.2) (0.2, 0.3) (0.2, 0.3, 0.4) (0.3) (0.3, 0.4) (0.4) 这 10 个片段。 给定正整数数列，求出全部片段包含的所有的数之和。如本例中 10 个片段总和是 0.1 + 0.3 + 0.6 + 1.0 + 0.2 + 0.5 + 0.9 + 0.3 + 0.7 + 0.4 = 5.0。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出一个不超过 10​5​​ 的正整数 N，表示数列中数的个数，第二行给出 N 个不超过 1.0 的正数，是数列中的数，其间以空格分隔。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出该序列所有片段包含的数之和，精确到小数点后 2 位。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>4
+0.1 0.2 0.3 0.4
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>5.00
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;iomanip&gt;<br>#include&lt;cstdio&gt;<br>//思路：因为是累加可以考虑重复次数乘原来的数来得到累加纵向考虑<br>/*例如: 1<br>        1 2<br>        1 2 3<br>        1 2 3 4<br>          2<br>          2 3<br>          2 3 4<br>            3<br>            3 4<br>              4<br>        1<br>        1 2<br>        1 2 3<br>        1 2 3 4<br>        1 2 3 4 5<br>        1 2 3 4 5 6<br>          2<br>          2 3<br>          2 3 4<br>          2 3 4 5<br>          2 3 4 5 6<br>            3<br>            3 4<br>            3 4 5<br>            3 4 5 6<br>              4<br>              4 5<br>              4 5 6<br>                5<br>                5 6<br>                  6<br>                */<br>using namespace std;<br><br>int main(){<br>    int num,m=0;<br>    scanf("%d",&amp;num);<br>    double list1\[num\];<br>    double sum = 0;<br>    for(int i=0;i&lt;num;i++){<br>        cin&gt;&gt;list1\[i\];<br>    }<br>    for(int i=0;i&lt;num;i++){<br>        sum += (double)(num - i) * (double)(i + 1) * list1\[i\]; //根据上面的规律总结出来的<br>    }<br>    cout&lt;&lt;setiosflags(ios::fixed)&lt;&lt;setprecision(2)&lt;&lt;sum&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1050-yi-ji-1/index.html">Pat_1050（乙级） ↗</a><a href="../../../../2019/03/12/pat-1048-yi-ji-1/index.html">Pat_1048（乙级） ↗</a><a href="../../../../2019/03/18/pat-1051-yi-ji-1/index.html">Pat_1051（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

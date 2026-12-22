@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>maven出现问题的解决办法 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/10/14/maven-chu-xian-wen-ti-de-jie-jue-ban-fa-1/">
+<meta name="description" content="maven出现问题的解决办法 · maven、问题解决、SQLServer。查看原文配图（旧图床）↗ 由于之前自己的SpringBoost出现了运行方面的问题，根据报错看出是maven.jar包管理上面的问题。因此这里总结了一下尝试过的方法。 可以尝试project中clean来清除一下试试 如果出现SQLS">
+<meta property="og:title" content="maven出现问题的解决办法 · StriveZs 的研究手记">
+<meta property="og:description" content="maven出现问题的解决办法 · maven、问题解决、SQLServer。查看原文配图（旧图床）↗ 由于之前自己的SpringBoost出现了运行方面的问题，根据报错看出是maven.jar包管理上面的问题。因此这里总结了一下尝试过的方法。 可以尝试project中clean来清除一下试试 如果出现SQLS">
+<meta property="og:url" content="https://strivezs.com/2018/10/14/maven-chu-xian-wen-ti-de-jie-jue-ban-fa-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="maven出现问题的解决办法 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="maven出现问题的解决办法 · StriveZs 的研究手记">
+<meta name="twitter:description" content="maven出现问题的解决办法 · maven、问题解决、SQLServer。查看原文配图（旧图床）↗ 由于之前自己的SpringBoost出现了运行方面的问题，根据报错看出是maven.jar包管理上面的问题。因此这里总结了一下尝试过的方法。 可以尝试project中clean来清除一下试试 如果出现SQLS">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/10/14/maven-chu-xian-wen-ti-de-jie-jue-ban-fa-1/","name":"maven出现问题的解决办法 · StriveZs 的研究手记","description":"maven出现问题的解决办法 · maven、问题解决、SQLServer。查看原文配图（旧图床）↗ 由于之前自己的SpringBoost出现了运行方面的问题，根据报错看出是maven.jar包管理上面的问题。因此这里总结了一下尝试过的方法。 可以尝试project中clean来清除一下试试 如果出现SQLS","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"maven出现问题的解决办法","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/10/14/maven-chu-xian-wen-ti-de-jie-jue-ban-fa-1/","datePublished":"2018-10-14"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.10.14　 /　 maven · 问题解决 · SQLServer</div><h1>maven出现问题的解决办法</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="maven出现问题的解决办法"># maven出现问题的解决办法
+
+（旧站配图链接已移除） 由于之前自己的SpringBoost出现了运行方面的问题，根据报错看出是maven.jar包管理上面的问题。因此这里总结了一下尝试过的方法。
+
+1.  可以尝试project中clean来清除一下试试 
+2.  如果出现SQLServerDirver报错lang.IllegalStateException: Cannot load driver class: com.microsoft.sqlserver.jdbc.SQLServerDri 可以先去看看application.properties中的spring.datasource.url=jdbc:sqlserver://localhost:1433;databaseName=SuperMarket和spring.datasource.driver-class-name=com.microsoft.sqlserver.jdbc.SQLServerDriver是否出现书写错误，如果没有则看看是否有一些多余的空格没有删除
+3.  如果上面方法仍然行不通，可以去看报错中那个文件包报错，在E:\\MavenReports\\mavenjar\\com删除出错的包，然后在xml中随便删除一个字符然后在添加回去，保存会自动下载对应的包，再次运行看看是否能正确运行。
+4.  以上方法均是在保证代码书写正确时来进行操作的，如果代码方面有问题，可以看一下dao包、service包、Implement包和mapper文件中中函数名称是否对应，调用的参数是否对应等等都需要注意是否一致。还有就是注入的方法@Autowired是否书写 ，还有@Controller是否在Controller类中书写，以及在ServiceImpl实现类中是否输出@Service，最后就是确定接口文件和实现类是否创建正确。
+
+上面的第三种方法 是我最后解决问题的办法，具体原因是因为maven出现了jar包缺少的问题。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 由于之前自己的SpringBoost出现了运行方面的问题，根据报错看出是maven.jar包管理上面的问题。因此这里总结了一下尝试过的方法。</p>
+<ol>
+<li>可以尝试project中clean来清除一下试试</li>
+<li>如果出现SQLServerDirver报错lang.IllegalStateException: Cannot load driver class: com.microsoft.sqlserver.jdbc.SQLServerDri 可以先去看看application.properties中的spring.datasource.url=jdbc:sqlserver://localhost:1433;databaseName=SuperMarket和spring.datasource.driver-class-name=com.microsoft.sqlserver.jdbc.SQLServerDriver是否出现书写错误，如果没有则看看是否有一些多余的空格没有删除</li>
+<li>如果上面方法仍然行不通，可以去看报错中那个文件包报错，在E:\MavenReports\mavenjar\com删除出错的包，然后在xml中随便删除一个字符然后在添加回去，保存会自动下载对应的包，再次运行看看是否能正确运行。</li>
+<li>以上方法均是在保证代码书写正确时来进行操作的，如果代码方面有问题，可以看一下dao包、service包、Implement包和mapper文件中中函数名称是否对应，调用的参数是否对应等等都需要注意是否一致。还有就是注入的方法@Autowired是否书写 ，还有@Controller是否在Controller类中书写，以及在ServiceImpl实现类中是否输出@Service，最后就是确定接口文件和实现类是否创建正确。</li>
+</ol>
+<p>上面的第三种方法 是我最后解决问题的办法，具体原因是因为maven出现了jar包缺少的问题。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7">开发工具</a><a href="../../../../archive.html?tag=maven">maven</a><a href="../../../../archive.html?tag=%E9%97%AE%E9%A2%98%E8%A7%A3%E5%86%B3">问题解决</a><a href="../../../../archive.html?tag=SQLServer">SQLServer</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/07/05/sqlserversetting-1/index.html">SQLServerWindows用户登陆转为混合登陆 ↗</a><a href="../../../../2018/11/08/pycharm-shang-shi-yong-graphviz-1/index.html">PyCharm上使用Graphviz ↗</a><a href="../../../../2018/07/07/hao-dong-xi-fen-xiang-kan-dai-ma-shen-qi-1/index.html">(好东西分享）看代码神器 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

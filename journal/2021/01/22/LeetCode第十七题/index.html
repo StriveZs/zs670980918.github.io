@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.17 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/01/22/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%83%E9%A2%98/">
+<meta name="description" content="LeetCode No.17 · 编程、LeetCode、OJ。LeetCode第十七题 ¶ 题目描述 给定一个仅包含数字 2-9 的字符串，返回所有它能表示的字母组合。 给出数字到字母的映射如下（与电话按键相同）。注意 1 不对应任何字母。 示例: 输入：&quot;23&quot; 输出：[&quot;ad&quot;, &quot;ae&quot;, &quot;af&quot;,">
+<meta property="og:title" content="LeetCode No.17 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.17 · 编程、LeetCode、OJ。LeetCode第十七题 ¶ 题目描述 给定一个仅包含数字 2-9 的字符串，返回所有它能表示的字母组合。 给出数字到字母的映射如下（与电话按键相同）。注意 1 不对应任何字母。 示例: 输入：&quot;23&quot; 输出：[&quot;ad&quot;, &quot;ae&quot;, &quot;af&quot;,">
+<meta property="og:url" content="https://strivezs.com/2021/01/22/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%83%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.17 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.17 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.17 · 编程、LeetCode、OJ。LeetCode第十七题 ¶ 题目描述 给定一个仅包含数字 2-9 的字符串，返回所有它能表示的字母组合。 给出数字到字母的映射如下（与电话按键相同）。注意 1 不对应任何字母。 示例: 输入：&quot;23&quot; 输出：[&quot;ad&quot;, &quot;ae&quot;, &quot;af&quot;,">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/01/22/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%83%E9%A2%98/","name":"LeetCode No.17 · StriveZs 的研究手记","description":"LeetCode No.17 · 编程、LeetCode、OJ。LeetCode第十七题 ¶ 题目描述 给定一个仅包含数字 2-9 的字符串，返回所有它能表示的字母组合。 给出数字到字母的映射如下（与电话按键相同）。注意 1 不对应任何字母。 示例: 输入：\"23\" 输出：[\"ad\", \"ae\", \"af\",","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.17","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/01/22/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%83%E9%A2%98/","datePublished":"2021-01-22"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.01.22　 /　 编程 · LeetCode · OJ · 回溯</div><h1>LeetCode No.17</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.17"># LeetCode No.17
+
+# LeetCode第十七题
+## 题目描述
+给定一个仅包含数字 2-9 的字符串，返回所有它能表示的字母组合。
+
+给出数字到字母的映射如下（与电话按键相同）。注意 1 不对应任何字母。
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/SQXdUG.jpg)
+
+```
+示例:
+
+输入：&quot;23&quot;
+输出：[&quot;ad&quot;, &quot;ae&quot;, &quot;af&quot;, &quot;bd&quot;, &quot;be&quot;, &quot;bf&quot;, &quot;cd&quot;, &quot;ce&quot;, &quot;cf&quot;].
+```
+说明:
+尽管上面的答案是按字典序排列的，但是你可以任意选择答案输出的顺序。
+
+## 代码
+```
+import itertools
+
+class Solution(object):
+    def letterCombinations(self, digits):
+        &quot;&quot;&quot;
+        :type digits: str
+        :rtype: List[str]
+        &quot;&quot;&quot;
+        if digits == &quot;&quot;:
+            return []
+        # 字典查表
+        numList = [&#x27;2&#x27;,&#x27;3&#x27;,&#x27;4&#x27;,&#x27;5&#x27;,&#x27;6&#x27;,&#x27;7&#x27;,&#x27;8&#x27;,&#x27;9&#x27;]
+        characterList = [[&#x27;a&#x27;,&#x27;b&#x27;,&#x27;c&#x27;],[&#x27;d&#x27;,&#x27;e&#x27;,&#x27;f&#x27;],[&#x27;g&#x27;,&#x27;h&#x27;,&#x27;i&#x27;],[&#x27;j&#x27;,&#x27;k&#x27;,&#x27;l&#x27;],[&#x27;m&#x27;,&#x27;n&#x27;,&#x27;o&#x27;],[&#x27;p&#x27;,&#x27;q&#x27;,&#x27;r&#x27;,&#x27;s&#x27;],[&#x27;t&#x27;,&#x27;u&#x27;,&#x27;v&#x27;],[&#x27;w&#x27;,&#x27;x&#x27;,&#x27;y&#x27;,&#x27;z&#x27;]]
+        temp = zip(numList,characterList)
+        dictList = dict(temp)
+        #print(dictList)
+
+        digitsList = list(digits)
+        numCharaList = []
+        sumRes = 1
+        # 统计输入的数字对应的字母
+        for i in range(len(digitsList)):
+            numCharaList.append(dictList[digitsList[i]])
+        #print(numCharaList)
+
+        # 生成结果
+        result = []
+        temp = list(itertools.product(*numCharaList))  # 调用库来生成列表排列组合
+        for i in range(len(temp)):
+            str1 = &#x27;&#x27;
+            for j in range(len(list(temp[i]))):
+                str1 += temp[i][j]
+            result.append(str1)
+        return result
+
+
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.letterCombinations(&#x27;23&#x27;))
+```
+</textarea></div><article><h1>LeetCode第十七题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个仅包含数字 2-9 的字符串，返回所有它能表示的字母组合。</p>
+<p>给出数字到字母的映射如下（与电话按键相同）。注意 1 不对应任何字母。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/SQXdUG.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例:<br><br>输入："23"<br>输出：["ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"].<br></pre></td></tr></table></figure>
+<p>说明:<br>
+尽管上面的答案是按字典序排列的，但是你可以任意选择答案输出的顺序。</p>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>import itertools<br><br>class Solution(object):<br>    def letterCombinations(self, digits):<br>        """<br>        :type digits: str<br>        :rtype: List[str]<br>        """<br>        if digits == "":<br>            return []<br>        # 字典查表<br>        numList = ['2','3','4','5','6','7','8','9']<br>        characterList = [['a','b','c'],['d','e','f'],['g','h','i'],['j','k','l'],['m','n','o'],['p','q','r','s'],['t','u','v'],['w','x','y','z']]<br>        temp = zip(numList,characterList)<br>        dictList = dict(temp)<br>        #print(dictList)<br><br>        digitsList = list(digits)<br>        numCharaList = []<br>        sumRes = 1<br>        # 统计输入的数字对应的字母<br>        for i in range(len(digitsList)):<br>            numCharaList.append(dictList[digitsList[i]])<br>        #print(numCharaList)<br><br>        # 生成结果<br>        result = []<br>        temp = list(itertools.product(*numCharaList))  # 调用库来生成列表排列组合<br>        for i in range(len(temp)):<br>            str1 = ''<br>            for j in range(len(list(temp[i]))):<br>                str1 += temp[i][j]<br>            result.append(str1)<br>        return result<br><br><br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.letterCombinations('23'))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E5%9B%9E%E6%BA%AF">回溯</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/01/27/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.22 ↗</a><a href="../../../../2021/02/11/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.37 ↗</a><a href="../../../../2021/02/14/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%B9%9D%E9%A2%98/index.html">LeetCode No.39 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>2-3-4树学习 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/21/2-3-4-shu-xue-xi-1/">
+<meta name="description" content="2-3-4树学习 · C/C++、2-3-4树。首先先对二叉树进行介绍： 二叉树表面上理解是：只有两个分叉 如图： 查看原文配图（旧图床）↗ 需要注意的是每一个的结点的左子节点都比该节点的值小，同理该节点的右节点都比该节点的值大。还有就是每一个节点都只能有一个key值。相对的来讲二叉树的的结点越多，高度也越高">
+<meta property="og:title" content="2-3-4树学习 · StriveZs 的研究手记">
+<meta property="og:description" content="2-3-4树学习 · C/C++、2-3-4树。首先先对二叉树进行介绍： 二叉树表面上理解是：只有两个分叉 如图： 查看原文配图（旧图床）↗ 需要注意的是每一个的结点的左子节点都比该节点的值小，同理该节点的右节点都比该节点的值大。还有就是每一个节点都只能有一个key值。相对的来讲二叉树的的结点越多，高度也越高">
+<meta property="og:url" content="https://strivezs.com/2018/05/21/2-3-4-shu-xue-xi-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="2-3-4树学习 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2-3-4树学习 · StriveZs 的研究手记">
+<meta name="twitter:description" content="2-3-4树学习 · C/C++、2-3-4树。首先先对二叉树进行介绍： 二叉树表面上理解是：只有两个分叉 如图： 查看原文配图（旧图床）↗ 需要注意的是每一个的结点的左子节点都比该节点的值小，同理该节点的右节点都比该节点的值大。还有就是每一个节点都只能有一个key值。相对的来讲二叉树的的结点越多，高度也越高">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/21/2-3-4-shu-xue-xi-1/","name":"2-3-4树学习 · StriveZs 的研究手记","description":"2-3-4树学习 · C/C++、2-3-4树。首先先对二叉树进行介绍： 二叉树表面上理解是：只有两个分叉 如图： 查看原文配图（旧图床）↗ 需要注意的是每一个的结点的左子节点都比该节点的值小，同理该节点的右节点都比该节点的值大。还有就是每一个节点都只能有一个key值。相对的来讲二叉树的的结点越多，高度也越高","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"2-3-4树学习","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/21/2-3-4-shu-xue-xi-1/","datePublished":"2018-05-21"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.21　 /　 C/C++ · 2-3-4树</div><h1>2-3-4树学习</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="2-3-4树学习"># 2-3-4树学习
+
+首先先对二叉树进行介绍： 二叉树表面上理解是：只有两个分叉 如图： （旧站配图链接已移除） 需要注意的是每一个的结点的左子节点都比该节点的值小，同理该节点的右节点都比该节点的值大。还有就是每一个节点都只能有一个key值。相对的来讲二叉树的的结点越多，高度也越高，那么查找效率也就越低。   2-3-4数：  **需要注意的无论什么操作都要保证所有的结点高度一样！** **特点是高度平衡** 有名字就可以看出来的它的结点可以有2个3个4个。 具体的定义：
+
+1.  一个key有两个儿子结点。
+
+如图： （旧站配图链接已移除） 2.两个key有三个儿子结点 如图： （旧站配图链接已移除） 3.三个key有四个儿子结点 如图： （旧站配图链接已移除） 一个例子： （旧站配图链接已移除） 分析上面的例子： 对于一个key值两个孩子结点的情况就和普通的二叉树一样。 对于两个key值三个孩子结点情况： 那中间的MO双key为例：L的值比M的值小所以为左孩子，N的值大于M但是小于O的值所以作为中间孩子，最后是Q它的值大于O的值所以作为右孩子。（需要注意的一点是：key M的值小于O的值） 对于三个key值的四个孩子结点情况： 只能以上上面的图为例： abc三个key是由小到大排列的，p的值小于a，q的值大于a但是小于b，r的值大于b但是小于c的值，s的值大于c的值。 2-3-4数的查找其实和不同的二叉树查找相差不多，主要是都是通过递归实现。 主要流程：
+
+1.  首先和根节点比较如果小则以左孩子作为作为下一次的根节点
+2.  如果大则以右孩子作为下一次的根节点
+
+（但是有一点不同的是这里可能有两个key或者三个key值所以需要进行分区，以便于能够选择到每个孩子）
+
+3.  如果最终能找到相同的值，则返回并提示查找成功，否则当遍历完该树时，结束并且返回查找失败。
+
+图解： （旧站配图链接已移除） 2-3-4插入   插入分别几种情况： 1. 如果是向2 key值的结点插入数据的话，那么直接将它转换为3 key值的结点就好了。 如图： （旧站配图链接已移除） （旧站配图链接已移除） 3.如果是向一个3 key值的结点插入，则就将3 key值的结点变换为4 key值的结点 如图： （旧站配图链接已移除） （旧站配图链接已移除）、 4.向四结点的插入节点的情况： 就需要对节点进行变化。 第一种情况： 向3 key值的结点插入，其父结点不是3 key值的结点，则进行如图操作： （旧站配图链接已移除） （旧站配图链接已移除） 则将FGJ中的G提到父结点中（注意这里的父结点不是3 key值的结点） （旧站配图链接已移除） 3 key结点的父结点分别为1 key结点和2 key结点不是3 key结点： （旧站配图链接已移除） 会在明天的 博文中讨论向一个三key值的结点插入数据时父结点也是3key值结点时的情况。 在这里要感谢：[https://www.jianshu.com/p/37c845a5add6](https://www.jianshu.com/p/37c845a5add6)   博主提供的讲解，上面的图均取自其的博文，再次感谢。
+</textarea></div><article><p>首先先对二叉树进行介绍： 二叉树表面上理解是：只有两个分叉 如图： <span class="oldimage">（旧站配图链接已移除）</span> 需要注意的是每一个的结点的左子节点都比该节点的值小，同理该节点的右节点都比该节点的值大。还有就是每一个节点都只能有一个key值。相对的来讲二叉树的的结点越多，高度也越高，那么查找效率也就越低。   2-3-4数：  <strong>需要注意的无论什么操作都要保证所有的结点高度一样！</strong> <strong>特点是高度平衡</strong> 有名字就可以看出来的它的结点可以有2个3个4个。 具体的定义：</p>
+<ol>
+<li>一个key有两个儿子结点。</li>
+</ol>
+<p>如图： <span class="oldimage">（旧站配图链接已移除）</span> 2.两个key有三个儿子结点 如图： <span class="oldimage">（旧站配图链接已移除）</span> 3.三个key有四个儿子结点 如图： <span class="oldimage">（旧站配图链接已移除）</span> 一个例子： <span class="oldimage">（旧站配图链接已移除）</span> 分析上面的例子： 对于一个key值两个孩子结点的情况就和普通的二叉树一样。 对于两个key值三个孩子结点情况： 那中间的MO双key为例：L的值比M的值小所以为左孩子，N的值大于M但是小于O的值所以作为中间孩子，最后是Q它的值大于O的值所以作为右孩子。（需要注意的一点是：key M的值小于O的值） 对于三个key值的四个孩子结点情况： 只能以上上面的图为例： abc三个key是由小到大排列的，p的值小于a，q的值大于a但是小于b，r的值大于b但是小于c的值，s的值大于c的值。 2-3-4数的查找其实和不同的二叉树查找相差不多，主要是都是通过递归实现。 主要流程：</p>
+<ol>
+<li>首先和根节点比较如果小则以左孩子作为作为下一次的根节点</li>
+<li>如果大则以右孩子作为下一次的根节点</li>
+</ol>
+<p>（但是有一点不同的是这里可能有两个key或者三个key值所以需要进行分区，以便于能够选择到每个孩子）</p>
+<ol>
+<li>如果最终能找到相同的值，则返回并提示查找成功，否则当遍历完该树时，结束并且返回查找失败。</li>
+</ol>
+<p>图解： <span class="oldimage">（旧站配图链接已移除）</span> 2-3-4插入   插入分别几种情况： 1. 如果是向2 key值的结点插入数据的话，那么直接将它转换为3 key值的结点就好了。 如图： <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span> 3.如果是向一个3 key值的结点插入，则就将3 key值的结点变换为4 key值的结点 如图： <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span>、 4.向四结点的插入节点的情况： 就需要对节点进行变化。 第一种情况： 向3 key值的结点插入，其父结点不是3 key值的结点，则进行如图操作： <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span> 则将FGJ中的G提到父结点中（注意这里的父结点不是3 key值的结点） <span class="oldimage">（旧站配图链接已移除）</span> 3 key结点的父结点分别为1 key结点和2 key结点不是3 key结点： <span class="oldimage">（旧站配图链接已移除）</span> 会在明天的 博文中讨论向一个三key值的结点插入数据时父结点也是3key值结点时的情况。 在这里要感谢：<a href="https://www.jianshu.com/p/37c845a5add6" rel="noreferrer">https://www.jianshu.com/p/37c845a5add6</a>   博主提供的讲解，上面的图均取自其的博文，再次感谢。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E4%B8%8E%E7%BB%93%E6%9E%84">算法与结构</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=2-3-4%E6%A0%91">2-3-4树</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/22/2-3-4-shu-xue-xi-xu-1/index.html">2-3-4树学习（续） ↗</a><a href="../../../../2018/05/15/c-shi-xian-zi-mu-biao-quan-pai-xu-1/index.html">C++实现字母表全排序 ↗</a><a href="../../../../2018/06/09/c-shi-xian-mo-ban-template-lian-biao-lei-1/index.html">C++实现模板（template）链表类 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

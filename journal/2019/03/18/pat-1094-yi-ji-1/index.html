@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1094（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1094-yi-ji-1/">
+<meta name="description" content="Pat_1094（乙级） · PAT。1094 谷歌的招聘 （20 分) 原文地址 2004 年 7 月，谷歌在硅谷的 101 号公路边竖立了一块巨大的广告牌（如下图）用于招聘。内容超级简单，就是一个以 .com 结尾的网址，而前面的网址是一个 10 位素数，这个素数是自然常数 e 中最早出现的 10 位连续">
+<meta property="og:title" content="Pat_1094（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1094（乙级） · PAT。1094 谷歌的招聘 （20 分) 原文地址 2004 年 7 月，谷歌在硅谷的 101 号公路边竖立了一块巨大的广告牌（如下图）用于招聘。内容超级简单，就是一个以 .com 结尾的网址，而前面的网址是一个 10 位素数，这个素数是自然常数 e 中最早出现的 10 位连续">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1094-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1094（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1094（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1094（乙级） · PAT。1094 谷歌的招聘 （20 分) 原文地址 2004 年 7 月，谷歌在硅谷的 101 号公路边竖立了一块巨大的广告牌（如下图）用于招聘。内容超级简单，就是一个以 .com 结尾的网址，而前面的网址是一个 10 位素数，这个素数是自然常数 e 中最早出现的 10 位连续">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1094-yi-ji-1/","name":"Pat_1094（乙级） · StriveZs 的研究手记","description":"Pat_1094（乙级） · PAT。1094 谷歌的招聘 （20 分) 原文地址 2004 年 7 月，谷歌在硅谷的 101 号公路边竖立了一块巨大的广告牌（如下图）用于招聘。内容超级简单，就是一个以 .com 结尾的网址，而前面的网址是一个 10 位素数，这个素数是自然常数 e 中最早出现的 10 位连续","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1094（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1094-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1094（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1094（乙级）"># Pat_1094（乙级）
+
+1094 谷歌的招聘 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/1071785997033074688)
+
+2004 年 7 月，谷歌在硅谷的 101 号公路边竖立了一块巨大的广告牌（如下图）用于招聘。内容超级简单，就是一个以 .com 结尾的网址，而前面的网址是一个 10 位素数，这个素数是自然常数 e 中最早出现的 10 位连续数字。能找出这个素数的人，就可以通过访问谷歌的这个网站进入招聘流程的下一步。 ![prime.jpg](https://images.ptausercontent.com/57148679-d574-4f49-b048-775c6c07791c.jpg) 自然常数 e 是一个著名的超越数，前面若干位写出来是这样的：e = 2.71828182845904523536028747135266249775724709369995957496696762772407663035354759457138217852516642**7427466391**932003059921... 其中粗体标出的 10 位数就是答案。 本题要求你编程解决一个更通用的问题：从任一给定的长度为 L 的数字中，找出最早出现的 K 位连续数字所组成的素数。
+
+### 输入格式：
+
+输入在第一行给出 2 个正整数，分别是 L（不超过 1000 的正整数，为数字长度）和 K（小于 10 的正整数）。接下来一行给出一个长度为 L 的正整数 N。
+
+### 输出格式：
+
+在一行中输出 N 中最早出现的 K 位连续数字所组成的素数。如果这样的素数不存在，则输出 `404`。注意，原始数字中的前导零也计算在位数之内。例如在 200236 中找 4 位素数，0023 算是解；但第一位 2 不能被当成 0002 输出，因为在原始数字中不存在这个 2 的前导零。
+
+### 输入样例 1：
+
+    20 5
+    23654987725541023819
+    
+
+### 输出样例 1：
+
+    49877
+    
+
+### 输入样例 2：
+
+    10 3
+    2468024680
+    
+
+### 输出样例 2：
+
+    404
+
+代码：
+```
+#include &lt;iostream&gt;  
+#include &lt;string&gt; 
+using namespace std;
+   
+// 判断是否为素数
+bool isprime(long long x){
+    if(x==0 || x==1){
+        return false;
+    }
+    for(int i=2;i*i&lt;=x;++i){
+        if(x%i==0){
+            return false;
+        }
+    }
+    return true;
+} 
+ 
+// 1094 谷歌的招聘 （20 point(s)）
+int main(void){      
+    long long n,k,out=-1;
+    string s;
+    cin&gt;&gt;n&gt;&gt;k&gt;&gt;s; 
+     
+    for(int i=k;i&lt;=n;++i){
+        long long t = stoi(s.substr(i-k,k)); // 字符串截取
+        if(isprime(t)){ // 判断素数
+            out=i-k;
+            break;
+        }
+    } 
+    if(out != -1){ // 如 0002 ，不应该输出 2
+        cout&lt;&lt;s.substr(out,k)&lt;&lt;endl;
+    }else{
+        cout&lt;&lt;&quot;404&quot;&lt;&lt;endl;
+    }
+ 
+    return 0;
+} // guangjinzheng 2019.1.14 15:02
+```
+</textarea></div><article><p>1094 谷歌的招聘 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/1071785997033074688" rel="noreferrer">原文地址</a></p>
+<p>2004 年 7 月，谷歌在硅谷的 101 号公路边竖立了一块巨大的广告牌（如下图）用于招聘。内容超级简单，就是一个以 .com 结尾的网址，而前面的网址是一个 10 位素数，这个素数是自然常数 e 中最早出现的 10 位连续数字。能找出这个素数的人，就可以通过访问谷歌的这个网站进入招聘流程的下一步。 <img loading="lazy" referrerpolicy="no-referrer" src="https://images.ptausercontent.com/57148679-d574-4f49-b048-775c6c07791c.jpg" alt="prime.jpg"> 自然常数 e 是一个著名的超越数，前面若干位写出来是这样的：e = 2.71828182845904523536028747135266249775724709369995957496696762772407663035354759457138217852516642<strong>7427466391</strong>932003059921… 其中粗体标出的 10 位数就是答案。 本题要求你编程解决一个更通用的问题：从任一给定的长度为 L 的数字中，找出最早出现的 K 位连续数字所组成的素数。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在第一行给出 2 个正整数，分别是 L（不超过 1000 的正整数，为数字长度）和 K（小于 10 的正整数）。接下来一行给出一个长度为 L 的正整数 N。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出 N 中最早出现的 K 位连续数字所组成的素数。如果这样的素数不存在，则输出 <code>404</code>。注意，原始数字中的前导零也计算在位数之内。例如在 200236 中找 4 位素数，0023 算是解；但第一位 2 不能被当成 0002 输出，因为在原始数字中不存在这个 2 的前导零。</p>
+<h3><a>¶</a>输入样例 1：</h3>
+<pre><code>20 5
+23654987725541023819
+</code></pre>
+<h3><a>¶</a>输出样例 1：</h3>
+<pre><code>49877
+</code></pre>
+<h3><a>¶</a>输入样例 2：</h3>
+<pre><code>10 3
+2468024680
+</code></pre>
+<h3><a>¶</a>输出样例 2：</h3>
+<pre><code>404
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include &lt;iostream&gt;  <br>#include &lt;string&gt; <br>using namespace std;<br>   <br>// 判断是否为素数<br>bool isprime(long long x){<br>    if(x==0 || x==1){<br>        return false;<br>    }<br>    for(int i=2;i*i&lt;=x;++i){<br>        if(x%i==0){<br>            return false;<br>        }<br>    }<br>    return true;<br>} <br> <br>// 1094 谷歌的招聘 （20 point(s)）<br>int main(void){      <br>    long long n,k,out=-1;<br>    string s;<br>    cin&gt;&gt;n&gt;&gt;k&gt;&gt;s; <br>     <br>    for(int i=k;i&lt;=n;++i){<br>        long long t = stoi(s.substr(i-k,k)); // 字符串截取<br>        if(isprime(t)){ // 判断素数<br>            out=i-k;<br>            break;<br>        }<br>    } <br>    if(out != -1){ // 如 0002 ，不应该输出 2<br>        cout&lt;&lt;s.substr(out,k)&lt;&lt;endl;<br>    }else{<br>        cout&lt;&lt;"404"&lt;&lt;endl;<br>    }<br> <br>    return 0;<br>} // guangjinzheng 2019.1.14 15:02<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1095-yi-ji-1/index.html">Pat_1095（乙级） ↗</a><a href="../../../../2019/03/18/pat-1093-yi-ji-1/index.html">Pat_1093（乙级） ↗</a><a href="../../../../2019/03/25/pat-1001-jia-ji-1/index.html">Pat_1001（甲级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

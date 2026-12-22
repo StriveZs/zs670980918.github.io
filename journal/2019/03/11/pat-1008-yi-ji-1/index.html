@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1008（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/11/pat-1008-yi-ji-1/">
+<meta name="description" content="Pat_1008（乙级） · PAT。1008 数组元素循环右移问题 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805316250615808 一个数组A中存有N（&gt;0）个整数，在不允许使用另外数组的前提下">
+<meta property="og:title" content="Pat_1008（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1008（乙级） · PAT。1008 数组元素循环右移问题 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805316250615808 一个数组A中存有N（&gt;0）个整数，在不允许使用另外数组的前提下">
+<meta property="og:url" content="https://strivezs.com/2019/03/11/pat-1008-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1008（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1008（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1008（乙级） · PAT。1008 数组元素循环右移问题 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805316250615808 一个数组A中存有N（&gt;0）个整数，在不允许使用另外数组的前提下">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/11/pat-1008-yi-ji-1/","name":"Pat_1008（乙级） · StriveZs 的研究手记","description":"Pat_1008（乙级） · PAT。1008 数组元素循环右移问题 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805316250615808 一个数组A中存有N（>0）个整数，在不允许使用另外数组的前提下","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1008（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/11/pat-1008-yi-ji-1/","datePublished":"2019-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.11　 /　 PAT</div><h1>Pat_1008（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1008（乙级）"># Pat_1008（乙级）
+
+1008 数组元素循环右移问题 （20 分） 地址：https://pintia.cn/problem-sets/994805260223102976/problems/994805316250615808
+
+一个数组A中存有N（&gt;0）个整数，在不允许使用另外数组的前提下，将每个整数循环向右移M（≥0）个位置，即将A中的数据由（A​0​​A​1​​⋯A​N−1​​）变换为（A​N−M​​⋯A​N−1​​A​0​​A​1​​⋯A​N−M−1​​）（最后M个数循环移至最前面的M个位置）。如果需要考虑程序移动数据的次数尽量少，要如何设计移动的方法？
+
+### 输入格式:
+
+每个输入包含一个测试用例，第1行输入N（1≤N≤100）和M（≥0）；第2行输入N个整数，之间用空格分隔。
+
+### 输出格式:
+
+在一行中输出循环右移M位以后的整数序列，之间用空格分隔，序列结尾不能有多余空格。
+
+### 输入样例:
+
+    6 2
+    1 2 3 4 5 6
+    
+
+### 输出样例:
+
+    5 6 1 2 3 4
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;deque&gt;
+
+using namespace std;
+
+int main(){
+    deque&lt;int&gt; Queue;
+    deque&lt;int&gt;::iterator pos;
+    int num,moves,temp,t;
+    cin&gt;&gt;num;
+    cin&gt;&gt;moves;
+    t = num;
+    while(t&gt;0){
+        cin&gt;&gt;temp;
+        Queue.push_back(temp);
+        t--;
+    }
+    while(moves&gt;0){
+        temp = Queue.back();
+        Queue.pop_back();
+        Queue.push_front(temp);
+        moves--;
+    }
+    for(pos = Queue.begin();pos!=Queue.end()-1;pos++)
+        cout&lt;&lt;*pos&lt;&lt;&quot; &quot;;
+    pos = Queue.end()-1;
+    cout&lt;&lt;*pos&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1008 数组元素循环右移问题 （20 分） 地址：<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805316250615808" rel="noreferrer">https://pintia.cn/problem-sets/994805260223102976/problems/994805316250615808</a></p>
+<p>一个数组A中存有N（&gt;0）个整数，在不允许使用另外数组的前提下，将每个整数循环向右移M（≥0）个位置，即将A中的数据由（A​0​​A​1​​⋯A​N−1​​）变换为（A​N−M​​⋯A​N−1​​A​0​​A​1​​⋯A​N−M−1​​）（最后M个数循环移至最前面的M个位置）。如果需要考虑程序移动数据的次数尽量少，要如何设计移动的方法？</p>
+<h3><a>¶</a>输入格式:</h3>
+<p>每个输入包含一个测试用例，第1行输入N（1≤N≤100）和M（≥0）；第2行输入N个整数，之间用空格分隔。</p>
+<h3><a>¶</a>输出格式:</h3>
+<p>在一行中输出循环右移M位以后的整数序列，之间用空格分隔，序列结尾不能有多余空格。</p>
+<h3><a>¶</a>输入样例:</h3>
+<pre><code>6 2
+1 2 3 4 5 6
+</code></pre>
+<h3><a>¶</a>输出样例:</h3>
+<pre><code>5 6 1 2 3 4
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;deque&gt;<br><br>using namespace std;<br><br>int main(){<br>    deque&lt;int&gt; Queue;<br>    deque&lt;int&gt;::iterator pos;<br>    int num,moves,temp,t;<br>    cin&gt;&gt;num;<br>    cin&gt;&gt;moves;<br>    t = num;<br>    while(t&gt;0){<br>        cin&gt;&gt;temp;<br>        Queue.push_back(temp);<br>        t--;<br>    }<br>    while(moves&gt;0){<br>        temp = Queue.back();<br>        Queue.pop_back();<br>        Queue.push_front(temp);<br>        moves--;<br>    }<br>    for(pos = Queue.begin();pos!=Queue.end()-1;pos++)<br>        cout&lt;&lt;*pos&lt;&lt;" ";<br>    pos = Queue.end()-1;<br>    cout&lt;&lt;*pos&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/11/pat-1009-yi-ji-1/index.html">Pat_1009（乙级） ↗</a><a href="../../../../2019/03/11/pat-1007-yi-ji-1/index.html">Pat_1007（乙级） ↗</a><a href="../../../../2019/03/11/pat-1010-yi-ji-1/index.html">Pat_1010（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

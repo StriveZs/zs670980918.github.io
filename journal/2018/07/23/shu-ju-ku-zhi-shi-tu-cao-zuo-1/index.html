@@ -1,0 +1,152 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>数据库之视图操作 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/07/23/shu-ju-ku-zhi-shi-tu-cao-zuo-1/">
+<meta name="description" content="数据库之视图操作 · 数据库、视图操作。查看原文配图（旧图床）↗ 建立计算机系学生视图CS_S ； 代码： create view CS_S as select * from S where SDEPT = &#x27;计算机&#x27; 结果： （旧站配图链接已移除）">
+<meta property="og:title" content="数据库之视图操作 · StriveZs 的研究手记">
+<meta property="og:description" content="数据库之视图操作 · 数据库、视图操作。查看原文配图（旧图床）↗ 建立计算机系学生视图CS_S ； 代码： create view CS_S as select * from S where SDEPT = &#x27;计算机&#x27; 结果： （旧站配图链接已移除）">
+<meta property="og:url" content="https://strivezs.com/2018/07/23/shu-ju-ku-zhi-shi-tu-cao-zuo-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="数据库之视图操作 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="数据库之视图操作 · StriveZs 的研究手记">
+<meta name="twitter:description" content="数据库之视图操作 · 数据库、视图操作。查看原文配图（旧图床）↗ 建立计算机系学生视图CS_S ； 代码： create view CS_S as select * from S where SDEPT = &#x27;计算机&#x27; 结果： （旧站配图链接已移除）">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/07/23/shu-ju-ku-zhi-shi-tu-cao-zuo-1/","name":"数据库之视图操作 · StriveZs 的研究手记","description":"数据库之视图操作 · 数据库、视图操作。查看原文配图（旧图床）↗ 建立计算机系学生视图CS_S ； 代码： create view CS_S as select * from S where SDEPT = '计算机' 结果： （旧站配图链接已移除）","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"数据库之视图操作","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/07/23/shu-ju-ku-zhi-shi-tu-cao-zuo-1/","datePublished":"2018-07-23"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.07.23　 /　 数据库 · 视图操作</div><h1>数据库之视图操作</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="数据库之视图操作"># 数据库之视图操作
+
+（旧站配图链接已移除）
+
+*   建立计算机系学生视图CS_S ；
+
+代码：
+```
+create view CS_S
+
+as
+
+select *
+
+from S
+
+where SDEPT = &#x27;计算机&#x27;
+
+  结果： （旧站配图链接已移除）
+
+*   建立计算机系女生视图CS_S1 ；
+
+代码：
+
+create view CS_S1
+
+as
+
+select *
+
+from S
+
+where SDEPT = &#x27;计算机&#x27; and SSEX = &#x27;女&#x27;
+
+  截图： （旧站配图链接已移除）
+
+*   建立无先修课（Cpno为NULL）的课程视图NP_C；
+
+代码：
+
+create view NP_C
+
+as
+
+select *
+
+from C
+
+where CPNO is NULL
+
+  截图： （旧站配图链接已移除）
+
+*   建立计算机系选修1号课程的学生视图CS_S2 ；
+
+代码：
+
+create view CS_S2
+
+as
+
+select S.*
+
+from S,SC
+
+where S.SNO = SC.SNO and SC.CNO = &#x27;1&#x27;
+
+  截图： （旧站配图链接已移除）
+
+*   建立计算机系选修数据库课程学生视图CS_S3 ；
+
+代码：
+
+create view CS_S#
+
+as
+
+select S.*
+
+from S,SC,C
+
+where S.SNO = SC.SNO and C.CNO = SC.CNO and C.CNAME = &#x27;数据库&#x27; and SDEPT = &#x27;计算机&#x27;
+
+  截图： （旧站配图链接已移除）
+
+*   将计算机系女生的年龄增加1岁；
+
+代码：
+
+update CS_S1
+
+set SAGE = SAGE + 1
+
+  截图： （旧站配图链接已移除）
+
+*   对CS_S3中学生专业修改为电子；
+
+代码：
+
+update CS_S3
+
+set SDEPT = &#x27;电子&#x27;
+
+where SNO = &#x27;E0002&#x27;
+
+  截图： 该学生被移出该视图了就 （旧站配图链接已移除）
+
+*   分别删除以上定义的各个视图。
+
+代码：
+
+drop view CS_S
+
+drop view CS_S1
+
+drop view CS_S2
+
+drop view CS_S3
+
+drop view NP_C
+```
+  截图： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span></p>
+<ul>
+<li>建立计算机系学生视图CS_S ；</li>
+</ul>
+<p>代码：</p>
+<figure><table><tr><td><pre>create view CS_S<br><br>as<br><br>select *<br><br>from S<br><br>where SDEPT = '计算机'<br><br>  结果： （旧站配图链接已移除）<br><br>*   建立计算机系女生视图CS_S1 ；<br><br>代码：<br><br>create view CS_S1<br><br>as<br><br>select *<br><br>from S<br><br>where SDEPT = '计算机' and SSEX = '女'<br><br>  截图： （旧站配图链接已移除）<br><br>*   建立无先修课（Cpno为NULL）的课程视图NP_C；<br><br>代码：<br><br>create view NP_C<br><br>as<br><br>select *<br><br>from C<br><br>where CPNO is NULL<br><br>  截图： （旧站配图链接已移除）<br><br>*   建立计算机系选修1号课程的学生视图CS_S2 ；<br><br>代码：<br><br>create view CS_S2<br><br>as<br><br>select S.*<br><br>from S,SC<br><br>where S.SNO = SC.SNO and SC.CNO = '1'<br><br>  截图： （旧站配图链接已移除）<br><br>*   建立计算机系选修数据库课程学生视图CS_S3 ；<br><br>代码：<br><br>create view CS_S#<br><br>as<br><br>select S.*<br><br>from S,SC,C<br><br>where S.SNO = SC.SNO and C.CNO = SC.CNO and C.CNAME = '数据库' and SDEPT = '计算机'<br><br>  截图： （旧站配图链接已移除）<br><br>*   将计算机系女生的年龄增加1岁；<br><br>代码：<br><br>update CS_S1<br><br>set SAGE = SAGE + 1<br><br>  截图： （旧站配图链接已移除）<br><br>*   对CS_S3中学生专业修改为电子；<br><br>代码：<br><br>update CS_S3<br><br>set SDEPT = '电子'<br><br>where SNO = 'E0002'<br><br>  截图： 该学生被移出该视图了就 （旧站配图链接已移除）<br><br>*   分别删除以上定义的各个视图。<br><br>代码：<br><br>drop view CS_S<br><br>drop view CS_S1<br><br>drop view CS_S2<br><br>drop view CS_S3<br><br>drop view NP_C<br></pre></td></tr></table></figure>
+<p>截图： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=%E6%95%B0%E6%8D%AE%E5%BA%93">数据库</a><a href="../../../../archive.html?tag=%E8%A7%86%E5%9B%BE%E6%93%8D%E4%BD%9C">视图操作</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/06/21/shu-ju-ku-sql-yu-ju-yu-fa-yi-ji-li-zi-1/index.html">数据库SQL语句语法以及例子 ↗</a><a href="../../../../2018/05/01/shu-ju-ku-excel-wen-jian-dao-ru-select-yu-ju-de-ji-chu-cao-zuo-1/index.html">数据库 Excel文件导入&amp;Select语句的基础操作 ↗</a><a href="../../../../2018/04/12/shu-ju-ku-sql-chuang-jian-shu-ju-ku-1/index.html">数据库—SQL创建数据库 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

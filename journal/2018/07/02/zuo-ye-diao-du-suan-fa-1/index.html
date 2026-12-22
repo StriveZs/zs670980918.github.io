@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>作业调度算法 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/07/02/zuo-ye-diao-du-suan-fa-1/">
+<meta name="description" content="作业调度算法 · 操作系统、调度。查看原文配图（旧图床）↗ 处理机调度的层次： 高级调度：其主要功能是根据某种算法，决定将外存上处于后备队列中的哪个几个作业调度内存。 低级调度：主要功能是根据某种算法，决定就绪队列中的哪个进程应获得处理机。 中级调度：主要目的是提高内存利用率和系统吞吐量，功能是将内存上暂时不">
+<meta property="og:title" content="作业调度算法 · StriveZs 的研究手记">
+<meta property="og:description" content="作业调度算法 · 操作系统、调度。查看原文配图（旧图床）↗ 处理机调度的层次： 高级调度：其主要功能是根据某种算法，决定将外存上处于后备队列中的哪个几个作业调度内存。 低级调度：主要功能是根据某种算法，决定就绪队列中的哪个进程应获得处理机。 中级调度：主要目的是提高内存利用率和系统吞吐量，功能是将内存上暂时不">
+<meta property="og:url" content="https://strivezs.com/2018/07/02/zuo-ye-diao-du-suan-fa-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="作业调度算法 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="作业调度算法 · StriveZs 的研究手记">
+<meta name="twitter:description" content="作业调度算法 · 操作系统、调度。查看原文配图（旧图床）↗ 处理机调度的层次： 高级调度：其主要功能是根据某种算法，决定将外存上处于后备队列中的哪个几个作业调度内存。 低级调度：主要功能是根据某种算法，决定就绪队列中的哪个进程应获得处理机。 中级调度：主要目的是提高内存利用率和系统吞吐量，功能是将内存上暂时不">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/07/02/zuo-ye-diao-du-suan-fa-1/","name":"作业调度算法 · StriveZs 的研究手记","description":"作业调度算法 · 操作系统、调度。查看原文配图（旧图床）↗ 处理机调度的层次： 高级调度：其主要功能是根据某种算法，决定将外存上处于后备队列中的哪个几个作业调度内存。 低级调度：主要功能是根据某种算法，决定就绪队列中的哪个进程应获得处理机。 中级调度：主要目的是提高内存利用率和系统吞吐量，功能是将内存上暂时不","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"作业调度算法","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/07/02/zuo-ye-diao-du-suan-fa-1/","datePublished":"2018-07-02"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.07.02　 /　 操作系统 · 调度</div><h1>作业调度算法</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="作业调度算法"># 作业调度算法
+
+（旧站配图链接已移除） **处理机调度的层次：**
+
+*   高级调度：其主要功能是根据某种算法，决定将外存上处于后备队列中的哪个几个作业调度内存。
+*   低级调度：主要功能是根据某种算法，决定就绪队列中的哪个进程应获得处理机。
+*   中级调度：主要目的是提高内存利用率和系统吞吐量，功能是将内存上暂时不用的进程调入外存。
+
+  **CPU利用率=（CPU有效工作时间）/（CPU有效工作时间+CPU空闲等待时间）**   **周转时间：是指从作业被提交给系统开始，到作业执行完毕的时间（其中也包括作业等待CPU的时间）** **带权周转时间=（周转时间）/（需要系统为它提供服务的时间）** 上面两个常在作业调度时，用来计算作业的平均周转时间和平均带权周转时间使用。   **作业调度算法：** **     先来先服务调度算法（FCFS）：** 实质上就是先到的作业先使用处理机，后到的则等待直到它接受调度使用处理机。 （旧站配图链接已移除） 平均周转时间=（2+5+5）/3 平均带权周转时间=（1+1.25+5）/3 **      短作业优先算法（SJF）** 算法思想：从外存后备队列中选择需要提供服务时间最短的作业调入内存，给它分配处理机。 （旧站配图链接已移除） **     优先级调度算法** 优先级调度算法基于作业的紧迫程度来对作业进行调度。该优先级是由外部赋予，调度算法根据该优先级进行作业调度。 （旧站配图链接已移除） **    高响应比优先调度算法** 该算法定义了一个动态的优先权用来作为调度算法的依据，优先权高的作业优先被调度。 优先权的计算公式=（等待时间+要求服务时间）/要求服务时间 这样既考虑到了作业的等待时间又考虑到了作业运行时间。 由于计算过程比较麻烦这里就不给出过程了，只需在一个作业处理完毕后，在计算等待队列中所有作业的优先权即可，然后在根据优先权进行作业调度。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> <strong>处理机调度的层次：</strong></p>
+<ul>
+<li>高级调度：其主要功能是根据某种算法，决定将外存上处于后备队列中的哪个几个作业调度内存。</li>
+<li>低级调度：主要功能是根据某种算法，决定就绪队列中的哪个进程应获得处理机。</li>
+<li>中级调度：主要目的是提高内存利用率和系统吞吐量，功能是将内存上暂时不用的进程调入外存。</li>
+</ul>
+<p><strong>CPU利用率=（CPU有效工作时间）/（CPU有效工作时间+CPU空闲等待时间）</strong>   <strong>周转时间：是指从作业被提交给系统开始，到作业执行完毕的时间（其中也包括作业等待CPU的时间）</strong> <strong>带权周转时间=（周转时间）/（需要系统为它提供服务的时间）</strong> 上面两个常在作业调度时，用来计算作业的平均周转时间和平均带权周转时间使用。   <strong>作业调度算法：</strong> **     先来先服务调度算法（FCFS）：** 实质上就是先到的作业先使用处理机，后到的则等待直到它接受调度使用处理机。 <span class="oldimage">（旧站配图链接已移除）</span> 平均周转时间=（2+5+5）/3 平均带权周转时间=（1+1.25+5）/3 **      短作业优先算法（SJF）** 算法思想：从外存后备队列中选择需要提供服务时间最短的作业调入内存，给它分配处理机。 <span class="oldimage">（旧站配图链接已移除）</span> **     优先级调度算法** 优先级调度算法基于作业的紧迫程度来对作业进行调度。该优先级是由外部赋予，调度算法根据该优先级进行作业调度。 <span class="oldimage">（旧站配图链接已移除）</span> **    高响应比优先调度算法** 该算法定义了一个动态的优先权用来作为调度算法的依据，优先权高的作业优先被调度。 优先权的计算公式=（等待时间+要求服务时间）/要求服务时间 这样既考虑到了作业的等待时间又考虑到了作业运行时间。 由于计算过程比较麻烦这里就不给出过程了，只需在一个作业处理完毕后，在计算等待队列中所有作业的优先权即可，然后在根据优先权进行作业调度。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%BD%91%E7%BB%9C">系统与网络</a><a href="../../../../archive.html?tag=%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F">操作系统</a><a href="../../../../archive.html?tag=%E8%B0%83%E5%BA%A6">调度</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/06/30/jin-cheng-diao-du-suan-fa-1/index.html">进程调度算法 ↗</a><a href="../../../../2018/06/12/jin-cheng-tong-bu-zhi-sheng-chan-zhe-xiao-fei-zhe-wen-ti-1/index.html">进程同步之生产者消费者问题 ↗</a><a href="../../../../2021/07/19/LRU%28%E6%9C%80%E8%BF%91%E6%9C%80%E5%B0%91%E4%BD%BF%E7%94%A8%29%E7%BC%93%E5%AD%98%E6%9C%BA%E5%88%B6/index.html">LRU缓存机制 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

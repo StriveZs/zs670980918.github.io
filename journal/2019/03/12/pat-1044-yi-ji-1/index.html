@@ -1,0 +1,178 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1044（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1044-yi-ji-1/">
+<meta name="description" content="Pat_1044（乙级） · PAT。1044 火星数字 （20 分） 原文地址 火星人是以 13 进制计数的： 地球人的 0 被火星人称为 tret。 地球人数字 1 到 12 的火星文分别为：jan, feb, mar, apr, may, jun, jly, aug, sep, oct, nov, de">
+<meta property="og:title" content="Pat_1044（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1044（乙级） · PAT。1044 火星数字 （20 分） 原文地址 火星人是以 13 进制计数的： 地球人的 0 被火星人称为 tret。 地球人数字 1 到 12 的火星文分别为：jan, feb, mar, apr, may, jun, jly, aug, sep, oct, nov, de">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1044-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1044（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1044（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1044（乙级） · PAT。1044 火星数字 （20 分） 原文地址 火星人是以 13 进制计数的： 地球人的 0 被火星人称为 tret。 地球人数字 1 到 12 的火星文分别为：jan, feb, mar, apr, may, jun, jly, aug, sep, oct, nov, de">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1044-yi-ji-1/","name":"Pat_1044（乙级） · StriveZs 的研究手记","description":"Pat_1044（乙级） · PAT。1044 火星数字 （20 分） 原文地址 火星人是以 13 进制计数的： 地球人的 0 被火星人称为 tret。 地球人数字 1 到 12 的火星文分别为：jan, feb, mar, apr, may, jun, jly, aug, sep, oct, nov, de","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1044（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1044-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1044（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1044（乙级）"># Pat_1044（乙级）
+
+1044 火星数字 （20 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805279328157696)
+
+火星人是以 13 进制计数的：
+
+*   地球人的 0 被火星人称为 tret。
+*   地球人数字 1 到 12 的火星文分别为：jan, feb, mar, apr, may, jun, jly, aug, sep, oct, nov, dec。
+*   火星人将进位以后的 12 个高位数字分别称为：tam, hel, maa, huh, tou, kes, hei, elo, syy, lok, mer, jou。
+
+例如地球人的数字 `29` 翻译成火星文就是 `hel mar`；而火星文 `elo nov` 对应地球数字 `115`。为了方便交流，请你编写程序实现地球和火星数字之间的互译。
+
+### 输入格式：
+
+输入第一行给出一个正整数 N（&lt;100），随后 N 行，每行给出一个 \[0, 169) 区间内的数字 —— 或者是地球文，或者是火星文。
+
+### 输出格式：
+
+对应输入的每一行，在一行中输出翻译后的另一种语言的数字。
+
+### 输入样例：
+
+    4
+    29
+    5
+    elo nov
+    tam
+    
+
+### 输出样例：
+
+    hel mar
+    may
+    115
+    13
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+#include&lt;math.h&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+
+
+string num1\[25\] = {&quot;tret&quot;,&quot;jan&quot;, &quot;feb&quot;, &quot;mar&quot;, &quot;apr&quot;, &quot;may&quot;, &quot;jun&quot;, &quot;jly&quot;, &quot;aug&quot;, &quot;sep&quot;, &quot;oct&quot;, &quot;nov&quot;, &quot;dec&quot;,&quot;tam&quot;, &quot;hel&quot;, &quot;maa&quot;, &quot;huh&quot;, &quot;tou&quot;, &quot;kes&quot;, &quot;hei&quot;, &quot;elo&quot;, &quot;syy&quot;, &quot;lok&quot;, &quot;mer&quot;, &quot;jou&quot;};
+string num2\[13\] = {&quot;&quot;,&quot;tam&quot;, &quot;hel&quot;, &quot;maa&quot;, &quot;huh&quot;, &quot;tou&quot;, &quot;kes&quot;, &quot;hei&quot;, &quot;elo&quot;, &quot;syy&quot;, &quot;lok&quot;, &quot;mer&quot;, &quot;jou&quot;};
+
+//字符串变为数字
+int strToNum(string s1){
+    int len = s1.length();
+    int num = 0;
+    reverse(s1.begin(),s1.end());
+    while(len &gt; 0){
+        num += (s1\[len-1\] - &#x27;0&#x27;)*round(pow(10,len-1));
+        len--;
+    }
+    return num;
+}
+
+//地球转火星
+void EarthToMars(string s1){
+    int temp = strToNum(s1);
+    if(temp &lt; 13){
+        cout&lt;&lt;num1\[temp\]&lt;&lt;endl;
+    }
+    else if(temp%13 == 0){
+        cout&lt;&lt;num2\[temp/13\]&lt;&lt;endl;
+    }
+    else{
+        cout&lt;&lt;num2\[temp/13\]&lt;&lt;&quot; &quot;&lt;&lt;num1\[temp%13\]&lt;&lt;endl;
+    }
+}
+
+//火星转地球
+void MarsToEarth(string s1){
+    string a\[13\] = {&quot;###&quot;, &quot;jan&quot;, &quot;feb&quot;, &quot;mar&quot;, &quot;apr&quot;, &quot;may&quot;, &quot;jun&quot;, &quot;jly&quot;, &quot;aug&quot;, &quot;sep&quot;, &quot;oct&quot;, &quot;nov&quot;, &quot;dec&quot;};
+    string b\[13\] = {&quot;###&quot;, &quot;tam&quot;, &quot;hel&quot;, &quot;maa&quot;, &quot;huh&quot;, &quot;tou&quot;, &quot;kes&quot;, &quot;hei&quot;, &quot;elo&quot;, &quot;syy&quot;, &quot;lok&quot;, &quot;mer&quot;, &quot;jou&quot;};
+    int len = s1.length();
+    if(len == 3){
+        for(int i=1;i&lt;13;i++){
+            if(s1 == a\[i\]){
+                cout&lt;&lt;i&lt;&lt;endl;
+            }
+            else if(s1 == b\[i\]){
+                cout&lt;&lt;i * 13&lt;&lt;endl;
+            }
+        }
+    }else{
+        int temp1=0,temp2=0;
+        string t1 = s1.substr(0,3);
+        string t2 = s1.substr(4,3);
+        for(int i=1;i&lt;13;i++){
+            if(t1 == b\[i\]){
+                temp1 = i;
+            }
+            if(t2 == a\[i\]){
+                temp2 = i;
+            }
+        }
+        cout&lt;&lt;temp1 * 13 + temp2&lt;&lt;endl;
+    }
+
+}
+
+int main(){
+    int num,t;
+    cin&gt;&gt;num;
+    t = num;
+    string str;
+    while(num &gt; 0){
+        if(t == num){
+            cin.get();
+        }
+        getline(cin,str);
+        //cout&lt;&lt;s1;
+        if(str\[0\]&gt;=&#x27;0&#x27; &amp;&amp; str\[0\]&lt;=&#x27;9&#x27;){
+            EarthToMars(str);
+        }
+        else{
+            MarsToEarth(str);
+        }
+        num--;
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1044 火星数字 （20 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805279328157696" rel="noreferrer">原文地址</a></p>
+<p>火星人是以 13 进制计数的：</p>
+<ul>
+<li>地球人的 0 被火星人称为 tret。</li>
+<li>地球人数字 1 到 12 的火星文分别为：jan, feb, mar, apr, may, jun, jly, aug, sep, oct, nov, dec。</li>
+<li>火星人将进位以后的 12 个高位数字分别称为：tam, hel, maa, huh, tou, kes, hei, elo, syy, lok, mer, jou。</li>
+</ul>
+<p>例如地球人的数字 <code>29</code> 翻译成火星文就是 <code>hel mar</code>；而火星文 <code>elo nov</code> 对应地球数字 <code>115</code>。为了方便交流，请你编写程序实现地球和火星数字之间的互译。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出一个正整数 N（&lt;100），随后 N 行，每行给出一个 [0, 169) 区间内的数字 —— 或者是地球文，或者是火星文。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>对应输入的每一行，在一行中输出翻译后的另一种语言的数字。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>4
+29
+5
+elo nov
+tam
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>hel mar
+may
+115
+13
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br>#include&lt;math.h&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br><br><br>string num1\[25\] = {"tret","jan", "feb", "mar", "apr", "may", "jun", "jly", "aug", "sep", "oct", "nov", "dec","tam", "hel", "maa", "huh", "tou", "kes", "hei", "elo", "syy", "lok", "mer", "jou"};<br>string num2\[13\] = {"","tam", "hel", "maa", "huh", "tou", "kes", "hei", "elo", "syy", "lok", "mer", "jou"};<br><br>//字符串变为数字<br>int strToNum(string s1){<br>    int len = s1.length();<br>    int num = 0;<br>    reverse(s1.begin(),s1.end());<br>    while(len &gt; 0){<br>        num += (s1\[len-1\] - '0')*round(pow(10,len-1));<br>        len--;<br>    }<br>    return num;<br>}<br><br>//地球转火星<br>void EarthToMars(string s1){<br>    int temp = strToNum(s1);<br>    if(temp &lt; 13){<br>        cout&lt;&lt;num1\[temp\]&lt;&lt;endl;<br>    }<br>    else if(temp%13 == 0){<br>        cout&lt;&lt;num2\[temp/13\]&lt;&lt;endl;<br>    }<br>    else{<br>        cout&lt;&lt;num2\[temp/13\]&lt;&lt;" "&lt;&lt;num1\[temp%13\]&lt;&lt;endl;<br>    }<br>}<br><br>//火星转地球<br>void MarsToEarth(string s1){<br>    string a\[13\] = {"###", "jan", "feb", "mar", "apr", "may", "jun", "jly", "aug", "sep", "oct", "nov", "dec"};<br>    string b\[13\] = {"###", "tam", "hel", "maa", "huh", "tou", "kes", "hei", "elo", "syy", "lok", "mer", "jou"};<br>    int len = s1.length();<br>    if(len == 3){<br>        for(int i=1;i&lt;13;i++){<br>            if(s1 == a\[i\]){<br>                cout&lt;&lt;i&lt;&lt;endl;<br>            }<br>            else if(s1 == b\[i\]){<br>                cout&lt;&lt;i * 13&lt;&lt;endl;<br>            }<br>        }<br>    }else{<br>        int temp1=0,temp2=0;<br>        string t1 = s1.substr(0,3);<br>        string t2 = s1.substr(4,3);<br>        for(int i=1;i&lt;13;i++){<br>            if(t1 == b\[i\]){<br>                temp1 = i;<br>            }<br>            if(t2 == a\[i\]){<br>                temp2 = i;<br>            }<br>        }<br>        cout&lt;&lt;temp1 * 13 + temp2&lt;&lt;endl;<br>    }<br><br>}<br><br>int main(){<br>    int num,t;<br>    cin&gt;&gt;num;<br>    t = num;<br>    string str;<br>    while(num &gt; 0){<br>        if(t == num){<br>            cin.get();<br>        }<br>        getline(cin,str);<br>        //cout&lt;&lt;s1;<br>        if(str\[0\]&gt;='0' &amp;&amp; str\[0\]&lt;='9'){<br>            EarthToMars(str);<br>        }<br>        else{<br>            MarsToEarth(str);<br>        }<br>        num--;<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1045-yi-ji-1/index.html">Pat_1045（乙级） ↗</a><a href="../../../../2019/03/12/pat-1043-yi-ji-1/index.html">Pat_1043（乙级） ↗</a><a href="../../../../2019/03/12/pat-1046-yi-ji-1/index.html">Pat_1046（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

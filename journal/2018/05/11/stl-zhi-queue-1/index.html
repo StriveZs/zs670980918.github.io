@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>STL之queue · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/11/stl-zhi-queue-1/">
+<meta name="description" content="STL之queue · C/C++、queue。queue单向队列使用 queue单向队列与 栈 有点类似，一个是在同一端存取数据，另一个是在一端存入数据，另一端取出数据。单向队列中的数据是先进先出（First In First Out,FIFO）。在STL中，单向队列也是以别的容器作为底部结构，再将接口改变">
+<meta property="og:title" content="STL之queue · StriveZs 的研究手记">
+<meta property="og:description" content="STL之queue · C/C++、queue。queue单向队列使用 queue单向队列与 栈 有点类似，一个是在同一端存取数据，另一个是在一端存入数据，另一端取出数据。单向队列中的数据是先进先出（First In First Out,FIFO）。在STL中，单向队列也是以别的容器作为底部结构，再将接口改变">
+<meta property="og:url" content="https://strivezs.com/2018/05/11/stl-zhi-queue-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="STL之queue · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="STL之queue · StriveZs 的研究手记">
+<meta name="twitter:description" content="STL之queue · C/C++、queue。queue单向队列使用 queue单向队列与 栈 有点类似，一个是在同一端存取数据，另一个是在一端存入数据，另一端取出数据。单向队列中的数据是先进先出（First In First Out,FIFO）。在STL中，单向队列也是以别的容器作为底部结构，再将接口改变">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/11/stl-zhi-queue-1/","name":"STL之queue · StriveZs 的研究手记","description":"STL之queue · C/C++、queue。queue单向队列使用 queue单向队列与 栈 有点类似，一个是在同一端存取数据，另一个是在一端存入数据，另一端取出数据。单向队列中的数据是先进先出（First In First Out,FIFO）。在STL中，单向队列也是以别的容器作为底部结构，再将接口改变","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"STL之queue","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/11/stl-zhi-queue-1/","datePublished":"2018-05-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.11　 /　 C/C++ · queue</div><h1>STL之queue</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="STL之queue"># STL之queue
+
+queue单向队列使用 queue单向队列与[栈](http://blog.csdn.net/morewindows/article/details/6950881)有点类似，一个是在同一端存取数据，另一个是在一端存入数据，另一端取出数据。单向队列中的数据是先进先出（First In First Out,FIFO）。在STL中，单向队列也是以别的容器作为底部结构，再将接口改变，使之符合单向队列的特性就可以了。因此实现也是非常方便的。下面就给出单向队列的函数列表和VS2008中单向队列的源代码。单向队列一共6个常用函数（front()、back()、push()、pop()、empty()、size()），与[栈](http://blog.csdn.net/morewindows/article/details/6950881)的常用函数较为相似。 （旧站配图链接已移除） 由于仅需取队首和队尾元素的操作，因此**queue****队列容器并不提供任何类型的迭代器对队列中其他位置处的元素进行访问操作。** **函数** **构造函数：** queue&lt;类型&gt;c   创建一个空间queue queue&lt;类型&gt;c1(c2)  用c2初始化c1   数据访问与增减 c.front（）  返回队列头部数据 c.back（）  返回队列尾部数据 c.push（elem）  在队列尾部增加elem数据 c.pop（）   队列头部数据出队   其他操作 c.empty（）  判断队列是否为空 c.size（）  返回队列中数据的个数 代码：
+```
+#include&lt;iostream&gt;
+#include&lt;queue&gt;
+
+using namespace std;
+int main()
+{
+    //创建队列1
+    queue&lt;int&gt;test1;
+    cout&lt;&lt;&quot;判断队列test1是否为空：&quot;&lt;&lt;test1.empty()&lt;&lt;endl;
+    cout&lt;&lt;&quot;得到队列test1元素个数:&quot;&lt;&lt;test1.size()&lt;&lt;endl;
+    test1.push(1);
+    test1.push(2);
+    queue&lt;int&gt;test2(test1);
+    //打印队列元素
+    int t=test1.size();
+    for(int i=0;i&lt;t;i++)
+    {
+        cout&lt;&lt;test1.front()&lt;&lt;&quot; &quot;;
+        test1.pop();
+    }
+    cout&lt;&lt;endl;
+    cout&lt;&lt;test2.back()&lt;&lt;&quot; &quot;&lt;&lt;test2.front()&lt;&lt;endl;
+    return 0;
+}
+```
+结果： （旧站配图链接已移除）
+</textarea></div><article><p>queue单向队列使用 queue单向队列与<a href="http://blog.csdn.net/morewindows/article/details/6950881" rel="noreferrer">栈</a>有点类似，一个是在同一端存取数据，另一个是在一端存入数据，另一端取出数据。单向队列中的数据是先进先出（First In First Out,FIFO）。在STL中，单向队列也是以别的容器作为底部结构，再将接口改变，使之符合单向队列的特性就可以了。因此实现也是非常方便的。下面就给出单向队列的函数列表和VS2008中单向队列的源代码。单向队列一共6个常用函数（front()、back()、push()、pop()、empty()、size()），与<a href="http://blog.csdn.net/morewindows/article/details/6950881" rel="noreferrer">栈</a>的常用函数较为相似。 <span class="oldimage">（旧站配图链接已移除）</span> 由于仅需取队首和队尾元素的操作，因此<strong>queue****队列容器并不提供任何类型的迭代器对队列中其他位置处的元素进行访问操作。</strong> <strong>函数</strong> <strong>构造函数：</strong> queue&lt;类型&gt;c   创建一个空间queue queue&lt;类型&gt;c1(c2)  用c2初始化c1   数据访问与增减 c.front（）  返回队列头部数据 c.back（）  返回队列尾部数据 c.push（elem）  在队列尾部增加elem数据 c.pop（）   队列头部数据出队   其他操作 c.empty（）  判断队列是否为空 c.size（）  返回队列中数据的个数 代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;queue&gt;<br><br>using namespace std;<br>int main()<br>{<br>    //创建队列1<br>    queue&lt;int&gt;test1;<br>    cout&lt;&lt;"判断队列test1是否为空："&lt;&lt;test1.empty()&lt;&lt;endl;<br>    cout&lt;&lt;"得到队列test1元素个数:"&lt;&lt;test1.size()&lt;&lt;endl;<br>    test1.push(1);<br>    test1.push(2);<br>    queue&lt;int&gt;test2(test1);<br>    //打印队列元素<br>    int t=test1.size();<br>    for(int i=0;i&lt;t;i++)<br>    {<br>        cout&lt;&lt;test1.front()&lt;&lt;" ";<br>        test1.pop();<br>    }<br>    cout&lt;&lt;endl;<br>    cout&lt;&lt;test2.back()&lt;&lt;" "&lt;&lt;test2.front()&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=queue">queue</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/10/c-zhi-ji-cheng-pai-sheng-1/index.html">C++之继承派生 ↗</a><a href="../../../../2018/05/13/stl-zhi-heap-1/index.html">STL之heap ↗</a><a href="../../../../2018/05/09/stl-zhi-stack-xue-xi-1/index.html">STL之Stack学习 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

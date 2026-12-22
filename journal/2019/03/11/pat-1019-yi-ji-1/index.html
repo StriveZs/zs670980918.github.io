@@ -1,0 +1,163 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1019（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/11/pat-1019-yi-ji-1/">
+<meta name="description" content="Pat_1019（乙级） · PAT。1019 数字黑洞 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805302786899968 给定任一个各位数字不完全相同的 4 位正整数，如果我们先把 4 个数字按非">
+<meta property="og:title" content="Pat_1019（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1019（乙级） · PAT。1019 数字黑洞 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805302786899968 给定任一个各位数字不完全相同的 4 位正整数，如果我们先把 4 个数字按非">
+<meta property="og:url" content="https://strivezs.com/2019/03/11/pat-1019-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1019（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1019（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1019（乙级） · PAT。1019 数字黑洞 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805302786899968 给定任一个各位数字不完全相同的 4 位正整数，如果我们先把 4 个数字按非">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/11/pat-1019-yi-ji-1/","name":"Pat_1019（乙级） · StriveZs 的研究手记","description":"Pat_1019（乙级） · PAT。1019 数字黑洞 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805302786899968 给定任一个各位数字不完全相同的 4 位正整数，如果我们先把 4 个数字按非","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1019（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/11/pat-1019-yi-ji-1/","datePublished":"2019-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.11　 /　 PAT</div><h1>Pat_1019（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1019（乙级）"># Pat_1019（乙级）
+
+1019 数字黑洞 （20 分） 地址：https://pintia.cn/problem-sets/994805260223102976/problems/994805302786899968
+
+给定任一个各位数字不完全相同的 4 位正整数，如果我们先把 4 个数字按非递增排序，再按非递减排序，然后用第 1 个数字减第 2 个数字，将得到一个新的数字。一直重复这样做，我们很快会停在有“数字黑洞”之称的 `6174`，这个神奇的数字也叫 Kaprekar 常数。 例如，我们从`6767`开始，将得到
+
+    7766 - 6677 = 1089
+    9810 - 0189 = 9621
+    9621 - 1269 = 8352
+    8532 - 2358 = 6174
+    7641 - 1467 = 6174
+    ... ...
+    
+
+现给定任意 4 位正整数，请编写程序演示到达黑洞的过程。
+
+### 输入格式：
+
+输入给出一个 (0,10​4​​) 区间内的正整数 N。
+
+### 输出格式：
+
+如果 N 的 4 位数字全相等，则在一行内输出 `N - N = 0000`；否则将计算的每一步在一行内输出，直到 `6174` 作为差出现，输出格式见样例。注意每个数字按 `4` 位数格式输出。
+
+### 输入样例 1：
+
+    6767
+    
+
+### 输出样例 1：
+
+    7766 - 6677 = 1089
+    9810 - 0189 = 9621
+    9621 - 1269 = 8352
+    8532 - 2358 = 6174
+    
+
+### 输入样例 2：
+
+    2222
+    
+
+### 输出样例 2：
+
+    2222 - 2222 = 0000
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;iomanip&gt;
+#include&lt;algorithm&gt;
+using namespace std;
+bool cmp(int a,int b)//设计函数以降序 
+{
+	return a&gt;b;
+}
+int GetNum(int *a)//将数组内的元素转为数字 
+{
+	int sum=0;
+	for(int i=0;i&lt;4;i++)
+	sum=sum*10+a\[i\];
+	return sum;
+}
+void Clear(int *a)//清空数组内的元素，即将数组内的元素置0 
+{
+	for(int i=0;i&lt;4;i++)
+	a\[i\]=0;
+}
+void StoreNum(int *a,int n)//将数字存储至数组中 
+{
+	int i=0;
+	while(n)
+	{
+		a\[i++\]=n%10;
+		n/=10;	
+	}
+}
+void OutPut(int *a)
+{
+	int n1,n2,n;
+	do
+	{
+		sort(a,a+4,cmp);//降序 
+		n1=GetNum(a);
+		cout&lt;&lt;setw(4)&lt;&lt;setfill(&#x27;0&#x27;)&lt;&lt;right&lt;&lt;n1&lt;&lt;&quot; - &quot;;
+		sort(a,a+4);//升序 
+		n2=GetNum(a);
+		n=n1-n2;
+		cout&lt;&lt;setw(4)&lt;&lt;setfill(&#x27;0&#x27;)&lt;&lt;right&lt;&lt;n2&lt;&lt;&quot; = &quot;;
+		cout&lt;&lt;setw(4)&lt;&lt;setfill(&#x27;0&#x27;)&lt;&lt;right&lt;&lt;n&lt;&lt;&#x27;\\n&#x27;;
+		Clear(a);//清空 
+		StoreNum(a,n);//存储差 
+	}while(n!=6174);
+}
+int main()
+{
+	int N,a\[4\]={0},i=0;//定义存储数字的数组,初始化元素都为0 
+	cin&gt;&gt;N;
+	StoreNum(a,N);
+	if(a\[0\]==a\[1\]&amp;&amp;a\[0\]==a\[2\]&amp;&amp;a\[0\]==a\[3\])
+	{
+		cout&lt;&lt;a\[0\]&lt;&lt;a\[0\]&lt;&lt;a\[0\]&lt;&lt;a\[0\]&lt;&lt;&quot; - &quot;&lt;&lt;a\[0\]&lt;&lt;a\[0\]&lt;&lt;a\[0\]&lt;&lt;a\[0\];
+		cout&lt;&lt;&quot; = 0000&quot;;
+	}
+	else 
+	OutPut(a);
+	return 0;
+}
+```
+</textarea></div><article><p>1019 数字黑洞 （20 分） 地址：<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805302786899968" rel="noreferrer">https://pintia.cn/problem-sets/994805260223102976/problems/994805302786899968</a></p>
+<p>给定任一个各位数字不完全相同的 4 位正整数，如果我们先把 4 个数字按非递增排序，再按非递减排序，然后用第 1 个数字减第 2 个数字，将得到一个新的数字。一直重复这样做，我们很快会停在有“数字黑洞”之称的 <code>6174</code>，这个神奇的数字也叫 Kaprekar 常数。 例如，我们从<code>6767</code>开始，将得到</p>
+<pre><code>7766 - 6677 = 1089
+9810 - 0189 = 9621
+9621 - 1269 = 8352
+8532 - 2358 = 6174
+7641 - 1467 = 6174
+... ...
+</code></pre>
+<p>现给定任意 4 位正整数，请编写程序演示到达黑洞的过程。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入给出一个 (0,10​4​​) 区间内的正整数 N。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>如果 N 的 4 位数字全相等，则在一行内输出 <code>N - N = 0000</code>；否则将计算的每一步在一行内输出，直到 <code>6174</code> 作为差出现，输出格式见样例。注意每个数字按 <code>4</code> 位数格式输出。</p>
+<h3><a>¶</a>输入样例 1：</h3>
+<pre><code>6767
+</code></pre>
+<h3><a>¶</a>输出样例 1：</h3>
+<pre><code>7766 - 6677 = 1089
+9810 - 0189 = 9621
+9621 - 1269 = 8352
+8532 - 2358 = 6174
+</code></pre>
+<h3><a>¶</a>输入样例 2：</h3>
+<pre><code>2222
+</code></pre>
+<h3><a>¶</a>输出样例 2：</h3>
+<pre><code>2222 - 2222 = 0000
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;iomanip&gt;<br>#include&lt;algorithm&gt;<br>using namespace std;<br>bool cmp(int a,int b)//设计函数以降序 <br>{<br>	return a&gt;b;<br>}<br>int GetNum(int *a)//将数组内的元素转为数字 <br>{<br>	int sum=0;<br>	for(int i=0;i&lt;4;i++)<br>	sum=sum*10+a\[i\];<br>	return sum;<br>}<br>void Clear(int *a)//清空数组内的元素，即将数组内的元素置0 <br>{<br>	for(int i=0;i&lt;4;i++)<br>	a\[i\]=0;<br>}<br>void StoreNum(int *a,int n)//将数字存储至数组中 <br>{<br>	int i=0;<br>	while(n)<br>	{<br>		a\[i++\]=n%10;<br>		n/=10;	<br>	}<br>}<br>void OutPut(int *a)<br>{<br>	int n1,n2,n;<br>	do<br>	{<br>		sort(a,a+4,cmp);//降序 <br>		n1=GetNum(a);<br>		cout&lt;&lt;setw(4)&lt;&lt;setfill('0')&lt;&lt;right&lt;&lt;n1&lt;&lt;" - ";<br>		sort(a,a+4);//升序 <br>		n2=GetNum(a);<br>		n=n1-n2;<br>		cout&lt;&lt;setw(4)&lt;&lt;setfill('0')&lt;&lt;right&lt;&lt;n2&lt;&lt;" = ";<br>		cout&lt;&lt;setw(4)&lt;&lt;setfill('0')&lt;&lt;right&lt;&lt;n&lt;&lt;'\\n';<br>		Clear(a);//清空 <br>		StoreNum(a,n);//存储差 <br>	}while(n!=6174);<br>}<br>int main()<br>{<br>	int N,a\[4\]={0},i=0;//定义存储数字的数组,初始化元素都为0 <br>	cin&gt;&gt;N;<br>	StoreNum(a,N);<br>	if(a\[0\]==a\[1\]&amp;&amp;a\[0\]==a\[2\]&amp;&amp;a\[0\]==a\[3\])<br>	{<br>		cout&lt;&lt;a\[0\]&lt;&lt;a\[0\]&lt;&lt;a\[0\]&lt;&lt;a\[0\]&lt;&lt;" - "&lt;&lt;a\[0\]&lt;&lt;a\[0\]&lt;&lt;a\[0\]&lt;&lt;a\[0\];<br>		cout&lt;&lt;" = 0000";<br>	}<br>	else <br>	OutPut(a);<br>	return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/11/pat-1020-yi-ji-1/index.html">Pat_1020（乙级） ↗</a><a href="../../../../2019/03/11/pat-1018-yi-ji-1/index.html">Pat_1018（乙级） ↗</a><a href="../../../../2019/03/12/pat-1021-yi-ji-1/index.html">Pat_1021（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

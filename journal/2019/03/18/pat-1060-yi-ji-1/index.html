@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1060（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1060-yi-ji-1/">
+<meta name="description" content="Pat_1060（乙级） · PAT。1060 爱丁顿数 （25 分) 原文地址 英国天文学家爱丁顿很喜欢骑车。据说他为了炫耀自己的骑车功力，还定义了一个“爱丁顿数” E ，即满足有 E 天骑车超过 E 英里的最大整数 E。据说爱丁顿自己的 E 等于87。 现给定某人 N 天的骑车距离，请你算出对应的爱丁顿数">
+<meta property="og:title" content="Pat_1060（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1060（乙级） · PAT。1060 爱丁顿数 （25 分) 原文地址 英国天文学家爱丁顿很喜欢骑车。据说他为了炫耀自己的骑车功力，还定义了一个“爱丁顿数” E ，即满足有 E 天骑车超过 E 英里的最大整数 E。据说爱丁顿自己的 E 等于87。 现给定某人 N 天的骑车距离，请你算出对应的爱丁顿数">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1060-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1060（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1060（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1060（乙级） · PAT。1060 爱丁顿数 （25 分) 原文地址 英国天文学家爱丁顿很喜欢骑车。据说他为了炫耀自己的骑车功力，还定义了一个“爱丁顿数” E ，即满足有 E 天骑车超过 E 英里的最大整数 E。据说爱丁顿自己的 E 等于87。 现给定某人 N 天的骑车距离，请你算出对应的爱丁顿数">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1060-yi-ji-1/","name":"Pat_1060（乙级） · StriveZs 的研究手记","description":"Pat_1060（乙级） · PAT。1060 爱丁顿数 （25 分) 原文地址 英国天文学家爱丁顿很喜欢骑车。据说他为了炫耀自己的骑车功力，还定义了一个“爱丁顿数” E ，即满足有 E 天骑车超过 E 英里的最大整数 E。据说爱丁顿自己的 E 等于87。 现给定某人 N 天的骑车距离，请你算出对应的爱丁顿数","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1060（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1060-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1060（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1060（乙级）"># Pat_1060（乙级）
+
+1060 爱丁顿数 （25 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805269312159744) 英国天文学家爱丁顿很喜欢骑车。据说他为了炫耀自己的骑车功力，还定义了一个“爱丁顿数” E ，即满足有 E 天骑车超过 E 英里的最大整数 E。据说爱丁顿自己的 E 等于87。 现给定某人 N 天的骑车距离，请你算出对应的爱丁顿数 E（≤N）。
+
+### 输入格式：
+
+输入第一行给出一个正整数 N (≤10​5​​)，即连续骑车的天数；第二行给出 N 个非负整数，代表每天的骑车距离。
+
+### 输出格式：
+
+在一行中给出 N 天的爱丁顿数。
+
+### 输入样例：
+
+    10
+    6 7 6 9 3 10 8 2 7 8
+    
+
+### 输出样例：
+
+    6
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;algorithm&gt;
+#include&lt;math.h&gt;
+#include&lt;cstdio&gt;
+
+using namespace std;
+
+bool cmp(int a,int b){
+    return a &gt; b;
+}
+
+int main(){
+    int N,sum=0,aver=0;
+    scanf(&quot;%d&quot;,&amp;N);
+    int list1\[N\];
+    for(int i=0;i&lt;N;i++){
+        scanf(&quot;%d&quot;,&amp;list1\[i\]);
+        sum += list1\[i\];
+    }
+    aver = 1;
+    sort(list1,list1+N,cmp);
+    //对排序的结果从大到小访问 如果值小于等于 计数值则结束
+    for(int i=0;i&lt;N;i++){
+        if(list1\[i\] &lt;= aver){
+            break;
+        }
+        aver++;;
+    }
+    cout&lt;&lt;--aver&lt;&lt;endl;
+    return 0;;
+}
+```
+</textarea></div><article><p>1060 爱丁顿数 （25 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805269312159744" rel="noreferrer">原文地址</a> 英国天文学家爱丁顿很喜欢骑车。据说他为了炫耀自己的骑车功力，还定义了一个“爱丁顿数” E ，即满足有 E 天骑车超过 E 英里的最大整数 E。据说爱丁顿自己的 E 等于87。 现给定某人 N 天的骑车距离，请你算出对应的爱丁顿数 E（≤N）。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出一个正整数 N (≤10​5​​)，即连续骑车的天数；第二行给出 N 个非负整数，代表每天的骑车距离。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中给出 N 天的爱丁顿数。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>10
+6 7 6 9 3 10 8 2 7 8
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>6
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;algorithm&gt;<br>#include&lt;math.h&gt;<br>#include&lt;cstdio&gt;<br><br>using namespace std;<br><br>bool cmp(int a,int b){<br>    return a &gt; b;<br>}<br><br>int main(){<br>    int N,sum=0,aver=0;<br>    scanf("%d",&amp;N);<br>    int list1\[N\];<br>    for(int i=0;i&lt;N;i++){<br>        scanf("%d",&amp;list1\[i\]);<br>        sum += list1\[i\];<br>    }<br>    aver = 1;<br>    sort(list1,list1+N,cmp);<br>    //对排序的结果从大到小访问 如果值小于等于 计数值则结束<br>    for(int i=0;i&lt;N;i++){<br>        if(list1\[i\] &lt;= aver){<br>            break;<br>        }<br>        aver++;;<br>    }<br>    cout&lt;&lt;--aver&lt;&lt;endl;<br>    return 0;;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1061-yi-ji-1/index.html">Pat_1061（乙级） ↗</a><a href="../../../../2019/03/18/pat-1059-yi-ji-1/index.html">Pat_1059（乙级） ↗</a><a href="../../../../2019/03/18/pat-1062-yi-ji-1/index.html">Pat_1062（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.125 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/06/01/LeetCode%E7%AC%AC125%E9%A2%98/">
+<meta name="description" content="LeetCode No.125 · 编程、LeetCode、OJ。LeetCode第125题—验证回文串 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个字符串，验证它是否是回文串，只考虑字母和数字字符，可以忽略字母的大小写。 说明：本题中，我们将空字符串定义为">
+<meta property="og:title" content="LeetCode No.125 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.125 · 编程、LeetCode、OJ。LeetCode第125题—验证回文串 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个字符串，验证它是否是回文串，只考虑字母和数字字符，可以忽略字母的大小写。 说明：本题中，我们将空字符串定义为">
+<meta property="og:url" content="https://strivezs.com/2021/06/01/LeetCode%E7%AC%AC125%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.125 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.125 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.125 · 编程、LeetCode、OJ。LeetCode第125题—验证回文串 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个字符串，验证它是否是回文串，只考虑字母和数字字符，可以忽略字母的大小写。 说明：本题中，我们将空字符串定义为">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/06/01/LeetCode%E7%AC%AC125%E9%A2%98/","name":"LeetCode No.125 · StriveZs 的研究手记","description":"LeetCode No.125 · 编程、LeetCode、OJ。LeetCode第125题—验证回文串 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个字符串，验证它是否是回文串，只考虑字母和数字字符，可以忽略字母的大小写。 说明：本题中，我们将空字符串定义为","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.125","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/06/01/LeetCode%E7%AC%AC125%E9%A2%98/","datePublished":"2021-06-01"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.06.01　 /　 编程 · LeetCode · OJ · 双指针</div><h1>LeetCode No.125</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.125"># LeetCode No.125
+
+# LeetCode第125题—验证回文串
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给定一个字符串，验证它是否是回文串，只考虑字母和数字字符，可以忽略字母的大小写。
+
+说明：本题中，我们将空字符串定义为有效的回文串。
+```
+示例 1:
+
+输入: &quot;A man, a plan, a canal: Panama&quot;
+输出: true
+示例 2:
+
+输入: &quot;race a car&quot;
+输出: false
+```
+## 代码
+执行用时：88 ms, 在所有 Python3 提交中击败了7.76%的用户内存消耗：14.9 MB, 在所有 Python3 提交中击败了96.98%的用户
+```python
+class Solution(object):
+    def judeRange(self, c):
+        if c &gt;= &#x27;a&#x27; and c &lt;= &#x27;z&#x27;:
+            return True
+        elif c &gt;= &#x27;A&#x27; and c &lt;= &#x27;Z&#x27;:
+            return True
+        elif c &gt;=&#x27;0&#x27; and c &lt;= &#x27;9&#x27;:
+            return True
+        else:
+            return False
+
+    def isPalindrome(self, s):
+        &quot;&quot;&quot;
+        :type s: str
+        :rtype: bool
+        核心思想:
+            双向指针，自动去除出字母和数字之外的字符串
+            统一将字母转换为小写
+        &quot;&quot;&quot;
+        if len(s) == 0:
+            return True
+        start = 0
+        ends = len(s)-1
+
+        while start &lt; ends:
+            flag1 = self.judeRange(s[start])
+            flag2 = self.judeRange(s[ends])
+            if flag1 and flag2:
+                s1 = s[start].lower()
+                s2 = s[ends].lower()
+                if s1 != s2:
+                    return False
+                start += 1
+                ends -= 1
+                continue
+            elif flag1 and ~flag2:
+                ends -= 1
+                continue
+            elif ~flag1 and flag2:
+                start += 1
+                continue
+            else:
+                start += 1
+                ends -= 1
+        return True
+```
+</textarea></div><article><h1>LeetCode第125题—验证回文串</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个字符串，验证它是否是回文串，只考虑字母和数字字符，可以忽略字母的大小写。</p>
+<p>说明：本题中，我们将空字符串定义为有效的回文串。</p>
+<figure><table><tr><td><pre>示例 1:<br><br>输入: "A man, a plan, a canal: Panama"<br>输出: true<br>示例 2:<br><br>输入: "race a car"<br>输出: false<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>执行用时：88 ms, 在所有 Python3 提交中击败了7.76%的用户内存消耗：14.9 MB, 在所有 Python3 提交中击败了96.98%的用户</p>
+<figure><table><tr><td><pre>class Solution(object):<br>    def judeRange(self, c):<br>        if c &gt;= 'a' and c &lt;= 'z':<br>            return True<br>        elif c &gt;= 'A' and c &lt;= 'Z':<br>            return True<br>        elif c &gt;='0' and c &lt;= '9':<br>            return True<br>        else:<br>            return False<br><br>    def isPalindrome(self, s):<br>        """<br>        :type s: str<br>        :rtype: bool<br>        核心思想:<br>            双向指针，自动去除出字母和数字之外的字符串<br>            统一将字母转换为小写<br>        """<br>        if len(s) == 0:<br>            return True<br>        start = 0<br>        ends = len(s)-1<br><br>        while start &lt; ends:<br>            flag1 = self.judeRange(s[start])<br>            flag2 = self.judeRange(s[ends])<br>            if flag1 and flag2:<br>                s1 = s[start].lower()<br>                s2 = s[ends].lower()<br>                if s1 != s2:<br>                    return False<br>                start += 1<br>                ends -= 1<br>                continue<br>            elif flag1 and ~flag2:<br>                ends -= 1<br>                continue<br>            elif ~flag1 and flag2:<br>                start += 1<br>                continue<br>            else:<br>                start += 1<br>                ends -= 1<br>        return True<br></pre></td></tr></table></figure>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E5%8F%8C%E6%8C%87%E9%92%88">双指针</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/07/08/LeetCode%E7%AC%AC141%E9%A2%98/index.html">LeetCode No.141 ↗</a><a href="../../../../2021/07/09/LeetCode%E7%AC%AC142%E9%A2%98/index.html">LeetCode No.142 ↗</a><a href="../../../../2021/04/20/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AB%E9%A2%98/index.html">LeetCode No.88 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

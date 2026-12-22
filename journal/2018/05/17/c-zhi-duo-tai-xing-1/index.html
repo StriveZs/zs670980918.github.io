@@ -1,0 +1,596 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++之多态性 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/17/c-zhi-duo-tai-xing-1/">
+<meta name="description" content="C++之多态性 · C/C++、多态。查看原文配图（旧图床）↗ 多态性概述： 多态是指同样的消息被不同类型的对象接收时导致不同的行为。消息是指对类的成员函数调用，不同的行为是指不同的实现。 例如：浮点数和整型数，则要先将整形数转换为浮点数，然后在进行运算。 面向对象的多态可以分为4类：重载多态，强制多态，包含">
+<meta property="og:title" content="C++之多态性 · StriveZs 的研究手记">
+<meta property="og:description" content="C++之多态性 · C/C++、多态。查看原文配图（旧图床）↗ 多态性概述： 多态是指同样的消息被不同类型的对象接收时导致不同的行为。消息是指对类的成员函数调用，不同的行为是指不同的实现。 例如：浮点数和整型数，则要先将整形数转换为浮点数，然后在进行运算。 面向对象的多态可以分为4类：重载多态，强制多态，包含">
+<meta property="og:url" content="https://strivezs.com/2018/05/17/c-zhi-duo-tai-xing-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++之多态性 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++之多态性 · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++之多态性 · C/C++、多态。查看原文配图（旧图床）↗ 多态性概述： 多态是指同样的消息被不同类型的对象接收时导致不同的行为。消息是指对类的成员函数调用，不同的行为是指不同的实现。 例如：浮点数和整型数，则要先将整形数转换为浮点数，然后在进行运算。 面向对象的多态可以分为4类：重载多态，强制多态，包含">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/17/c-zhi-duo-tai-xing-1/","name":"C++之多态性 · StriveZs 的研究手记","description":"C++之多态性 · C/C++、多态。查看原文配图（旧图床）↗ 多态性概述： 多态是指同样的消息被不同类型的对象接收时导致不同的行为。消息是指对类的成员函数调用，不同的行为是指不同的实现。 例如：浮点数和整型数，则要先将整形数转换为浮点数，然后在进行运算。 面向对象的多态可以分为4类：重载多态，强制多态，包含","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++之多态性","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/17/c-zhi-duo-tai-xing-1/","datePublished":"2018-05-17"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.17　 /　 C/C++ · 多态</div><h1>C++之多态性</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++之多态性"># C++之多态性
+
+（旧站配图链接已移除） 多态性概述： 多态是指同样的消息被不同类型的对象接收时导致不同的行为。消息是指对类的成员函数调用，不同的行为是指不同的实现。 例如：浮点数和整型数，则要先将整形数转换为浮点数，然后在进行运算。   面向对象的多态可以分为4类：重载多态，强制多态，包含多态和参数多态。 对函数的重载都属于重载多态，接下来还会介绍运算符的重载。 强制多态是指将一个变元的类型加以变化，以符合一个函数或者操作的要求，比如类型的强制转换就是强制多态。， 包含多态是类族中定义于不同类中的同名成员函数的多态性为，主要通过虚函数来实现，在后面也会给出例子。 参数多态与类模板相关联。   多态从实现的角度来讲可以划分为两类：编译时的多态和运行时的多态。 前者是在编译的过程中确定了同名操作的具体操作对象，而后者则是在程序运行过程中才动态地确定操作所针对的具体对象。这种确定操作的具体对象的过程就是绑定。 绑定是指计算机程序本身彼此关联的过程。（实质上就是把一条消息和对象的方法相结合的过程）   绑定工作在编译连接阶段完成的情况称为静态绑定。 绑定工作在程序运行阶段完成的情况称为动态绑定。   运算符重载是对已有的运算符赋予多重含义，是同一个运算符作用于不同类型的数据是导致不同的行为。 比如：在string库文件中 就对+等运算进行了重载，这里的+号是进行两个字符串的连接。 重载运算符的规则：
+
+*   c++中的运算符除了少数几个之外，全部可以重载，而且只能重载C++中已经有的运算符。
+*   重载之后运算符的优先级和结合性都不会改变
+*   运算符重载是针对新类型数据的实际需要，对原有的运算符进行适当的改造。
+
+**给出不能重载的运算符：“.”类关系运算符，“.*”成员指针运算符，“::”作用域分辩符，“？：”三木运算符。**  两种重载运算符的形式：
+
+1.  重载类的非静态成员函数声明的语法形式：
+
+返回类型 operator 运算符（形参表） { 函数体; }
+
+2.  运算符重载为非成员函数的一般语法形式：
+
+返回类型 operator 运算符（形参表） { 函数体; } 貌似两个格式上没差啊！   运算符的重载实质上就是成员函数的重载，重载为成员函数。它可以自由的访问该类中的数据成员。 **需要注意的是：如果是双目运算符，左操作数是对象本身的数据，由this指针指出。右操作数则需要通过运算符重载函数的参数表指出。** 上面需要的主要的内容就在下面例子有了很好的解释。为什么在重载—a时需要使用int参数表。   下面给出一个运算符重载为成员函数的例子： 重载a++ 、++a 、a-- 、--a 运算符： 代码：
+```
+#include&lt;iostream&gt;
+
+
+
+using namespace std;
+
+
+
+class Point{
+
+public:
+
+    Point(int x,int y);
+
+    ~Point(){};
+
+    Point&amp; operator++();  //对a++进行重载
+
+    Point operator++(int i); //对++a 进行重载
+
+    Point&amp; operator--(); //对a--进行重载
+
+    Point operator--(int i);   //对--a进行重载
+
+    void print(); //打印坐标点
+
+private:
+
+    int _x;
+
+    int _y;
+
+};
+
+
+
+Point::Point(int x,int y)
+
+{
+
+    _x=x;
+
+    _y=y;
+
+}
+
+
+
+Point&amp; Point::operator++()
+
+{
+
+    _x+=1;
+
+    _y+=1;
+
+    return *this;
+
+}
+
+
+
+Point Point::operator++(int)
+
+{
+
+    Point temp=*this;
+
+    ++*this;
+
+    return temp;
+
+}
+
+
+
+Point&amp; Point::operator--()
+
+{
+
+    _x-=1;
+
+    _y-=1;
+
+    return *this;
+
+}
+
+
+
+Point Point::operator--(int)
+
+{
+
+   Point temp = *this;
+
+   --*this;
+
+   return temp;
+
+}
+
+
+
+void Point::print()
+
+{
+
+    cout&lt;&lt;\_x&lt;&lt;&quot; &quot;&lt;&lt;\_y&lt;&lt;endl;
+
+}
+
+
+
+int main()
+
+{
+
+    int x1,y1;
+
+    cout&lt;&lt;&quot;点point1的x和y坐标:&quot;;
+
+    cin&gt;&gt;x1&gt;&gt;y1;
+
+    Point point1(x1,y1);
+
+    cout&lt;&lt;&quot;使用重载的a++之后的坐标：&quot;;
+
+    point1++;
+
+    point1.print();
+
+    cout&lt;&lt;&quot;使用重载的++a之后的坐标：&quot;;
+
+    ++point1;
+
+    point1.print();
+
+    cout&lt;&lt;&quot;使用重载的a--之后的坐标：&quot;;
+
+    point1--;
+
+    point1.print();
+
+    cout&lt;&lt;&quot;使用重载的--a之后的坐标：&quot;;
+
+    --point1;
+
+    point1.print();
+
+    return 0;
+
+}
+```
+    截图： （旧站配图链接已移除） 虚函数 虚函数是动态绑定的基础。虚函数必须是非静态成员的函数。虚函数经过派生之后，在类族中就可以实现运行程序过中的多态，也就是包含多态。   一般虚函数成员的声明语法是： virtual 函数类型 函数名（形参表）； 注意：虚函数声明只能出现在类定义中的函数原型声明中，而不能在成员函数实现的时候。 即为：在类中要声明是一个虚函数，而不是在类外部实现时。   需要注意的几点：
+
+1.  类之间满足赋值兼容规则
+2.  要声明虚函数
+3.  由成员函数来调用或者是通过指针、引用来访问虚函数。、
+
+  对于在派生类中虚函数自己的理解： 如果用一个基类来声明一个指针并指向它的派生子类时需要使用new 来动态创建。 并且在使用派生子类的成员函数时，需要在基类中声明该成员函数并且声明为虚函数，这样才可以使用派生子类的成员函数。在下面的例子中也会用到 接下来给出一个例子 代码：
+```
+#include&lt;iostream&gt;
+
+#include&lt;Windows.h&gt;
+
+
+
+using namespace std;
+
+
+
+class vehicle{
+
+public:
+
+    vehicle()
+
+    {
+
+        cout&lt;&lt;&quot;     Vehicle&#x27;s message:Create&quot;&lt;&lt;endl;
+
+    }
+
+    ~vehicle()
+
+    {
+
+        cout&lt;&lt;&quot;     Vehicle&#x27;s message:Destroy&quot;&lt;&lt;endl;
+
+    }
+
+    int Lunzi;  //轮子数目
+
+    int Price;  //价格
+
+
+
+    void SetLunZi(int n)
+
+    {
+
+        Lunzi=n;
+
+    }
+
+
+
+    void SetPrice(int n)
+
+    {
+
+        Price = n;
+
+    }
+
+    void virtual Run(){int i;};
+
+    void virtual Stop(){int i;};
+
+private:
+
+    int v;
+
+};
+
+
+
+class bicycle:virtual public vehicle
+
+{
+
+public:
+
+    bicycle()
+
+    {
+
+        cout&lt;&lt;&quot;     bicycle&#x27;s message:Create&quot;&lt;&lt;endl;
+
+    }
+
+    ~bicycle()
+
+    {
+
+        cout&lt;&lt;&quot;     bicycle&#x27;s message:Destroy&quot;&lt;&lt;endl;
+
+    }
+
+    string PinPai;  //品牌
+
+    void SetPinPai(string a)
+
+    {
+
+        PinPai = a;
+
+    }
+
+    void Run()
+
+    {
+
+        v=0; //速度初值为0
+
+        cout&lt;&lt;&quot;自行车启动！&quot;&lt;&lt;endl;
+
+        for(int i=0;i&lt;5;i++)  //自行车最大速度为30km/s
+
+        {
+
+            v=i+1;
+
+            Sleep(300);
+
+            cout&lt;&lt;&quot;当前自行车的速度为：&quot;&lt;&lt;v&lt;&lt;&quot;km/s&quot;&lt;&lt;endl;
+
+        }
+
+    }
+
+    void Stop()
+
+    {
+
+        cout&lt;&lt;&quot;开始刹车！&quot;&lt;&lt;endl;
+
+        Sleep(500);
+
+        cout&lt;&lt;&quot;自行车停止速度变为：&quot;&lt;&lt;v&lt;&lt;&quot;km/s&quot;&lt;&lt;endl;
+
+        v=0;
+
+
+
+    }
+
+private:
+
+    int v;
+
+};
+
+
+
+class motorcar:virtual public vehicle
+
+{
+
+public:
+
+    motorcar()
+
+    {
+
+        cout&lt;&lt;&quot;     motorcar&#x27;s message:Create&quot;&lt;&lt;endl;
+
+    }
+
+    ~motorcar()
+
+    {
+
+        cout&lt;&lt;&quot;     motorcar&#x27;s message:Destroy&quot;&lt;&lt;endl;
+
+    }
+
+    string PinPai;  //品牌
+
+    void SetPinPai(string a)
+
+    {
+
+        PinPai = a;
+
+    }
+
+    void Run()
+
+    {
+
+        v=0; //速度初值为0
+
+        cout&lt;&lt;&quot;汽车启动！&quot;&lt;&lt;endl;
+
+        for(int i=0;i&lt;10;i++)  //自行车最大速度为30km/s
+
+        {
+
+            v=i+1;
+
+            Sleep(200);
+
+            cout&lt;&lt;&quot;当汽车的速度为：&quot;&lt;&lt;v&lt;&lt;&quot;km/s&quot;&lt;&lt;endl;
+
+        }
+
+    }
+
+    void Stop()
+
+    {
+
+        cout&lt;&lt;&quot;开始刹车！&quot;&lt;&lt;endl;
+
+        Sleep(400);
+
+        cout&lt;&lt;&quot;汽车完全停止,速度变为：&quot;&lt;&lt;v&lt;&lt;&quot;km/s&quot;&lt;&lt;endl;
+
+        v=0;
+
+
+
+    }
+
+private:
+
+    int v;
+
+};
+
+
+
+class motorcycle:public bicycle,public motorcar
+
+{
+
+public:
+
+    motorcycle()
+
+    {
+
+        cout&lt;&lt;&quot;     motorcycle&#x27;s message:Create&quot;&lt;&lt;endl;
+
+    }
+
+    ~motorcycle()
+
+    {
+
+        cout&lt;&lt;&quot;     motorcycle&#x27;s message:Destroy&quot;&lt;&lt;endl;
+
+    }
+
+    void SetMessage(string a,int b,int c,int d)
+
+    {
+
+        bicycle::SetPinPai(a);
+
+        vehicle::SetPrice(b);
+
+        vehicle::SetLunZi(c);
+
+        v=d;
+
+    }
+
+    void OutMessage()
+
+    {
+
+        cout&lt;&lt;&quot;     摩托车品牌名称：&quot;&lt;&lt;bicycle::PinPai&lt;&lt;endl;
+
+        cout&lt;&lt;&quot;     摩托车价格：&quot;&lt;&lt;vehicle::Price&lt;&lt;&quot;元&quot;&lt;&lt;endl;
+
+        cout&lt;&lt;&quot;     摩托车轮子数；&quot;&lt;&lt;vehicle::Lunzi&lt;&lt;&quot;个&quot;&lt;&lt;endl;
+
+        cout&lt;&lt;&quot;     摩托车速度：&quot;&lt;&lt;v&lt;&lt;&quot;km/h&quot;&lt;&lt;endl;
+
+    }
+
+    void Run()
+
+    {
+
+        v=0; //速度初值为0
+
+        cout&lt;&lt;&quot;摩托车启动！&quot;&lt;&lt;endl;
+
+        for(int i=0;i&lt;8;i++)  //摩托车最大速度为100km/s
+
+        {
+
+            v=i+1;
+
+            Sleep(250);
+
+            cout&lt;&lt;&quot;当前摩托车的速度为：&quot;&lt;&lt;v&lt;&lt;&quot;km/s&quot;&lt;&lt;endl;
+
+        }
+
+    }
+
+    void Stop()
+
+    {
+
+        cout&lt;&lt;&quot;开始刹车！&quot;&lt;&lt;endl;
+
+        Sleep(400);
+
+        cout&lt;&lt;&quot;摩托车停止速度变为：&quot;&lt;&lt;v&lt;&lt;&quot;km/s&quot;&lt;&lt;endl;
+
+        v=0;
+
+
+
+    }
+
+private:
+
+    int v;  //速度
+
+};
+
+
+
+int main()
+
+{
+
+    vehicle *bike1 =new motorcycle();
+
+    vehicle *bike2 =new bicycle();
+
+    vehicle *bike3 =new motorcar();
+
+    bike1-&gt;Run();
+
+    cout&lt;&lt;endl;
+
+    bike1-&gt;Stop();
+
+    cout&lt;&lt;endl&lt;&lt;endl;
+
+    bike2-&gt;Run();
+
+    cout&lt;&lt;endl;
+
+    bike2-&gt;Stop();
+
+    cout&lt;&lt;endl&lt;&lt;endl;
+
+    bike3-&gt;Run();
+
+    cout&lt;&lt;endl;
+
+    bike3-&gt;Stop();
+
+    return 0;
+
+}
+```
+    结果： （旧站配图链接已移除） 通过上面的例子可以看出 **如果在派生类中没有显示给出声明的话，系统则遵循下面规则进行判断派生类的一个成员函数是不是虚函数：**
+
+1.  **该函数是否与基类的虚函数有相同的名称。**
+2.  **该函数是否与基类的虚函数有相同的参数个数，以相同的对应参数类型。**
+3.  **该函数是否与基类的虚函数有相同的返回值或者满足赋值兼容规则的指针、引用型的返回值。**
+
+**如果均满足就会被认定为虚函数。这个时候派生类的成员函数会覆盖掉基类的虚函数！** 同样如果有多个派生类均会覆盖。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 多态性概述： 多态是指同样的消息被不同类型的对象接收时导致不同的行为。消息是指对类的成员函数调用，不同的行为是指不同的实现。 例如：浮点数和整型数，则要先将整形数转换为浮点数，然后在进行运算。   面向对象的多态可以分为4类：重载多态，强制多态，包含多态和参数多态。 对函数的重载都属于重载多态，接下来还会介绍运算符的重载。 强制多态是指将一个变元的类型加以变化，以符合一个函数或者操作的要求，比如类型的强制转换就是强制多态。， 包含多态是类族中定义于不同类中的同名成员函数的多态性为，主要通过虚函数来实现，在后面也会给出例子。 参数多态与类模板相关联。   多态从实现的角度来讲可以划分为两类：编译时的多态和运行时的多态。 前者是在编译的过程中确定了同名操作的具体操作对象，而后者则是在程序运行过程中才动态地确定操作所针对的具体对象。这种确定操作的具体对象的过程就是绑定。 绑定是指计算机程序本身彼此关联的过程。（实质上就是把一条消息和对象的方法相结合的过程）   绑定工作在编译连接阶段完成的情况称为静态绑定。 绑定工作在程序运行阶段完成的情况称为动态绑定。   运算符重载是对已有的运算符赋予多重含义，是同一个运算符作用于不同类型的数据是导致不同的行为。 比如：在string库文件中 就对+等运算进行了重载，这里的+号是进行两个字符串的连接。 重载运算符的规则：</p>
+<ul>
+<li>c<ins>中的运算符除了少数几个之外，全部可以重载，而且只能重载C</ins>中已经有的运算符。</li>
+<li>重载之后运算符的优先级和结合性都不会改变</li>
+<li>运算符重载是针对新类型数据的实际需要，对原有的运算符进行适当的改造。</li>
+</ul>
+<p><strong>给出不能重载的运算符：“.”类关系运算符，“.*”成员指针运算符，“::”作用域分辩符，“？：”三木运算符。</strong>  两种重载运算符的形式：</p>
+<ol>
+<li>重载类的非静态成员函数声明的语法形式：</li>
+</ol>
+<p>返回类型 operator 运算符（形参表） { 函数体; }</p>
+<ol>
+<li>运算符重载为非成员函数的一般语法形式：</li>
+</ol>
+<p>返回类型 operator 运算符（形参表） { 函数体; } 貌似两个格式上没差啊！   运算符的重载实质上就是成员函数的重载，重载为成员函数。它可以自由的访问该类中的数据成员。 <strong>需要注意的是：如果是双目运算符，左操作数是对象本身的数据，由this指针指出。右操作数则需要通过运算符重载函数的参数表指出。</strong> 上面需要的主要的内容就在下面例子有了很好的解释。为什么在重载—a时需要使用int参数表。   下面给出一个运算符重载为成员函数的例子： 重载a++ 、++a 、a-- 、–a 运算符： 代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br><br><br><br>using namespace std;<br><br><br><br>class Point{<br><br>public:<br><br>    Point(int x,int y);<br><br>    ~Point(){};<br><br>    Point&amp; operator++();  //对a++进行重载<br><br>    Point operator++(int i); //对++a 进行重载<br><br>    Point&amp; operator--(); //对a--进行重载<br><br>    Point operator--(int i);   //对--a进行重载<br><br>    void print(); //打印坐标点<br><br>private:<br><br>    int _x;<br><br>    int _y;<br><br>};<br><br><br><br>Point::Point(int x,int y)<br><br>{<br><br>    _x=x;<br><br>    _y=y;<br><br>}<br><br><br><br>Point&amp; Point::operator++()<br><br>{<br><br>    _x+=1;<br><br>    _y+=1;<br><br>    return *this;<br><br>}<br><br><br><br>Point Point::operator++(int)<br><br>{<br><br>    Point temp=*this;<br><br>    ++*this;<br><br>    return temp;<br><br>}<br><br><br><br>Point&amp; Point::operator--()<br><br>{<br><br>    _x-=1;<br><br>    _y-=1;<br><br>    return *this;<br><br>}<br><br><br><br>Point Point::operator--(int)<br><br>{<br><br>   Point temp = *this;<br><br>   --*this;<br><br>   return temp;<br><br>}<br><br><br><br>void Point::print()<br><br>{<br><br>    cout&lt;&lt;\_x&lt;&lt;" "&lt;&lt;\_y&lt;&lt;endl;<br><br>}<br><br><br><br>int main()<br><br>{<br><br>    int x1,y1;<br><br>    cout&lt;&lt;"点point1的x和y坐标:";<br><br>    cin&gt;&gt;x1&gt;&gt;y1;<br><br>    Point point1(x1,y1);<br><br>    cout&lt;&lt;"使用重载的a++之后的坐标：";<br><br>    point1++;<br><br>    point1.print();<br><br>    cout&lt;&lt;"使用重载的++a之后的坐标：";<br><br>    ++point1;<br><br>    point1.print();<br><br>    cout&lt;&lt;"使用重载的a--之后的坐标：";<br><br>    point1--;<br><br>    point1.print();<br><br>    cout&lt;&lt;"使用重载的--a之后的坐标：";<br><br>    --point1;<br><br>    point1.print();<br><br>    return 0;<br><br>}<br></pre></td></tr></table></figure>
+<p>截图： <span class="oldimage">（旧站配图链接已移除）</span> 虚函数 虚函数是动态绑定的基础。虚函数必须是非静态成员的函数。虚函数经过派生之后，在类族中就可以实现运行程序过中的多态，也就是包含多态。   一般虚函数成员的声明语法是： virtual 函数类型 函数名（形参表）； 注意：虚函数声明只能出现在类定义中的函数原型声明中，而不能在成员函数实现的时候。 即为：在类中要声明是一个虚函数，而不是在类外部实现时。   需要注意的几点：</p>
+<ol>
+<li>类之间满足赋值兼容规则</li>
+<li>要声明虚函数</li>
+<li>由成员函数来调用或者是通过指针、引用来访问虚函数。、</li>
+</ol>
+<p>对于在派生类中虚函数自己的理解： 如果用一个基类来声明一个指针并指向它的派生子类时需要使用new 来动态创建。 并且在使用派生子类的成员函数时，需要在基类中声明该成员函数并且声明为虚函数，这样才可以使用派生子类的成员函数。在下面的例子中也会用到 接下来给出一个例子 代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br><br>#include&lt;Windows.h&gt;<br><br><br><br>using namespace std;<br><br><br><br>class vehicle{<br><br>public:<br><br>    vehicle()<br><br>    {<br><br>        cout&lt;&lt;"     Vehicle's message:Create"&lt;&lt;endl;<br><br>    }<br><br>    ~vehicle()<br><br>    {<br><br>        cout&lt;&lt;"     Vehicle's message:Destroy"&lt;&lt;endl;<br><br>    }<br><br>    int Lunzi;  //轮子数目<br><br>    int Price;  //价格<br><br><br><br>    void SetLunZi(int n)<br><br>    {<br><br>        Lunzi=n;<br><br>    }<br><br><br><br>    void SetPrice(int n)<br><br>    {<br><br>        Price = n;<br><br>    }<br><br>    void virtual Run(){int i;};<br><br>    void virtual Stop(){int i;};<br><br>private:<br><br>    int v;<br><br>};<br><br><br><br>class bicycle:virtual public vehicle<br><br>{<br><br>public:<br><br>    bicycle()<br><br>    {<br><br>        cout&lt;&lt;"     bicycle's message:Create"&lt;&lt;endl;<br><br>    }<br><br>    ~bicycle()<br><br>    {<br><br>        cout&lt;&lt;"     bicycle's message:Destroy"&lt;&lt;endl;<br><br>    }<br><br>    string PinPai;  //品牌<br><br>    void SetPinPai(string a)<br><br>    {<br><br>        PinPai = a;<br><br>    }<br><br>    void Run()<br><br>    {<br><br>        v=0; //速度初值为0<br><br>        cout&lt;&lt;"自行车启动！"&lt;&lt;endl;<br><br>        for(int i=0;i&lt;5;i++)  //自行车最大速度为30km/s<br><br>        {<br><br>            v=i+1;<br><br>            Sleep(300);<br><br>            cout&lt;&lt;"当前自行车的速度为："&lt;&lt;v&lt;&lt;"km/s"&lt;&lt;endl;<br><br>        }<br><br>    }<br><br>    void Stop()<br><br>    {<br><br>        cout&lt;&lt;"开始刹车！"&lt;&lt;endl;<br><br>        Sleep(500);<br><br>        cout&lt;&lt;"自行车停止速度变为："&lt;&lt;v&lt;&lt;"km/s"&lt;&lt;endl;<br><br>        v=0;<br><br><br><br>    }<br><br>private:<br><br>    int v;<br><br>};<br><br><br><br>class motorcar:virtual public vehicle<br><br>{<br><br>public:<br><br>    motorcar()<br><br>    {<br><br>        cout&lt;&lt;"     motorcar's message:Create"&lt;&lt;endl;<br><br>    }<br><br>    ~motorcar()<br><br>    {<br><br>        cout&lt;&lt;"     motorcar's message:Destroy"&lt;&lt;endl;<br><br>    }<br><br>    string PinPai;  //品牌<br><br>    void SetPinPai(string a)<br><br>    {<br><br>        PinPai = a;<br><br>    }<br><br>    void Run()<br><br>    {<br><br>        v=0; //速度初值为0<br><br>        cout&lt;&lt;"汽车启动！"&lt;&lt;endl;<br><br>        for(int i=0;i&lt;10;i++)  //自行车最大速度为30km/s<br><br>        {<br><br>            v=i+1;<br><br>            Sleep(200);<br><br>            cout&lt;&lt;"当汽车的速度为："&lt;&lt;v&lt;&lt;"km/s"&lt;&lt;endl;<br><br>        }<br><br>    }<br><br>    void Stop()<br><br>    {<br><br>        cout&lt;&lt;"开始刹车！"&lt;&lt;endl;<br><br>        Sleep(400);<br><br>        cout&lt;&lt;"汽车完全停止,速度变为："&lt;&lt;v&lt;&lt;"km/s"&lt;&lt;endl;<br><br>        v=0;<br><br><br><br>    }<br><br>private:<br><br>    int v;<br><br>};<br><br><br><br>class motorcycle:public bicycle,public motorcar<br><br>{<br><br>public:<br><br>    motorcycle()<br><br>    {<br><br>        cout&lt;&lt;"     motorcycle's message:Create"&lt;&lt;endl;<br><br>    }<br><br>    ~motorcycle()<br><br>    {<br><br>        cout&lt;&lt;"     motorcycle's message:Destroy"&lt;&lt;endl;<br><br>    }<br><br>    void SetMessage(string a,int b,int c,int d)<br><br>    {<br><br>        bicycle::SetPinPai(a);<br><br>        vehicle::SetPrice(b);<br><br>        vehicle::SetLunZi(c);<br><br>        v=d;<br><br>    }<br><br>    void OutMessage()<br><br>    {<br><br>        cout&lt;&lt;"     摩托车品牌名称："&lt;&lt;bicycle::PinPai&lt;&lt;endl;<br><br>        cout&lt;&lt;"     摩托车价格："&lt;&lt;vehicle::Price&lt;&lt;"元"&lt;&lt;endl;<br><br>        cout&lt;&lt;"     摩托车轮子数；"&lt;&lt;vehicle::Lunzi&lt;&lt;"个"&lt;&lt;endl;<br><br>        cout&lt;&lt;"     摩托车速度："&lt;&lt;v&lt;&lt;"km/h"&lt;&lt;endl;<br><br>    }<br><br>    void Run()<br><br>    {<br><br>        v=0; //速度初值为0<br><br>        cout&lt;&lt;"摩托车启动！"&lt;&lt;endl;<br><br>        for(int i=0;i&lt;8;i++)  //摩托车最大速度为100km/s<br><br>        {<br><br>            v=i+1;<br><br>            Sleep(250);<br><br>            cout&lt;&lt;"当前摩托车的速度为："&lt;&lt;v&lt;&lt;"km/s"&lt;&lt;endl;<br><br>        }<br><br>    }<br><br>    void Stop()<br><br>    {<br><br>        cout&lt;&lt;"开始刹车！"&lt;&lt;endl;<br><br>        Sleep(400);<br><br>        cout&lt;&lt;"摩托车停止速度变为："&lt;&lt;v&lt;&lt;"km/s"&lt;&lt;endl;<br><br>        v=0;<br><br><br><br>    }<br><br>private:<br><br>    int v;  //速度<br><br>};<br><br><br><br>int main()<br><br>{<br><br>    vehicle *bike1 =new motorcycle();<br><br>    vehicle *bike2 =new bicycle();<br><br>    vehicle *bike3 =new motorcar();<br><br>    bike1-&gt;Run();<br><br>    cout&lt;&lt;endl;<br><br>    bike1-&gt;Stop();<br><br>    cout&lt;&lt;endl&lt;&lt;endl;<br><br>    bike2-&gt;Run();<br><br>    cout&lt;&lt;endl;<br><br>    bike2-&gt;Stop();<br><br>    cout&lt;&lt;endl&lt;&lt;endl;<br><br>    bike3-&gt;Run();<br><br>    cout&lt;&lt;endl;<br><br>    bike3-&gt;Stop();<br><br>    return 0;<br><br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span> 通过上面的例子可以看出 <strong>如果在派生类中没有显示给出声明的话，系统则遵循下面规则进行判断派生类的一个成员函数是不是虚函数：</strong></p>
+<ol>
+<li><strong>该函数是否与基类的虚函数有相同的名称。</strong></li>
+<li><strong>该函数是否与基类的虚函数有相同的参数个数，以相同的对应参数类型。</strong></li>
+<li><strong>该函数是否与基类的虚函数有相同的返回值或者满足赋值兼容规则的指针、引用型的返回值。</strong></li>
+</ol>
+<p><strong>如果均满足就会被认定为虚函数。这个时候派生类的成员函数会覆盖掉基类的虚函数！</strong> 同样如果有多个派生类均会覆盖。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=%E5%A4%9A%E6%80%81">多态</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/18/c-zhi-valarray-1/index.html">C++之valarray ↗</a><a href="../../../../2018/05/16/c-zhi-array-1/index.html">C++之array ↗</a><a href="../../../../2018/05/20/stl-zhi-set-1/index.html">STL之set ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

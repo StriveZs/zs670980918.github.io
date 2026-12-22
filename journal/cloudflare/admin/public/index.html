@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>StriveZs · 站点管理</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/admin.css"><script src="/admin.js" defer></script></head>
+<body>
+<aside><strong><img src="/mark.svg" alt="" width="35" height="35"> StriveZs</strong><nav>
+<a href="#home">概览</a><a href="#security">安全监控</a><a href="#friends">友链审核</a><a href="#briefs">简报档案</a><a href="#scholar">学术动态</a><a href="#system">系统状态</a>
+</nav><footer><a href="https://strivezs.com/" target="_blank" rel="noopener">浏览主站 ↗</a><button id="logout">退出登录</button></footer></aside>
+<main><header><div><small>STRIVEZS / ADMIN</small><h1>站点概览</h1></div><div><button id="theme">切换主题</button> <button id="refresh">刷新</button></div></header>
+<div id="notice" role="status">正在读取站点数据…</div><div id="view"></div></main>
+<dialog id="editor"><form>
+<h2>编辑友链</h2><label>站点名称<input name="name" maxlength="60" required></label>
+<label>网站地址<input name="url" type="url" pattern="https://.*" maxlength="400" required></label>
+<label>一句话介绍<input name="bio" maxlength="120" required></label>
+<label>站标地址（可选）<input name="logo" maxlength="400"></label>
+<p>保存后将公开展示以上内容。请先核实网站和站标。</p>
+<button type="button" id="cancel">取消</button> <button class="primary">确认发布</button>
+</form></dialog>
+</body></html>

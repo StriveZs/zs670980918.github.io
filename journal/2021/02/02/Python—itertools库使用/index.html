@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Python—itertools库使用 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/02/02/Python%E2%80%94itertools%E5%BA%93%E4%BD%BF%E7%94%A8/">
+<meta name="description" content="Python—itertools库使用 · Python、itertools。Python—itertools库使用 ¶ itertools.product() 重复使用words 3次进行元素间的组合，总共是3×3×3=27中情况。 words = [&quot;word&quot;, &quot;good&quot;, &quot;best&quot;] prin">
+<meta property="og:title" content="Python—itertools库使用 · StriveZs 的研究手记">
+<meta property="og:description" content="Python—itertools库使用 · Python、itertools。Python—itertools库使用 ¶ itertools.product() 重复使用words 3次进行元素间的组合，总共是3×3×3=27中情况。 words = [&quot;word&quot;, &quot;good&quot;, &quot;best&quot;] prin">
+<meta property="og:url" content="https://strivezs.com/2021/02/02/Python%E2%80%94itertools%E5%BA%93%E4%BD%BF%E7%94%A8/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Python—itertools库使用 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python—itertools库使用 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Python—itertools库使用 · Python、itertools。Python—itertools库使用 ¶ itertools.product() 重复使用words 3次进行元素间的组合，总共是3×3×3=27中情况。 words = [&quot;word&quot;, &quot;good&quot;, &quot;best&quot;] prin">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/02/02/Python%E2%80%94itertools%E5%BA%93%E4%BD%BF%E7%94%A8/","name":"Python—itertools库使用 · StriveZs 的研究手记","description":"Python—itertools库使用 · Python、itertools。Python—itertools库使用 ¶ itertools.product() 重复使用words 3次进行元素间的组合，总共是3×3×3=27中情况。 words = [\"word\", \"good\", \"best\"] prin","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Python—itertools库使用","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/02/02/Python%E2%80%94itertools%E5%BA%93%E4%BD%BF%E7%94%A8/","datePublished":"2021-02-02"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.02.02　 /　 Python · itertools</div><h1>Python—itertools库使用</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Python—itertools库使用"># Python—itertools库使用
+## itertools.product()
+重复使用words 3次进行元素间的组合，总共是3×3×3=27中情况。  
+
+```
+words = [&quot;word&quot;, &quot;good&quot;, &quot;best&quot;]
+print(list(itertools.product(words, repeat=3)))
+
+结果：
+[(&#x27;word&#x27;, &#x27;word&#x27;, &#x27;word&#x27;), (&#x27;word&#x27;, &#x27;word&#x27;, &#x27;good&#x27;), (&#x27;word&#x27;, &#x27;word&#x27;, &#x27;best&#x27;), (&#x27;word&#x27;, &#x27;good&#x27;, &#x27;word&#x27;), (&#x27;word&#x27;, &#x27;good&#x27;, &#x27;good&#x27;),
+(&#x27;word&#x27;, &#x27;good&#x27;, &#x27;best&#x27;), (&#x27;word&#x27;, &#x27;best&#x27;, &#x27;word&#x27;), (&#x27;word&#x27;, &#x27;best&#x27;, &#x27;good&#x27;), (&#x27;word&#x27;, &#x27;best&#x27;, &#x27;best&#x27;), (&#x27;good&#x27;, &#x27;word&#x27;, &#x27;word&#x27;),
+(&#x27;good&#x27;, &#x27;word&#x27;, &#x27;good&#x27;), (&#x27;good&#x27;, &#x27;word&#x27;, &#x27;best&#x27;), (&#x27;good&#x27;, &#x27;good&#x27;, &#x27;word&#x27;), (&#x27;good&#x27;, &#x27;good&#x27;, &#x27;good&#x27;), (&#x27;good&#x27;, &#x27;good&#x27;, &#x27;best&#x27;),
+(&#x27;good&#x27;, &#x27;best&#x27;, &#x27;word&#x27;), (&#x27;good&#x27;, &#x27;best&#x27;, &#x27;good&#x27;), (&#x27;good&#x27;, &#x27;best&#x27;, &#x27;best&#x27;), (&#x27;best&#x27;, &#x27;word&#x27;, &#x27;word&#x27;), (&#x27;best&#x27;, &#x27;word&#x27;, &#x27;good&#x27;),
+(&#x27;best&#x27;, &#x27;word&#x27;, &#x27;best&#x27;), (&#x27;best&#x27;, &#x27;good&#x27;, &#x27;word&#x27;), (&#x27;best&#x27;, &#x27;good&#x27;, &#x27;good&#x27;), (&#x27;best&#x27;, &#x27;good&#x27;, &#x27;best&#x27;), (&#x27;best&#x27;, &#x27;best&#x27;, &#x27;word&#x27;),
+(&#x27;best&#x27;, &#x27;best&#x27;, &#x27;good&#x27;), (&#x27;best&#x27;, &#x27;best&#x27;, &#x27;best&#x27;)]
+```
+
+## itertools.combinations()
+内部有序自己组合，要求长度小于列表自身长度。  
+
+```
+words = [&quot;word&quot;, &quot;good&quot;, &quot;best&quot;]
+print(list(itertools.combinations(words, 3)))
+
+结果：
+[(&#x27;word&#x27;, &#x27;good&#x27;, &#x27;best&#x27;)]
+
+words = [&quot;word&quot;, &quot;good&quot;, &quot;best&quot;]
+print(list(itertools.combinations(words, 2)))
+
+结果：
+[(&#x27;word&#x27;, &#x27;good&#x27;), (&#x27;word&#x27;, &#x27;best&#x27;), (&#x27;good&#x27;, &#x27;best&#x27;)]
+```
+
+## itertools.permutations()
+内部无序自组合
+
+```
+words = [&quot;word&quot;, &quot;good&quot;, &quot;best&quot;]
+print(list(itertools.permutations(words, 3))) # 3为列表长度
+
+结果：
+[(&#x27;word&#x27;, &#x27;good&#x27;, &#x27;best&#x27;), (&#x27;word&#x27;, &#x27;best&#x27;, &#x27;good&#x27;), (&#x27;good&#x27;, &#x27;word&#x27;, &#x27;best&#x27;), (&#x27;good&#x27;, &#x27;best&#x27;, &#x27;word&#x27;), (&#x27;best&#x27;, &#x27;word&#x27;, &#x27;good&#x27;), (&#x27;best&#x27;, &#x27;good&#x27;, &#x27;word&#x27;)]
+```
+</textarea></div><article><h1>Python—itertools库使用</h1>
+<h2><a>¶</a>itertools.product()</h2>
+<p>重复使用words 3次进行元素间的组合，总共是3×3×3=27中情况。</p>
+<figure><table><tr><td><pre>words = ["word", "good", "best"]<br>print(list(itertools.product(words, repeat=3)))<br><br>结果：<br>[('word', 'word', 'word'), ('word', 'word', 'good'), ('word', 'word', 'best'), ('word', 'good', 'word'), ('word', 'good', 'good'),<br>('word', 'good', 'best'), ('word', 'best', 'word'), ('word', 'best', 'good'), ('word', 'best', 'best'), ('good', 'word', 'word'),<br>('good', 'word', 'good'), ('good', 'word', 'best'), ('good', 'good', 'word'), ('good', 'good', 'good'), ('good', 'good', 'best'),<br>('good', 'best', 'word'), ('good', 'best', 'good'), ('good', 'best', 'best'), ('best', 'word', 'word'), ('best', 'word', 'good'),<br>('best', 'word', 'best'), ('best', 'good', 'word'), ('best', 'good', 'good'), ('best', 'good', 'best'), ('best', 'best', 'word'),<br>('best', 'best', 'good'), ('best', 'best', 'best')]<br></pre></td></tr></table></figure>
+<h2><a>¶</a>itertools.combinations()</h2>
+<p>内部有序自己组合，要求长度小于列表自身长度。</p>
+<figure><table><tr><td><pre>words = ["word", "good", "best"]<br>print(list(itertools.combinations(words, 3)))<br><br>结果：<br>[('word', 'good', 'best')]<br><br>words = ["word", "good", "best"]<br>print(list(itertools.combinations(words, 2)))<br><br>结果：<br>[('word', 'good'), ('word', 'best'), ('good', 'best')]<br></pre></td></tr></table></figure>
+<h2><a>¶</a>itertools.permutations()</h2>
+<p>内部无序自组合</p>
+<figure><table><tr><td><pre>words = ["word", "good", "best"]<br>print(list(itertools.permutations(words, 3))) # 3为列表长度<br><br>结果：<br>[('word', 'good', 'best'), ('word', 'best', 'good'), ('good', 'word', 'best'), ('good', 'best', 'word'), ('best', 'word', 'good'), ('best', 'good', 'word')]<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=itertools">itertools</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/01/11/Python%E4%B8%ADround%E5%9B%9B%E8%88%8D%E4%BA%94%E5%85%A5%E6%88%90%E5%81%B6%E7%9A%84%E9%97%AE%E9%A2%98/index.html">Python中round四舍五入成偶的问题 ↗</a><a href="../../../../2019/01/19/python-sui-ji-mi-ma-sheng-cheng-bing-pan-duan-qiang-du-1/index.html">Python随机密码生成并判断强度 ↗</a><a href="../../../../2019/01/15/python-de-pep8-feng-ge-1/index.html">Python的PEP8风格 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Python爬虫的定向爬取技术 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/03/26/python-pa-chong-de-ding-xiang-pa-qu-ji-shu-1/">
+<meta name="description" content="Python爬虫的定向爬取技术 · Python、爬虫。查看原文配图（旧图床）↗ ¶ Python爬虫的定向爬取技术就是根据设置的主题，对要爬取的网址或者网页中的内容进行筛选。 查看原文配图（旧图床）↗ 爬虫定向爬取技术主要需要解决的三个问题 1.清晰地定义好爬虫爬取的目标，规划好主题。 2.建立好爬取网址的">
+<meta property="og:title" content="Python爬虫的定向爬取技术 · StriveZs 的研究手记">
+<meta property="og:description" content="Python爬虫的定向爬取技术 · Python、爬虫。查看原文配图（旧图床）↗ ¶ Python爬虫的定向爬取技术就是根据设置的主题，对要爬取的网址或者网页中的内容进行筛选。 查看原文配图（旧图床）↗ 爬虫定向爬取技术主要需要解决的三个问题 1.清晰地定义好爬虫爬取的目标，规划好主题。 2.建立好爬取网址的">
+<meta property="og:url" content="https://strivezs.com/2018/03/26/python-pa-chong-de-ding-xiang-pa-qu-ji-shu-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Python爬虫的定向爬取技术 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python爬虫的定向爬取技术 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Python爬虫的定向爬取技术 · Python、爬虫。查看原文配图（旧图床）↗ ¶ Python爬虫的定向爬取技术就是根据设置的主题，对要爬取的网址或者网页中的内容进行筛选。 查看原文配图（旧图床）↗ 爬虫定向爬取技术主要需要解决的三个问题 1.清晰地定义好爬虫爬取的目标，规划好主题。 2.建立好爬取网址的">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/03/26/python-pa-chong-de-ding-xiang-pa-qu-ji-shu-1/","name":"Python爬虫的定向爬取技术 · StriveZs 的研究手记","description":"Python爬虫的定向爬取技术 · Python、爬虫。查看原文配图（旧图床）↗ ¶ Python爬虫的定向爬取技术就是根据设置的主题，对要爬取的网址或者网页中的内容进行筛选。 查看原文配图（旧图床）↗ 爬虫定向爬取技术主要需要解决的三个问题 1.清晰地定义好爬虫爬取的目标，规划好主题。 2.建立好爬取网址的","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Python爬虫的定向爬取技术","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/03/26/python-pa-chong-de-ding-xiang-pa-qu-ji-shu-1/","datePublished":"2018-03-26"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.03.26　 /　 Python · 爬虫</div><h1>Python爬虫的定向爬取技术</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Python爬虫的定向爬取技术"># Python爬虫的定向爬取技术
+
+（旧站配图链接已移除）
+
+### Python爬虫的定向爬取技术就是根据设置的主题，对要爬取的网址或者网页中的内容进行筛选。
+
+  （旧站配图链接已移除） 爬虫定向爬取技术主要需要解决的三个问题 1.清晰地定义好爬虫爬取的目标，规划好主题。 2.建立好爬取网址的过滤筛选规则以及内容的过滤筛选规则 3.建立好URL排序算法，让爬虫能够明确优先爬取哪些页面，以什么顺序爬取待爬取的网页。   （旧站配图链接已移除） 定向爬取某些信息的步骤主要有： 1.理清爬取的目的 2.设置网址的过滤规则 3.设置好内容采集规则 4.规划好采集任务 5.将采集结果进行相应的修正，处理成我们想要的格式 6.对结果进行进一步的处理，来完成任务   （旧站配图链接已移除） 进行信息筛选的主要策略有： 1.通过正则表达式筛选 一些简单的操作符： （旧站配图链接已移除） （旧站配图链接已移除） 2.通过Xpath表达式筛选 简介： XPath即为XML路径语言，它是一种用来确定[XML](https://baike.baidu.com/item/XML)（[标准通用标记语言](https://baike.baidu.com/item/%E6%A0%87%E5%87%86%E9%80%9A%E7%94%A8%E6%A0%87%E8%AE%B0%E8%AF%AD%E8%A8%80)的子集）文档中某部分位置的语言。XPath基于XML的树状结构，有不同类型的节点，包括元素节点，属性节点和文本节点，提供在数据结构树中找寻节点的能力。\[1\]  起初 XPath 的提出的初衷是将其作为一个通用的、介于XPointer与XSLT间的语法模型。但是 XPath 很快的被开发者采用来当作小型查询语言。 3.通过xslt筛选 简介： 在计算机科学中，XSLT是 **扩展样式表转换语言** 的外语缩写，这是一种对[XML](https://baike.baidu.com/item/XML)（[标准通用标记语言](https://baike.baidu.com/item/%E6%A0%87%E5%87%86%E9%80%9A%E7%94%A8%E6%A0%87%E8%AE%B0%E8%AF%AD%E8%A8%80)的子集）[文档](https://baike.baidu.com/item/%E6%96%87%E6%A1%A3)进行转化的语言，XSLT中的T代表英语中的“转换”（**T**_r__ansformation_）。它是**XSL**（_e_**X**_tensible_ **S**_tylesheet_ **L**_anguage_）规范的一部分。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span></p>
+<h3><a>¶</a>Python爬虫的定向爬取技术就是根据设置的主题，对要爬取的网址或者网页中的内容进行筛选。</h3>
+<p><span class="oldimage">（旧站配图链接已移除）</span> 爬虫定向爬取技术主要需要解决的三个问题 1.清晰地定义好爬虫爬取的目标，规划好主题。 2.建立好爬取网址的过滤筛选规则以及内容的过滤筛选规则 3.建立好URL排序算法，让爬虫能够明确优先爬取哪些页面，以什么顺序爬取待爬取的网页。   <span class="oldimage">（旧站配图链接已移除）</span> 定向爬取某些信息的步骤主要有： 1.理清爬取的目的 2.设置网址的过滤规则 3.设置好内容采集规则 4.规划好采集任务 5.将采集结果进行相应的修正，处理成我们想要的格式 6.对结果进行进一步的处理，来完成任务   <span class="oldimage">（旧站配图链接已移除）</span> 进行信息筛选的主要策略有： 1.通过正则表达式筛选 一些简单的操作符： <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span> 2.通过Xpath表达式筛选 简介： XPath即为XML路径语言，它是一种用来确定<a href="https://baike.baidu.com/item/XML" rel="noreferrer">XML</a>（<a href="https://baike.baidu.com/item/%E6%A0%87%E5%87%86%E9%80%9A%E7%94%A8%E6%A0%87%E8%AE%B0%E8%AF%AD%E8%A8%80" rel="noreferrer">标准通用标记语言</a>的子集）文档中某部分位置的语言。XPath基于XML的树状结构，有不同类型的节点，包括元素节点，属性节点和文本节点，提供在数据结构树中找寻节点的能力。[1]  起初 XPath 的提出的初衷是将其作为一个通用的、介于XPointer与XSLT间的语法模型。但是 XPath 很快的被开发者采用来当作小型查询语言。 3.通过xslt筛选 简介： 在计算机科学中，XSLT是 <strong>扩展样式表转换语言</strong> 的外语缩写，这是一种对<a href="https://baike.baidu.com/item/XML" rel="noreferrer">XML</a>（<a href="https://baike.baidu.com/item/%E6%A0%87%E5%87%86%E9%80%9A%E7%94%A8%E6%A0%87%E8%AE%B0%E8%AF%AD%E8%A8%80" rel="noreferrer">标准通用标记语言</a>的子集）<a href="https://baike.baidu.com/item/%E6%96%87%E6%A1%A3" rel="noreferrer">文档</a>进行转化的语言，XSLT中的T代表英语中的“转换”（<strong>T</strong><em>r__ansformation</em>）。它是<strong>XSL</strong>（<em>e</em><strong>X</strong><em>tensible</em> <strong>S</strong><em>tylesheet</em> <strong>L</strong><em>anguage</em>）规范的一部分。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=%E7%88%AC%E8%99%AB">爬虫</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/03/30/python-pa-chong-pa-qu-tie-ba-zhong-de-tie-zi-de-tu-pian-1/index.html">Python爬虫爬取贴吧中的帖子的图片 ↗</a><a href="../../../../2018/04/02/python-pa-chong-huo-de-shi-shi-zui-xin-dai-li-fu-wu-qi-1/index.html">Python爬虫获得实时最新代理ip ↗</a><a href="../../../../2018/05/26/python-pa-chong-xue-xi-bi-ji-1/index.html">Python爬虫学习笔记 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

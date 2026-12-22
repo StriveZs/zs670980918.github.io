@@ -1,0 +1,350 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Chomsky文法类型判断 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/02/14/chomsky-wen-fa-lei-xing-pan-duan-1/">
+<meta name="description" content="Chomsky文法类型判断 · 编译原理、文法、判断文法类型。四种文法类型 1 **．0型文法（短语文法）** 如果对于某文法G，P中的每个规则具有下列形式： u:: = v 其中u∈V＋，v∈V*，则称该文法G为0型文法或短语文法，简写为PSG。 0型文法或短语结构文法的相应语言称为0型语言或短语结构语言L">
+<meta property="og:title" content="Chomsky文法类型判断 · StriveZs 的研究手记">
+<meta property="og:description" content="Chomsky文法类型判断 · 编译原理、文法、判断文法类型。四种文法类型 1 **．0型文法（短语文法）** 如果对于某文法G，P中的每个规则具有下列形式： u:: = v 其中u∈V＋，v∈V*，则称该文法G为0型文法或短语文法，简写为PSG。 0型文法或短语结构文法的相应语言称为0型语言或短语结构语言L">
+<meta property="og:url" content="https://strivezs.com/2019/02/14/chomsky-wen-fa-lei-xing-pan-duan-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Chomsky文法类型判断 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chomsky文法类型判断 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Chomsky文法类型判断 · 编译原理、文法、判断文法类型。四种文法类型 1 **．0型文法（短语文法）** 如果对于某文法G，P中的每个规则具有下列形式： u:: = v 其中u∈V＋，v∈V*，则称该文法G为0型文法或短语文法，简写为PSG。 0型文法或短语结构文法的相应语言称为0型语言或短语结构语言L">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/02/14/chomsky-wen-fa-lei-xing-pan-duan-1/","name":"Chomsky文法类型判断 · StriveZs 的研究手记","description":"Chomsky文法类型判断 · 编译原理、文法、判断文法类型。四种文法类型 1 **．0型文法（短语文法）** 如果对于某文法G，P中的每个规则具有下列形式： u:: = v 其中u∈V＋，v∈V*，则称该文法G为0型文法或短语文法，简写为PSG。 0型文法或短语结构文法的相应语言称为0型语言或短语结构语言L","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Chomsky文法类型判断","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/02/14/chomsky-wen-fa-lei-xing-pan-duan-1/","datePublished":"2019-02-14"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.02.14　 /　 编译原理 · 文法 · 判断文法类型</div><h1>Chomsky文法类型判断</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Chomsky文法类型判断"># Chomsky文法类型判断
+
+四种文法类型
+
+**1****．0型文法（短语文法）** 如果对于某文法G，P中的每个规则具有下列形式：   u:: = v 其中u∈V＋，v∈V*，则称该文法G为0型文法或短语文法，简写为PSG。 0型文法或短语结构文法的相应语言称为0型语言或短语结构语言L0。这种文法由于没有其他任何限制，因此0型文法也称为无限制文法，其相应的语言称为无限制性语言。任何0型语言都是递归可枚举的，故0型语言又称递归可枚举集。这种语言可由图灵机（Turning）来识别。   **2****．1型文法（上下文有关文法）** 如果对于某文法G，P中的每个规则具有下列形式：   xUy:: = xuy 其中U∈VN；u∈V＋；x，y∈V*，则称该文法G为1型文法或上下文有关文法，也称上下文敏感文法，简写为CSG。 1型文法的规则左部的U和右部的u具有相同的上文x和下文y，利用该规则进行推导时，要用u替换U，必须在前面有x和后面有y的情况下才能进行，显示了上下文有关的特性。 1型文法所确定的语言为1型语言L1，1型语言可由线性有界自动机来识别。   **3****．2型文法（上下文无关文法）** 如果对于某文法G，P中的每个规则具有下列形式：   U :: = u 其中U∈VN；u∈V＋，则称该文法G为2型文法或上下文无关文法，简写为CFG。 按照这条规则，对于上下文无关文法，利用该规则进行推导时，无需考虑非终结符U所在的上下文，总能用u替换U，或者将u归约为U，显示了上下文无关的特点。 2型文法所确定的语言为2型语言L2，2型语言可由非确定的下推自动机来识别。 一般定义程序设计语言的文法是上下文无关的。如C语言便是如此。因此，上下文无关文法及相应语言引起了人们较大的兴趣与重视。   **4****．3型文法（正则文法，线性文法）** 如果对于某文法G，P中的每个规则具有下列形式：   U :: = T  或  U :: = WT 其中T∈VT；U,W∈VN，则称该文法G为左线性文法。 如果对于某文法G，P中的每个规则具有下列形式：   U :: = T  或  U :: = TW 其中T∈VT；U, W∈VN，则称该文法G为右线性文法。 左线性文法和右线性文法通称为3型文法或正则文法，有时又称为有穷状态文法，简写为RG。 按照定义，对于正则文法应用规则时，单个非终结符号只能被替换为单个终结符号，或被替换为单个非终结符号加上单个终结符号，或者被替换为单个终结符号加上单个非终结符号。 3型文法所确定的语言为3型语言L3，3型语言可由确定的有限状态自动机来识别。 在常见的程序设计语言中，多数与词法有关的文法属于3型文法。 可以看出，上述4类文法，从0型到3型，产生式限制越来越强，其后一类都是前一类的子集，而描述语言的功能越来越弱，四类文法及其表示的语言之间的关系可表示为： 0型1型2型3型；即L0 L1 L2 L3 代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string&gt;
+
+using namespace std;
+
+struct Gramer{
+
+    string sentence;
+    int sl;  //-&gt;左侧的字符个数
+    int sr;  //-&gt;右侧的字符个数
+};
+
+Gramer gramer\[20\];
+int gramerFlag\[20\]\[5\] = {0}; //用来保存每个产生式的文法类型  第五个值用来标志如果是第3型文法那么他是右线型还是左线型
+int sumnum = 0; //输入的产生式总数
+string Vn = &quot;&quot;;
+string Vt = &quot;&quot;;
+
+//数据输入和处理
+void StartAndHandle(){
+    int i = 0;
+    int over;
+    cout&lt;&lt;&quot;请输入规则：&quot;&lt;&lt;endl&lt;&lt;endl;
+    while(true){
+        sumnum = i+1;
+        over = 0; //用来处理如何不是该文法时直接结束本次循环
+        cin&gt;&gt;gramer\[i\].sentence;
+        if(gramer\[i\].sentence == &quot;$&quot;){   //输入$符号表示规则输入结束
+            break;
+        }
+        int length = gramer\[i\].sentence.length();
+        int numl = gramer\[i\].sentence.find(&#x27;-&#x27;);
+        int numr = gramer\[i\].sentence.find(&#x27;&gt;&#x27;);
+        gramer\[i\].sl = numl;
+        gramer\[i\].sr = length - numr - 1;
+        //判断是否为0型文法
+        if(gramer\[i\].sl !=0 &amp;&amp; gramer\[i\].sr != 0){
+            //判断是否有左部非终结字符
+            over = 1;
+            for (int j = 0;j &lt; gramer\[i\].sl;j++){
+                if(gramer\[i\].sentence\[j\] &gt;= &#x27;A&#x27; &amp;&amp; gramer\[i\].sentence\[j\] &lt;= &#x27;Z&#x27;){
+                    over = 0;
+                    break;
+                }
+            }
+            if(over == 0){
+                gramerFlag\[i\]\[0\] = 1;
+            }
+        }
+        else{
+            over = 1;
+        }
+        //是否结束判断
+        if(over == 1){
+            i++;
+            continue;
+        }
+        else{
+            //判断是否为1型文法
+            if((gramer\[i\].sl &lt;= gramer\[i\].sr)&amp;&amp;(length != 0)){
+                gramerFlag\[i\]\[1\] = 1;
+            }
+            else{
+                over = 1;
+            }
+            //是否结束判断
+            if(over == 1){
+                i++;
+                continue;
+            }
+            else{
+                //判断是否为2型文法
+                if(gramer\[i\].sl == 1){
+                    if(gramer\[i\].sentence\[0\] &lt; &#x27;A&#x27; || gramer\[i\].sentence\[0\] &gt; &#x27;Z&#x27;){
+                        over = 1;
+                    }
+                    if(over == 0){
+                        gramerFlag\[i\]\[2\] = 1;
+                    }
+                }
+                else{
+                    over = 1;
+                }
+                //判断是否结束
+                if(over == 1){
+                    i++;
+                    continue;
+                }
+                else{
+                    //判断是否为3型文法
+                    if(gramer\[i\].sr == 2){
+                        if(gramer\[i\].sentence\[numr+1\] &gt;= &#x27;a&#x27; &amp;&amp; gramer\[i\].sentence\[numr+1\] &lt;= &#x27;z&#x27;){
+                            if(gramer\[i\].sentence\[numr+2\] &gt;= &#x27;A&#x27; &amp;&amp; gramer\[i\].sentence\[numr+2\] &lt;= &#x27;Z&#x27;){
+                                gramerFlag\[i\]\[3\] = 1;
+                                gramerFlag\[i\]\[4\] = 1; //1表示右线型
+                            }
+                        }
+                        if(gramer\[i\].sentence\[numr+1\] &gt;= &#x27;A&#x27; &amp;&amp; gramer\[i\].sentence\[numr+1\] &lt;= &#x27;Z&#x27;){
+                            if(gramer\[i\].sentence\[numr+2\] &gt;= &#x27;a&#x27; &amp;&amp; gramer\[i\].sentence\[numr+2\] &lt;= &#x27;z&#x27;){
+                                gramerFlag\[i\]\[3\] = 1;
+                                gramerFlag\[i\]\[4\] = 2; //1表示左线型
+                            }
+                        }
+                    }
+                    if(gramer\[i\].sr == 1)
+                        if(gramer\[i\].sentence\[numr+1\] &gt;= &#x27;a&#x27; &amp;&amp; gramer\[i\].sentence\[numr+1\] &lt;= &#x27;z&#x27;){
+                                gramerFlag\[i\]\[3\] = 1;
+                                gramerFlag\[i\]\[4\] = 0; //表示A-&gt;a形式的文法
+                }
+            }
+        }
+       i++;
+        }
+    }
+}
+
+//求数组中值的最大值
+int getMaxNum(int a\[\],int num){
+    int maxs = 0;
+    for(int i=0;i&lt;num;i++){
+        if(a\[i\]&gt;maxs){
+            maxs = a\[i\];
+        }
+    }
+    return maxs;
+}
+
+//求数组中值的最小值
+int getMinNum(int a\[\],int num){
+    int mins = 10;
+    for(int i=0;i&lt;num;i++){
+        if(a\[i\] &lt; mins){
+            mins = a\[i\];
+        }
+    }
+    return mins;
+}
+
+//打印一维函数
+void Printer1(int a\[\],int num){
+    for(int i=0;i&lt;num;i++){
+        cout&lt;&lt;a\[i\]&lt;&lt;&quot; &quot;;
+    }
+    cout&lt;&lt;endl;
+}
+
+//打印规则函数
+void Printer2(Gramer a\[\],int num1){
+    for(int i=0;i&lt;num1;i++){
+            cout&lt;&lt;&quot;               &quot;&lt;&lt;a\[i\].sentence&lt;&lt;endl;
+    }
+}
+
+//规则文法类型的判断
+void RuleJudge(){
+    int num = sumnum -1; //实际产生式总数
+    int flag = 0; //文法类型标志
+    int minFlag = 0;
+    int sumFlag\[num\]={0};
+    for(int i = 0;i &lt; num;i++){
+        for(int j = 0;j &lt; 5;j++){
+            sumFlag\[i\] = sumFlag\[i\] + gramerFlag\[i\]\[j\];
+        }
+    }
+    int summin = getMinNum(sumFlag,num) - 1;
+    int summax = getMaxNum(sumFlag,num) - 1;
+    //三型文法特殊处理
+    if(summin == summax){
+        if(summin == 3){
+            cout&lt;&lt;&quot;该规则是3型文法，既是左线型又是右线型&quot;&lt;&lt;endl;
+        }
+        if(summin == 4){
+            cout&lt;&lt;&quot;该规则是3型右线型文法&quot;&lt;&lt;endl;
+        }
+
+        if(summin == 5){
+            cout&lt;&lt;&quot;该规则是3型左线型文法&quot;&lt;&lt;endl;
+        }
+
+        if(summin == 2){
+            cout&lt;&lt;&quot;该规则是2型文法&quot;&lt;&lt;endl;
+        }
+
+        if(summin == 1){
+            cout&lt;&lt;&quot;该规则是1型文法&quot;&lt;&lt;endl;
+        }
+
+        if(summin == 0){
+            cout&lt;&lt;&quot;该规则是0型文法&quot;&lt;&lt;endl;
+        }
+
+    }
+    if(summin &lt; summax){
+        if(summin == 3 &amp;&amp; summax ==4){
+            cout&lt;&lt;&quot;该规则是3型右线型文法&quot;&lt;&lt;endl;
+        }
+        if(summin == 3 &amp;&amp; summax ==5){
+            cout&lt;&lt;&quot;该规则是3型左线型文法&quot;&lt;&lt;endl;
+        }
+        if(summin == 4 &amp;&amp; summax ==5){
+            cout&lt;&lt;&quot;该规则是3型文法,既不是左线型又是右线型&quot;&lt;&lt;endl;
+        }
+        else{
+            if(summin == 0 )
+                cout&lt;&lt;&quot;该规则是0型文法&quot;&lt;&lt;endl;
+            if(summin == 1)
+                cout&lt;&lt;&quot;该规则是1型文法&quot;&lt;&lt;endl;
+            if(summin == 2)
+                cout&lt;&lt;&quot;该规则是2型文法&quot;&lt;&lt;endl;
+        }
+
+    }
+    if(summax &lt; 0){
+        cout&lt;&lt;&quot;不属于任何文法！&quot;&lt;&lt;endl;
+    }
+}
+int num1 = 0; //Vn长度
+int num2 = 0; //Vt长度
+//辅助查找函数
+int Search1(char a,int num){
+    int flag = 1;
+    for (int i=0;i&lt;num;i++)
+    if(Vn\[i\] == a){
+        flag = 0;
+        break;
+    }
+    return flag;
+}
+int Search2(char a,int num){
+    int flag = 1;
+    for (int i=0;i&lt;num;i++)
+    if(Vt\[i\] == a){
+        flag = 0;
+        break;
+    }
+    return flag;
+}
+//统计非终结字符和终结字符
+
+void TongJi(){
+    int num = sumnum -1;
+    for(int i=0;i&lt;sumnum;i++){
+        int length = gramer\[i\].sentence.length();
+        for(int j=0;j&lt;length;j++){
+            if(gramer\[i\].sentence\[j\]&gt;=&#x27;A&#x27; &amp;&amp; gramer\[i\].sentence\[j\]&lt;=&#x27;Z&#x27;){
+                if(Search1(gramer\[i\].sentence\[j\],num1) == 1 &amp;&amp; gramer\[i\].sentence\[j\] != &#x27;-&#x27; &amp;&amp; gramer\[i\].sentence\[j\] != &#x27;&gt;&#x27;){
+                    Vn\[num1\] = gramer\[i\].sentence\[j\];
+                    num1++;
+                }
+            }
+            if(gramer\[i\].sentence\[j\]&gt;=&#x27;a&#x27; &amp;&amp; gramer\[i\].sentence\[j\]&lt;=&#x27;z&#x27;){
+                if(Search2(gramer\[i\].sentence\[j\],num2) == 1 &amp;&amp; gramer\[i\].sentence\[j\] != &#x27;-&#x27; &amp;&amp; gramer\[i\].sentence\[j\] != &#x27;&gt;&#x27;){
+                    Vt\[num2\] = gramer\[i\].sentence\[j\];
+                    num2++;
+                }
+            }
+        }
+    }
+}
+
+
+int main(){
+    StartAndHandle();
+    cout&lt;&lt;endl&lt;&lt;&quot;打印输入的规则:&quot;&lt;&lt;endl;
+    Printer2(gramer,sumnum-1);
+    cout&lt;&lt;endl;
+    RuleJudge();
+    TongJi();
+    cout&lt;&lt;endl;
+    cout&lt;&lt;&quot;非终结字符集合：&quot;&lt;&lt;endl;
+    cout&lt;&lt;&quot;              Vn= &quot;;
+    for(int i =0;i&lt;num1;i++)
+        cout&lt;&lt;Vn\[i\]&lt;&lt;&quot; &quot;;
+    cout&lt;&lt;endl;
+    cout&lt;&lt;endl;
+    cout&lt;&lt;&quot;终结字符集合：&quot;&lt;&lt;endl;
+    cout&lt;&lt;&quot;            Vt= &quot;;
+    for(int i =0;i&lt;num2;i++)
+        cout&lt;&lt;Vt\[i\]&lt;&lt;&quot; &quot;;
+    cout&lt;&lt;endl;
+    return 0;
+}
+```
+使用： （旧站配图链接已移除） 提供一些测试用例：
+
+*   0型文法数据
+
+ABC-&gt;ab SABC-&gt;sAb ScDE-&gt;bc
+
+*   1型文法数据
+
+AB-&gt;ab SA-&gt;Sa SB-&gt;Sb S-&gt;Sac
+
+*   2型文法数据
+
+S-&gt;SABc S-&gt;a A-&gt;ab B-&gt;de
+
+*   3型文法数据
+
+右线型： A-&gt;aB A-&gt;a 左线型： A-&gt;Ba A-&gt;a
+</textarea></div><article><p>四种文法类型</p>
+<p><strong>1</strong>**．0型文法（短语文法）** 如果对于某文法G，P中的每个规则具有下列形式：   u:: = v 其中u∈V＋，v∈V*，则称该文法G为0型文法或短语文法，简写为PSG。 0型文法或短语结构文法的相应语言称为0型语言或短语结构语言L0。这种文法由于没有其他任何限制，因此0型文法也称为无限制文法，其相应的语言称为无限制性语言。任何0型语言都是递归可枚举的，故0型语言又称递归可枚举集。这种语言可由图灵机（Turning）来识别。   <strong>2</strong>**．1型文法（上下文有关文法）** 如果对于某文法G，P中的每个规则具有下列形式：   xUy:: = xuy 其中U∈VN；u∈V＋；x，y∈V*，则称该文法G为1型文法或上下文有关文法，也称上下文敏感文法，简写为CSG。 1型文法的规则左部的U和右部的u具有相同的上文x和下文y，利用该规则进行推导时，要用u替换U，必须在前面有x和后面有y的情况下才能进行，显示了上下文有关的特性。 1型文法所确定的语言为1型语言L1，1型语言可由线性有界自动机来识别。   <strong>3</strong>**．2型文法（上下文无关文法）** 如果对于某文法G，P中的每个规则具有下列形式：   U :: = u 其中U∈VN；u∈V＋，则称该文法G为2型文法或上下文无关文法，简写为CFG。 按照这条规则，对于上下文无关文法，利用该规则进行推导时，无需考虑非终结符U所在的上下文，总能用u替换U，或者将u归约为U，显示了上下文无关的特点。 2型文法所确定的语言为2型语言L2，2型语言可由非确定的下推自动机来识别。 一般定义程序设计语言的文法是上下文无关的。如C语言便是如此。因此，上下文无关文法及相应语言引起了人们较大的兴趣与重视。   <strong>4</strong>**．3型文法（正则文法，线性文法）** 如果对于某文法G，P中的每个规则具有下列形式：   U :: = T  或  U :: = WT 其中T∈VT；U,W∈VN，则称该文法G为左线性文法。 如果对于某文法G，P中的每个规则具有下列形式：   U :: = T  或  U :: = TW 其中T∈VT；U, W∈VN，则称该文法G为右线性文法。 左线性文法和右线性文法通称为3型文法或正则文法，有时又称为有穷状态文法，简写为RG。 按照定义，对于正则文法应用规则时，单个非终结符号只能被替换为单个终结符号，或被替换为单个非终结符号加上单个终结符号，或者被替换为单个终结符号加上单个非终结符号。 3型文法所确定的语言为3型语言L3，3型语言可由确定的有限状态自动机来识别。 在常见的程序设计语言中，多数与词法有关的文法属于3型文法。 可以看出，上述4类文法，从0型到3型，产生式限制越来越强，其后一类都是前一类的子集，而描述语言的功能越来越弱，四类文法及其表示的语言之间的关系可表示为： 0型1型2型3型；即L0 L1 L2 L3 代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string&gt;<br><br>using namespace std;<br><br>struct Gramer{<br><br>    string sentence;<br>    int sl;  //-&gt;左侧的字符个数<br>    int sr;  //-&gt;右侧的字符个数<br>};<br><br>Gramer gramer\[20\];<br>int gramerFlag\[20\]\[5\] = {0}; //用来保存每个产生式的文法类型  第五个值用来标志如果是第3型文法那么他是右线型还是左线型<br>int sumnum = 0; //输入的产生式总数<br>string Vn = "";<br>string Vt = "";<br><br>//数据输入和处理<br>void StartAndHandle(){<br>    int i = 0;<br>    int over;<br>    cout&lt;&lt;"请输入规则："&lt;&lt;endl&lt;&lt;endl;<br>    while(true){<br>        sumnum = i+1;<br>        over = 0; //用来处理如何不是该文法时直接结束本次循环<br>        cin&gt;&gt;gramer\[i\].sentence;<br>        if(gramer\[i\].sentence == "$"){   //输入$符号表示规则输入结束<br>            break;<br>        }<br>        int length = gramer\[i\].sentence.length();<br>        int numl = gramer\[i\].sentence.find('-');<br>        int numr = gramer\[i\].sentence.find('&gt;');<br>        gramer\[i\].sl = numl;<br>        gramer\[i\].sr = length - numr - 1;<br>        //判断是否为0型文法<br>        if(gramer\[i\].sl !=0 &amp;&amp; gramer\[i\].sr != 0){<br>            //判断是否有左部非终结字符<br>            over = 1;<br>            for (int j = 0;j &lt; gramer\[i\].sl;j++){<br>                if(gramer\[i\].sentence\[j\] &gt;= 'A' &amp;&amp; gramer\[i\].sentence\[j\] &lt;= 'Z'){<br>                    over = 0;<br>                    break;<br>                }<br>            }<br>            if(over == 0){<br>                gramerFlag\[i\]\[0\] = 1;<br>            }<br>        }<br>        else{<br>            over = 1;<br>        }<br>        //是否结束判断<br>        if(over == 1){<br>            i++;<br>            continue;<br>        }<br>        else{<br>            //判断是否为1型文法<br>            if((gramer\[i\].sl &lt;= gramer\[i\].sr)&amp;&amp;(length != 0)){<br>                gramerFlag\[i\]\[1\] = 1;<br>            }<br>            else{<br>                over = 1;<br>            }<br>            //是否结束判断<br>            if(over == 1){<br>                i++;<br>                continue;<br>            }<br>            else{<br>                //判断是否为2型文法<br>                if(gramer\[i\].sl == 1){<br>                    if(gramer\[i\].sentence\[0\] &lt; 'A' || gramer\[i\].sentence\[0\] &gt; 'Z'){<br>                        over = 1;<br>                    }<br>                    if(over == 0){<br>                        gramerFlag\[i\]\[2\] = 1;<br>                    }<br>                }<br>                else{<br>                    over = 1;<br>                }<br>                //判断是否结束<br>                if(over == 1){<br>                    i++;<br>                    continue;<br>                }<br>                else{<br>                    //判断是否为3型文法<br>                    if(gramer\[i\].sr == 2){<br>                        if(gramer\[i\].sentence\[numr+1\] &gt;= 'a' &amp;&amp; gramer\[i\].sentence\[numr+1\] &lt;= 'z'){<br>                            if(gramer\[i\].sentence\[numr+2\] &gt;= 'A' &amp;&amp; gramer\[i\].sentence\[numr+2\] &lt;= 'Z'){<br>                                gramerFlag\[i\]\[3\] = 1;<br>                                gramerFlag\[i\]\[4\] = 1; //1表示右线型<br>                            }<br>                        }<br>                        if(gramer\[i\].sentence\[numr+1\] &gt;= 'A' &amp;&amp; gramer\[i\].sentence\[numr+1\] &lt;= 'Z'){<br>                            if(gramer\[i\].sentence\[numr+2\] &gt;= 'a' &amp;&amp; gramer\[i\].sentence\[numr+2\] &lt;= 'z'){<br>                                gramerFlag\[i\]\[3\] = 1;<br>                                gramerFlag\[i\]\[4\] = 2; //1表示左线型<br>                            }<br>                        }<br>                    }<br>                    if(gramer\[i\].sr == 1)<br>                        if(gramer\[i\].sentence\[numr+1\] &gt;= 'a' &amp;&amp; gramer\[i\].sentence\[numr+1\] &lt;= 'z'){<br>                                gramerFlag\[i\]\[3\] = 1;<br>                                gramerFlag\[i\]\[4\] = 0; //表示A-&gt;a形式的文法<br>                }<br>            }<br>        }<br>       i++;<br>        }<br>    }<br>}<br><br>//求数组中值的最大值<br>int getMaxNum(int a\[\],int num){<br>    int maxs = 0;<br>    for(int i=0;i&lt;num;i++){<br>        if(a\[i\]&gt;maxs){<br>            maxs = a\[i\];<br>        }<br>    }<br>    return maxs;<br>}<br><br>//求数组中值的最小值<br>int getMinNum(int a\[\],int num){<br>    int mins = 10;<br>    for(int i=0;i&lt;num;i++){<br>        if(a\[i\] &lt; mins){<br>            mins = a\[i\];<br>        }<br>    }<br>    return mins;<br>}<br><br>//打印一维函数<br>void Printer1(int a\[\],int num){<br>    for(int i=0;i&lt;num;i++){<br>        cout&lt;&lt;a\[i\]&lt;&lt;" ";<br>    }<br>    cout&lt;&lt;endl;<br>}<br><br>//打印规则函数<br>void Printer2(Gramer a\[\],int num1){<br>    for(int i=0;i&lt;num1;i++){<br>            cout&lt;&lt;"               "&lt;&lt;a\[i\].sentence&lt;&lt;endl;<br>    }<br>}<br><br>//规则文法类型的判断<br>void RuleJudge(){<br>    int num = sumnum -1; //实际产生式总数<br>    int flag = 0; //文法类型标志<br>    int minFlag = 0;<br>    int sumFlag\[num\]={0};<br>    for(int i = 0;i &lt; num;i++){<br>        for(int j = 0;j &lt; 5;j++){<br>            sumFlag\[i\] = sumFlag\[i\] + gramerFlag\[i\]\[j\];<br>        }<br>    }<br>    int summin = getMinNum(sumFlag,num) - 1;<br>    int summax = getMaxNum(sumFlag,num) - 1;<br>    //三型文法特殊处理<br>    if(summin == summax){<br>        if(summin == 3){<br>            cout&lt;&lt;"该规则是3型文法，既是左线型又是右线型"&lt;&lt;endl;<br>        }<br>        if(summin == 4){<br>            cout&lt;&lt;"该规则是3型右线型文法"&lt;&lt;endl;<br>        }<br><br>        if(summin == 5){<br>            cout&lt;&lt;"该规则是3型左线型文法"&lt;&lt;endl;<br>        }<br><br>        if(summin == 2){<br>            cout&lt;&lt;"该规则是2型文法"&lt;&lt;endl;<br>        }<br><br>        if(summin == 1){<br>            cout&lt;&lt;"该规则是1型文法"&lt;&lt;endl;<br>        }<br><br>        if(summin == 0){<br>            cout&lt;&lt;"该规则是0型文法"&lt;&lt;endl;<br>        }<br><br>    }<br>    if(summin &lt; summax){<br>        if(summin == 3 &amp;&amp; summax ==4){<br>            cout&lt;&lt;"该规则是3型右线型文法"&lt;&lt;endl;<br>        }<br>        if(summin == 3 &amp;&amp; summax ==5){<br>            cout&lt;&lt;"该规则是3型左线型文法"&lt;&lt;endl;<br>        }<br>        if(summin == 4 &amp;&amp; summax ==5){<br>            cout&lt;&lt;"该规则是3型文法,既不是左线型又是右线型"&lt;&lt;endl;<br>        }<br>        else{<br>            if(summin == 0 )<br>                cout&lt;&lt;"该规则是0型文法"&lt;&lt;endl;<br>            if(summin == 1)<br>                cout&lt;&lt;"该规则是1型文法"&lt;&lt;endl;<br>            if(summin == 2)<br>                cout&lt;&lt;"该规则是2型文法"&lt;&lt;endl;<br>        }<br><br>    }<br>    if(summax &lt; 0){<br>        cout&lt;&lt;"不属于任何文法！"&lt;&lt;endl;<br>    }<br>}<br>int num1 = 0; //Vn长度<br>int num2 = 0; //Vt长度<br>//辅助查找函数<br>int Search1(char a,int num){<br>    int flag = 1;<br>    for (int i=0;i&lt;num;i++)<br>    if(Vn\[i\] == a){<br>        flag = 0;<br>        break;<br>    }<br>    return flag;<br>}<br>int Search2(char a,int num){<br>    int flag = 1;<br>    for (int i=0;i&lt;num;i++)<br>    if(Vt\[i\] == a){<br>        flag = 0;<br>        break;<br>    }<br>    return flag;<br>}<br>//统计非终结字符和终结字符<br><br>void TongJi(){<br>    int num = sumnum -1;<br>    for(int i=0;i&lt;sumnum;i++){<br>        int length = gramer\[i\].sentence.length();<br>        for(int j=0;j&lt;length;j++){<br>            if(gramer\[i\].sentence\[j\]&gt;='A' &amp;&amp; gramer\[i\].sentence\[j\]&lt;='Z'){<br>                if(Search1(gramer\[i\].sentence\[j\],num1) == 1 &amp;&amp; gramer\[i\].sentence\[j\] != '-' &amp;&amp; gramer\[i\].sentence\[j\] != '&gt;'){<br>                    Vn\[num1\] = gramer\[i\].sentence\[j\];<br>                    num1++;<br>                }<br>            }<br>            if(gramer\[i\].sentence\[j\]&gt;='a' &amp;&amp; gramer\[i\].sentence\[j\]&lt;='z'){<br>                if(Search2(gramer\[i\].sentence\[j\],num2) == 1 &amp;&amp; gramer\[i\].sentence\[j\] != '-' &amp;&amp; gramer\[i\].sentence\[j\] != '&gt;'){<br>                    Vt\[num2\] = gramer\[i\].sentence\[j\];<br>                    num2++;<br>                }<br>            }<br>        }<br>    }<br>}<br><br><br>int main(){<br>    StartAndHandle();<br>    cout&lt;&lt;endl&lt;&lt;"打印输入的规则:"&lt;&lt;endl;<br>    Printer2(gramer,sumnum-1);<br>    cout&lt;&lt;endl;<br>    RuleJudge();<br>    TongJi();<br>    cout&lt;&lt;endl;<br>    cout&lt;&lt;"非终结字符集合："&lt;&lt;endl;<br>    cout&lt;&lt;"              Vn= ";<br>    for(int i =0;i&lt;num1;i++)<br>        cout&lt;&lt;Vn\[i\]&lt;&lt;" ";<br>    cout&lt;&lt;endl;<br>    cout&lt;&lt;endl;<br>    cout&lt;&lt;"终结字符集合："&lt;&lt;endl;<br>    cout&lt;&lt;"            Vt= ";<br>    for(int i =0;i&lt;num2;i++)<br>        cout&lt;&lt;Vt\[i\]&lt;&lt;" ";<br>    cout&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>使用： <span class="oldimage">（旧站配图链接已移除）</span> 提供一些测试用例：</p>
+<ul>
+<li>0型文法数据</li>
+</ul>
+<p>ABC-&gt;ab SABC-&gt;sAb ScDE-&gt;bc</p>
+<ul>
+<li>1型文法数据</li>
+</ul>
+<p>AB-&gt;ab SA-&gt;Sa SB-&gt;Sb S-&gt;Sac</p>
+<ul>
+<li>2型文法数据</li>
+</ul>
+<p>S-&gt;SABc S-&gt;a A-&gt;ab B-&gt;de</p>
+<ul>
+<li>3型文法数据</li>
+</ul>
+<p>右线型： A-&gt;aB A-&gt;a 左线型： A-&gt;Ba A-&gt;a</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86">编译原理</a><a href="../../../../archive.html?tag=%E6%96%87%E6%B3%95">文法</a><a href="../../../../archive.html?tag=%E5%88%A4%E6%96%AD%E6%96%87%E6%B3%95%E7%B1%BB%E5%9E%8B">判断文法类型</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/02/08/c-jiang-shi-jin-zhi-shu-zhuan-huan-wei-ren-yi-jin-zhi-shu-1/index.html">C++将十进制数转换为任意进制数 ↗</a><a href="../../../../2019/02/04/c-sort-de-yong-fa-1/index.html">C++ sort的用法 ↗</a><a href="../../../../2019/01/26/c-memset-shi-yong-1/index.html">C++ memset使用 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.148 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/07/21/LeetCode%E7%AC%AC148%E9%A2%98/">
+<meta name="description" content="LeetCode No.148 · 编程、LeetCode、OJ。LeetCode第148题—链表排序 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你链表的头结点 head ，请将其按 升序 排列并返回 排序后的链表 。 进阶： 你可以在 O(n log n) 时">
+<meta property="og:title" content="LeetCode No.148 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.148 · 编程、LeetCode、OJ。LeetCode第148题—链表排序 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你链表的头结点 head ，请将其按 升序 排列并返回 排序后的链表 。 进阶： 你可以在 O(n log n) 时">
+<meta property="og:url" content="https://strivezs.com/2021/07/21/LeetCode%E7%AC%AC148%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.148 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.148 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.148 · 编程、LeetCode、OJ。LeetCode第148题—链表排序 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你链表的头结点 head ，请将其按 升序 排列并返回 排序后的链表 。 进阶： 你可以在 O(n log n) 时">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/07/21/LeetCode%E7%AC%AC148%E9%A2%98/","name":"LeetCode No.148 · StriveZs 的研究手记","description":"LeetCode No.148 · 编程、LeetCode、OJ。LeetCode第148题—链表排序 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你链表的头结点 head ，请将其按 升序 排列并返回 排序后的链表 。 进阶： 你可以在 O(n log n) 时","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.148","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/07/21/LeetCode%E7%AC%AC148%E9%A2%98/","datePublished":"2021-07-21"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.07.21　 /　 编程 · LeetCode · OJ · 链表</div><h1>LeetCode No.148</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.148"># LeetCode No.148
+
+# LeetCode第148题—链表排序
+
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给你链表的头结点 head ，请将其按 升序 排列并返回 排序后的链表 。
+
+进阶：
+
+你可以在 O(n log n) 时间复杂度和常数级空间复杂度下，对链表进行排序吗？
+
+![figure,1](https://assets.leetcode.com/uploads/2020/09/14/sort_list_1.jpg)
+```
+示例 1：
+
+输入：head = [4,2,1,3]
+输出：[1,2,3,4]
+示例 2：
+```
+![figure,2](https://assets.leetcode.com/uploads/2020/09/14/sort_list_2.jpg)
+```
+输入：head = [-1,5,3,4,0]
+输出：[-1,0,3,4,5]
+示例 3：
+
+输入：head = []
+输出：[]
+ 
+
+提示：
+
+链表中节点的数目在范围 [0, 5 * 104] 内
+-105 &lt;= Node.val &lt;= 105
+```
+
+## 归并排序思想
+用一张图来说明归并排序:
+
+![figure.3](https://gitee.com/zyp521/upload_image/raw/master/wWJB4K.jpg)
+
+## 代码
+```
+# Definition for singly-linked list.
+class ListNode(object):
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+class Solution(object):
+    # fixme: 归并排序(自底向上合并链表)
+    def merge(self, node1, node2):
+        dummy = ListNode()
+        pre = dummy
+        while node1 is not None and node2 is not None:
+            if node1.val &lt;= node2.val:
+                pre.next = node1
+                pre = pre.next
+                node1 = node1.next
+            else:
+                pre.next = node2
+                pre = pre.next
+                node2 = node2.next
+        if node1 is not None:
+            pre.next = node1
+        if node2 is not None:
+            pre.next = node2
+        return dummy.next
+
+    # fixme: 归并排序(自顶向下划分链表)
+    def merge_sort(self, head):
+        if head is None or head.next is None:
+            return head
+        # 快慢指针寻找中间节点
+        slow = head
+        fast = head
+        while fast.next is not None and fast.next.next is not None:
+            slow = slow.next
+            fast = fast.next.next
+        # 找到中间节点之后断开链表
+        new_head = slow.next
+        slow.next = None
+        # 递归断开所有的节点
+        slow = self.merge_sort(head)
+        fast  =self.merge_sort(new_head)
+
+        # 合并
+        return self.merge(slow, fast)
+
+    def sortList(self, head):
+        &quot;&quot;&quot;
+        参考大佬的题解考虑使用归并排序
+        对于数组的归并排序来说，可以直接根据数组的长度来找到中间值，对于链表来说，我们可以通过快慢指针来找到中间节点
+        然后采用递归的方法将链表层层断开，排序后
+        最后再合并
+        :type head: ListNode
+        :rtype: ListNode
+        &quot;&quot;&quot;
+        return self.merge_sort(head)
+```
+</textarea></div><article><h1>LeetCode第148题—链表排序</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给你链表的头结点 head ，请将其按 升序 排列并返回 排序后的链表 。</p>
+<p>进阶：</p>
+<p>你可以在 O(n log n) 时间复杂度和常数级空间复杂度下，对链表进行排序吗？</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2020/09/14/sort_list_1.jpg" alt="figure,1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：head = [4,2,1,3]<br>输出：[1,2,3,4]<br>示例 2：<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2020/09/14/sort_list_2.jpg" alt="figure,2"></p>
+<figure><table><tr><td><pre>输入：head = [-1,5,3,4,0]<br>输出：[-1,0,3,4,5]<br>示例 3：<br><br>输入：head = []<br>输出：[]<br> <br><br>提示：<br><br>链表中节点的数目在范围 [0, 5 * 104] 内<br>-105 &lt;= Node.val &lt;= 105<br></pre></td></tr></table></figure>
+<h2><a>¶</a>归并排序思想</h2>
+<p>用一张图来说明归并排序:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/wWJB4K.jpg" alt="figure.3"></p>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre># Definition for singly-linked list.<br>class ListNode(object):<br>    def __init__(self, val=0, next=None):<br>        self.val = val<br>        self.next = next<br>class Solution(object):<br>    # fixme: 归并排序(自底向上合并链表)<br>    def merge(self, node1, node2):<br>        dummy = ListNode()<br>        pre = dummy<br>        while node1 is not None and node2 is not None:<br>            if node1.val &lt;= node2.val:<br>                pre.next = node1<br>                pre = pre.next<br>                node1 = node1.next<br>            else:<br>                pre.next = node2<br>                pre = pre.next<br>                node2 = node2.next<br>        if node1 is not None:<br>            pre.next = node1<br>        if node2 is not None:<br>            pre.next = node2<br>        return dummy.next<br><br>    # fixme: 归并排序(自顶向下划分链表)<br>    def merge_sort(self, head):<br>        if head is None or head.next is None:<br>            return head<br>        # 快慢指针寻找中间节点<br>        slow = head<br>        fast = head<br>        while fast.next is not None and fast.next.next is not None:<br>            slow = slow.next<br>            fast = fast.next.next<br>        # 找到中间节点之后断开链表<br>        new_head = slow.next<br>        slow.next = None<br>        # 递归断开所有的节点<br>        slow = self.merge_sort(head)<br>        fast  =self.merge_sort(new_head)<br><br>        # 合并<br>        return self.merge(slow, fast)<br><br>    def sortList(self, head):<br>        """<br>        参考大佬的题解考虑使用归并排序<br>        对于数组的归并排序来说，可以直接根据数组的长度来找到中间值，对于链表来说，我们可以通过快慢指针来找到中间节点<br>        然后采用递归的方法将链表层层断开，排序后<br>        最后再合并<br>        :type head: ListNode<br>        :rtype: ListNode<br>        """<br>        return self.merge_sort(head)<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E9%93%BE%E8%A1%A8">链表</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/07/20/LeetCode%E7%AC%AC147%E9%A2%98/index.html">LeetCode No.147 ↗</a><a href="../../../../2021/07/16/LeetCode%E7%AC%AC144%E9%A2%98/index.html">LeetCode No.143 ↗</a><a href="../../../../2021/07/12/LeetCode%E7%AC%AC143%E9%A2%98/index.html">LeetCode No.143 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

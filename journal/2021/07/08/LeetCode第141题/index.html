@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.141 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/07/08/LeetCode%E7%AC%AC141%E9%A2%98/">
+<meta name="description" content="LeetCode No.141 · 编程、LeetCode、OJ。LeetCode第141题—环形链表 这几天课比较多，有点忙，可能来不及更新喔 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个链表，判断链表中是否有环。 如果链表中有某个节点，可以通过连续跟踪 ">
+<meta property="og:title" content="LeetCode No.141 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.141 · 编程、LeetCode、OJ。LeetCode第141题—环形链表 这几天课比较多，有点忙，可能来不及更新喔 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个链表，判断链表中是否有环。 如果链表中有某个节点，可以通过连续跟踪 ">
+<meta property="og:url" content="https://strivezs.com/2021/07/08/LeetCode%E7%AC%AC141%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.141 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.141 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.141 · 编程、LeetCode、OJ。LeetCode第141题—环形链表 这几天课比较多，有点忙，可能来不及更新喔 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个链表，判断链表中是否有环。 如果链表中有某个节点，可以通过连续跟踪 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/07/08/LeetCode%E7%AC%AC141%E9%A2%98/","name":"LeetCode No.141 · StriveZs 的研究手记","description":"LeetCode No.141 · 编程、LeetCode、OJ。LeetCode第141题—环形链表 这几天课比较多，有点忙，可能来不及更新喔 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个链表，判断链表中是否有环。 如果链表中有某个节点，可以通过连续跟踪 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.141","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/07/08/LeetCode%E7%AC%AC141%E9%A2%98/","datePublished":"2021-07-08"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.07.08　 /　 编程 · LeetCode · OJ · 链表 · 双指针</div><h1>LeetCode No.141</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.141"># LeetCode No.141
+
+# LeetCode第141题—环形链表
+这几天课比较多，有点忙，可能来不及更新喔
+
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给定一个链表，判断链表中是否有环。
+
+如果链表中有某个节点，可以通过连续跟踪 next 指针再次到达，则链表中存在环。 为了表示给定链表中的环，我们使用整数 pos 来表示链表尾连接到链表中的位置（索引从 0 开始）。 如果 pos 是 -1，则在该链表中没有环。注意：pos 不作为参数进行传递，仅仅是为了标识链表的实际情况。
+
+如果链表中存在环，则返回 true 。 否则，返回 false 。
+
+ 
+
+进阶：
+
+你能用 O(1)（即，常量）内存解决此问题吗？
+
+![figure.1](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/07/circularlinkedlist.png)
+ 
+```
+示例 1：
+
+输入：head = [3,2,0,-4], pos = 1
+输出：true
+解释：链表中有一个环，其尾部连接到第二个节点。
+```
+![figure.2](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/07/circularlinkedlist_test2.png)
+```
+示例 2：
+
+输入：head = [1,2], pos = 0
+输出：true
+解释：链表中有一个环，其尾部连接到第一个节点。
+```
+![figure.3](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/07/circularlinkedlist_test3.png)
+```
+示例 3：
+
+输入：head = [1], pos = -1
+输出：false
+解释：链表中没有环。
+ 
+提示：
+
+链表中节点的数目范围是 [0, 104]
+-105 &lt;= Node.val &lt;= 105
+pos 为 -1 或者链表中的一个 有效索引 
+```
+## 代码
+```
+# Definition for singly-linked list.
+class ListNode(object):
+    def __init__(self, x):
+        self.val = x
+        self.next = None
+
+class Solution(object):
+    flag = True
+    def hasCycle(self, head):
+        &quot;&quot;&quot;
+        :type head: ListNode
+        :rtype: bool
+        &quot;&quot;&quot;
+        if head is None:
+            return False
+        if head.next is None:
+            return False
+        self.flag = True
+        node_list = [] # 记忆node，如果出现过则表示存在环了
+        def dfs(node):
+            if node.next != None:
+                if node in node_list:
+                    self.flag = False
+                    return
+                node_list.append(node)
+                dfs(node.next)
+        dfs(head)
+        if self.flag:
+            return False
+        else:
+            return True
+
+
+```
+</textarea></div><article><h1>LeetCode第141题—环形链表</h1>
+<p>这几天课比较多，有点忙，可能来不及更新喔</p>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个链表，判断链表中是否有环。</p>
+<p>如果链表中有某个节点，可以通过连续跟踪 next 指针再次到达，则链表中存在环。 为了表示给定链表中的环，我们使用整数 pos 来表示链表尾连接到链表中的位置（索引从 0 开始）。 如果 pos 是 -1，则在该链表中没有环。注意：pos 不作为参数进行传递，仅仅是为了标识链表的实际情况。</p>
+<p>如果链表中存在环，则返回 true 。 否则，返回 false 。</p>
+<p>进阶：</p>
+<p>你能用 O(1)（即，常量）内存解决此问题吗？</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/07/circularlinkedlist.png" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：head = [3,2,0,-4], pos = 1<br>输出：true<br>解释：链表中有一个环，其尾部连接到第二个节点。<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/07/circularlinkedlist_test2.png" alt="figure.2"></p>
+<figure><table><tr><td><pre>示例 2：<br><br>输入：head = [1,2], pos = 0<br>输出：true<br>解释：链表中有一个环，其尾部连接到第一个节点。<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/07/circularlinkedlist_test3.png" alt="figure.3"></p>
+<figure><table><tr><td><pre>示例 3：<br><br>输入：head = [1], pos = -1<br>输出：false<br>解释：链表中没有环。<br> <br>提示：<br><br>链表中节点的数目范围是 [0, 104]<br>-105 &lt;= Node.val &lt;= 105<br>pos 为 -1 或者链表中的一个 有效索引<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre># Definition for singly-linked list.<br>class ListNode(object):<br>    def __init__(self, x):<br>        self.val = x<br>        self.next = None<br><br>class Solution(object):<br>    flag = True<br>    def hasCycle(self, head):<br>        """<br>        :type head: ListNode<br>        :rtype: bool<br>        """<br>        if head is None:<br>            return False<br>        if head.next is None:<br>            return False<br>        self.flag = True<br>        node_list = [] # 记忆node，如果出现过则表示存在环了<br>        def dfs(node):<br>            if node.next != None:<br>                if node in node_list:<br>                    self.flag = False<br>                    return<br>                node_list.append(node)<br>                dfs(node.next)<br>        dfs(head)<br>        if self.flag:<br>            return False<br>        else:<br>            return True<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E9%93%BE%E8%A1%A8">链表</a><a href="../../../../archive.html?tag=%E5%8F%8C%E6%8C%87%E9%92%88">双指针</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/07/09/LeetCode%E7%AC%AC142%E9%A2%98/index.html">LeetCode No.142 ↗</a><a href="../../../../2021/08/05/LeetCode%E7%AC%AC160%E9%A2%98/index.html">LeetCode No.160 ↗</a><a href="../../../../2021/01/25/LeetCode%E7%AC%AC%E5%8D%81%E4%B9%9D%E9%A2%98/index.html">LeetCode No.19 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

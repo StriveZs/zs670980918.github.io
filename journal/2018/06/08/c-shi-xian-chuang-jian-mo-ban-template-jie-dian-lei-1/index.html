@@ -1,0 +1,258 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>c++实现创建模板（template）结点类 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/06/08/c-shi-xian-chuang-jian-mo-ban-template-jie-dian-lei-1/">
+<meta name="description" content="c++实现创建模板（template）结点类 · C/C++、Template。查看原文配图（旧图床）↗ Node.h头文件 代码： #ifndef NODE_LIBRARY #define NODE_LIBRARY #include &lt;iostream&gt; #include &lt;cstdlib&gt; using n">
+<meta property="og:title" content="c++实现创建模板（template）结点类 · StriveZs 的研究手记">
+<meta property="og:description" content="c++实现创建模板（template）结点类 · C/C++、Template。查看原文配图（旧图床）↗ Node.h头文件 代码： #ifndef NODE_LIBRARY #define NODE_LIBRARY #include &lt;iostream&gt; #include &lt;cstdlib&gt; using n">
+<meta property="og:url" content="https://strivezs.com/2018/06/08/c-shi-xian-chuang-jian-mo-ban-template-jie-dian-lei-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="c++实现创建模板（template）结点类 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="c++实现创建模板（template）结点类 · StriveZs 的研究手记">
+<meta name="twitter:description" content="c++实现创建模板（template）结点类 · C/C++、Template。查看原文配图（旧图床）↗ Node.h头文件 代码： #ifndef NODE_LIBRARY #define NODE_LIBRARY #include &lt;iostream&gt; #include &lt;cstdlib&gt; using n">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/06/08/c-shi-xian-chuang-jian-mo-ban-template-jie-dian-lei-1/","name":"c++实现创建模板（template）结点类 · StriveZs 的研究手记","description":"c++实现创建模板（template）结点类 · C/C++、Template。查看原文配图（旧图床）↗ Node.h头文件 代码： #ifndef NODE_LIBRARY #define NODE_LIBRARY #include \u003ciostream> #include \u003ccstdlib> using n","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"c++实现创建模板（template）结点类","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/06/08/c-shi-xian-chuang-jian-mo-ban-template-jie-dian-lei-1/","datePublished":"2018-06-08"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.06.08　 /　 C/C++ · Template</div><h1>c++实现创建模板（template）结点类</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="c++实现创建模板（template）结点类"># c++实现创建模板（template）结点类
+
+（旧站配图链接已移除） Node.h头文件 代码：
+```d
+#ifndef NODE_LIBRARY
+#define NODE_LIBRARY
+#include &lt;iostream&gt;
+#include &lt;cstdlib&gt;
+
+using namespace std;
+
+template &lt;class T&gt;
+class Node
+{
+    private:
+        Node&lt;T&gt; *next;
+    public:
+        T data;
+        Node (const T&amp; item, Node&lt;T&gt;* ptrnext = NULL);
+        void InsertAfter(Node&lt;T&gt; *p);
+        Node&lt;T&gt; *DeleteAfter(void);
+        Node&lt;T&gt; *NextNode(void) const;
+};
+template &lt;class T&gt;
+Node&lt;T&gt;::Node(const T&amp; item, Node&lt;T&gt;* ptrnext) :data(item), next(ptrnext){}
+
+template &lt;class T&gt;
+Node&lt;T&gt; *Node&lt;T&gt;::NextNode(void) const
+{
+    return next;
+}
+
+template &lt;class T&gt;
+void Node&lt;T&gt;::InsertAfter(Node&lt;T&gt; *p)
+{
+    p-&gt;next = next;
+    next = p;
+}
+
+template &lt;class T&gt;
+Node&lt;T&gt; *Node&lt;T&gt;::DeleteAfter(void)
+{
+Node&lt;T&gt; *tempPtr = next;
+    if (next == NULL)
+        return NULL;
+    next = tempPtr-&gt;next;
+    return tempPtr;
+}
+
+template &lt;class T&gt;
+Node&lt;T&gt; \*GetNode(const T&amp; item, Node&lt;T&gt; \*nextPtr = NULL)
+{
+    Node&lt;T&gt;  *newNode;
+        newNode = new Node&lt;T&gt;(item, nextPtr);
+    if (newNode == NULL)
+    {
+        cerr &lt;&lt; &quot;Memory allocation failure!&quot; &lt;&lt; endl;
+        exit(1);
+    }
+    return newNode;
+}
+
+enum AppendNewline {noNewline,addNewline};
+template &lt;class T&gt;
+void PrintList(Node&lt;T&gt; *head, AppendNewline addnl = noNewline)
+{
+    Node&lt;T&gt; *currPtr = head;
+    while(currPtr != NULL)
+    {
+        if(addnl == addNewline)
+            cout &lt;&lt; currPtr-&gt;data &lt;&lt; endl;
+        else
+            cout &lt;&lt; currPtr-&gt;data &lt;&lt; &quot;  &quot;;
+        currPtr = currPtr-&gt;NextNode();
+    }
+}
+
+template &lt;class T&gt;
+int Find(Node&lt;T&gt; \*head, T&amp; item, Node&lt;T&gt;\* &amp;prevPtr)
+{
+	Node&lt;T&gt; *currPtr = head;
+	prevPtr = NULL;
+	while(currPtr != NULL)
+	{
+	    if (currPtr-&gt;data == item)
+            return 1;
+        prevPtr = currPtr;
+        currPtr = currPtr-&gt;NextNode();
+	}
+	return 0;
+}
+
+template &lt;class T&gt;
+void InsertFront(Node&lt;T&gt;* &amp; head, T item)
+{
+       head = GetNode(item,head);
+}
+
+template &lt;class T&gt;
+void InsertRear(Node&lt;T&gt;* &amp; head, const T&amp; item)
+{
+    Node&lt;T&gt;  \*newNode, \*currPtr = head;
+	    if (currPtr == NULL)
+            InsertFront(head,item);
+    else
+    {
+        while(currPtr-&gt;NextNode() != NULL)
+            currPtr = currPtr-&gt;NextNode();
+        newNode = GetNode(item);
+        currPtr-&gt;InsertAfter(newNode);
+    }
+}
+
+template &lt;class T&gt;
+void DeleteFront(Node&lt;T&gt;* &amp; head)
+{
+    Node&lt;T&gt; *p = head;
+    if (head != NULL)
+    {
+        head = head-&gt;NextNode();
+        delete p;
+    }
+}
+
+template &lt;class T&gt;
+void Delete (Node&lt;T&gt;* &amp; head, T key)
+{
+    Node&lt;T&gt;  \*currPtr = head, \*prevPtr = NULL;
+    if (currPtr == NULL)
+        return;
+    while (currPtr != NULL &amp;&amp; currPtr-&gt;data != key)
+        {
+            prevPtr = currPtr;
+            currPtr = currPtr-&gt;NextNode();
+            }
+    if (currPtr != NULL)
+        {
+            if(prevPtr == NULL)
+                head = head-&gt;NextNode();
+            else
+                prevPtr-&gt;DeleteAfter();
+            delete currPtr;
+        }
+}
+
+template &lt;class T&gt;
+void InsertOrder(Node&lt;T&gt;* &amp; head, T item)
+{
+    Node&lt;T&gt; \*currPtr, \*prevPtr, *newNode;
+    prevPtr = NULL;
+    currPtr = head;
+    while (currPtr != NULL)
+    {
+		if (item &lt; currPtr-&gt;data)
+	      break;
+        prevPtr = currPtr;
+        currPtr = currPtr-&gt;NextNode();
+    }
+    if (prevPtr == NULL)
+        InsertFront(head,item);
+    else
+    {
+        newNode = GetNode(item);
+        prevPtr-&gt;InsertAfter(newNode);
+    }
+}
+
+template &lt;class T&gt;
+void ClearList(Node&lt;T&gt; * &amp;head)
+{
+    Node&lt;T&gt; \*currPtr, \*nextPtr;
+    currPtr = head;
+    while(currPtr != NULL)
+    {
+        nextPtr = currPtr-&gt;NextNode();
+        delete currPtr;
+        currPtr = nextPtr;
+    }
+    head = NULL;
+}
+#endif
+
+使用： 代码：
+
+#include &lt;iostream&gt;
+#include &quot;Node.h&quot;
+
+using namespace std;
+int main()
+{
+     Node&lt;int&gt; \*head = NULL, \*prevPtr, *delPtr;
+    int i, key, item;
+    cout&lt;&lt;&quot;请输入十个数：&quot;;
+    for (i=0;i &lt; 10;i++)
+	{
+	    cin&gt;&gt;item;
+           InsertRear(head, item);
+	}
+      cout &lt;&lt; &quot;创建的结点表为: &quot;;
+    PrintList(head,noNewline);
+    cout &lt;&lt; endl;
+       cout &lt;&lt; &quot;请输入你想要删除的一个整数: &quot;;
+    cin &gt;&gt; key;
+    prevPtr = head;
+    while (Find(head,key,prevPtr) != 0)
+	{
+	  if(prevPtr == NULL)
+         head = head-&gt;NextNode();
+      else
+              delPtr=prevPtr-&gt;DeleteAfter();
+      delete delPtr;
+	}
+       cout &lt;&lt; &quot;删除后的结果为: &quot;;
+    PrintList(head,noNewline);
+    cout &lt;&lt; endl;
+    cout&lt;&lt;&quot;查找一个结点是否存在于结点表中(请输入数值)：&quot;;
+    int a,t=0;
+    cin&gt;&gt;a;
+    t=Find(head,a,prevPtr);
+    cout&lt;&lt;&quot;结果为：&quot;&lt;&lt;(t==1?&quot;存在&quot;:&quot;不存在&quot;)&lt;&lt;endl;
+    cout&lt;&lt;&quot;在表头插入一个数据（输入数值）:&quot;;
+    cin&gt;&gt;a;
+    InsertFront(head,a);
+    cout&lt;&lt;&quot;插入之后的表为：&quot;;
+    PrintList(head,noNewline);
+    cout&lt;&lt;endl&lt;&lt;&quot;开始清除结点表！&quot;&lt;&lt;endl;
+    ClearList(head);
+    cout&lt;&lt;&quot;成功清除结点表&quot;&lt;&lt;endl;
+}
+```
+结果： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> Node.h头文件 代码：</p>
+<figure><table><tr><td><pre>#ifndef NODE_LIBRARY<br>#define NODE_LIBRARY<br>#include &lt;iostream&gt;<br>#include &lt;cstdlib&gt;<br><br>using namespace std;<br><br>template &lt;class T&gt;<br>class Node<br>{<br>    private:<br>        Node&lt;T&gt; *next;<br>    public:<br>        T data;<br>        Node (const T&amp; item, Node&lt;T&gt;* ptrnext = NULL);<br>        void InsertAfter(Node&lt;T&gt; *p);<br>        Node&lt;T&gt; *DeleteAfter(void);<br>        Node&lt;T&gt; *NextNode(void) const;<br>};<br>template &lt;class T&gt;<br>Node&lt;T&gt;::Node(const T&amp; item, Node&lt;T&gt;* ptrnext) :data(item), next(ptrnext){}<br><br>template &lt;class T&gt;<br>Node&lt;T&gt; *Node&lt;T&gt;::NextNode(void) const<br>{<br>    return next;<br>}<br><br>template &lt;class T&gt;<br>void Node&lt;T&gt;::InsertAfter(Node&lt;T&gt; *p)<br>{<br>    p-&gt;next = next;<br>    next = p;<br>}<br><br>template &lt;class T&gt;<br>Node&lt;T&gt; *Node&lt;T&gt;::DeleteAfter(void)<br>{<br>Node&lt;T&gt; *tempPtr = next;<br>    if (next == NULL)<br>        return NULL;<br>    next = tempPtr-&gt;next;<br>    return tempPtr;<br>}<br><br>template &lt;class T&gt;<br>Node&lt;T&gt; \*GetNode(const T&amp; item, Node&lt;T&gt; \*nextPtr = NULL)<br>{<br>    Node&lt;T&gt;  *newNode;<br>        newNode = new Node&lt;T&gt;(item, nextPtr);<br>    if (newNode == NULL)<br>    {<br>        cerr &lt;&lt; "Memory allocation failure!" &lt;&lt; endl;<br>        exit(1);<br>    }<br>    return newNode;<br>}<br><br>enum AppendNewline {noNewline,addNewline};<br>template &lt;class T&gt;<br>void PrintList(Node&lt;T&gt; *head, AppendNewline addnl = noNewline)<br>{<br>    Node&lt;T&gt; *currPtr = head;<br>    while(currPtr != NULL)<br>    {<br>        if(addnl == addNewline)<br>            cout &lt;&lt; currPtr-&gt;data &lt;&lt; endl;<br>        else<br>            cout &lt;&lt; currPtr-&gt;data &lt;&lt; "  ";<br>        currPtr = currPtr-&gt;NextNode();<br>    }<br>}<br><br>template &lt;class T&gt;<br>int Find(Node&lt;T&gt; \*head, T&amp; item, Node&lt;T&gt;\* &amp;prevPtr)<br>{<br>	Node&lt;T&gt; *currPtr = head;<br>	prevPtr = NULL;<br>	while(currPtr != NULL)<br>	{<br>	    if (currPtr-&gt;data == item)<br>            return 1;<br>        prevPtr = currPtr;<br>        currPtr = currPtr-&gt;NextNode();<br>	}<br>	return 0;<br>}<br><br>template &lt;class T&gt;<br>void InsertFront(Node&lt;T&gt;* &amp; head, T item)<br>{<br>       head = GetNode(item,head);<br>}<br><br>template &lt;class T&gt;<br>void InsertRear(Node&lt;T&gt;* &amp; head, const T&amp; item)<br>{<br>    Node&lt;T&gt;  \*newNode, \*currPtr = head;<br>	    if (currPtr == NULL)<br>            InsertFront(head,item);<br>    else<br>    {<br>        while(currPtr-&gt;NextNode() != NULL)<br>            currPtr = currPtr-&gt;NextNode();<br>        newNode = GetNode(item);<br>        currPtr-&gt;InsertAfter(newNode);<br>    }<br>}<br><br>template &lt;class T&gt;<br>void DeleteFront(Node&lt;T&gt;* &amp; head)<br>{<br>    Node&lt;T&gt; *p = head;<br>    if (head != NULL)<br>    {<br>        head = head-&gt;NextNode();<br>        delete p;<br>    }<br>}<br><br>template &lt;class T&gt;<br>void Delete (Node&lt;T&gt;* &amp; head, T key)<br>{<br>    Node&lt;T&gt;  \*currPtr = head, \*prevPtr = NULL;<br>    if (currPtr == NULL)<br>        return;<br>    while (currPtr != NULL &amp;&amp; currPtr-&gt;data != key)<br>        {<br>            prevPtr = currPtr;<br>            currPtr = currPtr-&gt;NextNode();<br>            }<br>    if (currPtr != NULL)<br>        {<br>            if(prevPtr == NULL)<br>                head = head-&gt;NextNode();<br>            else<br>                prevPtr-&gt;DeleteAfter();<br>            delete currPtr;<br>        }<br>}<br><br>template &lt;class T&gt;<br>void InsertOrder(Node&lt;T&gt;* &amp; head, T item)<br>{<br>    Node&lt;T&gt; \*currPtr, \*prevPtr, *newNode;<br>    prevPtr = NULL;<br>    currPtr = head;<br>    while (currPtr != NULL)<br>    {<br>		if (item &lt; currPtr-&gt;data)<br>	      break;<br>        prevPtr = currPtr;<br>        currPtr = currPtr-&gt;NextNode();<br>    }<br>    if (prevPtr == NULL)<br>        InsertFront(head,item);<br>    else<br>    {<br>        newNode = GetNode(item);<br>        prevPtr-&gt;InsertAfter(newNode);<br>    }<br>}<br><br>template &lt;class T&gt;<br>void ClearList(Node&lt;T&gt; * &amp;head)<br>{<br>    Node&lt;T&gt; \*currPtr, \*nextPtr;<br>    currPtr = head;<br>    while(currPtr != NULL)<br>    {<br>        nextPtr = currPtr-&gt;NextNode();<br>        delete currPtr;<br>        currPtr = nextPtr;<br>    }<br>    head = NULL;<br>}<br>#endif<br><br>使用： 代码：<br><br>#include &lt;iostream&gt;<br>#include "Node.h"<br><br>using namespace std;<br>int main()<br>{<br>     Node&lt;int&gt; \*head = NULL, \*prevPtr, *delPtr;<br>    int i, key, item;<br>    cout&lt;&lt;"请输入十个数：";<br>    for (i=0;i &lt; 10;i++)<br>	{<br>	    cin&gt;&gt;item;<br>           InsertRear(head, item);<br>	}<br>      cout &lt;&lt; "创建的结点表为: ";<br>    PrintList(head,noNewline);<br>    cout &lt;&lt; endl;<br>       cout &lt;&lt; "请输入你想要删除的一个整数: ";<br>    cin &gt;&gt; key;<br>    prevPtr = head;<br>    while (Find(head,key,prevPtr) != 0)<br>	{<br>	  if(prevPtr == NULL)<br>         head = head-&gt;NextNode();<br>      else<br>              delPtr=prevPtr-&gt;DeleteAfter();<br>      delete delPtr;<br>	}<br>       cout &lt;&lt; "删除后的结果为: ";<br>    PrintList(head,noNewline);<br>    cout &lt;&lt; endl;<br>    cout&lt;&lt;"查找一个结点是否存在于结点表中(请输入数值)：";<br>    int a,t=0;<br>    cin&gt;&gt;a;<br>    t=Find(head,a,prevPtr);<br>    cout&lt;&lt;"结果为："&lt;&lt;(t==1?"存在":"不存在")&lt;&lt;endl;<br>    cout&lt;&lt;"在表头插入一个数据（输入数值）:";<br>    cin&gt;&gt;a;<br>    InsertFront(head,a);<br>    cout&lt;&lt;"插入之后的表为：";<br>    PrintList(head,noNewline);<br>    cout&lt;&lt;endl&lt;&lt;"开始清除结点表！"&lt;&lt;endl;<br>    ClearList(head);<br>    cout&lt;&lt;"成功清除结点表"&lt;&lt;endl;<br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=Template">Template</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/06/09/c-shi-xian-mo-ban-template-lian-biao-lei-1/index.html">C++实现模板（template）链表类 ↗</a><a href="../../../../2018/05/25/c-lei-zhong-jing-tai-cheng-yuan-de-shi-yong-1/index.html">C++类中静态成员的使用 ↗</a><a href="../../../../2018/05/20/stl-zhi-set-1/index.html">STL之set ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

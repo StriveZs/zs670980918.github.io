@@ -1,0 +1,292 @@
+{
+ "https://github.com/ggml-org/llama.cpp/releases/tag/b13455": [
+  "llama.cpp · b13455",
+  "llama.cpp 发布 b13455",
+  "这次更新调整了 SYCL 后端在部分硬件配置下编译矩阵向量内核的方式。"
+ ],
+ "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/": [
+  "Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it",
+  "Thinking Machines 小范围开放实时 AI 模型",
+  "据 TechCrunch 报道，首次展示约七个月后，该模型进入限量预览阶段。"
+ ],
+ "https://news.ycombinator.com/item?id=50941287": [
+  "Show HN: Whiteboard (YC W26) – code review for the 10k-line PR",
+  "Whiteboard 尝试简化上万行代码的审查",
+  "开发团队在 Hacker News 展示如何把大型合并请求转成可视化内容。"
+ ],
+ "https://developer.nvidia.com/blog/fine-tune-nvidia-nemotron-3-5-decision-with-pytorch/feed/": [
+  "Fine-Tune NVIDIA Nemotron 3.5 Decision with PyTorch",
+  "用 PyTorch 微调 Nemotron 3.5 Decision",
+  "NVIDIA 以需要自定义分类标准的业务为例，介绍如何训练领域决策模型。"
+ ],
+ "https://arxiv.org/abs/2612.27260": [
+  "A probability-anchored method for second-stage adjudication of suspected duplicate reports in pharmacovigilance: algorithm development and validation",
+  "用概率方法复核疑似重复的药物不良事件报告",
+  "研究关注重复上报给统计分析带来的偏差，提出二次复核方法。这是一篇预印本。"
+ ],
+ "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use/": [
+  "OpenAI reportedly delays smart speaker as it mulls potential business use",
+  "据报道，OpenAI 推迟智能音箱计划",
+  "Ars Technica 报道称，原定年内的展示计划有变，团队正在考虑商业用途。"
+ ],
+ "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts": [
+  "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+  "阿拉伯语转写时，提示词语言有何影响？",
+  "这篇技术文章讨论 NVIDIA Nemotron 3.5 Transcribe 在阿拉伯语识别中的提示词选择。"
+ ],
+ "https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc0": [
+  "vLLM · v0.36.0rc0",
+  "vLLM 推出 0.36.0 首个候选版",
+  "更新记录涉及 Rust 前端的提示词处理，部署前需留意候选版状态。"
+ ],
+ "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/": [
+  "AI vultures devour remains of bankrupt companies and feast on employee data",
+  "破产企业出售数据引发员工隐私争议",
+  "据 Ars Technica 报道，有人呼吁美国联邦贸易委员会关注破产清算中的数据交易。"
+ ],
+ "https://news.ycombinator.com/item?id=50934336": [
+  "Ask HN: Do you notice any change in the quality of software around you?",
+  "社区讨论：身边的软件质量变了吗？",
+  "Hacker News 用户讨论 AI 编程工具普及后的实际体验，个人观察不能代表整体趋势。"
+ ],
+ "https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry/feed/": [
+  "What’s New for Game Developers: DirectX Shader Model 6.10 and RTX Mega Geometry",
+  "游戏开发更新：DirectX 着色器模型与 RTX 几何技术",
+  "NVIDIA 汇总面向游戏开发者的神经渲染等技术进展。"
+ ],
+ "https://openai.com/index/preserving-human-understanding": [
+  "Preserving human understanding in the age of superintelligence",
+  "如何让人类继续理解和主导 AI 研究",
+  "OpenAI 介绍在模型能力提升时维持人类研究判断的计划。"
+ ],
+ "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/": [
+  "Small model edits can remove AI refusal behavior, but a training-based defense persists",
+  "小幅修改模型也可能改变拒答行为",
+  "微软研究院讨论部分拒答行为在模型编辑后消失，以及训练阶段防护的表现。"
+ ],
+ "https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence/": [
+  "ChatGPT helped a man fight Airbnb. But his use of AI could cost him.",
+  "用 ChatGPT 处理 Airbnb 纠纷可能带来诉讼风险",
+  "据媒体报道，美国一名当事人面临与使用 AI 有关的制裁风险。"
+ ],
+ "https://openai.com/business/customer-stories/mixi-codex": [
+  "How teams across MIXI build software with Codex",
+  "MIXI 的不同团队如何使用 Codex",
+  "OpenAI 介绍了移动游戏测试、内部工具开发等应用场景。"
+ ],
+ "https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/feed/": [
+  "Serve More Shoppers at Once: Scale Your Retail AI Assistant with NVIDIA Nemotron",
+  "如何扩展零售 AI 助手的并发服务能力",
+  "NVIDIA 讨论使用 Nemotron 为更多购物者同时提供服务。"
+ ],
+ "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/": [
+  "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
+  "微软研究院在 NeurIPS 2026 展示研究成果",
+  "汇总会议期间的研究方向与论文入口。"
+ ],
+ "https://openai.com/policies/au-privacy-information": [
+  "Additional privacy information for Australian users",
+  "OpenAI 补充面向澳大利亚用户的隐私说明",
+  "具体适用范围和用户权利可查阅原始说明。"
+ ],
+ "https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209": [
+  "MIT to site a Google quantum computer at its new Quantum Systems Laboratory",
+  "MIT 将在新实验室部署谷歌量子计算机",
+  "该设备将落户麻省理工学院新设的量子系统实验室。"
+ ],
+ "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/": [
+  "Join Google and Kaggle’s new AI Evaluation Intensive",
+  "谷歌和 Kaggle 推出 AI 评测课程",
+  "课程围绕人工智能系统的评估方法展开。"
+ ],
+ "https://github.com/huggingface/transformers/releases/tag/v5.26.0": [
+  "Transformers · Release v5.26.0",
+  "Transformers 发布 5.26.0",
+  "可在版本页核对新特性、兼容性变更和迁移要求。"
+ ],
+ "https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/feed/": [
+  "How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models",
+  "NVIDIA 介绍如何优化开放模型推理吞吐量",
+  "厂商报告吞吐量达到原来的两倍，实际效果取决于模型、硬件与测试条件。"
+ ],
+ "https://huggingface.co/blog/harness-adapters-for-all": [
+  "Harness Adapters for All, Now!",
+  "为智能体接入不同运行环境的适配器",
+  "原文介绍适配器方案，具体支持范围请查阅项目说明。"
+ ],
+ "https://openai.com/index/how-we-measure-alignment": [
+  "How we measure alignment",
+  "如何衡量模型对齐程度",
+  "OpenAI 介绍自身评估模型行为与预期目标是否一致的方法。"
+ ],
+ "https://news.mit.edu/2026/children-ai-and-chatbots-1201": [
+  "Children, AI, and chatbots",
+  "儿童与聊天机器人",
+  "讨论儿童接触对话式人工智能时值得关注的问题。"
+ ],
+ "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/feed/": [
+  "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
+  "面向电脑操作智能体的 Nemotron 3.5 Super VL 后训练",
+  "NVIDIA 介绍如何针对特定电脑操作任务适配视觉语言模型。"
+ ],
+ "https://github.com/huggingface/transformers/releases/tag/v5.27.1": [
+  "Transformers · Patch release v5.27.1",
+  "Transformers 发布 5.27.1 补丁版",
+  "详细修复内容及适用版本见发布记录。"
+ ],
+ "https://arstechnica.com/ai/2026/12/the-free-gemini-agent-begins-rolling-out-in-gemini-app-today/": [
+  "The free Gemini Agent begins rolling out in Gemini app today",
+  "Gemini 应用开始逐步开放免费智能体",
+  "谷歌宣布分批推出该功能，各账号实际开放时间可能不同。"
+ ],
+ "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/": [
+  "New updates to SynthID Detector",
+  "谷歌更新 SynthID 检测工具",
+  "原文介绍生成内容水印检测工具的最新变化。"
+ ],
+ "https://github.com/vllm-project/vllm/releases/tag/v0.35.0": [
+  "vLLM · v0.35.0",
+  "vLLM 发布 0.35.0",
+  "完整变更记录及贡献者名单见版本页。"
+ ],
+ "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/": [
+  "Forgotten, or just hidden? Stress testing how AI models unlearn",
+  "模型真的忘了吗？对机器遗忘进行压力测试",
+  "研究讨论如何辨别模型已经遗忘知识，还是暂时没有表现出来。"
+ ],
+ "https://www.ft.com/content/ce85d2ed-2e51-4f15-acfc-b39474a0832a?syn-25a6b1a6=1": [
+  "Momentum vs volatility vs fundamentals",
+  "动量、波动率与基本面如何权衡？",
+  "金融时报专栏也讨论英格兰银行实际遵循的通胀目标。"
+ ],
+ "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html": [
+  "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
+  "欧洲央行公布货币政策声明及答问",
+  "原文收录拉加德和武伊契奇就政策决定所作说明。"
+ ],
+ "https://www.bankofengland.co.uk/news/2026/december/the-governor-interview-transcript-17-december-2026": [
+  "Transcript of the Governor's pooled broadcast interview given on 17 December 2026",
+  "英格兰银行发布行长广播采访实录",
+  "采访于 12 月 17 日进行，背景是货币政策摘要与会议纪要的发布。"
+ ],
+ "https://www.ft.com/content/ac21d00c-5b60-4c5b-8d37-207ae080376f?syn-25a6b1a6=1": [
+  "Asian stocks post modest gains after big Wall Street jump",
+  "美股大涨后亚洲股市温和上涨",
+  "据金融时报报道，股指期货显示纳斯达克 100 指数涨势可能放缓。"
+ ],
+ "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm": [
+  "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+  "美联储对 Heritage State Bank 前雇员采取执法行动",
+  "执法决定、适用对象及具体措施见美联储原始文件。"
+ ],
+ "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html": [
+  "Monetary policy decisions",
+  "欧洲央行公布货币政策决定",
+  "利率水平、执行时间和政策措辞请以公告为准。"
+ ],
+ "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/mpr261218a.pdf": [
+  "「補完当座預金制度基本要領」の一部改正について",
+  "日本银行修订补充当座存款制度基本规定",
+  "公告列出本次修订涉及的制度条款。"
+ ],
+ "https://www.bankofengland.co.uk/letter/2026/cpi-inflation-december-2026": [
+  "Exchange of letters between the Governor and the Chancellor regarding CPI Inflation - December 2026",
+  "英国央行行长与财政大臣就通胀交换信函",
+  "往来信函讨论 12 月的消费者物价通胀问题。"
+ ],
+ "https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa": [
+  "SEC Hosts Examinations Summit With CFTC, FINRA and NFA",
+  "美国证监会与多家监管机构举行检查工作峰会",
+  "与会机构包括 CFTC、FINRA 和 NFA，议题涉及监管协调。"
+ ],
+ "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html": [
+  "ECB adopts opinions on appointment of its future President and two Executive Board members",
+  "欧洲央行就未来行长及两位执委任命发表意见",
+  "文件为任命程序中的正式意见，具体任命结果须看后续公告。"
+ ],
+ "https://www.ft.com/content/9e4dd02c-427a-4efd-b92a-b1d263303ad2?syn-25a6b1a6=1": [
+  "Is the market too bearish on oil?",
+  "市场对原油是否过于悲观？",
+  "布伦特原油跌至四个月低位，金融时报讨论交易者对风险的判断。"
+ ],
+ "https://www.bankofengland.co.uk/news/2026/december/statement-announcing-governors-interview": [
+  "Announcement of the publication of the Governor's interview transcript",
+  "英格兰银行公布行长采访实录发布安排",
+  "采访全文与发布说明可从公告查阅。"
+ ],
+ "https://www.boj.or.jp/statistics/boj/other/cabs/cabs.xlsx": [
+  "業態別の日銀当座預金残高（11月）",
+  "日本银行公布 11 月各类机构当座存款余额",
+  "该统计按金融机构类型拆分。"
+ ],
+ "https://www.boj.or.jp/statistics/boj/other/mei/release/2026/mei261210.xlsx": [
+  "日本銀行が保有する国債の銘柄別残高",
+  "日本银行披露持有的各券种国债余额",
+  "可按债券品种核对央行持仓。"
+ ],
+ "https://www.boj.or.jp/statistics/boj/other/acmai/release/2026/ac261210.htm": [
+  "営業毎旬報告（12月10日現在）",
+  "日本银行发布 12 月 10 日营业旬报",
+  "该报表提供指定日期的央行资产负债数据。"
+ ],
+ "https://www.bankofengland.co.uk/news/2026/december/first-meeting-of-the-systemic-resilience-council": [
+  "First meeting of the Systemic Resilience Council",
+  "系统韧性委员会召开首次会议",
+  "委员会汇集监管部门和行业代表，讨论金融体系应对冲击的能力。"
+ ],
+ "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html": [
+  "Philip R. Lane: Interview with Le Monde",
+  "欧洲央行首席经济学家接受《世界报》采访",
+  "欧洲央行提供菲利普·莱恩的采访记录。"
+ ],
+ "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions": [
+  "SEC Proposes Amendments to Reduce Burdens and Streamline Reporting of Securities Loans, Short Positions",
+  "美国证监会提议简化证券借贷和空头头寸申报",
+  "目前属于规则修订提案，最终要求仍需等待正式决定。"
+ ],
+ "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf": [
+  "Philip R. Lane: The next decade of the EU’s economic governance framework: the role of independent fiscal institutions (IFIs)",
+  "欧元区未来十年的经济治理",
+  "莱恩讨论独立财政机构在治理框架中的作用。"
+ ],
+ "https://www.bankofengland.co.uk/news/2026/december/nathanael-benjamin-reappointed-to-the-financial-policy-committee": [
+  "Nathanaël Benjamin reappointed to the Financial Policy Committee",
+  "纳撒尼尔·本杰明获续任英国金融政策委员会委员",
+  "英格兰银行发布任命消息。"
+ ],
+ "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm": [
+  "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastruc",
+  "美联储敲定允许银行与信用合作社使用中介机构的规则",
+  "具体业务范围和限制条件见规则全文。"
+ ],
+ "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261201~8bea2e3164.en.html": [
+  "Piero Cipollone: Interview with The Banker",
+  "欧洲央行执委接受《银行家》采访",
+  "原文收录皮耶罗·奇波洛内的访谈。"
+ ],
+ "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204~b7cc128979.en.html": [
+  "Boris Vujčić: The AI opportunity for the euro area and the ECB",
+  "人工智能给欧元区和欧洲央行带来哪些机会？",
+  "欧洲央行发布武伊契奇关于人工智能应用的讲话。"
+ ],
+ "https://www.sec.gov/newsroom/press-releases/2026-130-sec-seeks-candidates-membership-investor-advisory-committee": [
+  "SEC Seeks Candidates for Membership on the Investor Advisory Committee",
+  "美国证监会征集投资者咨询委员会候选人",
+  "申请条件和时间安排见官方征集公告。"
+ ],
+ "https://www.bankofengland.co.uk/news/2026/december/new-rules-ensure-safeguards-for-insurers-use-of-funded-reinsurance": [
+  "New rules ensure safeguards for insurers’ use of funded reinsurance",
+  "英国完善保险公司使用融资型再保险的保障措施",
+  "审慎监管局公布针对相关业务的最终规则。"
+ ],
+ "https://www.boj.or.jp/finsys/intlact_fs/kisei/kis261207a.htm": [
+  "バーゼル銀行監督委員会による市中協議文書「技術的改訂―各種の技術的改訂」の公表について",
+  "巴塞尔委员会发布技术修订咨询文件",
+  "日本银行转发有关监管标准技术调整的征求意见文件。"
+ ],
+ "https://www.boj.or.jp/about/release_2026/rel261216a.htm": [
+  "中学生・高校生等を対象とするコンクールの日本銀行総裁賞が決まりました",
+  "日本银行公布中学生竞赛行长奖结果",
+  "这是一则金融教育活动公告。"
+ ]
+}

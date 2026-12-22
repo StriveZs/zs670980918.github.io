@@ -1,0 +1,226 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>汇编语言实现判断是否为闰年 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/07/25/hui-bian-yu-yan-shi-xian-pan-duan-shi-fou-wei-run-nian-1/">
+<meta name="description" content="汇编语言实现判断是否为闰年 · 汇编语言。查看原文配图（旧图床）↗ 使用汇编语言实现根据输入的数字来判断是否为闰年。 算法流程图： 查看原文配图（旧图床）↗ 主要代码： data segment output1 db ‘Yes’,’$’ output2 db ‘No’,’$’ output3 db ‘Erro">
+<meta property="og:title" content="汇编语言实现判断是否为闰年 · StriveZs 的研究手记">
+<meta property="og:description" content="汇编语言实现判断是否为闰年 · 汇编语言。查看原文配图（旧图床）↗ 使用汇编语言实现根据输入的数字来判断是否为闰年。 算法流程图： 查看原文配图（旧图床）↗ 主要代码： data segment output1 db ‘Yes’,’$’ output2 db ‘No’,’$’ output3 db ‘Erro">
+<meta property="og:url" content="https://strivezs.com/2018/07/25/hui-bian-yu-yan-shi-xian-pan-duan-shi-fou-wei-run-nian-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="汇编语言实现判断是否为闰年 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="汇编语言实现判断是否为闰年 · StriveZs 的研究手记">
+<meta name="twitter:description" content="汇编语言实现判断是否为闰年 · 汇编语言。查看原文配图（旧图床）↗ 使用汇编语言实现根据输入的数字来判断是否为闰年。 算法流程图： 查看原文配图（旧图床）↗ 主要代码： data segment output1 db ‘Yes’,’$’ output2 db ‘No’,’$’ output3 db ‘Erro">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/07/25/hui-bian-yu-yan-shi-xian-pan-duan-shi-fou-wei-run-nian-1/","name":"汇编语言实现判断是否为闰年 · StriveZs 的研究手记","description":"汇编语言实现判断是否为闰年 · 汇编语言。查看原文配图（旧图床）↗ 使用汇编语言实现根据输入的数字来判断是否为闰年。 算法流程图： 查看原文配图（旧图床）↗ 主要代码： data segment output1 db ‘Yes’,’$’ output2 db ‘No’,’$’ output3 db ‘Erro","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"汇编语言实现判断是否为闰年","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/07/25/hui-bian-yu-yan-shi-xian-pan-duan-shi-fou-wei-run-nian-1/","datePublished":"2018-07-25"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.07.25　 /　 汇编语言</div><h1>汇编语言实现判断是否为闰年</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="汇编语言实现判断是否为闰年"># 汇编语言实现判断是否为闰年
+
+（旧站配图链接已移除） **使用汇编语言实现根据输入的数字来判断是否为闰年。** **算法流程图：** （旧站配图链接已移除） **主要代码：**
+
+data segment
+	output1 db &#x27;Yes&#x27;,&#x27;$&#x27;
+	output2 db &#x27;No&#x27;,&#x27;$&#x27;
+	output3 db &#x27;Error&#x27;,&#x27;$&#x27;
+	year dw ?
+	x1 dw 4
+	x2 dw 100
+	x3 dw 400
+data ends
+
+code segment
+	assume cs:code,ds:data
+start:
+    mov ax,data
+    mov ds,ax
+    ;数据初始化
+    mov year,0 ;存储年份的位数清零
+    mov cx,4 ;年份为4位
+lk:
+    push cx
+    mov ah,1 ;输入单个字符
+    int 21H
+    ;进行输入的判断 如何小于0则跳转到Error
+    cmp al,&#x27;0&#x27;
+    jb error
+    cmp al,3AH
+    jb chuli ;如何满足则进行处理
+    
+error:
+    ;输出换行符
+    mov dl,0AH
+    mov ah,02H
+    int 21H
+    
+    lea dx,output3
+    mov ah,09H
+    int 21h
+    jmp exit
+
+chuli:
+    sub al,30H ;将字符转换为数字
+    mov ah,0 ;将ah置0
+    mov cx,ax ;用cx暂存ax的内容
+    ;将老的数据乘以10并且加上原来的存储的数据
+    mov ax,year
+    mov bx,10
+    mul bx
+    add ax,cx
+    mov year,ax ;将乘10以后的数据存储到原值
+    
+    pop cx ;将原来的cx值出栈用以循环使用
+  
+    loop lk ;进行循环输入
+    
+panduan:
+    mov ax,year;取得最终输入的年份
+    cwd ;扩展为32位 方便进行乘除
+    div x1 ;除以4
+    cmp dx,0 ;判断余数是否为0
+    jne feirunnian;如果余数非0则不是闰年
+    
+    mov ax,year
+    cwd
+    div x3 ;除以400
+    cmp dx,0
+    je runnian ;如果余数为0则是闰年
+    
+    mov ax,year
+    cwd
+    div x2 ;除以100
+    cmp dx,0
+    jne runnian
+
+feirunnian:
+    ;输出换行符
+    mov dl,0AH
+    mov ah,02H
+    int 21H
+    
+    lea dx,output2
+    mov ah,09H
+    int 21H
+    jmp exit
+    
+runnian:
+    ;输出换行符
+    mov dl,0AH
+    mov ah,02H
+    int 21H
+    
+    lea dx,output1
+    mov ah,09H
+    int 21H
+    jmp exit
+
+exit:
+    mov ah,4ch
+    int 21H
+
+code ends
+end start
+
+**测试：** （旧站配图链接已移除） （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> <strong>使用汇编语言实现根据输入的数字来判断是否为闰年。</strong> <strong>算法流程图：</strong> <span class="oldimage">（旧站配图链接已移除）</span> <strong>主要代码：</strong></p>
+<p>data segment<br>
+output1 db ‘Yes’,’$’<br>
+output2 db ‘No’,’$’<br>
+output3 db ‘Error’,’$’<br>
+year dw ?<br>
+x1 dw 4<br>
+x2 dw 100<br>
+x3 dw 400<br>
+data ends</p>
+<p>code segment<br>
+assume cs:code,ds:data<br>
+start:<br>
+mov ax,data<br>
+mov ds,ax<br>
+;数据初始化<br>
+mov year,0 ;存储年份的位数清零<br>
+mov cx,4 ;年份为4位<br>
+lk:<br>
+push cx<br>
+mov ah,1 ;输入单个字符<br>
+int 21H<br>
+;进行输入的判断 如何小于0则跳转到Error<br>
+cmp al,‘0’<br>
+jb error<br>
+cmp al,3AH<br>
+jb chuli ;如何满足则进行处理</p>
+<p>error:<br>
+;输出换行符<br>
+mov dl,0AH<br>
+mov ah,02H<br>
+int 21H</p>
+<pre><code>lea dx,output3
+mov ah,09H
+int 21h
+jmp exit
+</code></pre>
+<p>chuli:<br>
+sub al,30H ;将字符转换为数字<br>
+mov ah,0 ;将ah置0<br>
+mov cx,ax ;用cx暂存ax的内容<br>
+;将老的数据乘以10并且加上原来的存储的数据<br>
+mov ax,year<br>
+mov bx,10<br>
+mul bx<br>
+add ax,cx<br>
+mov year,ax ;将乘10以后的数据存储到原值</p>
+<pre><code>pop cx ;将原来的cx值出栈用以循环使用
+
+loop lk ;进行循环输入
+</code></pre>
+<p>panduan:<br>
+mov ax,year;取得最终输入的年份<br>
+cwd ;扩展为32位 方便进行乘除<br>
+div x1 ;除以4<br>
+cmp dx,0 ;判断余数是否为0<br>
+jne feirunnian;如果余数非0则不是闰年</p>
+<pre><code>mov ax,year
+cwd
+div x3 ;除以400
+cmp dx,0
+je runnian ;如果余数为0则是闰年
+
+mov ax,year
+cwd
+div x2 ;除以100
+cmp dx,0
+jne runnian
+</code></pre>
+<p>feirunnian:<br>
+;输出换行符<br>
+mov dl,0AH<br>
+mov ah,02H<br>
+int 21H</p>
+<pre><code>lea dx,output2
+mov ah,09H
+int 21H
+jmp exit
+</code></pre>
+<p>runnian:<br>
+;输出换行符<br>
+mov dl,0AH<br>
+mov ah,02H<br>
+int 21H</p>
+<pre><code>lea dx,output1
+mov ah,09H
+int 21H
+jmp exit
+</code></pre>
+<p>exit:<br>
+mov ah,4ch<br>
+int 21H</p>
+<p>code ends<br>
+end start</p>
+<p><strong>测试：</strong> <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%BD%91%E7%BB%9C">系统与网络</a><a href="../../../../archive.html?tag=%E6%B1%87%E7%BC%96%E8%AF%AD%E8%A8%80">汇编语言</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/07/26/jiang-hui-bian-yu-yan-zhuan-huan-wei-ji-qi-yu-yan-1/index.html">将汇编语言转换为机器语言 ↗</a><a href="../../../../2018/07/02/zuo-ye-diao-du-suan-fa-1/index.html">作业调度算法 ↗</a><a href="../../../../2018/06/30/jin-cheng-diao-du-suan-fa-1/index.html">进程调度算法 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Python数据分析学习笔记（二） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/03/23/python-shu-ju-fen-xi-xue-xi-bi-ji-er-1/">
+<meta name="description" content="Python数据分析学习笔记（二） · Python、数据分析、Numpy。查看原文配图（旧图床）↗ 今天依旧是这个。23333 这里是一个例子： import numpy; print(‘生成数组’) a = [1,2,3,4,5] #创建列表元素 x = numpy.array(a) #创建数组 列表形式">
+<meta property="og:title" content="Python数据分析学习笔记（二） · StriveZs 的研究手记">
+<meta property="og:description" content="Python数据分析学习笔记（二） · Python、数据分析、Numpy。查看原文配图（旧图床）↗ 今天依旧是这个。23333 这里是一个例子： import numpy; print(‘生成数组’) a = [1,2,3,4,5] #创建列表元素 x = numpy.array(a) #创建数组 列表形式">
+<meta property="og:url" content="https://strivezs.com/2018/03/23/python-shu-ju-fen-xi-xue-xi-bi-ji-er-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Python数据分析学习笔记（二） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python数据分析学习笔记（二） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Python数据分析学习笔记（二） · Python、数据分析、Numpy。查看原文配图（旧图床）↗ 今天依旧是这个。23333 这里是一个例子： import numpy; print(‘生成数组’) a = [1,2,3,4,5] #创建列表元素 x = numpy.array(a) #创建数组 列表形式">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/03/23/python-shu-ju-fen-xi-xue-xi-bi-ji-er-1/","name":"Python数据分析学习笔记（二） · StriveZs 的研究手记","description":"Python数据分析学习笔记（二） · Python、数据分析、Numpy。查看原文配图（旧图床）↗ 今天依旧是这个。23333 这里是一个例子： import numpy; print(‘生成数组’) a = [1,2,3,4,5] #创建列表元素 x = numpy.array(a) #创建数组 列表形式","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Python数据分析学习笔记（二）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/03/23/python-shu-ju-fen-xi-xue-xi-bi-ji-er-1/","datePublished":"2018-03-23"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.03.23　 /　 Python · 数据分析 · Numpy</div><h1>Python数据分析学习笔记（二）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Python数据分析学习笔记（二）"># Python数据分析学习笔记（二）
+
+（旧站配图链接已移除） 今天依旧是这个。23333   这里是一个例子： import numpy;   print(&#x27;生成数组&#x27;) a = \[1,2,3,4,5\]  #创建列表元素 x = numpy.array(a)  #创建数组  列表形式 print(x) #打印数组 print(x.ndim) #打印数组维度 print(x.shape) #打印数组各个维度的长度 shape 是一个元祖 print(x.dtype) #打印数组元素的类型   print(&#x27;使用zeros/ones/empty创建数组:根据shape来创建&#x27;) x = numpy.zeros(6) #创建维度为6的，元素都是0的一维数组 print(x)   x = numpy.zeros((2,3)) #创建一维长度为2,二维长度为3的二维0数组 print(x)   x = numpy.ones((2,3)) #创建一维长度为2，二维长度为3的二维1数组 print(x)   x = numpy.empty((3,3)) #创建一维长度为2，二维长度为3，未初始化的二维数组 print(x)   print(&#x27;使用arrange生成连续元素&#x27;) print(numpy.arange(6)) #创建一个长度为6的连续区间 print(numpy.arange(0,6,2))  #创建一个从开始到6结束（不算6），步长为2的区间   由于服务器出了点问题。上传图片上传半天都没反应，难受香菇所以暂时是没有了。这能以上面的这个例子来给出参考了。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 今天依旧是这个。23333   这里是一个例子： import numpy;   print(‘生成数组’) a = [1,2,3,4,5]  #创建列表元素 x = numpy.array(a)  #创建数组  列表形式 print(x) #打印数组 print(x.ndim) #打印数组维度 print(x.shape) #打印数组各个维度的长度 shape 是一个元祖 print(x.dtype) #打印数组元素的类型   print(‘使用zeros/ones/empty创建数组:根据shape来创建’) x = numpy.zeros(6) #创建维度为6的，元素都是0的一维数组 print(x)   x = numpy.zeros((2,3)) #创建一维长度为2,二维长度为3的二维0数组 print(x)   x = numpy.ones((2,3)) #创建一维长度为2，二维长度为3的二维1数组 print(x)   x = numpy.empty((3,3)) #创建一维长度为2，二维长度为3，未初始化的二维数组 print(x)   print(‘使用arrange生成连续元素’) print(numpy.arange(6)) #创建一个长度为6的连续区间 print(numpy.arange(0,6,2))  #创建一个从开始到6结束（不算6），步长为2的区间   由于服务器出了点问题。上传图片上传半天都没反应，难受香菇所以暂时是没有了。这能以上面的这个例子来给出参考了。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90">数据分析</a><a href="../../../../archive.html?tag=Numpy">Numpy</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/03/22/python-shu-ju-fen-fen-xi-xue-xi-bi-ji-yi-1/index.html">Python数据分析学习笔记（一） ↗</a><a href="../../../../2018/03/16/python-shu-ju-fen-xi-1/index.html">python数据分析 ↗</a><a href="../../../../2018/04/01/python-shu-ju-fen-xi-xue-xi-bi-ji-san-1/index.html">Python数据分析学习笔记（三） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

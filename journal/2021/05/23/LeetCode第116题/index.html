@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.116 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/05/23/LeetCode%E7%AC%AC116%E9%A2%98/">
+<meta name="description" content="LeetCode No.116 · 编程、LeetCode、OJ。LeetCode第116题—填充每个节点的下一个右侧节点指针 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个 完美二叉树 ，其所有叶子节点都在同一层，每个父节点都有两个子节点。二叉树定义如下： ">
+<meta property="og:title" content="LeetCode No.116 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.116 · 编程、LeetCode、OJ。LeetCode第116题—填充每个节点的下一个右侧节点指针 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个 完美二叉树 ，其所有叶子节点都在同一层，每个父节点都有两个子节点。二叉树定义如下： ">
+<meta property="og:url" content="https://strivezs.com/2021/05/23/LeetCode%E7%AC%AC116%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.116 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.116 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.116 · 编程、LeetCode、OJ。LeetCode第116题—填充每个节点的下一个右侧节点指针 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个 完美二叉树 ，其所有叶子节点都在同一层，每个父节点都有两个子节点。二叉树定义如下： ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/05/23/LeetCode%E7%AC%AC116%E9%A2%98/","name":"LeetCode No.116 · StriveZs 的研究手记","description":"LeetCode No.116 · 编程、LeetCode、OJ。LeetCode第116题—填充每个节点的下一个右侧节点指针 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个 完美二叉树 ，其所有叶子节点都在同一层，每个父节点都有两个子节点。二叉树定义如下： ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.116","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/05/23/LeetCode%E7%AC%AC116%E9%A2%98/","datePublished":"2021-05-23"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.05.23　 /　 编程 · LeetCode · OJ · 二叉树</div><h1>LeetCode No.116</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.116"># LeetCode No.116
+
+# LeetCode第116题—填充每个节点的下一个右侧节点指针
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给定一个 完美二叉树 ，其所有叶子节点都在同一层，每个父节点都有两个子节点。二叉树定义如下：
+```
+struct Node {
+  int val;
+  Node *left;
+  Node *right;
+  Node *next;
+}
+填充它的每个 next 指针，让这个指针指向其下一个右侧节点。如果找不到下一个右侧节点，则将 next 指针设置为 NULL。
+
+初始状态下，所有 next 指针都被设置为 NULL。
+
+进阶：
+
+你只能使用常量级额外空间。
+使用递归解题也符合要求，本题中递归程序占用的栈空间不算做额外的空间复杂度。
+```
+ 
+![figure.1](https://assets.leetcode.com/uploads/2019/02/14/116_sample.png)
+
+```
+示例：
+
+输入：root = [1,2,3,4,5,6,7]
+输出：[1,#,2,3,#,4,5,6,7,#]
+解释：给定二叉树如图 A 所示，你的函数应该填充它的每个 next 指针，以指向其下一个右侧节点，如图 B 所示。序列化的输出按层序遍历排列，同一层节点由 next 指针连接，&#x27;#&#x27; 标志着每一层的结束。
+ 
+提示：
+
+树中节点的数量少于 4096
+-1000 &lt;= node.val &lt;= 1000
+```
+
+## 代码
+采用带记忆的前序遍历即可。
+```
+class Node(object):
+    def __init__(self, val=0, left=None, right=None, next=None):
+        self.val = val
+        self.left = left
+        self.right = right
+        self.next = next
+
+class Solution(object):
+    depth_dict = dict() # 深度字典
+    # fixme:采用bfs添加深度，将相同的深度放在同一个列表中
+    def bfs(self, node, depth):
+        &quot;&quot;&quot;
+        采用前序遍历
+        :param node: Node
+        :param depth: Int 深度
+        :return:
+        &quot;&quot;&quot;
+        if node == None:
+            return
+        # 创建深度层次
+        if depth not in self.depth_dict.keys():
+            self.depth_dict[depth] = list()
+        # 处理在同一深度的节点
+        else:
+            # 带记忆的处理方式，将链尾的值指向下一个同深度的节点
+            self.depth_dict[depth][-1].next = node
+        self.depth_dict[depth].append(node) # 将结点存进去
+        self.bfs(node.left,depth+1)
+        self.bfs(node.right,depth+1)
+
+    def connect(self, root):
+        &quot;&quot;&quot;
+        :type root: Node
+        :rtype: Node
+        核心思想:
+            完美二叉树：它的所有叶子节点都在同一层，每个父结点都有两个叶子结点
+
+            类似DFS的感觉，将节点分层，一层的都添加到一个队列中。
+            可以考虑设置深度，将一个深度的放在同一个列表中，构建深度字典
+        &quot;&quot;&quot;
+        depth_dict = dict() # 深度词典初始化
+        self.bfs(root,0)
+        return root
+
+
+```
+</textarea></div><article><h1>LeetCode第116题—填充每个节点的下一个右侧节点指针</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个 完美二叉树 ，其所有叶子节点都在同一层，每个父节点都有两个子节点。二叉树定义如下：</p>
+<figure><table><tr><td><pre>struct Node {<br>  int val;<br>  Node *left;<br>  Node *right;<br>  Node *next;<br>}<br>填充它的每个 next 指针，让这个指针指向其下一个右侧节点。如果找不到下一个右侧节点，则将 next 指针设置为 NULL。<br><br>初始状态下，所有 next 指针都被设置为 NULL。<br><br>进阶：<br><br>你只能使用常量级额外空间。<br>使用递归解题也符合要求，本题中递归程序占用的栈空间不算做额外的空间复杂度。<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2019/02/14/116_sample.png" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例：<br><br>输入：root = [1,2,3,4,5,6,7]<br>输出：[1,#,2,3,#,4,5,6,7,#]<br>解释：给定二叉树如图 A 所示，你的函数应该填充它的每个 next 指针，以指向其下一个右侧节点，如图 B 所示。序列化的输出按层序遍历排列，同一层节点由 next 指针连接，'#' 标志着每一层的结束。<br> <br>提示：<br><br>树中节点的数量少于 4096<br>-1000 &lt;= node.val &lt;= 1000<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>采用带记忆的前序遍历即可。</p>
+<figure><table><tr><td><pre>class Node(object):<br>    def __init__(self, val=0, left=None, right=None, next=None):<br>        self.val = val<br>        self.left = left<br>        self.right = right<br>        self.next = next<br><br>class Solution(object):<br>    depth_dict = dict() # 深度字典<br>    # fixme:采用bfs添加深度，将相同的深度放在同一个列表中<br>    def bfs(self, node, depth):<br>        """<br>        采用前序遍历<br>        :param node: Node<br>        :param depth: Int 深度<br>        :return:<br>        """<br>        if node == None:<br>            return<br>        # 创建深度层次<br>        if depth not in self.depth_dict.keys():<br>            self.depth_dict[depth] = list()<br>        # 处理在同一深度的节点<br>        else:<br>            # 带记忆的处理方式，将链尾的值指向下一个同深度的节点<br>            self.depth_dict[depth][-1].next = node<br>        self.depth_dict[depth].append(node) # 将结点存进去<br>        self.bfs(node.left,depth+1)<br>        self.bfs(node.right,depth+1)<br><br>    def connect(self, root):<br>        """<br>        :type root: Node<br>        :rtype: Node<br>        核心思想:<br>            完美二叉树：它的所有叶子节点都在同一层，每个父结点都有两个叶子结点<br><br>            类似DFS的感觉，将节点分层，一层的都添加到一个队列中。<br>            可以考虑设置深度，将一个深度的放在同一个列表中，构建深度字典<br>        """<br>        depth_dict = dict() # 深度词典初始化<br>        self.bfs(root,0)<br>        return root<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E4%BA%8C%E5%8F%89%E6%A0%91">二叉树</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/05/24/LeetCode%E7%AC%AC117%E9%A2%98/index.html">LeetCode No.117 ↗</a><a href="../../../../2021/05/21/LeetCode%E7%AC%AC114%E9%A2%98/index.html">LeetCode No.114 ↗</a><a href="../../../../2021/05/19/LeetCode%E7%AC%AC113%E9%A2%98/index.html">LeetCode No.113 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

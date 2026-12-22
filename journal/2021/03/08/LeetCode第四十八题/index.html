@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.48 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/03/08/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%85%AB%E9%A2%98/">
+<meta name="description" content="LeetCode No.48 · 编程、LeetCode、OJ。LeetCode第四十八题 ¶ 题目描述 给定一个 n × n 的二维矩阵 matrix 表示一个图像。请你将图像顺时针旋转 90 度。 你必须在 原地 旋转图像，这意味着你需要直接修改输入的二维矩阵。请不要 使用另一个矩阵来旋转图像。 示例 1">
+<meta property="og:title" content="LeetCode No.48 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.48 · 编程、LeetCode、OJ。LeetCode第四十八题 ¶ 题目描述 给定一个 n × n 的二维矩阵 matrix 表示一个图像。请你将图像顺时针旋转 90 度。 你必须在 原地 旋转图像，这意味着你需要直接修改输入的二维矩阵。请不要 使用另一个矩阵来旋转图像。 示例 1">
+<meta property="og:url" content="https://strivezs.com/2021/03/08/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%85%AB%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.48 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.48 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.48 · 编程、LeetCode、OJ。LeetCode第四十八题 ¶ 题目描述 给定一个 n × n 的二维矩阵 matrix 表示一个图像。请你将图像顺时针旋转 90 度。 你必须在 原地 旋转图像，这意味着你需要直接修改输入的二维矩阵。请不要 使用另一个矩阵来旋转图像。 示例 1">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/03/08/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%85%AB%E9%A2%98/","name":"LeetCode No.48 · StriveZs 的研究手记","description":"LeetCode No.48 · 编程、LeetCode、OJ。LeetCode第四十八题 ¶ 题目描述 给定一个 n × n 的二维矩阵 matrix 表示一个图像。请你将图像顺时针旋转 90 度。 你必须在 原地 旋转图像，这意味着你需要直接修改输入的二维矩阵。请不要 使用另一个矩阵来旋转图像。 示例 1","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.48","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/03/08/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%85%AB%E9%A2%98/","datePublished":"2021-03-08"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.03.08　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.48</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.48"># LeetCode No.48
+
+# LeetCode第四十八题
+## 题目描述
+给定一个 n × n 的二维矩阵 matrix 表示一个图像。请你将图像顺时针旋转 90 度。
+
+你必须在 原地 旋转图像，这意味着你需要直接修改输入的二维矩阵。请不要 使用另一个矩阵来旋转图像。
+
+ 
+
+示例 1：
+
+![figure.1](https://assets.leetcode.com/uploads/2020/08/28/mat1.jpg)
+
+```
+输入：matrix = [[1,2,3],[4,5,6],[7,8,9]]
+输出：[[7,4,1],[8,5,2],[9,6,3]]
+```
+
+示例 2：
+
+![figure.2](https://assets.leetcode.com/uploads/2020/08/28/mat2.jpg)
+
+```
+输入：matrix = [[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]
+输出：[[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]
+示例 3：
+
+输入：matrix = [[1]]
+输出：[[1]]
+示例 4：
+
+输入：matrix = [[1,2],[3,4]]
+输出：[[3,1],[4,2]]
+```
+
+## 代码
+```
+class Solution(object):
+    def rotate(self, matrix):
+        &quot;&quot;&quot;
+        :type matrix: List[List[int]]
+        :rtype: None Do not return anything, modify matrix in-place instead.
+
+        核心思想:
+                分析示例可以看出，我们如果先进性矩阵的转置，则可以得到目标结果的中心对称矩阵，然后在对该矩阵进行镜像
+                即可以得到目标矩阵
+        &quot;&quot;&quot;
+        n = len(matrix)
+        # 先进行转置  行变列、列变黄
+        for i in range(n):
+            for j in range(n):
+                # 仅进行对角交换即可
+                if j &gt; i:
+                    t = matrix[i][j]
+                    matrix[i][j] = matrix[j][i]
+                    matrix[j][i] = t
+
+        # 再进行镜像 中心轴对称变换
+        center_axis = int(n/2) # 中心轴对应的下标
+        for i in range(n):
+            for j in range(n):
+                if j &lt; center_axis:
+                    t = matrix[i][j]
+                    matrix[i][j] = matrix[i][n-j-1]
+                    matrix[i][n - j - 1] = t
+
+
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    s.rotate(matrix = [[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]])
+```
+</textarea></div><article><h1>LeetCode第四十八题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个 n × n 的二维矩阵 matrix 表示一个图像。请你将图像顺时针旋转 90 度。</p>
+<p>你必须在 原地 旋转图像，这意味着你需要直接修改输入的二维矩阵。请不要 使用另一个矩阵来旋转图像。</p>
+<p></p>
+<p>示例 1：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2020/08/28/mat1.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>输入：matrix = [[1,2,3],[4,5,6],[7,8,9]]<br>输出：[[7,4,1],[8,5,2],[9,6,3]]<br></pre></td></tr></table></figure>
+<p>示例 2：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2020/08/28/mat2.jpg" alt="figure.2"></p>
+<figure><table><tr><td><pre>输入：matrix = [[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]<br>输出：[[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]<br>示例 3：<br><br>输入：matrix = [[1]]<br>输出：[[1]]<br>示例 4：<br><br>输入：matrix = [[1,2],[3,4]]<br>输出：[[3,1],[4,2]]<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def rotate(self, matrix):<br>        """<br>        :type matrix: List[List[int]]<br>        :rtype: None Do not return anything, modify matrix in-place instead.<br><br>        核心思想:<br>                分析示例可以看出，我们如果先进性矩阵的转置，则可以得到目标结果的中心对称矩阵，然后在对该矩阵进行镜像<br>                即可以得到目标矩阵<br>        """<br>        n = len(matrix)<br>        # 先进行转置  行变列、列变黄<br>        for i in range(n):<br>            for j in range(n):<br>                # 仅进行对角交换即可<br>                if j &gt; i:<br>                    t = matrix[i][j]<br>                    matrix[i][j] = matrix[j][i]<br>                    matrix[j][i] = t<br><br>        # 再进行镜像 中心轴对称变换<br>        center_axis = int(n/2) # 中心轴对应的下标<br>        for i in range(n):<br>            for j in range(n):<br>                if j &lt; center_axis:<br>                    t = matrix[i][j]<br>                    matrix[i][j] = matrix[i][n-j-1]<br>                    matrix[i][n - j - 1] = t<br><br><br><br>if __name__ == '__main__':<br>    s = Solution()<br>    s.rotate(matrix = [[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]])<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/03/09/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B9%9D%E9%A2%98/index.html">LeetCode No.49 ↗</a><a href="../../../../2021/03/07/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.47 ↗</a><a href="../../../../2021/03/10/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E9%A2%98/index.html">LeetCode No.50 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>相似图片搜索的原理 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/08/04/%E7%9B%B8%E4%BC%BC%E5%9B%BE%E7%89%87%E6%90%9C%E7%B4%A2%E7%9A%84%E5%8E%9F%E7%90%86/">
+<meta name="description" content="相似图片搜索的原理 · 相似图片搜索、哈希。相似图片搜索的原理 相似图片的原理是什么？计算机怎么知道两张图片相似呢？ 这其中的关键技术叫做&quot;感知哈希算法&quot;, 它的作用是对每张图片生成一个指纹(fingerprint)字符串，然后比较不同图片的fingerprint。结果越接近，就说明度图片越相似。 ¶ 实现 ">
+<meta property="og:title" content="相似图片搜索的原理 · StriveZs 的研究手记">
+<meta property="og:description" content="相似图片搜索的原理 · 相似图片搜索、哈希。相似图片搜索的原理 相似图片的原理是什么？计算机怎么知道两张图片相似呢？ 这其中的关键技术叫做&quot;感知哈希算法&quot;, 它的作用是对每张图片生成一个指纹(fingerprint)字符串，然后比较不同图片的fingerprint。结果越接近，就说明度图片越相似。 ¶ 实现 ">
+<meta property="og:url" content="https://strivezs.com/2020/08/04/%E7%9B%B8%E4%BC%BC%E5%9B%BE%E7%89%87%E6%90%9C%E7%B4%A2%E7%9A%84%E5%8E%9F%E7%90%86/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="相似图片搜索的原理 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="相似图片搜索的原理 · StriveZs 的研究手记">
+<meta name="twitter:description" content="相似图片搜索的原理 · 相似图片搜索、哈希。相似图片搜索的原理 相似图片的原理是什么？计算机怎么知道两张图片相似呢？ 这其中的关键技术叫做&quot;感知哈希算法&quot;, 它的作用是对每张图片生成一个指纹(fingerprint)字符串，然后比较不同图片的fingerprint。结果越接近，就说明度图片越相似。 ¶ 实现 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/08/04/%E7%9B%B8%E4%BC%BC%E5%9B%BE%E7%89%87%E6%90%9C%E7%B4%A2%E7%9A%84%E5%8E%9F%E7%90%86/","name":"相似图片搜索的原理 · StriveZs 的研究手记","description":"相似图片搜索的原理 · 相似图片搜索、哈希。相似图片搜索的原理 相似图片的原理是什么？计算机怎么知道两张图片相似呢？ 这其中的关键技术叫做\"感知哈希算法\", 它的作用是对每张图片生成一个指纹(fingerprint)字符串，然后比较不同图片的fingerprint。结果越接近，就说明度图片越相似。 ¶ 实现 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"相似图片搜索的原理","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/08/04/%E7%9B%B8%E4%BC%BC%E5%9B%BE%E7%89%87%E6%90%9C%E7%B4%A2%E7%9A%84%E5%8E%9F%E7%90%86/","datePublished":"2020-08-04"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.08.04　 /　 相似图片搜索 · 哈希</div><h1>相似图片搜索的原理</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="相似图片搜索的原理"># 相似图片搜索的原理
+相似图片的原理是什么？计算机怎么知道两张图片相似呢？  
+
+这其中的关键技术叫做&quot;感知哈希算法&quot;, 它的作用是对每张图片生成一个指纹(fingerprint)字符串，然后比较不同图片的fingerprint。结果越接近，就说明度图片越相似。  
+
+## 实现
+### 缩小尺寸
+将图片缩小到8×8的尺寸，总共64个像素。这一步的作用是取出图片的细节，只保留结构、明暗等基本信息，摒弃不同尺寸、比例地带来的图片差异。 
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/sUDIDH.png)
+
+### 简化色彩
+将缩小后的图片，转为64级灰度，也就是说，所有像素点总共只有64中颜色。
+
+### 计算平均值
+计算所有64个像素的灰度平均值
+
+### 比较像素的灰度值
+将每个像素的灰度，与平均值进行比较，大于或者等于平均值，记为1，小于平均值，记为0.
+
+### 计算哈希值
+将上一步的比较结果，组合在一起，构成一个64位的像素，这就是这张图片的fingerprint。组合的次序并不重要，只要保证所有的图片都采用相同次序就行了。
+
+![figure.2](https://gitee.com/zyp521/upload_image/raw/master/wRYu7X.png)
+
+得到fingerprint之后，就可以对比不同的，看看64位中有多少位是不一样的。在理论上，这等同于计算汉明距离。如果不相同的数据不超过5，就说明两张图片很相似；如果大于10，就说明这是两张不同的图片。  
+
+这种算法的优点是简单快速，不收图片大小缩放的影响，缺点是图片的内容不能变更。如果在图片上加上几个字，它就认不出来了。所以，它的最佳用途是根据缩略图，找出原图。  
+
+实际应用中，往往采用更强大的pHash算法和SIFT算法，它们能够识别图片的变形。只要变形程度不超过25%，它们就能匹配原图。这些算法虽然更复杂，但是原理与上面的简便算法是一样的，就是先将图片转化成Hash字符串，然后再进行比较。
+
+## Python代码
+```
+#!/usr/bin/python
+
+import glob
+import os
+import sys
+
+from PIL import Image
+
+EXTS = &#x27;jpg&#x27;, &#x27;jpeg&#x27;, &#x27;JPG&#x27;, &#x27;JPEG&#x27;, &#x27;gif&#x27;, &#x27;GIF&#x27;, &#x27;png&#x27;, &#x27;PNG&#x27;
+
+# 第一个参数是基准图片，第二个参数是用来比较的其他图片所在的目录，返回结果是两张图片之间不相同的数据位数量（汉明距离）
+
+def avhash(im):
+    if not isinstance(im, Image.Image):
+        im = Image.open(im)
+    im = im.resize((8, 8), Image.ANTIALIAS).convert(&#x27;L&#x27;)
+    avg = reduce(lambda x, y: x + y, im.getdata()) / 64.
+    return reduce(lambda x, (y, z): x | (z &lt;&lt; y),
+                  enumerate(map(lambda i: 0 if i &lt; avg else 1, im.getdata())),
+                  0)
+
+def hamming(h1, h2):
+    h, d = 0, h1 ^ h2
+    while d:
+        h += 1
+        d &amp;= d - 1
+    return h
+
+if __name__ == &#x27;__main__&#x27;:
+    if len(sys.argv) &lt;= 1 or len(sys.argv) &gt; 3:
+        print &quot;Usage: %s image.jpg [dir]&quot; % sys.argv[0]
+    else:
+        im, wd = sys.argv[1], &#x27;.&#x27; if len(sys.argv) &lt; 3 else sys.argv[2]
+        h = avhash(im)
+
+        os.chdir(wd)
+        images = []
+        for ext in EXTS:
+            images.extend(glob.glob(&#x27;*.%s&#x27; % ext))
+
+        seq = []
+        prog = int(len(images) &gt; 50 and sys.stdout.isatty())
+        for f in images:
+            seq.append((f, hamming(avhash(f), h)))
+            if prog:
+                perc = 100. * prog / len(images)
+                x = int(2 * perc / 5)
+                print &#x27;\rCalculating... [&#x27; + &#x27;#&#x27; * x + &#x27; &#x27; * (40 - x) + &#x27;]&#x27;,
+                print &#x27;%.2f%%&#x27; % perc, &#x27;(%d/%d)&#x27; % (prog, len(images)),
+                sys.stdout.flush()
+                prog += 1
+
+        if prog: print
+        for f, ham in sorted(seq, key=lambda i: i[1]):
+            print &quot;%d\t%s&quot; % (ham, f)
+```
+</textarea></div><article><h1>相似图片搜索的原理</h1>
+<p>相似图片的原理是什么？计算机怎么知道两张图片相似呢？</p>
+<p>这其中的关键技术叫做"感知哈希算法", 它的作用是对每张图片生成一个指纹(fingerprint)字符串，然后比较不同图片的fingerprint。结果越接近，就说明度图片越相似。</p>
+<h2><a>¶</a>实现</h2>
+<h3><a>¶</a>缩小尺寸</h3>
+<p>将图片缩小到8×8的尺寸，总共64个像素。这一步的作用是取出图片的细节，只保留结构、明暗等基本信息，摒弃不同尺寸、比例地带来的图片差异。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/sUDIDH.png" alt="figure.1"></p>
+<h3><a>¶</a>简化色彩</h3>
+<p>将缩小后的图片，转为64级灰度，也就是说，所有像素点总共只有64中颜色。</p>
+<h3><a>¶</a>计算平均值</h3>
+<p>计算所有64个像素的灰度平均值</p>
+<h3><a>¶</a>比较像素的灰度值</h3>
+<p>将每个像素的灰度，与平均值进行比较，大于或者等于平均值，记为1，小于平均值，记为0.</p>
+<h3><a>¶</a>计算哈希值</h3>
+<p>将上一步的比较结果，组合在一起，构成一个64位的像素，这就是这张图片的fingerprint。组合的次序并不重要，只要保证所有的图片都采用相同次序就行了。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/wRYu7X.png" alt="figure.2"></p>
+<p>得到fingerprint之后，就可以对比不同的，看看64位中有多少位是不一样的。在理论上，这等同于计算汉明距离。如果不相同的数据不超过5，就说明两张图片很相似；如果大于10，就说明这是两张不同的图片。</p>
+<p>这种算法的优点是简单快速，不收图片大小缩放的影响，缺点是图片的内容不能变更。如果在图片上加上几个字，它就认不出来了。所以，它的最佳用途是根据缩略图，找出原图。</p>
+<p>实际应用中，往往采用更强大的pHash算法和SIFT算法，它们能够识别图片的变形。只要变形程度不超过25%，它们就能匹配原图。这些算法虽然更复杂，但是原理与上面的简便算法是一样的，就是先将图片转化成Hash字符串，然后再进行比较。</p>
+<h2><a>¶</a>Python代码</h2>
+<figure><table><tr><td><pre>#!/usr/bin/python<br><br>import glob<br>import os<br>import sys<br><br>from PIL import Image<br><br>EXTS = 'jpg', 'jpeg', 'JPG', 'JPEG', 'gif', 'GIF', 'png', 'PNG'<br><br># 第一个参数是基准图片，第二个参数是用来比较的其他图片所在的目录，返回结果是两张图片之间不相同的数据位数量（汉明距离）<br><br>def avhash(im):<br>    if not isinstance(im, Image.Image):<br>        im = Image.open(im)<br>    im = im.resize((8, 8), Image.ANTIALIAS).convert('L')<br>    avg = reduce(lambda x, y: x + y, im.getdata()) / 64.<br>    return reduce(lambda x, (y, z): x | (z &lt;&lt; y),<br>                  enumerate(map(lambda i: 0 if i &lt; avg else 1, im.getdata())),<br>                  0)<br><br>def hamming(h1, h2):<br>    h, d = 0, h1 ^ h2<br>    while d:<br>        h += 1<br>        d &amp;= d - 1<br>    return h<br><br>if __name__ == '__main__':<br>    if len(sys.argv) &lt;= 1 or len(sys.argv) &gt; 3:<br>        print "Usage: %s image.jpg [dir]" % sys.argv[0]<br>    else:<br>        im, wd = sys.argv[1], '.' if len(sys.argv) &lt; 3 else sys.argv[2]<br>        h = avhash(im)<br><br>        os.chdir(wd)<br>        images = []<br>        for ext in EXTS:<br>            images.extend(glob.glob('*.%s' % ext))<br><br>        seq = []<br>        prog = int(len(images) &gt; 50 and sys.stdout.isatty())<br>        for f in images:<br>            seq.append((f, hamming(avhash(f), h)))<br>            if prog:<br>                perc = 100. * prog / len(images)<br>                x = int(2 * perc / 5)<br>                print '\rCalculating... [' + '#' * x + ' ' * (40 - x) + ']',<br>                print '%.2f%%' % perc, '(%d/%d)' % (prog, len(images)),<br>                sys.stdout.flush()<br>                prog += 1<br><br>        if prog: print<br>        for f, ham in sorted(seq, key=lambda i: i[1]):<br>            print "%d\t%s" % (ham, f)<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89">计算机视觉</a><a href="../../../../archive.html?tag=%E7%9B%B8%E4%BC%BC%E5%9B%BE%E7%89%87%E6%90%9C%E7%B4%A2">相似图片搜索</a><a href="../../../../archive.html?tag=%E5%93%88%E5%B8%8C">哈希</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2020/07/30/%E9%AB%98%E6%96%AF%E6%A8%A1%E7%B3%8A%28%E9%AB%98%E6%96%AF%E6%BB%A4%E6%B3%A2%29/index.html">高斯模糊(高斯滤波) ↗</a><a href="../../../../2020/07/19/offset%20max-pooling/index.html">offset max-pooling ↗</a><a href="../../../../2020/07/08/Non-Maximum%20Suppression%28NMS%29%20%E9%9D%9E%E6%9E%81%E5%A4%A7%E5%80%BC%E6%8A%91%E5%88%B6/index.html">Non-Maximum Suppression(NMS) ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

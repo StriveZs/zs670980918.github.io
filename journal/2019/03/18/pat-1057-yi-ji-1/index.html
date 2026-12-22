@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1057（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1057-yi-ji-1/">
+<meta name="description" content="Pat_1057（乙级） · PAT。1057 数零壹 （20 分) 原文地址 给定一串长度不超过 10​5​​ 的字符串，本题要求你将其中所有英文字母的序号（字母 a-z 对应序号 1-26，不分大小写）相加，得到整数 N，然后再分析一下 N 的二进制表示中有多少 0、多少 1。例如给定字符串 PAT (B">
+<meta property="og:title" content="Pat_1057（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1057（乙级） · PAT。1057 数零壹 （20 分) 原文地址 给定一串长度不超过 10​5​​ 的字符串，本题要求你将其中所有英文字母的序号（字母 a-z 对应序号 1-26，不分大小写）相加，得到整数 N，然后再分析一下 N 的二进制表示中有多少 0、多少 1。例如给定字符串 PAT (B">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1057-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1057（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1057（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1057（乙级） · PAT。1057 数零壹 （20 分) 原文地址 给定一串长度不超过 10​5​​ 的字符串，本题要求你将其中所有英文字母的序号（字母 a-z 对应序号 1-26，不分大小写）相加，得到整数 N，然后再分析一下 N 的二进制表示中有多少 0、多少 1。例如给定字符串 PAT (B">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1057-yi-ji-1/","name":"Pat_1057（乙级） · StriveZs 的研究手记","description":"Pat_1057（乙级） · PAT。1057 数零壹 （20 分) 原文地址 给定一串长度不超过 10​5​​ 的字符串，本题要求你将其中所有英文字母的序号（字母 a-z 对应序号 1-26，不分大小写）相加，得到整数 N，然后再分析一下 N 的二进制表示中有多少 0、多少 1。例如给定字符串 PAT (B","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1057（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1057-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1057（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1057（乙级）"># Pat_1057（乙级）
+
+1057 数零壹 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805270914383872)
+
+给定一串长度不超过 10​5​​ 的字符串，本题要求你将其中所有英文字母的序号（字母 a-z 对应序号 1-26，不分大小写）相加，得到整数 N，然后再分析一下 N 的二进制表示中有多少 0、多少 1。例如给定字符串 `PAT (Basic)`，其字母序号之和为：16+1+20+2+1+19+9+3=71，而 71 的二进制是 1000111，即有 3 个 0、4 个 1。
+
+### 输入格式：
+
+输入在一行中给出长度不超过 10​5​​、以回车结束的字符串。
+
+### 输出格式：
+
+在一行中先后输出 0 的个数和 1 的个数，其间以空格分隔。
+
+### 输入样例：
+
+    PAT (Basic)
+    
+
+### 输出样例：
+
+    3 4
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;map&gt;
+#include&lt;string.h&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+
+map&lt;char,int&gt; dir;
+//计算二进制
+string IntToBinary(int t){
+    string s1=&quot;&quot;;
+    while(t &gt; 0){
+        int temp,temp1;
+        temp = t % 2;
+        s1 += (temp + &#x27;0&#x27;);
+        t = t / 2;
+    }
+    reverse(s1.begin(),s1.end());
+    return s1;
+}
+
+int main(){
+    dir\[&#x27;A&#x27;\] = 1;dir\[&#x27;B&#x27;\] = 2;dir\[&#x27;C&#x27;\] = 3;dir\[&#x27;D&#x27;\] = 4;dir\[&#x27;E&#x27;\] = 5;dir\[&#x27;F&#x27;\] = 6;dir\[&#x27;G&#x27;\] = 7;dir\[&#x27;H&#x27;\] = 8;dir\[&#x27;I&#x27;\] = 9;dir\[&#x27;J&#x27;\] = 10;dir\[&#x27;K&#x27;\] = 11;dir\[&#x27;L&#x27;\] = 12;
+    dir\[&#x27;M&#x27;\] = 13;dir\[&#x27;N&#x27;\] = 14;dir\[&#x27;O&#x27;\] = 15;dir\[&#x27;P&#x27;\] = 16;dir\[&#x27;Q&#x27;\] = 17;dir\[&#x27;R&#x27;\] = 18;dir\[&#x27;S&#x27;\] = 19;dir\[&#x27;T&#x27;\] = 20;dir\[&#x27;U&#x27;\] = 21;dir\[&#x27;V&#x27;\] = 22;dir\[&#x27;W&#x27;\] = 23;
+    dir\[&#x27;X&#x27;\] = 24;dir\[&#x27;Y&#x27;\] = 25;dir\[&#x27;Z&#x27;\] = 26;
+    string s1;
+    getline(cin,s1);
+    transform(s1.begin(),s1.end(),s1.begin(),::toupper);
+    //计算总和
+    int sum = 0;
+    for(int i=0;i&lt;s1.length();i++){
+        if(s1\[i\]&gt;=&#x27;A&#x27; &amp;&amp; s1\[i\]&lt;=&#x27;Z&#x27;){
+            //cout&lt;&lt;dir\[s1\[i\]\]&lt;&lt;endl;
+            sum += dir\[s1\[i\]\];
+        }
+    }
+    string binary = IntToBinary(sum);
+    //cout&lt;&lt;sum&lt;&lt;endl;
+    cout&lt;&lt;count(binary.begin(),binary.end(),&#x27;0&#x27;)&lt;&lt;&quot; &quot;&lt;&lt;count(binary.begin(),binary.end(),&#x27;1&#x27;)&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1057 数零壹 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805270914383872" rel="noreferrer">原文地址</a></p>
+<p>给定一串长度不超过 10​5​​ 的字符串，本题要求你将其中所有英文字母的序号（字母 a-z 对应序号 1-26，不分大小写）相加，得到整数 N，然后再分析一下 N 的二进制表示中有多少 0、多少 1。例如给定字符串 <code>PAT (Basic)</code>，其字母序号之和为：16+1+20+2+1+19+9+3=71，而 71 的二进制是 1000111，即有 3 个 0、4 个 1。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在一行中给出长度不超过 10​5​​、以回车结束的字符串。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中先后输出 0 的个数和 1 的个数，其间以空格分隔。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>PAT (Basic)
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>3 4
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;map&gt;<br>#include&lt;string.h&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br><br>map&lt;char,int&gt; dir;<br>//计算二进制<br>string IntToBinary(int t){<br>    string s1="";<br>    while(t &gt; 0){<br>        int temp,temp1;<br>        temp = t % 2;<br>        s1 += (temp + '0');<br>        t = t / 2;<br>    }<br>    reverse(s1.begin(),s1.end());<br>    return s1;<br>}<br><br>int main(){<br>    dir\['A'\] = 1;dir\['B'\] = 2;dir\['C'\] = 3;dir\['D'\] = 4;dir\['E'\] = 5;dir\['F'\] = 6;dir\['G'\] = 7;dir\['H'\] = 8;dir\['I'\] = 9;dir\['J'\] = 10;dir\['K'\] = 11;dir\['L'\] = 12;<br>    dir\['M'\] = 13;dir\['N'\] = 14;dir\['O'\] = 15;dir\['P'\] = 16;dir\['Q'\] = 17;dir\['R'\] = 18;dir\['S'\] = 19;dir\['T'\] = 20;dir\['U'\] = 21;dir\['V'\] = 22;dir\['W'\] = 23;<br>    dir\['X'\] = 24;dir\['Y'\] = 25;dir\['Z'\] = 26;<br>    string s1;<br>    getline(cin,s1);<br>    transform(s1.begin(),s1.end(),s1.begin(),::toupper);<br>    //计算总和<br>    int sum = 0;<br>    for(int i=0;i&lt;s1.length();i++){<br>        if(s1\[i\]&gt;='A' &amp;&amp; s1\[i\]&lt;='Z'){<br>            //cout&lt;&lt;dir\[s1\[i\]\]&lt;&lt;endl;<br>            sum += dir\[s1\[i\]\];<br>        }<br>    }<br>    string binary = IntToBinary(sum);<br>    //cout&lt;&lt;sum&lt;&lt;endl;<br>    cout&lt;&lt;count(binary.begin(),binary.end(),'0')&lt;&lt;" "&lt;&lt;count(binary.begin(),binary.end(),'1')&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1058-yi-ji-1/index.html">Pat_1058（乙级） ↗</a><a href="../../../../2019/03/18/pat-1056-yi-ji-1/index.html">Pat_1056（乙级） ↗</a><a href="../../../../2019/03/18/pat-1059-yi-ji-1/index.html">Pat_1059（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

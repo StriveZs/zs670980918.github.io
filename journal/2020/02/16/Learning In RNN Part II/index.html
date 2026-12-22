@@ -1,0 +1,369 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Learning In RNN Part II · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/02/16/Learning%20In%20RNN%20Part%20II/">
+<meta name="description" content="Learning In RNN Part II · Python、机器学习、RNN。Learning In RNN Part II Learning Tager: Make the loss be minimize that evaluating by cost function. ¶ Unfortunate">
+<meta property="og:title" content="Learning In RNN Part II · StriveZs 的研究手记">
+<meta property="og:description" content="Learning In RNN Part II · Python、机器学习、RNN。Learning In RNN Part II Learning Tager: Make the loss be minimize that evaluating by cost function. ¶ Unfortunate">
+<meta property="og:url" content="https://strivezs.com/2020/02/16/Learning%20In%20RNN%20Part%20II/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Learning In RNN Part II · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learning In RNN Part II · StriveZs 的研究手记">
+<meta name="twitter:description" content="Learning In RNN Part II · Python、机器学习、RNN。Learning In RNN Part II Learning Tager: Make the loss be minimize that evaluating by cost function. ¶ Unfortunate">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/02/16/Learning%20In%20RNN%20Part%20II/","name":"Learning In RNN Part II · StriveZs 的研究手记","description":"Learning In RNN Part II · Python、机器学习、RNN。Learning In RNN Part II Learning Tager: Make the loss be minimize that evaluating by cost function. ¶ Unfortunate","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Learning In RNN Part II","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/02/16/Learning%20In%20RNN%20Part%20II/","datePublished":"2020-02-16"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.02.16　 /　 Python · 机器学习 · RNN</div><h1>Learning In RNN Part II</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Learning In RNN Part II"># Learning In RNN Part II
+**Learning Tager:** Make the loss be minimize that evaluating by cost function.
+
+![figure1](https://gitee.com/zyp521/upload_image/raw/master/kHcMXX.png)
+
+## Unfortunately
+- RNN-based network is not always easy to learn.
+
+![figure2](https://gitee.com/zyp521/upload_image/raw/master/8bJy2V.png)
+
+- Th error surface is rought
+
+![figure3](https://gitee.com/zyp521/upload_image/raw/master/dy4doG.png)
+
+## Helpful Techniques
+### Long Short-term Memory(LSTM)
+#### Why replace RNN to LSTM?
+Can deal with gradient vanishing(消灭，等于0) (not gradient explode爆炸激增)  
+It can make your error surface to be flatting nor not steep.  
+The specify performance is that it can remove the flat regions and solve the problem of gradient vanishing, but not gradient explode.  
+#### How to work:
+The different operation between RNN and LSTM is that RNN can reomve value in memory after each computation and store new value. But LSTM can add the previous value to new value in cell memory after each computation.(Concretely depend on the value of forget gate)  
+So the difference of RNN and LSTM is if a weight influence value of memory, the influence never disappears unless forget gate is closed.  
+If forget gate is opened, there no gradient vanishing.  
+
+#### Summarization
+- can deal with gradient vanishing(not gradient explode)
+- Memory and input are ++added++
+- The influence never disappears
+unless forget gate is closed
+- No Gradient vanishing(If forget gate is opened)
+
+Gated Recurrent Unit(GRU):simpier thant LSTM
+
+**Other helpful techniques:**
+
+![figure4](https://gitee.com/zyp521/upload_image/raw/master/EDrdli.png)  
+
+## More Applications
+### Many to one
+- Input is a vector sequence, but output is only one vector.
+
+**Sentiment Analysis:(意见分析)**
+
+![figure5](https://gitee.com/zyp521/upload_image/raw/master/K5bxC0.png)
+
+![figure6](https://gitee.com/zyp521/upload_image/raw/master/XKwMQM.png)
+
+### Many to Many (Output is shorter)
+- Both input and output are both sequences, **but the output is shorter**.
+
+**Speech Recognition:**
+
+![figure7](https://gitee.com/zyp521/upload_image/raw/master/QuBJ2j.png)
+
+#### How to differentiate?
+- Connectionist Temporal Classification(**CTC**，联结主义时间分类)
+
+==Add an extra symbol &quot;Φ&quot; representing &quot;null&quot;.==  
+
+![figure8](https://gitee.com/zyp521/upload_image/raw/master/kCJIsg.png)
+
+Use this method to slove the problem like differentiate &quot;好棒&quot; or &quot;好棒棒&quot;.  
+#### CTC Training
+**Acoustic Features:(声音特征)**  
+ALL possible alignments(序列/顺序) are considered as correct because we don&#x27;t know what alignment is correct. So we can list all alignments to train.
+
+![figure9](https://gitee.com/zyp521/upload_image/raw/master/WPPHRn.png)
+
+#### CTC: example
+
+![figure10](https://gitee.com/zyp521/upload_image/raw/master/3yexBF.png)
+
+### Many to Many (No Limitation)
+- Both input and output are both sequences **with differnet lengths**. ➡ **Sequence to sequence learning**  
+**Machine Translate**(Machine Learning ➡ 机器学习)
+
+**bag-of-word:**
+
+![figure11](https://gitee.com/zyp521/upload_image/raw/master/HjyAMK.png)
+
+Above model can&#x27;t stop until it&#x27;s interrupted.
+
+#### How to make the network stop
+- Adda a symbol &#x27;===&#x27;(断)
+
+![figure12](https://gitee.com/zyp521/upload_image/raw/master/8Gu1j2.png)
+
+### Beyond Sequence
+- Syntactic parsing(句法分析)
+
+#### Transform Tree Structure to sequence
+**Conversion principle:**
+
+![figure13](https://gitee.com/zyp521/upload_image/raw/master/BRp1UF.png)
+
+We can transform sentence tree to sequence by using this principle and train a sequence model to recognize sentence.  
+
+### Sequence-to-sequence
+#### Auto-encoder-Text
+- To understand the meaning of a word sequence, the order of the words can not be ignored.
+
+![figure14](https://gitee.com/zyp521/upload_image/raw/master/By7XBu.png)
+
+![figure15](https://gitee.com/zyp521/upload_image/raw/master/wYKkpA.png)
+
+![figure16](https://gitee.com/zyp521/upload_image/raw/master/eCiGf3.png)
+
+#### Auto-encoder-Speech
+- Dimension reduction for a sequence with variable length
+
+audio segments()word-level-&gt;Fixed-length vector  
+
+![figure17](https://gitee.com/zyp521/upload_image/raw/master/RARIzh.png)
+
+##### **Audio Search Principle:**
+
+![figure18](https://gitee.com/zyp521/upload_image/raw/master/zYlxJy.png)
+
+##### How to transform audio segment to vector
+
+![figure19](https://gitee.com/zyp521/upload_image/raw/master/tTKbLU.png)
+
+ps: jointly 共同地 同时地 similarity 相似 类似 embedding 埋入/埋葬  
+##### Visualizing embedding vectors of the words
+
+![figure20](https://gitee.com/zyp521/upload_image/raw/master/CGfD3r.png)
+
+#### Sequence-to-sequence Learning Demo:Chat-bot
+
+**Learning Principle:**
+
+![figure21](https://gitee.com/zyp521/upload_image/raw/master/0szRES.png)
+
+**Data Set:**  
+40000 sentences in Movie album and discussion of presidential election in American.  
+
+## Attention-based Model
+**Structure Version 1:**
+
+![figure22](https://gitee.com/zyp521/upload_image/raw/master/Ajbf8o.png)
+
+**Structure Version 2:**  
+==Neural Turing Machine(神经图灵机)==
+
+![figure23](https://gitee.com/zyp521/upload_image/raw/master/h4FdpY.png)
+
+### Reading Comprehension
+
+![figure24](https://gitee.com/zyp521/upload_image/raw/master/ErGx83.png)
+
+### Visual Question Answering
+
+![figure25](https://gitee.com/zyp521/upload_image/raw/master/opnM0d.png)
+
+**Principle:**  
+==A vector for each region==
+
+![figure26](https://gitee.com/zyp521/upload_image/raw/master/QyhNhJ.png)
+
+### Speech Question Answering
+- TOEFL Listening Comprehension Test By Machine
+
+**Example:**  
+1. Audio Story: the original story is 5 min long
+2. Question: &quot;what is possible of Venus&#x27; clouds?&quot;
+3. Choices:
+   1. gased released as a result of volcanic activity
+   2. chemical reactions caused by high surface temperatures
+   3. bursts of radio energy from the plane&#x27;s surface
+   4. strong winds that blow dust into the atmosphere
+
+#### Model Architecture
+Everything is learned from training examples.
+
+![figure27](https://gitee.com/zyp521/upload_image/raw/master/ADclLS.png)
+
+## Deep &amp; Structure
+### Integrated together
+- Speech Recognition: CNN/LSTM/DNN+HMM  
+![figure28](https://gitee.com/zyp521/upload_image/raw/master/JKDhvu.jpg)
+
+Bayes theorem
+
+![figure29](https://gitee.com/zyp521/upload_image/raw/master/ssXaWg.png)
+
+- Sematic Tagging: Bi-directional LSTM+CRF/Structured SVM  
+Testing:  
+![figure31](https://gitee.com/zyp521/upload_image/raw/master/zryrFy.jpg)
+
+![figure30](https://gitee.com/zyp521/upload_image/raw/master/GJhyYd.png)
+</textarea></div><article><h1>Learning In RNN Part II</h1>
+<p><strong>Learning Tager:</strong> Make the loss be minimize that evaluating by cost function.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/kHcMXX.png" alt="figure1"></p>
+<h2><a>¶</a>Unfortunately</h2>
+<ul>
+<li>RNN-based network is not always easy to learn.</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/8bJy2V.png" alt="figure2"></p>
+<ul>
+<li>Th error surface is rought</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/dy4doG.png" alt="figure3"></p>
+<h2><a>¶</a>Helpful Techniques</h2>
+<h3><a>¶</a>Long Short-term Memory(LSTM)</h3>
+<h4><a>¶</a>Why replace RNN to LSTM?</h4>
+<p>Can deal with gradient vanishing(消灭，等于0) (not gradient explode爆炸激增)<br>
+It can make your error surface to be flatting nor not steep.<br>
+The specify performance is that it can remove the flat regions and solve the problem of gradient vanishing, but not gradient explode.</p>
+<h4><a>¶</a>How to work:</h4>
+<p>The different operation between RNN and LSTM is that RNN can reomve value in memory after each computation and store new value. But LSTM can add the previous value to new value in cell memory after each computation.(Concretely depend on the value of forget gate)<br>
+So the difference of RNN and LSTM is if a weight influence value of memory, the influence never disappears unless forget gate is closed.<br>
+If forget gate is opened, there no gradient vanishing.</p>
+<h4><a>¶</a>Summarization</h4>
+<ul>
+<li>can deal with gradient vanishing(not gradient explode)</li>
+<li>Memory and input are <ins>added</ins></li>
+<li>The influence never disappears<br>
+unless forget gate is closed</li>
+<li>No Gradient vanishing(If forget gate is opened)</li>
+</ul>
+<p>Gated Recurrent Unit(GRU):simpier thant LSTM</p>
+<p><strong>Other helpful techniques:</strong></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/EDrdli.png" alt="figure4"></p>
+<h2><a>¶</a>More Applications</h2>
+<h3><a>¶</a>Many to one</h3>
+<ul>
+<li>Input is a vector sequence, but output is only one vector.</li>
+</ul>
+<p><strong>Sentiment Analysis:(意见分析)</strong></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/K5bxC0.png" alt="figure5"></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/XKwMQM.png" alt="figure6"></p>
+<h3><a>¶</a>Many to Many (Output is shorter)</h3>
+<ul>
+<li>Both input and output are both sequences, <strong>but the output is shorter</strong>.</li>
+</ul>
+<p><strong>Speech Recognition:</strong></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/QuBJ2j.png" alt="figure7"></p>
+<h4><a>¶</a>How to differentiate?</h4>
+<ul>
+<li>Connectionist Temporal Classification(<strong>CTC</strong>，联结主义时间分类)</li>
+</ul>
+<p>==Add an extra symbol “Φ” representing “null”.==</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/kCJIsg.png" alt="figure8"></p>
+<p>Use this method to slove the problem like differentiate “好棒” or “好棒棒”.</p>
+<h4><a>¶</a>CTC Training</h4>
+<p><strong>Acoustic Features:(声音特征)</strong><br>
+ALL possible alignments(序列/顺序) are considered as correct because we don’t know what alignment is correct. So we can list all alignments to train.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/WPPHRn.png" alt="figure9"></p>
+<h4><a>¶</a>CTC: example</h4>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/3yexBF.png" alt="figure10"></p>
+<h3><a>¶</a>Many to Many (No Limitation)</h3>
+<ul>
+<li>Both input and output are both sequences <strong>with differnet lengths</strong>. ➡ <strong>Sequence to sequence learning</strong><br>
+<strong>Machine Translate</strong>(Machine Learning ➡ 机器学习)</li>
+</ul>
+<p><strong>bag-of-word:</strong></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/HjyAMK.png" alt="figure11"></p>
+<p>Above model can’t stop until it’s interrupted.</p>
+<h4><a>¶</a>How to make the network stop</h4>
+<ul>
+<li>Adda a symbol ‘===’(断)</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/8Gu1j2.png" alt="figure12"></p>
+<h3><a>¶</a>Beyond Sequence</h3>
+<ul>
+<li>Syntactic parsing(句法分析)</li>
+</ul>
+<h4><a>¶</a>Transform Tree Structure to sequence</h4>
+<p><strong>Conversion principle:</strong></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/BRp1UF.png" alt="figure13"></p>
+<p>We can transform sentence tree to sequence by using this principle and train a sequence model to recognize sentence.</p>
+<h3><a>¶</a>Sequence-to-sequence</h3>
+<h4><a>¶</a>Auto-encoder-Text</h4>
+<ul>
+<li>To understand the meaning of a word sequence, the order of the words can not be ignored.</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/By7XBu.png" alt="figure14"></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/wYKkpA.png" alt="figure15"></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/eCiGf3.png" alt="figure16"></p>
+<h4><a>¶</a>Auto-encoder-Speech</h4>
+<ul>
+<li>Dimension reduction for a sequence with variable length</li>
+</ul>
+<p>audio segments()word-level-&gt;Fixed-length vector</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/RARIzh.png" alt="figure17"></p>
+<h5><a>¶</a><strong>Audio Search Principle:</strong></h5>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/zYlxJy.png" alt="figure18"></p>
+<h5><a>¶</a>How to transform audio segment to vector</h5>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/tTKbLU.png" alt="figure19"></p>
+<p>ps: jointly 共同地 同时地 similarity 相似 类似 embedding 埋入/埋葬</p>
+<h5><a>¶</a>Visualizing embedding vectors of the words</h5>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/CGfD3r.png" alt="figure20"></p>
+<h4><a>¶</a>Sequence-to-sequence Learning Demo:Chat-bot</h4>
+<p><strong>Learning Principle:</strong></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/0szRES.png" alt="figure21"></p>
+<p><strong>Data Set:</strong><br>
+40000 sentences in Movie album and discussion of presidential election in American.</p>
+<h2><a>¶</a>Attention-based Model</h2>
+<p><strong>Structure Version 1:</strong></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/Ajbf8o.png" alt="figure22"></p>
+<p><strong>Structure Version 2:</strong><br>
+==Neural Turing Machine(神经图灵机)==</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/h4FdpY.png" alt="figure23"></p>
+<h3><a>¶</a>Reading Comprehension</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/ErGx83.png" alt="figure24"></p>
+<h3><a>¶</a>Visual Question Answering</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/opnM0d.png" alt="figure25"></p>
+<p><strong>Principle:</strong><br>
+==A vector for each region==</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/QyhNhJ.png" alt="figure26"></p>
+<h3><a>¶</a>Speech Question Answering</h3>
+<ul>
+<li>TOEFL Listening Comprehension Test By Machine</li>
+</ul>
+<p><strong>Example:</strong></p>
+<ol>
+<li>Audio Story: the original story is 5 min long</li>
+<li>Question: “what is possible of Venus’ clouds?”</li>
+<li>Choices:
+<ol>
+<li>gased released as a result of volcanic activity</li>
+<li>chemical reactions caused by high surface temperatures</li>
+<li>bursts of radio energy from the plane’s surface</li>
+<li>strong winds that blow dust into the atmosphere</li>
+</ol>
+</li>
+</ol>
+<h4><a>¶</a>Model Architecture</h4>
+<p>Everything is learned from training examples.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/ADclLS.png" alt="figure27"></p>
+<h2><a>¶</a>Deep &amp; Structure</h2>
+<h3><a>¶</a>Integrated together</h3>
+<ul>
+<li>Speech Recognition: CNN/LSTM/DNN+HMM<br>
+<img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/JKDhvu.jpg" alt="figure28"></li>
+</ul>
+<p>Bayes theorem</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/ssXaWg.png" alt="figure29"></p>
+<ul>
+<li>Sematic Tagging: Bi-directional LSTM+CRF/Structured SVM<br>
+Testing:<br>
+<img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/zryrFy.jpg" alt="figure31"></li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/GJhyYd.png" alt="figure30"></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a href="../../../../archive.html?tag=RNN">RNN</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2020/01/30/Learning%20In%20RNN%20Part%20I/index.html">Learning In RNN Part I ↗</a><a href="../../../../2018/03/15/ji-qi-xue-xi-xu-lun-xue-xi-yi-1/index.html">机器学习绪论学习（一） ↗</a><a href="../../../../2018/07/03/ji-qi-xue-xi-zhi-svm-1/index.html">机器学习之SVM ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

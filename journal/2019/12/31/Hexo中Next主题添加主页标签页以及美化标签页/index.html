@@ -1,0 +1,623 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Hexo中Next主题添加主页标签页以及美化标签页 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/12/31/Hexo%E4%B8%ADNext%E4%B8%BB%E9%A2%98%E6%B7%BB%E5%8A%A0%E4%B8%BB%E9%A1%B5%E6%A0%87%E7%AD%BE%E9%A1%B5%E4%BB%A5%E5%8F%8A%E7%BE%8E%E5%8C%96%E6%A0%87%E7%AD%BE%E9%A1%B5/">
+<meta name="description" content="Hexo中Next主题添加主页标签页以及美化标签页 · 美化、Hexo、next。Hexo中Next主题添加主页标签页以及美化标签页 ¶ 添加主页标签云 ¶ 使用 tag-cloud 插件 hexo-tag-cloud插件是作者写的一个Hexo博客的标签云插件，旨在直观的展示标签的种类，美观大方且非常优雅。 ">
+<meta property="og:title" content="Hexo中Next主题添加主页标签页以及美化标签页 · StriveZs 的研究手记">
+<meta property="og:description" content="Hexo中Next主题添加主页标签页以及美化标签页 · 美化、Hexo、next。Hexo中Next主题添加主页标签页以及美化标签页 ¶ 添加主页标签云 ¶ 使用 tag-cloud 插件 hexo-tag-cloud插件是作者写的一个Hexo博客的标签云插件，旨在直观的展示标签的种类，美观大方且非常优雅。 ">
+<meta property="og:url" content="https://strivezs.com/2019/12/31/Hexo%E4%B8%ADNext%E4%B8%BB%E9%A2%98%E6%B7%BB%E5%8A%A0%E4%B8%BB%E9%A1%B5%E6%A0%87%E7%AD%BE%E9%A1%B5%E4%BB%A5%E5%8F%8A%E7%BE%8E%E5%8C%96%E6%A0%87%E7%AD%BE%E9%A1%B5/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Hexo中Next主题添加主页标签页以及美化标签页 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hexo中Next主题添加主页标签页以及美化标签页 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Hexo中Next主题添加主页标签页以及美化标签页 · 美化、Hexo、next。Hexo中Next主题添加主页标签页以及美化标签页 ¶ 添加主页标签云 ¶ 使用 tag-cloud 插件 hexo-tag-cloud插件是作者写的一个Hexo博客的标签云插件，旨在直观的展示标签的种类，美观大方且非常优雅。 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/12/31/Hexo%E4%B8%ADNext%E4%B8%BB%E9%A2%98%E6%B7%BB%E5%8A%A0%E4%B8%BB%E9%A1%B5%E6%A0%87%E7%AD%BE%E9%A1%B5%E4%BB%A5%E5%8F%8A%E7%BE%8E%E5%8C%96%E6%A0%87%E7%AD%BE%E9%A1%B5/","name":"Hexo中Next主题添加主页标签页以及美化标签页 · StriveZs 的研究手记","description":"Hexo中Next主题添加主页标签页以及美化标签页 · 美化、Hexo、next。Hexo中Next主题添加主页标签页以及美化标签页 ¶ 添加主页标签云 ¶ 使用 tag-cloud 插件 hexo-tag-cloud插件是作者写的一个Hexo博客的标签云插件，旨在直观的展示标签的种类，美观大方且非常优雅。 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Hexo中Next主题添加主页标签页以及美化标签页","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/12/31/Hexo%E4%B8%ADNext%E4%B8%BB%E9%A2%98%E6%B7%BB%E5%8A%A0%E4%B8%BB%E9%A1%B5%E6%A0%87%E7%AD%BE%E9%A1%B5%E4%BB%A5%E5%8F%8A%E7%BE%8E%E5%8C%96%E6%A0%87%E7%AD%BE%E9%A1%B5/","datePublished":"2019-12-31"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.12.31　 /　 美化 · Hexo · next · tags</div><h1>Hexo中Next主题添加主页标签页以及美化标签页</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Hexo中Next主题添加主页标签页以及美化标签页"># Hexo中Next主题添加主页标签页以及美化标签页
+## 添加主页标签云
+### 使用 tag-cloud 插件
+hexo-tag-cloud插件是作者写的一个Hexo博客的标签云插件，旨在直观的展示标签的种类，美观大方且非常优雅。
+
+插件地址：
+[插件的GitHub地址](https://github.com/MikeCoder/hexo-tag-cloud)
+
+安装插件
+进入到 hexo 的根目录，在 package.json 中添加依赖: &quot;hexo-tag-cloud&quot;: &quot;2.0.*&quot; 操作如下：
+使用命令行进行安装
+```
+npm install hexo-tag-cloud@^2.0.* --save 
+```
+### 配置文件
+在主题文件夹找到文件 theme/next/layout/_macro/sidebar.swig, 然后添加如下代码:
+```
+{% if site.tags.length &gt; 1 %}
+&lt;script type=&quot;text/javascript&quot; charset=&quot;utf-8&quot; src=&quot;/js/tagcloud.js&quot;&gt;&lt;/script&gt;
+&lt;script type=&quot;text/javascript&quot; charset=&quot;utf-8&quot; src=&quot;/js/tagcanvas.js&quot;&gt;&lt;/script&gt;
+&lt;div class=&quot;widget-wrap&quot;&gt;
+    &lt;h3 class=&quot;widget-title&quot;&gt;Tag Cloud&lt;/h3&gt;
+    &lt;div id=&quot;myCanvasContainer&quot; class=&quot;widget tagcloud&quot;&gt;
+        &lt;canvas width=&quot;250&quot; height=&quot;250&quot; id=&quot;resCanvas&quot; style=&quot;width=100%&quot;&gt;
+            {{ list_tags() }}
+        &lt;/canvas&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+{% endif %}
+```
+代码添加到内容最后面即可如下：
+![figure1](https://gitee.com/zyp521/upload_image/raw/master/F9Uxht.png)
+
+### 主题配置
+在博客根目录，找到 _config.yml配置文件然后在最后添加如下的配置项，可以自定义标签云的字体和颜色，还有突出高亮:
+```
+# hexo-tag-cloud
+tag_cloud:
+    textFont: Trebuchet MS, Helvetica
+    textColor: &#x27;#333&#x27;
+    textHeight: 25
+    outlineColor: &#x27;#E2E1D1&#x27;
+    maxSpeed: 0.1 
+```
+textColor: ‘#333’ 字体颜色   
+textHeight: 25 字体高度，根据部署的效果调整
+maxSpeed: 0.1 文字滚动速度，根据自己喜好调整
+
+### 显示效果
+![figure5](https://gitee.com/zyp521/upload_image/raw/master/YEbyBB.png)
+## 美化标签页面
+### 添加球形标签页面
+1. 在/themes/next/layout/目录下，新建tag-bubble.swig文件，内容如下：
+```
+&lt;style&gt;
+  .wrapper {
+    margin: 0 auto;
+    padding:0;
+    width: 700px;
+    min-width: 100px;
+  }
+  .tagbubble {
+    position: relative;
+    margin-top: 300px;
+  }
+  .tagbubble a {
+    display: block;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: bold;
+    font-size: 14px;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  .b0{
+      width: 95px;
+      height: 90px;
+      line-height: 90px;
+  }
+  .b1{
+      width: 70px;
+      height: 70px;
+      line-height: 55px;
+  }
+  .b2{
+      width: 60px;
+      height: 60px;
+      line-height: 60px;
+  }
+  .b3{
+      width: 45px;
+      height: 45px;
+      line-height: 40px;
+  }
+
+  .c0{
+      background: -moz-linear-gradient(top, #d1e5fd 0%, #3d86f4 100%);
+      background: -webkit-linear-gradient(top, #d1e5fd 0%,#3d86f4 100%);
+      background: -o-linear-gradient(top, #d1e5fd 0%,#3d86f4 100%);
+      background: -ms-linear-gradient(top, #d1e5fd 0%,#3d86f4 100%);
+      background: linear-gradient(to bottom, #d1e5fd 0%,#3d86f4 100%);
+  }
+  .c1{
+      background: -moz-linear-gradient(top, #b9f8ff 0%, #1de7ff 100%);
+      background: -webkit-linear-gradient(top, #b9f8ff 0%,#1de7ff 100%);
+      background: -o-linear-gradient(top, #b9f8ff 0%,#1de7ff 100%);
+      background: -ms-linear-gradient(top, #b9f8ff 0%,#1de7ff 100%);
+      background: linear-gradient(to bottom, #b9f8ff 0%,#1de7ff 100%);
+  }
+  .c2{
+      background: -moz-linear-gradient(top, #fff4e2 0%, #ffd79c 100%);
+      background: -webkit-linear-gradient(top, #fff4e2 0%,#ffd79c 100%);
+      background: -o-linear-gradient(top, #fff4e2 0%,#ffd79c 100%);
+      background: -ms-linear-gradient(top, #fff4e2 0%,#ffd79c 100%);
+      background: linear-gradient(to bottom, #fff4e2 0%,#ffd79c 100%);
+  }
+  .c3{
+      background: -moz-linear-gradient(top, #fef4fa 0%, #fbbae0 100%);
+      background: -webkit-linear-gradient(top, #fef4fa 0%,#fbbae0 100%);
+      background: -o-linear-gradient(top, #fef4fa 0%,#fbbae0 100%);
+      background: -ms-linear-gradient(top, #fef4fa 0%,#fbbae0 100%);
+      background: linear-gradient(to bottom, #fef4fa 0%,#fbbae0 100%);
+  }
+  .c4{
+      background: -moz-linear-gradient(top, #fedc90 0%, #ffb515 100%);
+      background: -webkit-linear-gradient(top, #fedc90 0%,#ffb515 100%);
+      background: -o-linear-gradient(top, #fedc90 0%,#ffb515 100%);
+      background: -ms-linear-gradient(top, #fedc90 0%,#ffb515 100%);
+      background: linear-gradient(to bottom, #fedc90 0%,#ffb515 100%);
+  }
+  .c5{
+      background: -moz-linear-gradient(top, #bcf7ca 0%, #1fda4b 100%);
+      background: -webkit-linear-gradient(top, #bcf7ca 0%,#1fda4b 100%);
+      background: -o-linear-gradient(top, #bcf7ca 0%,#1fda4b 100%);
+      background: -ms-linear-gradient(top, #bcf7ca 0%,#1fda4b 100%);
+      background: linear-gradient(to bottom, #bcf7ca 0%,#1fda4b 100%);
+  }
+  .c6{
+      background: -moz-linear-gradient(top, #f7cdf8 0%, #db43e7 100%);
+      background: -webkit-linear-gradient(top, #f7cdf8 0%,#db43e7 100%);
+      background: -o-linear-gradient(top, #f7cdf8 0%,#db43e7 100%);
+      background: -ms-linear-gradient(top, #f7cdf8 0%,#db43e7 100%);
+      background: linear-gradient(to bottom, #f7cdf8 0%,#db43e7 100%);
+  }
+
+  /* 移动端样式 */
+  @media (max-width: 767px){
+    .wrapper {
+        width: 10px;
+        margin-left:20px;
+        min-width: 0px;
+    }
+    .tagbubble{
+        width: 300px;
+        min-width: 0px;
+        margin-top: 200px;
+        margin-left: 10px;
+    }
+    .tagbubble a {
+      font-size: 13px;
+    }
+    .b0{
+        width: 65px;
+        height: 65px;
+        line-height: 60px;
+    }
+    .b1{
+        width: 50px;
+        height: 50px;
+        line-height: 45px;
+    }
+    .b2{
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+    }
+    .b3{
+        width: 35px;
+        height: 35px;
+        line-height: 35px;
+    }
+  }
+
+&lt;/style&gt;
+
+&lt;div class=&quot;wrapper&quot;&gt;
+    &lt;div class=&quot;tagbubble&quot;&gt;
+
+    &lt;/div&gt;
+&lt;/div&gt;
+&lt;script type=&quot;text/javascript&quot;&gt;
+
+     var alltags = document.getElementsByClassName(&#x27;tag-cloud-tags&#x27;);
+     var tags = alltags[0].getElementsByTagName(&#x27;a&#x27;);
+
+     var bo = new Array();
+     var co = new Array();
+     for(var i=0;i&lt;4;i++){
+        bo.push(&quot;b&quot; + i);
+     }
+     for(var i=0;i&lt;7;i++){
+        co.push(&quot;c&quot; + i);
+     }
+
+     var divDom = document.querySelector(&#x27;.tagbubble&#x27;)
+     //var divDom = document.getElementsByClassName(&#x27;tagbubble&#x27;)[0];
+     for(var i=0;i&lt;tags.length;i++){
+        var atag = document.createElement(&#x27;a&#x27;);
+        var boStyle = bo[Math.floor(Math.random()*4)];
+        var coStyle = co[Math.floor(Math.random()*7)];
+        if(tags[i].innerText.length &gt; 10){
+            boStyle = &quot;b0&quot;;
+        }else if(tags[i].innerText.length &gt; 5 &amp;&amp; tags[i].innerText.length &lt; 10){
+            boStyle = &quot;b1&quot;;
+        }
+        atag.setAttribute(&quot;class&quot;, boStyle+&quot; &quot;+coStyle);
+        atag.setAttribute(&quot;href&quot;, tags[i].href);
+        atag.innerText = tags[i].innerText;
+        divDom.appendChild(atag);
+    }
+
+    function browserRedirect() {
+        var sUserAgent = navigator.userAgent.toLowerCase();
+        var bIsIpad = sUserAgent.match(/ipad/i) == &quot;ipad&quot;;
+        var bIsIphoneOs = sUserAgent.match(/iphone os/i) == &quot;iphone os&quot;;
+        var bIsMidp = sUserAgent.match(/midp/i) == &quot;midp&quot;;
+        var bIsUc7 = sUserAgent.match(/rv:1.2.3.4/i) == &quot;rv:1.2.3.4&quot;;
+        var bIsUc = sUserAgent.match(/ucweb/i) == &quot;ucweb&quot;;
+        var bIsAndroid = sUserAgent.match(/android/i) == &quot;android&quot;;
+        var bIsCE = sUserAgent.match(/windows ce/i) == &quot;windows ce&quot;;
+        var bIsWM = sUserAgent.match(/windows mobile/i) == &quot;windows mobile&quot;;
+        if (bIsIpad || bIsIphoneOs || bIsMidp || bIsUc7 || bIsUc || bIsAndroid || bIsCE || bIsWM) {
+            //移动端页面
+            return 80;
+        } else {
+            //pc端页面
+            return 150;
+        }
+    }
+
+    var tagRadius = browserRedirect();
+
+    /*3D标签云*/
+    tagcloud({
+        selector: &quot;.tagbubble&quot;,   //元素选择器
+        fontsize: 14,             //基本字体大小, 单位px
+        radius: tagRadius,        //滚动半径, 单位px 页面宽度和高度的五分之一
+        mspeed: &quot;slow&quot;,           //滚动最大速度, 取值: slow, normal(默认), fast
+        ispeed: &quot;slow&quot;,           //滚动初速度, 取值: slow, normal(默认), fast
+        direction: 135,           //初始滚动方向, 取值角度(顺时针360): 0对应top, 90对应left, 135对应right-bottom(默认)...
+        keep: false               //鼠标移出组件后是否继续随鼠标滚动, 取值: false, true(默认) 对应 减速至初速度滚动, 随鼠标滚动
+    });
+&lt;/script&gt;
+```
+2. 在/themes/next/source/js/src/目录下，新建其依赖的bubble.js，内容如下:
+```
+/*
+* 3d标签云
+* 功能：鼠标移入标签，当前标签静止放大
+* 说明：
+* */
+window.tagcloud = (function(win, doc) { // ns
+    // 判断对象
+    function isObject (obj) {
+        return Object.prototype.toString.call(obj) === &#x27;[object Object]&#x27;;
+    }
+
+    // 构造函数
+    function TagCloud (options) {
+        var self = this;
+
+        self.config = TagCloud._getConfig(options);
+        self.box = self.config.element;  //组件元素
+        self.fontsize = self.config.fontsize; //平均字体大小
+        self.radius = self.config.radius; //滚动半径
+        self.depth = 2 * self.radius;   //滚动深度
+        self.size = 2 * self.radius;    //随鼠标滚动变速作用区域
+
+        self.mspeed = TagCloud._getMsSpeed(self.config.mspeed);
+        self.ispeed = TagCloud._getIsSpeed(self.config.ispeed);
+        self.items = self._getItems();
+
+        self.direction = self.config.direction;   //初始滚动方向
+        self.keep = self.config.keep; //鼠标移出后是否保持之前滚动
+
+        //初始化
+        self.active = false;   //是否为激活状态
+        self.lasta = 1;
+        self.lastb = 1;
+        self.mouseX0 = self.ispeed * Math.sin(self.direction * Math.PI / 180);    //鼠标与滚动圆心x轴初始距离
+        self.mouseY0 = -self.ispeed * Math.cos(self.direction * Math.PI / 180);   //鼠标与滚动圆心y轴初始距离
+        self.mouseX = self.mouseX0;   //鼠标与滚动圆心x轴距离
+        self.mouseY = self.mouseY0;   //鼠标与滚动圆心y轴距离
+        self.index = -1;
+
+        //鼠标移入
+        TagCloud._on(self.box, &#x27;mouseover&#x27;, function () {
+            self.active = true;
+        });
+        //鼠标移出
+        TagCloud._on(self.box, &#x27;mouseout&#x27;, function () {
+            self.active = false;
+        });
+
+        //鼠标在内移动
+        TagCloud._on(self.keep ? win : self.box, &#x27;mousemove&#x27;, function (ev) {
+            var oEvent = win.event || ev;
+            var boxPosition = self.box.getBoundingClientRect();
+            self.mouseX = (oEvent.clientX - (boxPosition.left + self.box.offsetWidth / 2)) / 5;
+            self.mouseY = (oEvent.clientY - (boxPosition.top + self.box.offsetHeight / 2)) / 5;
+        });
+
+        for (var j = 0, len = self.items.length; j &lt; len; j++) {
+            self.items[j].element.index=j;
+
+            //鼠标移出子元素,当前元素静止放大
+            self.items[j].element.onmouseover = function(){
+                self.index = this.index;
+            };
+
+            //鼠标移出子元素,当前元素继续滚动
+            self.items[j].element.onmouseout = function(){
+                self.index = -1;
+            };
+        }
+
+        //定时更新
+        TagCloud.boxs.push(self.box);
+        self.update(self);    //初始更新
+        self.box.style.visibility = &quot;visible&quot;;
+        self.box.style.position = &quot;relative&quot;;
+        // self.box.style.minHeight = 1.2 * self.size + &quot;px&quot;;
+        // self.box.style.minWidth = 2.5 * self.size + &quot;px&quot;;
+        self.box.style.minHeight = 0 * self.size + &quot;px&quot;;
+        self.box.style.minWidth = 0 * self.size + &quot;px&quot;;
+        for (var j = 0, len = self.items.length; j &lt; len; j++) {
+            self.items[j].element.style.position = &quot;absolute&quot;;
+            self.items[j].element.style.zIndex = j + 1;
+        }
+        self.up = setInterval(function() {
+            self.update(self);
+        }, 10);
+    }
+
+    //实例
+    TagCloud.boxs = []; //实例元素数组
+    // 静态方法们
+    TagCloud._set = function (element) {
+        if (TagCloud.boxs.indexOf(element) == -1) {//ie8不支持数组的indexOf方法
+            return true;
+        }
+    };
+
+    //添加数组IndexOf方法
+    if (!Array.prototype.indexOf){
+        Array.prototype.indexOf = function(elt /*, from*/){
+            var len = this.length &gt;&gt;&gt; 0;
+            var from = Number(arguments[1]) || 0;
+            from = (from &lt; 0)
+                ? Math.ceil(from)
+                : Math.floor(from);
+            if (from &lt; 0)
+                from += len;
+
+            for (; from &lt; len; from++){
+                if (from in this &amp;&amp; this[from] === elt)
+                    return from;
+            }
+            return -1;
+        };
+    }
+
+    TagCloud._getConfig = function (config) {
+        var defaultConfig = {   //默认值
+            fontsize: 16,       //基本字体大小, 单位px
+            radius: 60,         //滚动半径, 单位px
+            mspeed: &quot;normal&quot;,   //滚动最大速度, 取值: slow, normal(默认), fast
+            ispeed: &quot;normal&quot;,   //滚动初速度, 取值: slow, normal(默认), fast
+            direction: 135,     //初始滚动方向, 取值角度(顺时针360): 0对应top, 90对应left, 135对应right-bottom(默认)...
+            keep: true          //鼠标移出组件后是否继续随鼠标滚动, 取值: false, true(默认) 对应 减速至初速度滚动, 随鼠标滚动
+        };
+
+        if(isObject(config)) {
+            for(var i in config) {
+                if(config.hasOwnProperty(i)) {//hasOwnProperty()用来判断一个属性是定义在对象本身而不是继承自原型链
+                    defaultConfig[i] = config[i]; //用户配置
+                }
+            }
+        }
+
+        return defaultConfig;// 配置 Merge
+    };
+    TagCloud._getMsSpeed = function (mspeed) {    //滚动最大速度
+        var speedMap = {
+            slow: 1.5, 
+            normal: 3,
+            fast: 5
+        };
+        return speedMap[mspeed] || 3;
+    };
+    TagCloud._getIsSpeed = function (ispeed) {    //滚动初速度
+        var speedMap = {
+            slow: 10,
+            normal: 25,
+            fast: 50
+        };
+        return speedMap[ispeed] || 25;
+    };
+    TagCloud._getSc = function(a, b) {
+        var l = Math.PI / 180;
+        //数组顺序0,1,2,3表示asin,acos,bsin,bcos
+        return [
+            Math.sin(a * l),
+            Math.cos(a * l),
+            Math.sin(b * l),
+            Math.cos(b * l)
+        ];
+    };
+
+    TagCloud._on = function (ele, eve, handler, cap) {
+        if (ele.addEventListener) {
+            ele.addEventListener(eve, handler, cap);
+        } else if (ele.attachEvent) {
+            ele.attachEvent(&#x27;on&#x27; + eve, handler);
+        } else {
+            ele[&#x27;on&#x27; + eve] = handler;
+        }
+    };
+
+    // 原型方法
+    TagCloud.prototype = {
+        constructor: TagCloud, // 反向引用构造器
+
+        update: function () {
+            var self = this, a, b;
+
+            if (!self.active &amp;&amp; !self.keep) {
+                self.mouseX = Math.abs(self.mouseX - self.mouseX0) &lt; 1 ? self.mouseX0 : (self.mouseX + self.mouseX0) / 2;   //重置鼠标与滚动圆心x轴距离
+                self.mouseY = Math.abs(self.mouseY - self.mouseY0) &lt; 1 ? self.mouseY0 : (self.mouseY + self.mouseY0) / 2;   //重置鼠标与滚动圆心y轴距离
+            }
+
+            a = -(Math.min(Math.max(-self.mouseY, -self.size), self.size) / self.radius ) * self.mspeed;
+            b = (Math.min(Math.max(-self.mouseX, -self.size), self.size) / self.radius ) * self.mspeed;
+            
+            if (Math.abs(a) &lt;= 0.01 &amp;&amp; Math.abs(b) &lt;= 0.01) { return; }
+
+            self.lasta = a;
+            self.lastb = b;
+
+            var sc = TagCloud._getSc(a, b);
+
+            for (var j = 0, len = self.items.length; j &lt; len; j++) {
+
+                var rx1 = self.items[j].x,
+                    ry1 = self.items[j].y*sc[1] + self.items[j].z*(-sc[0]),
+                    rz1 = self.items[j].y*sc[0] + self.items[j].z*sc[1];
+
+                var rx2 = rx1 * sc[3] + rz1 * sc[2],
+                    ry2 = ry1,
+                    rz2 = rz1 * sc[3] - rx1 * sc[2];
+
+                if(self.index==j){
+
+                    self.items[j].scale = 1; //取值范围0.6 ~ 3
+                    self.items[j].fontsize = 16;
+                    self.items[j].alpha = 1;
+                    self.items[j].element.style.zIndex = 99;
+                }else{
+                    var per = self.depth / (self.depth + rz2);
+                    self.items[j].x = rx2;
+                    self.items[j].y = ry2;
+                    self.items[j].z = rz2;
+
+                    self.items[j].scale = per; //取值范围0.6 ~ 3
+                    self.items[j].fontsize = Math.ceil(per * 2) + self.fontsize - 6;
+                    self.items[j].alpha = 1.5 * per - 0.5;
+                    self.items[j].element.style.zIndex = Math.ceil(per*10-5);
+                }
+                //self.items[j].element.style.fontSize = self.items[j].fontsize + &quot;px&quot;;//字体变大小
+                self.items[j].element.style.left = self.items[j].x + (self.box.offsetWidth - self.items[j].offsetWidth) / 2 + &quot;px&quot;;
+                self.items[j].element.style.top = self.items[j].y + (self.box.offsetHeight - self.items[j].offsetHeight) / 2 + &quot;px&quot;;
+                self.items[j].element.style.filter = &quot;alpha(opacity=&quot; + 100 * self.items[j].alpha + &quot;)&quot;;
+                self.items[j].element.style.opacity = self.items[j].alpha;
+            }
+        },
+
+        _getItems: function () {
+            var self = this,
+                items = [],
+                element = self.box.children, // children 全部是Element
+                length = element.length,
+                item;
+
+            for (var i = 0; i &lt; length; i++) {
+                item = {};
+                item.angle = {};
+                item.angle.phi = Math.acos(-1 + (2 * i + 1) / length);
+                item.angle.theta = Math.sqrt((length + 1) * Math.PI) * item.angle.phi;
+                item.element = element[i];
+                item.offsetWidth = item.element.offsetWidth;
+                item.offsetHeight = item.element.offsetHeight;
+                item.x = self.radius * 1.5 * Math.cos(item.angle.theta) * Math.sin(item.angle.phi);
+                item.y = self.radius * 1.5 * Math.sin(item.angle.theta) * Math.sin(item.angle.phi);
+                item.z = self.radius * 1.5 * Math.cos(item.angle.phi);
+                item.element.style.left = item.x + (self.box.offsetWidth - item.offsetWidth) / 2 + &quot;px&quot;;
+                item.element.style.top = item.y + (self.box.offsetHeight - item.offsetHeight) / 2 + &quot;px&quot;;
+                items.push(item);
+            }
+
+            return items;   //单元素数组
+        }
+    };
+
+    if (!doc.querySelectorAll) {//ie7不支持querySelectorAll，所以要重新定义
+        doc.querySelectorAll = function (selectors) {
+            var style = doc.createElement(&#x27;style&#x27;), elements = [], element;
+            doc.documentElement.firstChild.appendChild(style);
+            doc._qsa = [];
+
+            style.styleSheet.cssText = selectors + &#x27;{x-qsa:expression(document._qsa &amp;&amp; document._qsa.push(this))}&#x27;;
+            window.scrollBy(0, 0);
+            style.parentNode.removeChild(style);
+
+            while (doc._qsa.length) {
+                element = doc._qsa.shift();
+                element.style.removeAttribute(&#x27;x-qsa&#x27;);
+                elements.push(element);
+            }
+            doc._qsa = null;
+            return elements;
+        };
+    }
+
+    return function (options) { // factory
+        options = options || {}; // 短路语法
+        var selector = options.selector || &#x27;.tagcloud&#x27;, //默认选择class为tagcloud的元素
+            elements = doc.querySelectorAll(selector),
+            instance = [];
+        for (var index = 0, len = elements.length; index &lt; len; index++) {
+            options.element = elements[index];
+            if (!!TagCloud._set(options.element)) {
+                instance.push(new TagCloud(options));
+            }
+        }
+        return instance;
+    };
+
+})(window, document);
+```
+3. 在/themes/next/layout/_layout.swig中，引入上边的bubble.js，引入位置在head标签内，比如这样:
+![figure2](https://gitee.com/zyp521/upload_image/raw/master/42Ku3z.png)
+4. 在/themes/next/layout/page.swig中，引入tag-bubble.swig,具体如下：
+![figure3](https://gitee.com/zyp521/upload_image/raw/master/wuAtL9.png)
+### 显示效果
+具体显示效果如下：
+![figure4](https://gitee.com/zyp521/upload_image/raw/master/NBI7PD.png)
+</textarea></div><article><h1>Hexo中Next主题添加主页标签页以及美化标签页</h1>
+<h2><a>¶</a>添加主页标签云</h2>
+<h3><a>¶</a>使用 tag-cloud 插件</h3>
+<p>hexo-tag-cloud插件是作者写的一个Hexo博客的标签云插件，旨在直观的展示标签的种类，美观大方且非常优雅。</p>
+<p>插件地址：<br>
+<a href="https://github.com/MikeCoder/hexo-tag-cloud" rel="noreferrer">插件的GitHub地址</a></p>
+<p>安装插件<br>
+进入到 hexo 的根目录，在 package.json 中添加依赖: “hexo-tag-cloud”: “2.0.*” 操作如下：<br>
+使用命令行进行安装</p>
+<figure><table><tr><td><pre>npm install hexo-tag-cloud@^2.0.* --save<br></pre></td></tr></table></figure>
+<h3><a>¶</a>配置文件</h3>
+<p>在主题文件夹找到文件 theme/next/layout/_macro/sidebar.swig, 然后添加如下代码:</p>
+<figure><table><tr><td><pre>{% if site.tags.length &gt; 1 %}<br>&lt;script type="text/javascript" charset="utf-8" src="/js/tagcloud.js"&gt;&lt;/script&gt;<br>&lt;script type="text/javascript" charset="utf-8" src="/js/tagcanvas.js"&gt;&lt;/script&gt;<br>&lt;div class="widget-wrap"&gt;<br>    &lt;h3 class="widget-title"&gt;Tag Cloud&lt;/h3&gt;<br>    &lt;div id="myCanvasContainer" class="widget tagcloud"&gt;<br>        &lt;canvas width="250" height="250" id="resCanvas" style="width=100%"&gt;<br>            {{ list_tags() }}<br>        &lt;/canvas&gt;<br>    &lt;/div&gt;<br>&lt;/div&gt;<br>{% endif %}<br></pre></td></tr></table></figure>
+<p>代码添加到内容最后面即可如下：<br>
+<img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/F9Uxht.png" alt="figure1"></p>
+<h3><a>¶</a>主题配置</h3>
+<p>在博客根目录，找到 _config.yml配置文件然后在最后添加如下的配置项，可以自定义标签云的字体和颜色，还有突出高亮:</p>
+<figure><table><tr><td><pre># hexo-tag-cloud<br>tag_cloud:<br>    textFont: Trebuchet MS, Helvetica<br>    textColor: '#333'<br>    textHeight: 25<br>    outlineColor: '#E2E1D1'<br>    maxSpeed: 0.1<br></pre></td></tr></table></figure>
+<p>textColor: ‘#333’ 字体颜色<br>
+textHeight: 25 字体高度，根据部署的效果调整<br>
+maxSpeed: 0.1 文字滚动速度，根据自己喜好调整</p>
+<h3><a>¶</a>显示效果</h3>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/YEbyBB.png" alt="figure5"></p>
+<h2><a>¶</a>美化标签页面</h2>
+<h3><a>¶</a>添加球形标签页面</h3>
+<ol>
+<li>在/themes/next/layout/目录下，新建tag-bubble.swig文件，内容如下：</li>
+</ol>
+<figure><table><tr><td><pre>&lt;style&gt;<br>  .wrapper {<br>    margin: 0 auto;<br>    padding:0;<br>    width: 700px;<br>    min-width: 100px;<br>  }<br>  .tagbubble {<br>    position: relative;<br>    margin-top: 300px;<br>  }<br>  .tagbubble a {<br>    display: block;<br>    border-radius: 50%;<br>    color: #fff;<br>    font-weight: bold;<br>    font-size: 14px;<br>    text-decoration: none;<br>    text-align: center;<br>  }<br><br>  .b0{<br>      width: 95px;<br>      height: 90px;<br>      line-height: 90px;<br>  }<br>  .b1{<br>      width: 70px;<br>      height: 70px;<br>      line-height: 55px;<br>  }<br>  .b2{<br>      width: 60px;<br>      height: 60px;<br>      line-height: 60px;<br>  }<br>  .b3{<br>      width: 45px;<br>      height: 45px;<br>      line-height: 40px;<br>  }<br><br>  .c0{<br>      background: -moz-linear-gradient(top, #d1e5fd 0%, #3d86f4 100%);<br>      background: -webkit-linear-gradient(top, #d1e5fd 0%,#3d86f4 100%);<br>      background: -o-linear-gradient(top, #d1e5fd 0%,#3d86f4 100%);<br>      background: -ms-linear-gradient(top, #d1e5fd 0%,#3d86f4 100%);<br>      background: linear-gradient(to bottom, #d1e5fd 0%,#3d86f4 100%);<br>  }<br>  .c1{<br>      background: -moz-linear-gradient(top, #b9f8ff 0%, #1de7ff 100%);<br>      background: -webkit-linear-gradient(top, #b9f8ff 0%,#1de7ff 100%);<br>      background: -o-linear-gradient(top, #b9f8ff 0%,#1de7ff 100%);<br>      background: -ms-linear-gradient(top, #b9f8ff 0%,#1de7ff 100%);<br>      background: linear-gradient(to bottom, #b9f8ff 0%,#1de7ff 100%);<br>  }<br>  .c2{<br>      background: -moz-linear-gradient(top, #fff4e2 0%, #ffd79c 100%);<br>      background: -webkit-linear-gradient(top, #fff4e2 0%,#ffd79c 100%);<br>      background: -o-linear-gradient(top, #fff4e2 0%,#ffd79c 100%);<br>      background: -ms-linear-gradient(top, #fff4e2 0%,#ffd79c 100%);<br>      background: linear-gradient(to bottom, #fff4e2 0%,#ffd79c 100%);<br>  }<br>  .c3{<br>      background: -moz-linear-gradient(top, #fef4fa 0%, #fbbae0 100%);<br>      background: -webkit-linear-gradient(top, #fef4fa 0%,#fbbae0 100%);<br>      background: -o-linear-gradient(top, #fef4fa 0%,#fbbae0 100%);<br>      background: -ms-linear-gradient(top, #fef4fa 0%,#fbbae0 100%);<br>      background: linear-gradient(to bottom, #fef4fa 0%,#fbbae0 100%);<br>  }<br>  .c4{<br>      background: -moz-linear-gradient(top, #fedc90 0%, #ffb515 100%);<br>      background: -webkit-linear-gradient(top, #fedc90 0%,#ffb515 100%);<br>      background: -o-linear-gradient(top, #fedc90 0%,#ffb515 100%);<br>      background: -ms-linear-gradient(top, #fedc90 0%,#ffb515 100%);<br>      background: linear-gradient(to bottom, #fedc90 0%,#ffb515 100%);<br>  }<br>  .c5{<br>      background: -moz-linear-gradient(top, #bcf7ca 0%, #1fda4b 100%);<br>      background: -webkit-linear-gradient(top, #bcf7ca 0%,#1fda4b 100%);<br>      background: -o-linear-gradient(top, #bcf7ca 0%,#1fda4b 100%);<br>      background: -ms-linear-gradient(top, #bcf7ca 0%,#1fda4b 100%);<br>      background: linear-gradient(to bottom, #bcf7ca 0%,#1fda4b 100%);<br>  }<br>  .c6{<br>      background: -moz-linear-gradient(top, #f7cdf8 0%, #db43e7 100%);<br>      background: -webkit-linear-gradient(top, #f7cdf8 0%,#db43e7 100%);<br>      background: -o-linear-gradient(top, #f7cdf8 0%,#db43e7 100%);<br>      background: -ms-linear-gradient(top, #f7cdf8 0%,#db43e7 100%);<br>      background: linear-gradient(to bottom, #f7cdf8 0%,#db43e7 100%);<br>  }<br><br>  /* 移动端样式 */<br>  @media (max-width: 767px){<br>    .wrapper {<br>        width: 10px;<br>        margin-left:20px;<br>        min-width: 0px;<br>    }<br>    .tagbubble{<br>        width: 300px;<br>        min-width: 0px;<br>        margin-top: 200px;<br>        margin-left: 10px;<br>    }<br>    .tagbubble a {<br>      font-size: 13px;<br>    }<br>    .b0{<br>        width: 65px;<br>        height: 65px;<br>        line-height: 60px;<br>    }<br>    .b1{<br>        width: 50px;<br>        height: 50px;<br>        line-height: 45px;<br>    }<br>    .b2{<br>        width: 40px;<br>        height: 40px;<br>        line-height: 40px;<br>    }<br>    .b3{<br>        width: 35px;<br>        height: 35px;<br>        line-height: 35px;<br>    }<br>  }<br><br>&lt;/style&gt;<br><br>&lt;div class="wrapper"&gt;<br>    &lt;div class="tagbubble"&gt;<br><br>    &lt;/div&gt;<br>&lt;/div&gt;<br>&lt;script type="text/javascript"&gt;<br><br>     var alltags = document.getElementsByClassName('tag-cloud-tags');<br>     var tags = alltags[0].getElementsByTagName('a');<br><br>     var bo = new Array();<br>     var co = new Array();<br>     for(var i=0;i&lt;4;i++){<br>        bo.push("b" + i);<br>     }<br>     for(var i=0;i&lt;7;i++){<br>        co.push("c" + i);<br>     }<br><br>     var divDom = document.querySelector('.tagbubble')<br>     //var divDom = document.getElementsByClassName('tagbubble')[0];<br>     for(var i=0;i&lt;tags.length;i++){<br>        var atag = document.createElement('a');<br>        var boStyle = bo[Math.floor(Math.random()*4)];<br>        var coStyle = co[Math.floor(Math.random()*7)];<br>        if(tags[i].innerText.length &gt; 10){<br>            boStyle = "b0";<br>        }else if(tags[i].innerText.length &gt; 5 &amp;&amp; tags[i].innerText.length &lt; 10){<br>            boStyle = "b1";<br>        }<br>        atag.setAttribute("class", boStyle+" "+coStyle);<br>        atag.setAttribute("href", tags[i].href);<br>        atag.innerText = tags[i].innerText;<br>        divDom.appendChild(atag);<br>    }<br><br>    function browserRedirect() {<br>        var sUserAgent = navigator.userAgent.toLowerCase();<br>        var bIsIpad = sUserAgent.match(/ipad/i) == "ipad";<br>        var bIsIphoneOs = sUserAgent.match(/iphone os/i) == "iphone os";<br>        var bIsMidp = sUserAgent.match(/midp/i) == "midp";<br>        var bIsUc7 = sUserAgent.match(/rv:1.2.3.4/i) == "rv:1.2.3.4";<br>        var bIsUc = sUserAgent.match(/ucweb/i) == "ucweb";<br>        var bIsAndroid = sUserAgent.match(/android/i) == "android";<br>        var bIsCE = sUserAgent.match(/windows ce/i) == "windows ce";<br>        var bIsWM = sUserAgent.match(/windows mobile/i) == "windows mobile";<br>        if (bIsIpad || bIsIphoneOs || bIsMidp || bIsUc7 || bIsUc || bIsAndroid || bIsCE || bIsWM) {<br>            //移动端页面<br>            return 80;<br>        } else {<br>            //pc端页面<br>            return 150;<br>        }<br>    }<br><br>    var tagRadius = browserRedirect();<br><br>    /*3D标签云*/<br>    tagcloud({<br>        selector: ".tagbubble",   //元素选择器<br>        fontsize: 14,             //基本字体大小, 单位px<br>        radius: tagRadius,        //滚动半径, 单位px 页面宽度和高度的五分之一<br>        mspeed: "slow",           //滚动最大速度, 取值: slow, normal(默认), fast<br>        ispeed: "slow",           //滚动初速度, 取值: slow, normal(默认), fast<br>        direction: 135,           //初始滚动方向, 取值角度(顺时针360): 0对应top, 90对应left, 135对应right-bottom(默认)...<br>        keep: false               //鼠标移出组件后是否继续随鼠标滚动, 取值: false, true(默认) 对应 减速至初速度滚动, 随鼠标滚动<br>    });<br>&lt;/script&gt;<br></pre></td></tr></table></figure>
+<ol>
+<li>在/themes/next/source/js/src/目录下，新建其依赖的bubble.js，内容如下:</li>
+</ol>
+<figure><table><tr><td><pre>/*<br>* 3d标签云<br>* 功能：鼠标移入标签，当前标签静止放大<br>* 说明：<br>* */<br>window.tagcloud = (function(win, doc) { // ns<br>    // 判断对象<br>    function isObject (obj) {<br>        return Object.prototype.toString.call(obj) === '[object Object]';<br>    }<br><br>    // 构造函数<br>    function TagCloud (options) {<br>        var self = this;<br><br>        self.config = TagCloud._getConfig(options);<br>        self.box = self.config.element;  //组件元素<br>        self.fontsize = self.config.fontsize; //平均字体大小<br>        self.radius = self.config.radius; //滚动半径<br>        self.depth = 2 * self.radius;   //滚动深度<br>        self.size = 2 * self.radius;    //随鼠标滚动变速作用区域<br><br>        self.mspeed = TagCloud._getMsSpeed(self.config.mspeed);<br>        self.ispeed = TagCloud._getIsSpeed(self.config.ispeed);<br>        self.items = self._getItems();<br><br>        self.direction = self.config.direction;   //初始滚动方向<br>        self.keep = self.config.keep; //鼠标移出后是否保持之前滚动<br><br>        //初始化<br>        self.active = false;   //是否为激活状态<br>        self.lasta = 1;<br>        self.lastb = 1;<br>        self.mouseX0 = self.ispeed * Math.sin(self.direction * Math.PI / 180);    //鼠标与滚动圆心x轴初始距离<br>        self.mouseY0 = -self.ispeed * Math.cos(self.direction * Math.PI / 180);   //鼠标与滚动圆心y轴初始距离<br>        self.mouseX = self.mouseX0;   //鼠标与滚动圆心x轴距离<br>        self.mouseY = self.mouseY0;   //鼠标与滚动圆心y轴距离<br>        self.index = -1;<br><br>        //鼠标移入<br>        TagCloud._on(self.box, 'mouseover', function () {<br>            self.active = true;<br>        });<br>        //鼠标移出<br>        TagCloud._on(self.box, 'mouseout', function () {<br>            self.active = false;<br>        });<br><br>        //鼠标在内移动<br>        TagCloud._on(self.keep ? win : self.box, 'mousemove', function (ev) {<br>            var oEvent = win.event || ev;<br>            var boxPosition = self.box.getBoundingClientRect();<br>            self.mouseX = (oEvent.clientX - (boxPosition.left + self.box.offsetWidth / 2)) / 5;<br>            self.mouseY = (oEvent.clientY - (boxPosition.top + self.box.offsetHeight / 2)) / 5;<br>        });<br><br>        for (var j = 0, len = self.items.length; j &lt; len; j++) {<br>            self.items[j].element.index=j;<br><br>            //鼠标移出子元素,当前元素静止放大<br>            self.items[j].element.onmouseover = function(){<br>                self.index = this.index;<br>            };<br><br>            //鼠标移出子元素,当前元素继续滚动<br>            self.items[j].element.onmouseout = function(){<br>                self.index = -1;<br>            };<br>        }<br><br>        //定时更新<br>        TagCloud.boxs.push(self.box);<br>        self.update(self);    //初始更新<br>        self.box.style.visibility = "visible";<br>        self.box.style.position = "relative";<br>        // self.box.style.minHeight = 1.2 * self.size + "px";<br>        // self.box.style.minWidth = 2.5 * self.size + "px";<br>        self.box.style.minHeight = 0 * self.size + "px";<br>        self.box.style.minWidth = 0 * self.size + "px";<br>        for (var j = 0, len = self.items.length; j &lt; len; j++) {<br>            self.items[j].element.style.position = "absolute";<br>            self.items[j].element.style.zIndex = j + 1;<br>        }<br>        self.up = setInterval(function() {<br>            self.update(self);<br>        }, 10);<br>    }<br><br>    //实例<br>    TagCloud.boxs = []; //实例元素数组<br>    // 静态方法们<br>    TagCloud._set = function (element) {<br>        if (TagCloud.boxs.indexOf(element) == -1) {//ie8不支持数组的indexOf方法<br>            return true;<br>        }<br>    };<br><br>    //添加数组IndexOf方法<br>    if (!Array.prototype.indexOf){<br>        Array.prototype.indexOf = function(elt /*, from*/){<br>            var len = this.length &gt;&gt;&gt; 0;<br>            var from = Number(arguments[1]) || 0;<br>            from = (from &lt; 0)<br>                ? Math.ceil(from)<br>                : Math.floor(from);<br>            if (from &lt; 0)<br>                from += len;<br><br>            for (; from &lt; len; from++){<br>                if (from in this &amp;&amp; this[from] === elt)<br>                    return from;<br>            }<br>            return -1;<br>        };<br>    }<br><br>    TagCloud._getConfig = function (config) {<br>        var defaultConfig = {   //默认值<br>            fontsize: 16,       //基本字体大小, 单位px<br>            radius: 60,         //滚动半径, 单位px<br>            mspeed: "normal",   //滚动最大速度, 取值: slow, normal(默认), fast<br>            ispeed: "normal",   //滚动初速度, 取值: slow, normal(默认), fast<br>            direction: 135,     //初始滚动方向, 取值角度(顺时针360): 0对应top, 90对应left, 135对应right-bottom(默认)...<br>            keep: true          //鼠标移出组件后是否继续随鼠标滚动, 取值: false, true(默认) 对应 减速至初速度滚动, 随鼠标滚动<br>        };<br><br>        if(isObject(config)) {<br>            for(var i in config) {<br>                if(config.hasOwnProperty(i)) {//hasOwnProperty()用来判断一个属性是定义在对象本身而不是继承自原型链<br>                    defaultConfig[i] = config[i]; //用户配置<br>                }<br>            }<br>        }<br><br>        return defaultConfig;// 配置 Merge<br>    };<br>    TagCloud._getMsSpeed = function (mspeed) {    //滚动最大速度<br>        var speedMap = {<br>            slow: 1.5, <br>            normal: 3,<br>            fast: 5<br>        };<br>        return speedMap[mspeed] || 3;<br>    };<br>    TagCloud._getIsSpeed = function (ispeed) {    //滚动初速度<br>        var speedMap = {<br>            slow: 10,<br>            normal: 25,<br>            fast: 50<br>        };<br>        return speedMap[ispeed] || 25;<br>    };<br>    TagCloud._getSc = function(a, b) {<br>        var l = Math.PI / 180;<br>        //数组顺序0,1,2,3表示asin,acos,bsin,bcos<br>        return [<br>            Math.sin(a * l),<br>            Math.cos(a * l),<br>            Math.sin(b * l),<br>            Math.cos(b * l)<br>        ];<br>    };<br><br>    TagCloud._on = function (ele, eve, handler, cap) {<br>        if (ele.addEventListener) {<br>            ele.addEventListener(eve, handler, cap);<br>        } else if (ele.attachEvent) {<br>            ele.attachEvent('on' + eve, handler);<br>        } else {<br>            ele['on' + eve] = handler;<br>        }<br>    };<br><br>    // 原型方法<br>    TagCloud.prototype = {<br>        constructor: TagCloud, // 反向引用构造器<br><br>        update: function () {<br>            var self = this, a, b;<br><br>            if (!self.active &amp;&amp; !self.keep) {<br>                self.mouseX = Math.abs(self.mouseX - self.mouseX0) &lt; 1 ? self.mouseX0 : (self.mouseX + self.mouseX0) / 2;   //重置鼠标与滚动圆心x轴距离<br>                self.mouseY = Math.abs(self.mouseY - self.mouseY0) &lt; 1 ? self.mouseY0 : (self.mouseY + self.mouseY0) / 2;   //重置鼠标与滚动圆心y轴距离<br>            }<br><br>            a = -(Math.min(Math.max(-self.mouseY, -self.size), self.size) / self.radius ) * self.mspeed;<br>            b = (Math.min(Math.max(-self.mouseX, -self.size), self.size) / self.radius ) * self.mspeed;<br>            <br>            if (Math.abs(a) &lt;= 0.01 &amp;&amp; Math.abs(b) &lt;= 0.01) { return; }<br><br>            self.lasta = a;<br>            self.lastb = b;<br><br>            var sc = TagCloud._getSc(a, b);<br><br>            for (var j = 0, len = self.items.length; j &lt; len; j++) {<br><br>                var rx1 = self.items[j].x,<br>                    ry1 = self.items[j].y*sc[1] + self.items[j].z*(-sc[0]),<br>                    rz1 = self.items[j].y*sc[0] + self.items[j].z*sc[1];<br><br>                var rx2 = rx1 * sc[3] + rz1 * sc[2],<br>                    ry2 = ry1,<br>                    rz2 = rz1 * sc[3] - rx1 * sc[2];<br><br>                if(self.index==j){<br><br>                    self.items[j].scale = 1; //取值范围0.6 ~ 3<br>                    self.items[j].fontsize = 16;<br>                    self.items[j].alpha = 1;<br>                    self.items[j].element.style.zIndex = 99;<br>                }else{<br>                    var per = self.depth / (self.depth + rz2);<br>                    self.items[j].x = rx2;<br>                    self.items[j].y = ry2;<br>                    self.items[j].z = rz2;<br><br>                    self.items[j].scale = per; //取值范围0.6 ~ 3<br>                    self.items[j].fontsize = Math.ceil(per * 2) + self.fontsize - 6;<br>                    self.items[j].alpha = 1.5 * per - 0.5;<br>                    self.items[j].element.style.zIndex = Math.ceil(per*10-5);<br>                }<br>                //self.items[j].element.style.fontSize = self.items[j].fontsize + "px";//字体变大小<br>                self.items[j].element.style.left = self.items[j].x + (self.box.offsetWidth - self.items[j].offsetWidth) / 2 + "px";<br>                self.items[j].element.style.top = self.items[j].y + (self.box.offsetHeight - self.items[j].offsetHeight) / 2 + "px";<br>                self.items[j].element.style.filter = "alpha(opacity=" + 100 * self.items[j].alpha + ")";<br>                self.items[j].element.style.opacity = self.items[j].alpha;<br>            }<br>        },<br><br>        _getItems: function () {<br>            var self = this,<br>                items = [],<br>                element = self.box.children, // children 全部是Element<br>                length = element.length,<br>                item;<br><br>            for (var i = 0; i &lt; length; i++) {<br>                item = {};<br>                item.angle = {};<br>                item.angle.phi = Math.acos(-1 + (2 * i + 1) / length);<br>                item.angle.theta = Math.sqrt((length + 1) * Math.PI) * item.angle.phi;<br>                item.element = element[i];<br>                item.offsetWidth = item.element.offsetWidth;<br>                item.offsetHeight = item.element.offsetHeight;<br>                item.x = self.radius * 1.5 * Math.cos(item.angle.theta) * Math.sin(item.angle.phi);<br>                item.y = self.radius * 1.5 * Math.sin(item.angle.theta) * Math.sin(item.angle.phi);<br>                item.z = self.radius * 1.5 * Math.cos(item.angle.phi);<br>                item.element.style.left = item.x + (self.box.offsetWidth - item.offsetWidth) / 2 + "px";<br>                item.element.style.top = item.y + (self.box.offsetHeight - item.offsetHeight) / 2 + "px";<br>                items.push(item);<br>            }<br><br>            return items;   //单元素数组<br>        }<br>    };<br><br>    if (!doc.querySelectorAll) {//ie7不支持querySelectorAll，所以要重新定义<br>        doc.querySelectorAll = function (selectors) {<br>            var style = doc.createElement('style'), elements = [], element;<br>            doc.documentElement.firstChild.appendChild(style);<br>            doc._qsa = [];<br><br>            style.styleSheet.cssText = selectors + '{x-qsa:expression(document._qsa &amp;&amp; document._qsa.push(this))}';<br>            window.scrollBy(0, 0);<br>            style.parentNode.removeChild(style);<br><br>            while (doc._qsa.length) {<br>                element = doc._qsa.shift();<br>                element.style.removeAttribute('x-qsa');<br>                elements.push(element);<br>            }<br>            doc._qsa = null;<br>            return elements;<br>        };<br>    }<br><br>    return function (options) { // factory<br>        options = options || {}; // 短路语法<br>        var selector = options.selector || '.tagcloud', //默认选择class为tagcloud的元素<br>            elements = doc.querySelectorAll(selector),<br>            instance = [];<br>        for (var index = 0, len = elements.length; index &lt; len; index++) {<br>            options.element = elements[index];<br>            if (!!TagCloud._set(options.element)) {<br>                instance.push(new TagCloud(options));<br>            }<br>        }<br>        return instance;<br>    };<br><br>})(window, document);<br></pre></td></tr></table></figure>
+<ol>
+<li>在/themes/next/layout/_layout.swig中，引入上边的bubble.js，引入位置在head标签内，比如这样:<br>
+<img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/42Ku3z.png" alt="figure2"></li>
+<li>在/themes/next/layout/page.swig中，引入tag-bubble.swig,具体如下：<br>
+<img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/wuAtL9.png" alt="figure3"></li>
+</ol>
+<h3><a>¶</a>显示效果</h3>
+<p>具体显示效果如下：<br>
+<img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/NBI7PD.png" alt="figure4"></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=%E7%BE%8E%E5%8C%96">美化</a><a href="../../../../archive.html?tag=Hexo">Hexo</a><a href="../../../../archive.html?tag=next">next</a><a href="../../../../archive.html?tag=tags">tags</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/12/31/Hexo%E4%B8%ADNext%E4%B8%BB%E9%A2%98%E5%9C%A8%E4%B8%BB%E9%A1%B5%E6%B7%BB%E5%8A%A0%E7%B2%92%E5%AD%90%E6%95%88%E6%9E%9C%E6%97%B6%E9%92%9F/index.html">Hexo中Next主题在主页添加粒子效果时钟 ↗</a><a href="../../../../2019/12/31/Hexo%E4%B8%AD%E6%B7%BB%E5%8A%A0%E5%8A%A8%E6%80%812d%E4%BA%8C%E6%AC%A1%E5%85%83%E4%BA%BA%E7%89%A9%E6%A8%A1%E5%9E%8B/index.html">Hexo中添加动态2d二次元人物模型 ↗</a><a href="../../../../2019/12/31/Hexo%E4%B8%AD%E9%80%82%E7%94%A8%E4%BA%8ENext%E4%B8%BB%E9%A2%98%E7%9A%84%E8%AF%84%E8%AE%BA%E5%8A%9F%E8%83%BDGitalk/index.html">Hexo中适用于Next主题的评论功能Gitalk ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

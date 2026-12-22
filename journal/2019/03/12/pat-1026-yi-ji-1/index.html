@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1026（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1026-yi-ji-1/">
+<meta name="description" content="Pat_1026（乙级） · PAT。1026 程序运行时间 （15 分） 原文地址 要获得一个 C 语言程序的运行时间，常用的方法是调用头文件 time.h，其中提供了 clock() 函数，可以捕捉从程序开始运行到 clock() 被调用时所耗费的时间。这个时间单位是 clock tick，即“时钟打点”">
+<meta property="og:title" content="Pat_1026（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1026（乙级） · PAT。1026 程序运行时间 （15 分） 原文地址 要获得一个 C 语言程序的运行时间，常用的方法是调用头文件 time.h，其中提供了 clock() 函数，可以捕捉从程序开始运行到 clock() 被调用时所耗费的时间。这个时间单位是 clock tick，即“时钟打点”">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1026-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1026（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1026（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1026（乙级） · PAT。1026 程序运行时间 （15 分） 原文地址 要获得一个 C 语言程序的运行时间，常用的方法是调用头文件 time.h，其中提供了 clock() 函数，可以捕捉从程序开始运行到 clock() 被调用时所耗费的时间。这个时间单位是 clock tick，即“时钟打点”">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1026-yi-ji-1/","name":"Pat_1026（乙级） · StriveZs 的研究手记","description":"Pat_1026（乙级） · PAT。1026 程序运行时间 （15 分） 原文地址 要获得一个 C 语言程序的运行时间，常用的方法是调用头文件 time.h，其中提供了 clock() 函数，可以捕捉从程序开始运行到 clock() 被调用时所耗费的时间。这个时间单位是 clock tick，即“时钟打点”","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1026（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1026-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1026（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1026（乙级）"># Pat_1026（乙级）
+
+1026 程序运行时间 （15 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805295203598336)
+
+要获得一个 C 语言程序的运行时间，常用的方法是调用头文件 time.h，其中提供了 clock() 函数，可以捕捉从程序开始运行到 clock() 被调用时所耗费的时间。这个时间单位是 clock tick，即“时钟打点”。同时还有一个常数 CLK_TCK，给出了机器时钟每秒所走的时钟打点数。于是为了获得一个函数 f 的运行时间，我们只要在调用 f 之前先调用 clock()，获得一个时钟打点数 C1；在 f 执行完成后再调用 clock()，获得另一个时钟打点数 C2；两次获得的时钟打点数之差 (C2-C1) 就是 f 运行所消耗的时钟打点数，再除以常数 CLK\_TCK，就得到了以秒为单位的运行时间。 这里不妨简单假设常数 CLK\_TCK 为 100。现给定被测函数前后两次获得的时钟打点数，请你给出被测函数运行的时间。
+
+### 输入格式：
+
+输入在一行中顺序给出 2 个整数 C1 和 C2。注意两次获得的时钟打点数肯定不相同，即 C1 &lt; C2，并且取值在 \[0,10​7​​\]。
+
+### 输出格式：
+
+在一行中输出被测函数运行的时间。运行时间必须按照 `hh:mm:ss`（即2位的 `时:分:秒`）格式输出；不足 1 秒的时间四舍五入到秒。
+
+### 输入样例：
+
+    123 4577973
+    
+
+### 输出样例：
+
+    12:42:59
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;time.h&gt;
+#include&lt;math.h&gt;
+
+#define CLK 100
+
+using namespace std;
+
+void test(){
+    int a,b,c;
+    cin&gt;&gt;a&gt;&gt;b;
+    c = b - a;
+    int hour = c/(3600*CLK);
+    c = c%(3600*CLK);
+    int minu = c/(60*CLK);
+    c = c%(60*CLK);
+    int q=round((double)c/CLK);
+    cout.fill(&#x27;0&#x27;); //填充只能用字符串
+    cout.width(2); //指定宽度 只对下面一个cout有用
+    cout&lt;&lt;hour&lt;&lt;&quot;:&quot;;
+    cout.width(2);
+    cout&lt;&lt;minu&lt;&lt;&quot;:&quot;;
+    cout.width(2);
+    cout&lt;&lt;q&lt;&lt;endl;
+}
+int main(){
+    test();
+    return 0;
+}
+```
+</textarea></div><article><p>1026 程序运行时间 （15 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805295203598336" rel="noreferrer">原文地址</a></p>
+<p>要获得一个 C 语言程序的运行时间，常用的方法是调用头文件 time.h，其中提供了 clock() 函数，可以捕捉从程序开始运行到 clock() 被调用时所耗费的时间。这个时间单位是 clock tick，即“时钟打点”。同时还有一个常数 CLK_TCK，给出了机器时钟每秒所走的时钟打点数。于是为了获得一个函数 f 的运行时间，我们只要在调用 f 之前先调用 clock()，获得一个时钟打点数 C1；在 f 执行完成后再调用 clock()，获得另一个时钟打点数 C2；两次获得的时钟打点数之差 (C2-C1) 就是 f 运行所消耗的时钟打点数，再除以常数 CLK_TCK，就得到了以秒为单位的运行时间。 这里不妨简单假设常数 CLK_TCK 为 100。现给定被测函数前后两次获得的时钟打点数，请你给出被测函数运行的时间。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在一行中顺序给出 2 个整数 C1 和 C2。注意两次获得的时钟打点数肯定不相同，即 C1 &lt; C2，并且取值在 [0,10​7​​]。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出被测函数运行的时间。运行时间必须按照 <code>hh:mm:ss</code>（即2位的 <code>时:分:秒</code>）格式输出；不足 1 秒的时间四舍五入到秒。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>123 4577973
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>12:42:59
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;time.h&gt;<br>#include&lt;math.h&gt;<br><br>#define CLK 100<br><br>using namespace std;<br><br>void test(){<br>    int a,b,c;<br>    cin&gt;&gt;a&gt;&gt;b;<br>    c = b - a;<br>    int hour = c/(3600*CLK);<br>    c = c%(3600*CLK);<br>    int minu = c/(60*CLK);<br>    c = c%(60*CLK);<br>    int q=round((double)c/CLK);<br>    cout.fill('0'); //填充只能用字符串<br>    cout.width(2); //指定宽度 只对下面一个cout有用<br>    cout&lt;&lt;hour&lt;&lt;":";<br>    cout.width(2);<br>    cout&lt;&lt;minu&lt;&lt;":";<br>    cout.width(2);<br>    cout&lt;&lt;q&lt;&lt;endl;<br>}<br>int main(){<br>    test();<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1027-yi-ji-1/index.html">Pat_1027（乙级） ↗</a><a href="../../../../2019/03/12/pat-1025-yi-ji-1/index.html">Pat_1025（乙级） ↗</a><a href="../../../../2019/03/12/pat-1028-yi-ji-1/index.html">Pat_1028（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

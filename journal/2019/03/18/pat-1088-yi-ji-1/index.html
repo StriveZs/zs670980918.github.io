@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1088（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1088-yi-ji-1/">
+<meta name="description" content="Pat_1088（乙级） · PAT。1088 三人行 （20 分) 原文地址 子曰：“三人行，必有我师焉。择其善者而从之，其不善者而改之。” 本题给定甲、乙、丙三个人的能力值关系为：甲的能力值确定是 2 位正整数；把甲的能力值的 2 个数字调换位置就是乙的能力值；甲乙两人能力差是丙的能力值的 X 倍；乙的能">
+<meta property="og:title" content="Pat_1088（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1088（乙级） · PAT。1088 三人行 （20 分) 原文地址 子曰：“三人行，必有我师焉。择其善者而从之，其不善者而改之。” 本题给定甲、乙、丙三个人的能力值关系为：甲的能力值确定是 2 位正整数；把甲的能力值的 2 个数字调换位置就是乙的能力值；甲乙两人能力差是丙的能力值的 X 倍；乙的能">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1088-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1088（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1088（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1088（乙级） · PAT。1088 三人行 （20 分) 原文地址 子曰：“三人行，必有我师焉。择其善者而从之，其不善者而改之。” 本题给定甲、乙、丙三个人的能力值关系为：甲的能力值确定是 2 位正整数；把甲的能力值的 2 个数字调换位置就是乙的能力值；甲乙两人能力差是丙的能力值的 X 倍；乙的能">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1088-yi-ji-1/","name":"Pat_1088（乙级） · StriveZs 的研究手记","description":"Pat_1088（乙级） · PAT。1088 三人行 （20 分) 原文地址 子曰：“三人行，必有我师焉。择其善者而从之，其不善者而改之。” 本题给定甲、乙、丙三个人的能力值关系为：甲的能力值确定是 2 位正整数；把甲的能力值的 2 个数字调换位置就是乙的能力值；甲乙两人能力差是丙的能力值的 X 倍；乙的能","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1088（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1088-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1088（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1088（乙级）"># Pat_1088（乙级）
+
+1088 三人行 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/1038429286185074688)
+
+子曰：“三人行，必有我师焉。择其善者而从之，其不善者而改之。” 本题给定甲、乙、丙三个人的能力值关系为：甲的能力值确定是 2 位正整数；把甲的能力值的 2 个数字调换位置就是乙的能力值；甲乙两人能力差是丙的能力值的 X 倍；乙的能力值是丙的 Y 倍。请你指出谁比你强应“从之”，谁比你弱应“改之”。
+
+### 输入格式：
+
+输入在一行中给出三个数，依次为：M（你自己的能力值）、X 和 Y。三个数字均为不超过 1000 的正整数。
+
+### 输出格式：
+
+在一行中首先输出甲的能力值，随后依次输出甲、乙、丙三人与你的关系：如果其比你强，输出 `Cong`；平等则输出 `Ping`；比你弱则输出 `Gai`。其间以 1 个空格分隔，行首尾不得有多余空格。 注意：如果解不唯一，则以甲的最大解为准进行判断；如果解不存在，则输出 `No Solution`。
+
+### 输入样例 1：
+
+    48 3 7
+    
+
+### 输出样例 1：
+
+    48 Ping Cong Gai
+    
+
+### 输入样例 2：
+
+    48 11 6
+    
+
+### 输出样例 2：
+
+    No Solution
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;cmath&gt;
+
+using namespace std;
+
+void judge(double a,int b){
+    if(a &gt; b){
+        cout&lt;&lt;&quot;Cong&quot;;
+    }
+    else if(a == b){
+        cout&lt;&lt;&quot;Ping&quot;;
+    }
+    else{
+        cout&lt;&lt;&quot;Gai&quot;;
+    }
+}
+
+int main(){
+    bool flag = true;
+    int me,X,Y;
+    cin&gt;&gt;me&gt;&gt;X&gt;&gt;Y;
+    for(int i=99;i&gt;=10;i--){ // 则以甲的最大解为准进行判断
+        int yi = i/10 + (i%10)*10;
+        if(abs(i-yi)\*Y == yi\*X){
+            double temp = (abs(i-yi)*1.0)/X;
+            cout&lt;&lt;i&lt;&lt;&quot; &quot;;
+            //cout&lt;&lt;i&lt;&lt;&quot; &quot;&lt;&lt;yi&lt;&lt;&quot; &quot;&lt;&lt;yi*X&lt;&lt;endl;
+            judge(i,me);
+            cout&lt;&lt;&quot; &quot;;
+            judge(yi,me);
+            cout&lt;&lt;&quot; &quot;;
+            judge(temp,me);
+            cout&lt;&lt;endl;
+            flag = false;
+            break;
+        }
+    }
+    if(flag){
+        cout&lt;&lt;&quot;No Solution&quot;&lt;&lt;endl;
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1088 三人行 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/1038429286185074688" rel="noreferrer">原文地址</a></p>
+<p>子曰：“三人行，必有我师焉。择其善者而从之，其不善者而改之。” 本题给定甲、乙、丙三个人的能力值关系为：甲的能力值确定是 2 位正整数；把甲的能力值的 2 个数字调换位置就是乙的能力值；甲乙两人能力差是丙的能力值的 X 倍；乙的能力值是丙的 Y 倍。请你指出谁比你强应“从之”，谁比你弱应“改之”。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在一行中给出三个数，依次为：M（你自己的能力值）、X 和 Y。三个数字均为不超过 1000 的正整数。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中首先输出甲的能力值，随后依次输出甲、乙、丙三人与你的关系：如果其比你强，输出 <code>Cong</code>；平等则输出 <code>Ping</code>；比你弱则输出 <code>Gai</code>。其间以 1 个空格分隔，行首尾不得有多余空格。 注意：如果解不唯一，则以甲的最大解为准进行判断；如果解不存在，则输出 <code>No Solution</code>。</p>
+<h3><a>¶</a>输入样例 1：</h3>
+<pre><code>48 3 7
+</code></pre>
+<h3><a>¶</a>输出样例 1：</h3>
+<pre><code>48 Ping Cong Gai
+</code></pre>
+<h3><a>¶</a>输入样例 2：</h3>
+<pre><code>48 11 6
+</code></pre>
+<h3><a>¶</a>输出样例 2：</h3>
+<pre><code>No Solution
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;cmath&gt;<br><br>using namespace std;<br><br>void judge(double a,int b){<br>    if(a &gt; b){<br>        cout&lt;&lt;"Cong";<br>    }<br>    else if(a == b){<br>        cout&lt;&lt;"Ping";<br>    }<br>    else{<br>        cout&lt;&lt;"Gai";<br>    }<br>}<br><br>int main(){<br>    bool flag = true;<br>    int me,X,Y;<br>    cin&gt;&gt;me&gt;&gt;X&gt;&gt;Y;<br>    for(int i=99;i&gt;=10;i--){ // 则以甲的最大解为准进行判断<br>        int yi = i/10 + (i%10)*10;<br>        if(abs(i-yi)\*Y == yi\*X){<br>            double temp = (abs(i-yi)*1.0)/X;<br>            cout&lt;&lt;i&lt;&lt;" ";<br>            //cout&lt;&lt;i&lt;&lt;" "&lt;&lt;yi&lt;&lt;" "&lt;&lt;yi*X&lt;&lt;endl;<br>            judge(i,me);<br>            cout&lt;&lt;" ";<br>            judge(yi,me);<br>            cout&lt;&lt;" ";<br>            judge(temp,me);<br>            cout&lt;&lt;endl;<br>            flag = false;<br>            break;<br>        }<br>    }<br>    if(flag){<br>        cout&lt;&lt;"No Solution"&lt;&lt;endl;<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1090-yi-ji-1/index.html">Pat_1090（乙级） ↗</a><a href="../../../../2019/03/18/pat-1086-yi-ji-1/index.html">Pat_1086（乙级） ↗</a><a href="../../../../2019/03/18/pat-1091-yi-ji-1/index.html">Pat_1091（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

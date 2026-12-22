@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Anaconda配置清华源并且安装PyTorch.md · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/04/22/Anaconda%E9%85%8D%E7%BD%AE%E6%B8%85%E5%8D%8E%E6%BA%90%E5%B9%B6%E4%B8%94%E5%AE%89%E8%A3%85PyTorch.md/">
+<meta name="description" content="Anaconda配置清华源并且安装PyTorch.md · Anaconda配置清华源并且安装PyTorch ¶ 配置清华源 配置基础包： conda config --add channels http://mirror.tuna.tsinghua.edu.cn/anaconda/pkgs/main/ co">
+<meta property="og:title" content="Anaconda配置清华源并且安装PyTorch.md · StriveZs 的研究手记">
+<meta property="og:description" content="Anaconda配置清华源并且安装PyTorch.md · Anaconda配置清华源并且安装PyTorch ¶ 配置清华源 配置基础包： conda config --add channels http://mirror.tuna.tsinghua.edu.cn/anaconda/pkgs/main/ co">
+<meta property="og:url" content="https://strivezs.com/2020/04/22/Anaconda%E9%85%8D%E7%BD%AE%E6%B8%85%E5%8D%8E%E6%BA%90%E5%B9%B6%E4%B8%94%E5%AE%89%E8%A3%85PyTorch.md/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Anaconda配置清华源并且安装PyTorch.md · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anaconda配置清华源并且安装PyTorch.md · StriveZs 的研究手记">
+<meta name="twitter:description" content="Anaconda配置清华源并且安装PyTorch.md · Anaconda配置清华源并且安装PyTorch ¶ 配置清华源 配置基础包： conda config --add channels http://mirror.tuna.tsinghua.edu.cn/anaconda/pkgs/main/ co">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/04/22/Anaconda%E9%85%8D%E7%BD%AE%E6%B8%85%E5%8D%8E%E6%BA%90%E5%B9%B6%E4%B8%94%E5%AE%89%E8%A3%85PyTorch.md/","name":"Anaconda配置清华源并且安装PyTorch.md · StriveZs 的研究手记","description":"Anaconda配置清华源并且安装PyTorch.md · Anaconda配置清华源并且安装PyTorch ¶ 配置清华源 配置基础包： conda config --add channels http://mirror.tuna.tsinghua.edu.cn/anaconda/pkgs/main/ co","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Anaconda配置清华源并且安装PyTorch.md","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/04/22/Anaconda%E9%85%8D%E7%BD%AE%E6%B8%85%E5%8D%8E%E6%BA%90%E5%B9%B6%E4%B8%94%E5%AE%89%E8%A3%85PyTorch.md/","datePublished":"2020-04-22"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.04.22　 /　 </div><h1>Anaconda配置清华源并且安装PyTorch.md</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Anaconda配置清华源并且安装PyTorch.md"># Anaconda配置清华源并且安装PyTorch.md
+
+# Anaconda配置清华源并且安装PyTorch
+## 配置清华源
+```
+配置基础包：
+conda config --add channels http://mirror.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
+conda config --add channels http://mirror.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
+
+配置拓展包比如PyTorch
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge/ 
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/msys2/ 
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/bioconda/ 
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/menpo/ 
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/pytorch/
+
+执行：
+conda config --set show_channel_urls yes
+```
+
+## 安装PyTorch
+去官网选择对应的版本安装，**需要注意的是要去掉 -c pytorch 否则安装的源来自于官网而不是自己之前设置的源**
+
+如下：
+
+```
+conda install pytorch torchvision cudatoolkit=9.0 -c pytorch
+改为
+conda install pytorch torchvision cudatoolkit=9.0
+```
+
+建议：在我们搭建好环境之后，最好就先添加镜像站到Anaconda中，这样安装包的时候，速度会得到大大的提升
+</textarea></div><article><h1>Anaconda配置清华源并且安装PyTorch</h1>
+<h2><a>¶</a>配置清华源</h2>
+<figure><table><tr><td><pre>配置基础包：<br>conda config --add channels http://mirror.tuna.tsinghua.edu.cn/anaconda/pkgs/main/<br>conda config --add channels http://mirror.tuna.tsinghua.edu.cn/anaconda/pkgs/free/<br><br>配置拓展包比如PyTorch<br>conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/conda-forge/ <br>conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/msys2/ <br>conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/bioconda/ <br>conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/menpo/ <br>conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/cloud/pytorch/<br><br>执行：<br>conda config --set show_channel_urls yes<br></pre></td></tr></table></figure>
+<h2><a>¶</a>安装PyTorch</h2>
+<p>去官网选择对应的版本安装，<strong>需要注意的是要去掉 -c pytorch 否则安装的源来自于官网而不是自己之前设置的源</strong></p>
+<p>如下：</p>
+<figure><table><tr><td><pre>conda install pytorch torchvision cudatoolkit=9.0 -c pytorch<br>改为<br>conda install pytorch torchvision cudatoolkit=9.0<br></pre></td></tr></table></figure>
+<p>建议：在我们搭建好环境之后，最好就先添加镜像站到Anaconda中，这样安装包的时候，速度会得到大大的提升</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2020/04/04/Word%20Embedding/index.html">Word Embedding ↗</a><a href="../../../../2020/05/22/%E4%BD%BF%E7%94%A8%E7%99%BE%E5%BA%A6%20AI%20Studio%E6%9D%A5%E8%B7%91%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/index.html">使用百度 AI Studio来跑深度学习 ↗</a><a href="../../../../2020/03/18/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%EF%BC%9ANVIDIA%2BAnaconda%2BPyTorch%2BPyCharm/index.html">环境配置：NVIDIA+Anaconda+PyTorch+PyCharm ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

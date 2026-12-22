@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1001（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/11/pat-1001-yi-ji-1/">
+<meta name="description" content="Pat_1001（乙级） · PAT。1001 害死人不偿命的(3n+1)猜想 （15 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805325918486528 卡拉兹(Callatz)猜想： 对任何一个正整数 n">
+<meta property="og:title" content="Pat_1001（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1001（乙级） · PAT。1001 害死人不偿命的(3n+1)猜想 （15 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805325918486528 卡拉兹(Callatz)猜想： 对任何一个正整数 n">
+<meta property="og:url" content="https://strivezs.com/2019/03/11/pat-1001-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1001（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1001（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1001（乙级） · PAT。1001 害死人不偿命的(3n+1)猜想 （15 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805325918486528 卡拉兹(Callatz)猜想： 对任何一个正整数 n">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/11/pat-1001-yi-ji-1/","name":"Pat_1001（乙级） · StriveZs 的研究手记","description":"Pat_1001（乙级） · PAT。1001 害死人不偿命的(3n+1)猜想 （15 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805325918486528 卡拉兹(Callatz)猜想： 对任何一个正整数 n","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1001（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/11/pat-1001-yi-ji-1/","datePublished":"2019-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.11　 /　 PAT</div><h1>Pat_1001（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1001（乙级）"># Pat_1001（乙级）
+
+1001 害死人不偿命的(3n+1)猜想 （15 分）  地址：https://pintia.cn/problem-sets/994805260223102976/problems/994805325918486528
+
+卡拉兹(Callatz)猜想： 对任何一个正整数 n，如果它是偶数，那么把它砍掉一半；如果它是奇数，那么把 (3n+1) 砍掉一半。这样一直反复砍下去，最后一定在某一步得到 n=1。卡拉兹在 1950 年的世界数学家大会上公布了这个猜想，传说当时耶鲁大学师生齐动员，拼命想证明这个貌似很傻很天真的命题，结果闹得学生们无心学业，一心只证 (3n+1)，以至于有人说这是一个阴谋，卡拉兹是在蓄意延缓美国数学界教学与科研的进展…… 我们今天的题目不是证明卡拉兹猜想，而是对给定的任一不超过 1000 的正整数 n，简单地数一下，需要多少步（砍几下）才能得到 n=1？
+
+### 输入格式：
+
+每个测试输入包含 1 个测试用例，即给出正整数 n 的值。
+
+### 输出格式：
+
+输出从 n 计算到 1 需要的步数。
+
+### 输入样例：
+
+    3
+    
+
+### 输出样例：
+
+    5
+
+代码：
+```
+#include&lt;iostream&gt;
+
+using namespace std;
+int main(){
+    int n,step=0;
+    cin&gt;&gt;n;
+    while(n != 1){
+        if(n%2 == 0){
+            n = n/2;
+            step++;
+        }
+        else{
+            n = (3*n+1)/2;
+            step++;
+        }
+    }
+    cout&lt;&lt;step;
+    return 0;
+}
+```
+</textarea></div><article><p>1001 害死人不偿命的(3n+1)猜想 （15 分）  地址：<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805325918486528" rel="noreferrer">https://pintia.cn/problem-sets/994805260223102976/problems/994805325918486528</a></p>
+<p>卡拉兹(Callatz)猜想： 对任何一个正整数 n，如果它是偶数，那么把它砍掉一半；如果它是奇数，那么把 (3n+1) 砍掉一半。这样一直反复砍下去，最后一定在某一步得到 n=1。卡拉兹在 1950 年的世界数学家大会上公布了这个猜想，传说当时耶鲁大学师生齐动员，拼命想证明这个貌似很傻很天真的命题，结果闹得学生们无心学业，一心只证 (3n+1)，以至于有人说这是一个阴谋，卡拉兹是在蓄意延缓美国数学界教学与科研的进展…… 我们今天的题目不是证明卡拉兹猜想，而是对给定的任一不超过 1000 的正整数 n，简单地数一下，需要多少步（砍几下）才能得到 n=1？</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>每个测试输入包含 1 个测试用例，即给出正整数 n 的值。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>输出从 n 计算到 1 需要的步数。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>3
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>5
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br><br>using namespace std;<br>int main(){<br>    int n,step=0;<br>    cin&gt;&gt;n;<br>    while(n != 1){<br>        if(n%2 == 0){<br>            n = n/2;<br>            step++;<br>        }<br>        else{<br>            n = (3*n+1)/2;<br>            step++;<br>        }<br>    }<br>    cout&lt;&lt;step;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/11/pat-1002-yi-ji-1/index.html">Pat_1002（乙级） ↗</a><a href="../../../../2019/03/11/pat-1003-yi-ji-1/index.html">Pat_1003（乙级） ↗</a><a href="../../../../2019/03/11/pat-1004-yi-ji-1/index.html">Pat_1004（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

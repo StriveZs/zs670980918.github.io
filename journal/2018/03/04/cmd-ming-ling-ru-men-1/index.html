@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>cmd命令入门(`・ω・´) · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/03/04/cmd-ming-ling-ru-men-1/">
+<meta name="description" content="cmd命令入门(`・ω・´) · cmd。w(ﾟДﾟ)w 查看原文配图（旧图床）↗ 不会CMD命令的程序猿不是一个好的程序猿！ 咳咳，当然在Linux下就要会Shell脚本。 这是一篇真正的入门，讲解一般的DOS可以怎么使用。不排列庞大的命令条目，这里只举例子。 按照废话的惯例，先普及下基础知识，走你： 以下">
+<meta property="og:title" content="cmd命令入门(`・ω・´) · StriveZs 的研究手记">
+<meta property="og:description" content="cmd命令入门(`・ω・´) · cmd。w(ﾟДﾟ)w 查看原文配图（旧图床）↗ 不会CMD命令的程序猿不是一个好的程序猿！ 咳咳，当然在Linux下就要会Shell脚本。 这是一篇真正的入门，讲解一般的DOS可以怎么使用。不排列庞大的命令条目，这里只举例子。 按照废话的惯例，先普及下基础知识，走你： 以下">
+<meta property="og:url" content="https://strivezs.com/2018/03/04/cmd-ming-ling-ru-men-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="cmd命令入门(`・ω・´) · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="cmd命令入门(`・ω・´) · StriveZs 的研究手记">
+<meta name="twitter:description" content="cmd命令入门(`・ω・´) · cmd。w(ﾟДﾟ)w 查看原文配图（旧图床）↗ 不会CMD命令的程序猿不是一个好的程序猿！ 咳咳，当然在Linux下就要会Shell脚本。 这是一篇真正的入门，讲解一般的DOS可以怎么使用。不排列庞大的命令条目，这里只举例子。 按照废话的惯例，先普及下基础知识，走你： 以下">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/03/04/cmd-ming-ling-ru-men-1/","name":"cmd命令入门(`・ω・´) · StriveZs 的研究手记","description":"cmd命令入门(`・ω・´) · cmd。w(ﾟДﾟ)w 查看原文配图（旧图床）↗ 不会CMD命令的程序猿不是一个好的程序猿！ 咳咳，当然在Linux下就要会Shell脚本。 这是一篇真正的入门，讲解一般的DOS可以怎么使用。不排列庞大的命令条目，这里只举例子。 按照废话的惯例，先普及下基础知识，走你： 以下","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"cmd命令入门(`・ω・´)","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/03/04/cmd-ming-ling-ru-men-1/","datePublished":"2018-03-04"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.03.04　 /　 cmd</div><h1>cmd命令入门(`・ω・´)</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="cmd命令入门(`・ω・´)"># cmd命令入门(`・ω・´)
+
+w(ﾟДﾟ)w  （旧站配图链接已移除）
+=================================================================================
+
+不会CMD命令的程序猿不是一个好的程序猿！ 咳咳，当然在Linux下就要会Shell脚本。 这是一篇真正的入门，讲解一般的DOS可以怎么使用。不排列庞大的命令条目，这里只举例子。 按照废话的惯例，先普及下基础知识，走你： 以下提及的win键，就是键盘上那个有个窗户图标的键 win7或者XP直接按win键，在弹出的窗口选择你要输入的程序，比如cmd然后按enter键就可以打开cmd命令窗口了！但是win8这样做就不方便。 win+R在左下角弹出一个窗口才是在window系统下最通用的做法，打开窗口后再输入cmd按enter键打开命令窗口。 通常的命令是在命令窗口直接完成的，如果需要保存在文本里进行运行，就要保存为.bat或者 .cmd的后缀(WTF，我的文件怎么没有后缀，好吧，你需要百度下使得操作系统显示你的文件后缀名)。 开始步入正题。 首先在cmd命令输入help，看到如下图的结果，这里展示的原生的DOS命令。 这里列出了一些命令，可以自己试试的玩。一般看到一个命令后，如果没有说明文档，你就尝试的在其命令后直接输入 -help 或者 /? 再或者一个随便什么的字符让它报错，一般情况下就会给出这个命令下相应的参数说明。试试吧，输入attrib /?,效果如下： （旧站配图链接已移除） （旧站配图链接已移除） （旧站配图链接已移除）  
+
+看看说明是不是比较详细啊！后面的参数使用方法这样来进行解读：一个中括号里面的是一组参数，括号中间|的是或的意思，比如一个红框包住的部分，你不能即+R又-R，二者择其一！最后的\[/S \[/D\] \[/L\]\]可以多选。  
+具体的使用要慢慢的练习。这里不一一列举。
+
+这里就有点懵逼了。说好的net ，telnet命令等各种命令，那些哪里去了。
+
+  第二类： 其实那是window系统内嵌的程序（支持命令行），这个没法一下子列出，只能慢慢搜集了，下面给出几个有用的应用程序。用于浏览自身系统的状态。举个栗子： ipconfig           查看自身的网络配置 route                管理自身的路由转发表（增删改查） arp                   查看主机存储的IP和MAC的映射 systeminfo      查看系统信息（带图像界面的输入msinfo32） tasklist             查看当前进程列表 query               查询进程 netstat             查看网络状态（不间断的输出，可以用ctrl+c中断其执行） net                    网络的功能，很强大，/? 查看命令去感受吧 netsh   第三类： 要介绍的是就是系统各种程序（带图形界面）的名字，可以帮助你快速找到想要的功能。以下都是图形界面（win+R）中运行，不用去用鼠标点来点去，装逼神器啊。 mstsc                    远程它人的电脑（局域网内常用） MSConfig            可以禁止启动项和启动的服务（在服务和启动的 子项中） services.msc       打开服务 devmgmt.msc     打开设备管理 control                  打开控制面板 regedit                 打开注册表 appwiz.cpl           打开删除程序的面板 还有一些小程序可以通过命令行打开，比如在cmd窗口中输入calc 打开系统自带的计算器，call mspaint打开画图板 ,notepad新打开一个文本   快捷键 啊，快捷键有木有！可以找个什么快捷键大全耍耍，下面值列举经常用的的快捷键（好吧，是我经常用） win+E                 打开文件管器 win+D                 显示桌面 win+L                 锁计算机 alt+F4                 关闭当前程序 ctrl+shift+Esc    打开任务管理器（或者ctrl+alt+delete） ctrl+F                  在一个文本或者网页里面查找，相当实用（退出一般按ESC） ctrl+A                  选中所有文本   QWQ  （旧站配图链接已移除）
+</textarea></div><article><h1>w(ﾟДﾟ)w  <span class="oldimage">（旧站配图链接已移除）</span></h1>
+<p>不会CMD命令的程序猿不是一个好的程序猿！ 咳咳，当然在Linux下就要会Shell脚本。 这是一篇真正的入门，讲解一般的DOS可以怎么使用。不排列庞大的命令条目，这里只举例子。 按照废话的惯例，先普及下基础知识，走你： 以下提及的win键，就是键盘上那个有个窗户图标的键 win7或者XP直接按win键，在弹出的窗口选择你要输入的程序，比如cmd然后按enter键就可以打开cmd命令窗口了！但是win8这样做就不方便。 win+R在左下角弹出一个窗口才是在window系统下最通用的做法，打开窗口后再输入cmd按enter键打开命令窗口。 通常的命令是在命令窗口直接完成的，如果需要保存在文本里进行运行，就要保存为.bat或者 .cmd的后缀(WTF，我的文件怎么没有后缀，好吧，你需要百度下使得操作系统显示你的文件后缀名)。 开始步入正题。 首先在cmd命令输入help，看到如下图的结果，这里展示的原生的DOS命令。 这里列出了一些命令，可以自己试试的玩。一般看到一个命令后，如果没有说明文档，你就尝试的在其命令后直接输入 -help 或者 /? 再或者一个随便什么的字符让它报错，一般情况下就会给出这个命令下相应的参数说明。试试吧，输入attrib /?,效果如下： <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span></p>
+<p>看看说明是不是比较详细啊！后面的参数使用方法这样来进行解读：一个中括号里面的是一组参数，括号中间|的是或的意思，比如一个红框包住的部分，你不能即+R又-R，二者择其一！最后的[/S [/D] [/L]]可以多选。<br>
+具体的使用要慢慢的练习。这里不一一列举。</p>
+<p>这里就有点懵逼了。说好的net ，telnet命令等各种命令，那些哪里去了。</p>
+<p>第二类： 其实那是window系统内嵌的程序（支持命令行），这个没法一下子列出，只能慢慢搜集了，下面给出几个有用的应用程序。用于浏览自身系统的状态。举个栗子： ipconfig           查看自身的网络配置 route                管理自身的路由转发表（增删改查） arp                   查看主机存储的IP和MAC的映射 systeminfo      查看系统信息（带图像界面的输入msinfo32） tasklist             查看当前进程列表 query               查询进程 netstat             查看网络状态（不间断的输出，可以用ctrl+c中断其执行） net                    网络的功能，很强大，/? 查看命令去感受吧 netsh   第三类： 要介绍的是就是系统各种程序（带图形界面）的名字，可以帮助你快速找到想要的功能。以下都是图形界面（win+R）中运行，不用去用鼠标点来点去，装逼神器啊。 mstsc                    远程它人的电脑（局域网内常用） MSConfig            可以禁止启动项和启动的服务（在服务和启动的 子项中） services.msc       打开服务 devmgmt.msc     打开设备管理 control                  打开控制面板 regedit                 打开注册表 appwiz.cpl           打开删除程序的面板 还有一些小程序可以通过命令行打开，比如在cmd窗口中输入calc 打开系统自带的计算器，call mspaint打开画图板 ,notepad新打开一个文本   快捷键 啊，快捷键有木有！可以找个什么快捷键大全耍耍，下面值列举经常用的的快捷键（好吧，是我经常用） win+E                 打开文件管器 win+D                 显示桌面 win+L                 锁计算机 alt+F4                 关闭当前程序 ctrl+shift+Esc    打开任务管理器（或者ctrl+alt+delete） ctrl+F                  在一个文本或者网页里面查找，相当实用（退出一般按ESC） ctrl+A                  选中所有文本   QWQ  <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7">开发工具</a><a href="../../../../archive.html?tag=cmd">cmd</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/03/04/jetbrains-ruan-jian-ji-huo-o-1/index.html">jetbrains软件激活o(*≧▽≦)ツ┏━┓ ↗</a><a href="../../../../2018/03/10/ru-he-gei-pycharm-an-zhuang-di-san-fang-ku-1/index.html">如何给PyCharm安装第三方库┑(￣Д ￣)┍ ↗</a><a href="../../../../2018/04/05/ico-tu-pian-sheng-cheng-qi-1/index.html">ICO图片生成器 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.12 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/01/19/LeetCode%E7%AC%AC%E5%8D%81%E4%BA%8C%E9%A2%98/">
+<meta name="description" content="LeetCode No.12 · 编程、LeetCode、OJ。LeetCode第十二题 ¶ 题目描述 罗马数字包含以下七种字符： I， V， X， L，C，D 和 M。 字符 数值 I 1 V 5 X 10 L 50 C 100 D 500 M 1000 例如， 罗马数字 2 写做 II ，即为两个并列的 ">
+<meta property="og:title" content="LeetCode No.12 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.12 · 编程、LeetCode、OJ。LeetCode第十二题 ¶ 题目描述 罗马数字包含以下七种字符： I， V， X， L，C，D 和 M。 字符 数值 I 1 V 5 X 10 L 50 C 100 D 500 M 1000 例如， 罗马数字 2 写做 II ，即为两个并列的 ">
+<meta property="og:url" content="https://strivezs.com/2021/01/19/LeetCode%E7%AC%AC%E5%8D%81%E4%BA%8C%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.12 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.12 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.12 · 编程、LeetCode、OJ。LeetCode第十二题 ¶ 题目描述 罗马数字包含以下七种字符： I， V， X， L，C，D 和 M。 字符 数值 I 1 V 5 X 10 L 50 C 100 D 500 M 1000 例如， 罗马数字 2 写做 II ，即为两个并列的 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/01/19/LeetCode%E7%AC%AC%E5%8D%81%E4%BA%8C%E9%A2%98/","name":"LeetCode No.12 · StriveZs 的研究手记","description":"LeetCode No.12 · 编程、LeetCode、OJ。LeetCode第十二题 ¶ 题目描述 罗马数字包含以下七种字符： I， V， X， L，C，D 和 M。 字符 数值 I 1 V 5 X 10 L 50 C 100 D 500 M 1000 例如， 罗马数字 2 写做 II ，即为两个并列的 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.12","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/01/19/LeetCode%E7%AC%AC%E5%8D%81%E4%BA%8C%E9%A2%98/","datePublished":"2021-01-19"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.01.19　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.12</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.12"># LeetCode No.12
+
+# LeetCode第十二题
+## 题目描述
+罗马数字包含以下七种字符： I， V， X， L，C，D 和 M。
+```
+字符          数值
+I             1
+V             5
+X             10
+L             50
+C             100
+D             500
+M             1000
+```
+例如， 罗马数字 2 写做 II ，即为两个并列的 1。12 写做 XII ，即为 X + II 。 27 写做  XXVII, 即为 XX + V + II 。
+
+通常情况下，罗马数字中小的数字在大的数字的右边。但也存在特例，例如 4 不写做 IIII，而是 IV。数字 1 在数字 5 的左边，所表示的数等于大数 5 减小数 1 得到的数值 4 。同样地，数字 9 表示为 IX。这个特殊的规则只适用于以下六种情况：
+
+I 可以放在 V (5) 和 X (10) 的左边，来表示 4 和 9。
+X 可以放在 L (50) 和 C (100) 的左边，来表示 40 和 90。 
+C 可以放在 D (500) 和 M (1000) 的左边，来表示 400 和 900。
+给定一个整数，将其转为罗马数字。输入确保在 1 到 3999 的范围内。
+```
+示例 1:
+
+输入: 3
+输出: &quot;III&quot;
+示例 2:
+
+输入: 4
+输出: &quot;IV&quot;
+示例 3:
+
+输入: 9
+输出: &quot;IX&quot;
+示例 4:
+
+输入: 58
+输出: &quot;LVIII&quot;
+解释: L = 50, V = 5, III = 3.
+示例 5:
+
+输入: 1994
+输出: &quot;MCMXCIV&quot;
+解释: M = 1000, CM = 900, XC = 90, IV = 4.
+```
+
+## 代码
+```
+class Solution(object):
+    def intToRoman(self, num):
+        &quot;&quot;&quot;
+        :type num: int
+        :rtype: str
+        &quot;&quot;&quot;
+        # 列举出所有特殊情况：列出特殊情况,而对于其他情况则可以用使用循环处理
+        dictList = [&#x27;I&#x27;,&#x27;IV&#x27;,&#x27;V&#x27;,&#x27;IX&#x27;,&#x27;X&#x27;,&#x27;XL&#x27;,&#x27;L&#x27;,&#x27;XC&#x27;,&#x27;C&#x27;,&#x27;CD&#x27;,&#x27;D&#x27;,&#x27;CM&#x27;,&#x27;M&#x27;]  # 特殊规则字符
+        numList = [1,4,5,9,10,40,50,90,100,400,500,900,1000]  # 特殊规则数字
+
+        result = &#x27;&#x27;
+
+        for i in range(len(dictList)):
+            while num &gt;= numList[len(dictList) - i - 1]:  # 要从后往前处理，这样才能保证IV 在 I之前出现
+                num -= numList[len(dictList) - i - 1]
+                result += dictList[len(dictList) - i - 1]
+
+        return result
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.intToRoman(2018))
+
+```
+</textarea></div><article><h1>LeetCode第十二题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>罗马数字包含以下七种字符： I， V， X， L，C，D 和 M。</p>
+<figure><table><tr><td><pre>字符          数值<br>I             1<br>V             5<br>X             10<br>L             50<br>C             100<br>D             500<br>M             1000<br></pre></td></tr></table></figure>
+<p>例如， 罗马数字 2 写做 II ，即为两个并列的 1。12 写做 XII ，即为 X + II 。 27 写做  XXVII, 即为 XX + V + II 。</p>
+<p>通常情况下，罗马数字中小的数字在大的数字的右边。但也存在特例，例如 4 不写做 IIII，而是 IV。数字 1 在数字 5 的左边，所表示的数等于大数 5 减小数 1 得到的数值 4 。同样地，数字 9 表示为 IX。这个特殊的规则只适用于以下六种情况：</p>
+<p>I 可以放在 V (5) 和 X (10) 的左边，来表示 4 和 9。<br>
+X 可以放在 L (50) 和 C (100) 的左边，来表示 40 和 90。 <br>
+C 可以放在 D (500) 和 M (1000) 的左边，来表示 400 和 900。<br>
+给定一个整数，将其转为罗马数字。输入确保在 1 到 3999 的范围内。</p>
+<figure><table><tr><td><pre>示例 1:<br><br>输入: 3<br>输出: "III"<br>示例 2:<br><br>输入: 4<br>输出: "IV"<br>示例 3:<br><br>输入: 9<br>输出: "IX"<br>示例 4:<br><br>输入: 58<br>输出: "LVIII"<br>解释: L = 50, V = 5, III = 3.<br>示例 5:<br><br>输入: 1994<br>输出: "MCMXCIV"<br>解释: M = 1000, CM = 900, XC = 90, IV = 4.<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def intToRoman(self, num):<br>        """<br>        :type num: int<br>        :rtype: str<br>        """<br>        # 列举出所有特殊情况：列出特殊情况,而对于其他情况则可以用使用循环处理<br>        dictList = ['I','IV','V','IX','X','XL','L','XC','C','CD','D','CM','M']  # 特殊规则字符<br>        numList = [1,4,5,9,10,40,50,90,100,400,500,900,1000]  # 特殊规则数字<br><br>        result = ''<br><br>        for i in range(len(dictList)):<br>            while num &gt;= numList[len(dictList) - i - 1]:  # 要从后往前处理，这样才能保证IV 在 I之前出现<br>                num -= numList[len(dictList) - i - 1]<br>                result += dictList[len(dictList) - i - 1]<br><br>        return result<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.intToRoman(2018))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/01/20/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%89%E9%A2%98/index.html">LeetCode No.13 ↗</a><a href="../../../../2021/01/18/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%80%E9%A2%98/index.html">LeetCode No.11 ↗</a><a href="../../../../2021/01/20/LeetCode%E7%AC%AC%E5%8D%81%E5%9B%9B%E9%A2%98/index.html">LeetCode No.14 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

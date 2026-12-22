@@ -1,0 +1,218 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++ sort的用法 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/02/04/c-sort-de-yong-fa-1/">
+<meta name="description" content="C++ sort的用法 · C/C++、排序。sort类函数： 函数名 功能描述 sort 对给定区间所有元素进行排序 stable_sort 对给定区间所有元素进行稳定排序 partial_sort 对给定区间所有元素部分排序 partial_sort_copy 对给定区间复制并排序 nth_element">
+<meta property="og:title" content="C++ sort的用法 · StriveZs 的研究手记">
+<meta property="og:description" content="C++ sort的用法 · C/C++、排序。sort类函数： 函数名 功能描述 sort 对给定区间所有元素进行排序 stable_sort 对给定区间所有元素进行稳定排序 partial_sort 对给定区间所有元素部分排序 partial_sort_copy 对给定区间复制并排序 nth_element">
+<meta property="og:url" content="https://strivezs.com/2019/02/04/c-sort-de-yong-fa-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++ sort的用法 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++ sort的用法 · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++ sort的用法 · C/C++、排序。sort类函数： 函数名 功能描述 sort 对给定区间所有元素进行排序 stable_sort 对给定区间所有元素进行稳定排序 partial_sort 对给定区间所有元素部分排序 partial_sort_copy 对给定区间复制并排序 nth_element">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/02/04/c-sort-de-yong-fa-1/","name":"C++ sort的用法 · StriveZs 的研究手记","description":"C++ sort的用法 · C/C++、排序。sort类函数： 函数名 功能描述 sort 对给定区间所有元素进行排序 stable_sort 对给定区间所有元素进行稳定排序 partial_sort 对给定区间所有元素部分排序 partial_sort_copy 对给定区间复制并排序 nth_element","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++ sort的用法","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/02/04/c-sort-de-yong-fa-1/","datePublished":"2019-02-04"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.02.04　 /　 C/C++ · 排序</div><h1>C++ sort的用法</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++ sort的用法"># C++ sort的用法
+
+**sort类函数：**
+
+[函数名](http://www.stlchina.org/twiki/bin/view.pl/Main/STLSortAlgorithms?sortcol=0&amp;table=1&amp;up=0#sorted_table &quot;Sort by this column&quot;)
+
+[功能描述](http://www.stlchina.org/twiki/bin/view.pl/Main/STLSortAlgorithms?sortcol=1&amp;table=1&amp;up=0#sorted_table &quot;Sort by this column&quot;)
+
+sort
+
+对给定区间所有元素进行排序
+
+stable_sort
+
+对给定区间所有元素进行稳定排序
+
+partial_sort
+
+对给定区间所有元素部分排序
+
+partial\_sort\_copy
+
+对给定区间复制并排序
+
+nth_element
+
+找出给定区间的某个位置对应的元素
+
+is_sorted
+
+判断一个区间是否已经排好序
+
+partition
+
+使得符合某个条件的元素放在前面
+
+stable_partition
+
+相对稳定的使得符合某个条件的元素放在前面
+
+需要头文件&lt;algorithm&gt; 语法描述：sort（begin，end，cmp），cmp参数可以没有，如果没有默认非降序排序。 其实对于这么简单的任务（类型支持“&lt;”、“&gt;”等比较运算符），完全没必要自己写一个类出来。标准库里已经有现成的了，就在functional里，include进来就行了。functional提供了一堆基于模板的比较函数对象。它们是（看名字就知道意思了）：equal\_to&lt;Type&gt;、not\_equal\_to&lt;Type&gt;、greater&lt;Type&gt;、greater\_equal&lt;Type&gt;、less&lt;Type&gt;、less_equal&lt;Type&gt;。对于这个问题来说，greater和less就足够了，直接拿过来用：
+
+*   升序：sort(begin,end,less&lt;data-type&gt;());
+*   降序：sort(begin,end,greater&lt;data-type&gt;())
+
+例如（对整形排序为例）：
+```
+#include&lt;iostream&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+
+int main(){
+    int temp\[10\],j;
+    for(int i=0;i&lt;10;i++){
+        cin&gt;&gt;j;
+        temp\[i\] = j;
+    }
+    sort(temp,temp+10,greater&lt;int&gt;());
+    for(int i=0;i&lt;10;i++){
+        cout&lt;&lt;temp\[i\]&lt;&lt;&quot; &quot;;
+    }
+    return 0;
+}
+```
+降序同理， （旧站配图链接已移除）   下面是自己手动编写cmp来设置排序规则： 以下面这道例题为例来进行编写（对结构体排序）： 输入第一行给出 3 个正整数，分别为：N（≤10​5​​），即考生总数；L（≥60），为录取最低分数线，即德分和才分均不低于 L 的考生才有资格被考虑录取；H（&lt;100），为优先录取线——德分和才分均不低于此线的被定义为“才德全尽”，此类考生按德才总分从高到低排序；才分不到但德分到线的一类考生属于“德胜才”，也按总分排序，但排在第一类考生之后；德才分均低于 H，但是德分不低于才分的考生属于“才德兼亡”但尚有“德胜才”者，按总分排序，但排在第二类考生之后；其他达到最低线 L 的考生也按总分排序，但排在第三类考生之后。 随后 N 行，每行给出一位考生的信息，包括：`准考证号 德分 才分`，其中`准考证号`为 8 位整数，德才分为区间 \[0, 100\] 内的整数。数字间以空格分隔。 输出第一行首先给出达到最低分数线的考生人数 M，随后 M 行，每行按照输入格式输出一位考生的信息，考生按输入中说明的规则从高到低排序。当某类考生中有多人总分相同时，按其德分降序排列；若德分也并列，则按准考证号的升序输出。 代码：
+```
+#include&lt;iostream&gt;
+#include&lt;algorithm&gt;
+#include&lt;deque&gt;
+
+using namespace std;
+
+struct mess{
+    int ID;
+    int De;
+    int Cai;
+    int Zong;
+};
+
+bool cmp2(mess a,mess b){
+    if(a.Zong != b.Zong){
+        return a.Zong&gt;b.Zong;
+    }
+    else{
+        if(a.De != b.De){
+            return a.De&gt;b.De;
+        }
+        else{
+            return a.ID&lt;b.ID;
+        }
+    }
+}
+
+int main(){
+    int num,low,better,temp1,temp2,temp3,sum=0;
+    cin&gt;&gt;num&gt;&gt;low&gt;&gt;better;
+    mess student\[num\];
+    deque&lt;mess&gt; first_level;
+    deque&lt;mess&gt; second_level;
+    deque&lt;mess&gt; third_level;
+    deque&lt;mess&gt; forst_level;
+    deque&lt;mess&gt;::iterator pos;
+    for(int i=0;i&lt;num;i++){
+        cin&gt;&gt;temp1&gt;&gt;temp2&gt;&gt;temp3;
+        student\[i\].ID = temp1;
+        student\[i\].De = temp2;
+        student\[i\].Cai = temp3;
+        student\[i\].Zong = temp2 + temp3;
+        if(temp2&gt;=low &amp;&amp; temp3&gt;=low){
+            if(temp2&gt;=better &amp;&amp; temp3&gt;=better){
+                first\_level.push\_back(student\[i\]);
+                sum++;
+            }
+            else if(temp2&gt;=better &amp;&amp; temp3&lt;better){
+                second\_level.push\_back(student\[i\]);
+                sum++;
+            }
+            else if(temp2&gt;=temp3 &amp;&amp; temp3&lt;=better &amp;&amp; temp2&lt;=better){
+                third\_level.push\_back(student\[i\]);
+                sum++;
+            }
+            else{
+                forst\_level.push\_back(student\[i\]);
+                sum++;
+            }
+        }
+    }
+    cout&lt;&lt;sum&lt;&lt;endl;
+    sort(first\_level.begin(),first\_level.end(),cmp2);
+    sort(second\_level.begin(),second\_level.end(),cmp2);
+    sort(third\_level.begin(),third\_level.end(),cmp2);
+    sort(forst\_level.begin(),forst\_level.end(),cmp2);
+    for(pos = first\_level.begin();pos!=first\_level.end();pos++){
+        cout&lt;&lt;(\*pos).ID&lt;&lt;&quot; &quot;&lt;&lt;(\*pos).De&lt;&lt;&quot; &quot;&lt;&lt;(*pos).Cai&lt;&lt;endl;
+    }
+    for(pos = second\_level.begin();pos!=second\_level.end();pos++){
+        cout&lt;&lt;(\*pos).ID&lt;&lt;&quot; &quot;&lt;&lt;(\*pos).De&lt;&lt;&quot; &quot;&lt;&lt;(*pos).Cai&lt;&lt;endl;
+    }
+    for(pos = third\_level.begin();pos!=third\_level.end();pos++){
+        cout&lt;&lt;(\*pos).ID&lt;&lt;&quot; &quot;&lt;&lt;(\*pos).De&lt;&lt;&quot; &quot;&lt;&lt;(*pos).Cai&lt;&lt;endl;
+    }
+    for(pos = forst\_level.begin();pos!=forst\_level.end();pos++){
+        cout&lt;&lt;(\*pos).ID&lt;&lt;&quot; &quot;&lt;&lt;(\*pos).De&lt;&lt;&quot; &quot;&lt;&lt;(*pos).Cai&lt;&lt;endl;
+    }
+    return 0;
+}
+
+主要介绍一下cmp函数：
+
+bool cmp2(mess a,mess b){
+    if(a.Zong != b.Zong){
+        return a.Zong&gt;b.Zong;
+    }
+    else{
+        if(a.De != b.De){
+            return a.De&gt;b.De;
+        }
+        else{
+            return a.ID&lt;b.ID;
+        }
+    }
+}
+```
+cmp参数是在sort进行比较时，各个元素之间进行比较所参考的规则因此这里我设置了各种条件来满足题目中给出的规则。 编写好cmp函数只有就可以作为sort函数的一个参数来使用，从而能够按照你设置的规则进行排序。
+</textarea></div><article><p><strong>sort类函数：</strong></p>
+<p><a href="http://www.stlchina.org/twiki/bin/view.pl/Main/STLSortAlgorithms?sortcol=0&amp;table=1&amp;up=0#sorted_table" rel="noreferrer">函数名</a></p>
+<p><a href="http://www.stlchina.org/twiki/bin/view.pl/Main/STLSortAlgorithms?sortcol=1&amp;table=1&amp;up=0#sorted_table" rel="noreferrer">功能描述</a></p>
+<p>sort</p>
+<p>对给定区间所有元素进行排序</p>
+<p>stable_sort</p>
+<p>对给定区间所有元素进行稳定排序</p>
+<p>partial_sort</p>
+<p>对给定区间所有元素部分排序</p>
+<p>partial_sort_copy</p>
+<p>对给定区间复制并排序</p>
+<p>nth_element</p>
+<p>找出给定区间的某个位置对应的元素</p>
+<p>is_sorted</p>
+<p>判断一个区间是否已经排好序</p>
+<p>partition</p>
+<p>使得符合某个条件的元素放在前面</p>
+<p>stable_partition</p>
+<p>相对稳定的使得符合某个条件的元素放在前面</p>
+<p>需要头文件 语法描述：sort（begin，end，cmp），cmp参数可以没有，如果没有默认非降序排序。 其实对于这么简单的任务（类型支持“&lt;”、“&gt;”等比较运算符），完全没必要自己写一个类出来。标准库里已经有现成的了，就在functional里，include进来就行了。functional提供了一堆基于模板的比较函数对象。它们是（看名字就知道意思了）：equal_to、not_equal_to、greater、greater_equal、less、less_equal。对于这个问题来说，greater和less就足够了，直接拿过来用：</p>
+<ul>
+<li>升序：sort(begin,end,less());</li>
+<li>降序：sort(begin,end,greater())</li>
+</ul>
+<p>例如（对整形排序为例）：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br><br>int main(){<br>    int temp\[10\],j;<br>    for(int i=0;i&lt;10;i++){<br>        cin&gt;&gt;j;<br>        temp\[i\] = j;<br>    }<br>    sort(temp,temp+10,greater&lt;int&gt;());<br>    for(int i=0;i&lt;10;i++){<br>        cout&lt;&lt;temp\[i\]&lt;&lt;" ";<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>降序同理， <span class="oldimage">（旧站配图链接已移除）</span>   下面是自己手动编写cmp来设置排序规则： 以下面这道例题为例来进行编写（对结构体排序）： 输入第一行给出 3 个正整数，分别为：N（≤10​5​​），即考生总数；L（≥60），为录取最低分数线，即德分和才分均不低于 L 的考生才有资格被考虑录取；H（&lt;100），为优先录取线——德分和才分均不低于此线的被定义为“才德全尽”，此类考生按德才总分从高到低排序；才分不到但德分到线的一类考生属于“德胜才”，也按总分排序，但排在第一类考生之后；德才分均低于 H，但是德分不低于才分的考生属于“才德兼亡”但尚有“德胜才”者，按总分排序，但排在第二类考生之后；其他达到最低线 L 的考生也按总分排序，但排在第三类考生之后。 随后 N 行，每行给出一位考生的信息，包括：<code>准考证号 德分 才分</code>，其中<code>准考证号</code>为 8 位整数，德才分为区间 [0, 100] 内的整数。数字间以空格分隔。 输出第一行首先给出达到最低分数线的考生人数 M，随后 M 行，每行按照输入格式输出一位考生的信息，考生按输入中说明的规则从高到低排序。当某类考生中有多人总分相同时，按其德分降序排列；若德分也并列，则按准考证号的升序输出。 代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;algorithm&gt;<br>#include&lt;deque&gt;<br><br>using namespace std;<br><br>struct mess{<br>    int ID;<br>    int De;<br>    int Cai;<br>    int Zong;<br>};<br><br>bool cmp2(mess a,mess b){<br>    if(a.Zong != b.Zong){<br>        return a.Zong&gt;b.Zong;<br>    }<br>    else{<br>        if(a.De != b.De){<br>            return a.De&gt;b.De;<br>        }<br>        else{<br>            return a.ID&lt;b.ID;<br>        }<br>    }<br>}<br><br>int main(){<br>    int num,low,better,temp1,temp2,temp3,sum=0;<br>    cin&gt;&gt;num&gt;&gt;low&gt;&gt;better;<br>    mess student\[num\];<br>    deque&lt;mess&gt; first_level;<br>    deque&lt;mess&gt; second_level;<br>    deque&lt;mess&gt; third_level;<br>    deque&lt;mess&gt; forst_level;<br>    deque&lt;mess&gt;::iterator pos;<br>    for(int i=0;i&lt;num;i++){<br>        cin&gt;&gt;temp1&gt;&gt;temp2&gt;&gt;temp3;<br>        student\[i\].ID = temp1;<br>        student\[i\].De = temp2;<br>        student\[i\].Cai = temp3;<br>        student\[i\].Zong = temp2 + temp3;<br>        if(temp2&gt;=low &amp;&amp; temp3&gt;=low){<br>            if(temp2&gt;=better &amp;&amp; temp3&gt;=better){<br>                first\_level.push\_back(student\[i\]);<br>                sum++;<br>            }<br>            else if(temp2&gt;=better &amp;&amp; temp3&lt;better){<br>                second\_level.push\_back(student\[i\]);<br>                sum++;<br>            }<br>            else if(temp2&gt;=temp3 &amp;&amp; temp3&lt;=better &amp;&amp; temp2&lt;=better){<br>                third\_level.push\_back(student\[i\]);<br>                sum++;<br>            }<br>            else{<br>                forst\_level.push\_back(student\[i\]);<br>                sum++;<br>            }<br>        }<br>    }<br>    cout&lt;&lt;sum&lt;&lt;endl;<br>    sort(first\_level.begin(),first\_level.end(),cmp2);<br>    sort(second\_level.begin(),second\_level.end(),cmp2);<br>    sort(third\_level.begin(),third\_level.end(),cmp2);<br>    sort(forst\_level.begin(),forst\_level.end(),cmp2);<br>    for(pos = first\_level.begin();pos!=first\_level.end();pos++){<br>        cout&lt;&lt;(\*pos).ID&lt;&lt;" "&lt;&lt;(\*pos).De&lt;&lt;" "&lt;&lt;(*pos).Cai&lt;&lt;endl;<br>    }<br>    for(pos = second\_level.begin();pos!=second\_level.end();pos++){<br>        cout&lt;&lt;(\*pos).ID&lt;&lt;" "&lt;&lt;(\*pos).De&lt;&lt;" "&lt;&lt;(*pos).Cai&lt;&lt;endl;<br>    }<br>    for(pos = third\_level.begin();pos!=third\_level.end();pos++){<br>        cout&lt;&lt;(\*pos).ID&lt;&lt;" "&lt;&lt;(\*pos).De&lt;&lt;" "&lt;&lt;(*pos).Cai&lt;&lt;endl;<br>    }<br>    for(pos = forst\_level.begin();pos!=forst\_level.end();pos++){<br>        cout&lt;&lt;(\*pos).ID&lt;&lt;" "&lt;&lt;(\*pos).De&lt;&lt;" "&lt;&lt;(*pos).Cai&lt;&lt;endl;<br>    }<br>    return 0;<br>}<br><br>主要介绍一下cmp函数：<br><br>bool cmp2(mess a,mess b){<br>    if(a.Zong != b.Zong){<br>        return a.Zong&gt;b.Zong;<br>    }<br>    else{<br>        if(a.De != b.De){<br>            return a.De&gt;b.De;<br>        }<br>        else{<br>            return a.ID&lt;b.ID;<br>        }<br>    }<br>}<br></pre></td></tr></table></figure>
+<p>cmp参数是在sort进行比较时，各个元素之间进行比较所参考的规则因此这里我设置了各种条件来满足题目中给出的规则。 编写好cmp函数只有就可以作为sort函数的一个参数来使用，从而能够按照你设置的规则进行排序。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=%E6%8E%92%E5%BA%8F">排序</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/07/31/%E9%93%BE%E8%A1%A8%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/index.html">链表归并排序 ↗</a><a href="../../../../2021/07/31/%E9%93%BE%E8%A1%A8%E6%8F%92%E5%85%A5%E6%8E%92%E5%BA%8F/index.html">链表插入排序 ↗</a><a href="../../../../2019/01/26/c-memset-shi-yong-1/index.html">C++ memset使用 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

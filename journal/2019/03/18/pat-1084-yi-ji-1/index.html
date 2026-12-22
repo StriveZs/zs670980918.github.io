@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1084（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1084-yi-ji-1/">
+<meta name="description" content="Pat_1084（乙级） · PAT。1084 外观数列 （20 分) 原文地址 外观数列是指具有以下特点的整数序列： d, d1, d111, d113, d11231, d112213111, ... 它从不等于 1 的数字 d 开始，序列的第 n+1 项是对第 n 项的描述。比如第 2 项表示第 1 项">
+<meta property="og:title" content="Pat_1084（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1084（乙级） · PAT。1084 外观数列 （20 分) 原文地址 外观数列是指具有以下特点的整数序列： d, d1, d111, d113, d11231, d112213111, ... 它从不等于 1 的数字 d 开始，序列的第 n+1 项是对第 n 项的描述。比如第 2 项表示第 1 项">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1084-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1084（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1084（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1084（乙级） · PAT。1084 外观数列 （20 分) 原文地址 外观数列是指具有以下特点的整数序列： d, d1, d111, d113, d11231, d112213111, ... 它从不等于 1 的数字 d 开始，序列的第 n+1 项是对第 n 项的描述。比如第 2 项表示第 1 项">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1084-yi-ji-1/","name":"Pat_1084（乙级） · StriveZs 的研究手记","description":"Pat_1084（乙级） · PAT。1084 外观数列 （20 分) 原文地址 外观数列是指具有以下特点的整数序列： d, d1, d111, d113, d11231, d112213111, ... 它从不等于 1 的数字 d 开始，序列的第 n+1 项是对第 n 项的描述。比如第 2 项表示第 1 项","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1084（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1084-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1084（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1084（乙级）"># Pat_1084（乙级）
+
+1084 外观数列 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805260583813120)
+
+外观数列是指具有以下特点的整数序列：
+
+    d, d1, d111, d113, d11231, d112213111, ...
+    
+
+它从不等于 1 的数字 `d` 开始，序列的第 n+1 项是对第 n 项的描述。比如第 2 项表示第 1 项有 1 个 `d`，所以就是 `d1`；第 2 项是 1 个 `d`（对应 `d1`）和 1 个 1（对应 11），所以第 3 项就是 `d111`。又比如第 4 项是 `d113`，其描述就是 1 个 `d`，2 个 1，1 个 3，所以下一项就是 `d11231`。当然这个定义对 `d` = 1 也成立。本题要求你推算任意给定数字 `d` 的外观数列的第 N 项。
+
+### 输入格式：
+
+输入第一行给出 \[0,9\] 范围内的一个整数 `d`、以及一个正整数 N（≤ 40），用空格分隔。
+
+### 输出格式：
+
+在一行中给出数字 `d` 的外观数列的第 N 项。
+
+### 输入样例：
+
+    1 8
+    
+
+### 输出样例：
+
+    1123123111
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+//题目理解 是对于 d为第一项 则第二项就为d1（其中1）表示有一个d 第三项（针对第二项）就为d1（有一个d）11（有一个1）以此类推
+//同样要注意 这里每次统计的是连续的相同的字符个数
+//算法思想：从头到尾遍历字符串然后统计个数并添加到对应的数值后面之后下一次从上次统计结束的地方开始统计
+int main(){
+    string d;
+    int num;
+    cin&gt;&gt;d&gt;&gt;num;
+    num--;
+    //因为算法中先减了1所以对于 N等于1的情况要特殊处理
+    if(num == 0){
+        cout&lt;&lt;d&lt;&lt;endl;
+        return 0;
+    }
+    string result = d + &quot;1&quot;;
+    while(num &gt; 1){
+        string s1=&quot;&quot;;
+        int index = 0;
+        while(index &lt; result.length()){
+            bool flag = true;
+            int num1 = 1;
+            int j;
+            char temp = result\[index\];
+            s1 += result\[index++\];
+            for(j=index;j&lt;result.length();j++){
+                if(temp != result\[j\]){
+                    index = j;
+                    flag  = false;
+                    break;
+                }
+                else{
+                    num1++;
+                }
+            }
+            if(flag){ //如果全相等（如1111）则不会break 只会正常结束 因此要再次进行index赋值 否则不会按照统计后的位置进行
+                index = j;
+            }
+            s1 += (num1 + &#x27;0&#x27;);
+        }
+        result = s1;
+        num--;
+    }
+    cout&lt;&lt;result&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1084 外观数列 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805260583813120" rel="noreferrer">原文地址</a></p>
+<p>外观数列是指具有以下特点的整数序列：</p>
+<pre><code>d, d1, d111, d113, d11231, d112213111, ...
+</code></pre>
+<p>它从不等于 1 的数字 <code>d</code> 开始，序列的第 n+1 项是对第 n 项的描述。比如第 2 项表示第 1 项有 1 个 <code>d</code>，所以就是 <code>d1</code>；第 2 项是 1 个 <code>d</code>（对应 <code>d1</code>）和 1 个 1（对应 11），所以第 3 项就是 <code>d111</code>。又比如第 4 项是 <code>d113</code>，其描述就是 1 个 <code>d</code>，2 个 1，1 个 3，所以下一项就是 <code>d11231</code>。当然这个定义对 <code>d</code> = 1 也成立。本题要求你推算任意给定数字 <code>d</code> 的外观数列的第 N 项。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出 [0,9] 范围内的一个整数 <code>d</code>、以及一个正整数 N（≤ 40），用空格分隔。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中给出数字 <code>d</code> 的外观数列的第 N 项。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>1 8
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>1123123111
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br>//题目理解 是对于 d为第一项 则第二项就为d1（其中1）表示有一个d 第三项（针对第二项）就为d1（有一个d）11（有一个1）以此类推<br>//同样要注意 这里每次统计的是连续的相同的字符个数<br>//算法思想：从头到尾遍历字符串然后统计个数并添加到对应的数值后面之后下一次从上次统计结束的地方开始统计<br>int main(){<br>    string d;<br>    int num;<br>    cin&gt;&gt;d&gt;&gt;num;<br>    num--;<br>    //因为算法中先减了1所以对于 N等于1的情况要特殊处理<br>    if(num == 0){<br>        cout&lt;&lt;d&lt;&lt;endl;<br>        return 0;<br>    }<br>    string result = d + "1";<br>    while(num &gt; 1){<br>        string s1="";<br>        int index = 0;<br>        while(index &lt; result.length()){<br>            bool flag = true;<br>            int num1 = 1;<br>            int j;<br>            char temp = result\[index\];<br>            s1 += result\[index++\];<br>            for(j=index;j&lt;result.length();j++){<br>                if(temp != result\[j\]){<br>                    index = j;<br>                    flag  = false;<br>                    break;<br>                }<br>                else{<br>                    num1++;<br>                }<br>            }<br>            if(flag){ //如果全相等（如1111）则不会break 只会正常结束 因此要再次进行index赋值 否则不会按照统计后的位置进行<br>                index = j;<br>            }<br>            s1 += (num1 + '0');<br>        }<br>        result = s1;<br>        num--;<br>    }<br>    cout&lt;&lt;result&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1085-yi-ji-1/index.html">Pat_1085（乙级） ↗</a><a href="../../../../2019/03/18/pat-1083-yi-ji-1/index.html">Pat_1083（乙级） ↗</a><a href="../../../../2019/03/18/pat-1086-yi-ji-1/index.html">Pat_1086（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

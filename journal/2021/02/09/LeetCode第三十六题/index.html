@@ -1,0 +1,163 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.36 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/02/09/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E5%85%AD%E9%A2%98/">
+<meta name="description" content="LeetCode No.36 · 编程、LeetCode、OJ。LeetCode第三十六题 ¶ 题目描述 判断一个 9x9 的数独是否有效。只需要根据以下规则，验证已经填入的数字是否有效即可。 数字 1-9 在每一行只能出现一次。 数字 1-9 在每一列只能出现一次。 数字 1-9 在每一个以粗实线分隔的 3">
+<meta property="og:title" content="LeetCode No.36 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.36 · 编程、LeetCode、OJ。LeetCode第三十六题 ¶ 题目描述 判断一个 9x9 的数独是否有效。只需要根据以下规则，验证已经填入的数字是否有效即可。 数字 1-9 在每一行只能出现一次。 数字 1-9 在每一列只能出现一次。 数字 1-9 在每一个以粗实线分隔的 3">
+<meta property="og:url" content="https://strivezs.com/2021/02/09/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E5%85%AD%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.36 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.36 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.36 · 编程、LeetCode、OJ。LeetCode第三十六题 ¶ 题目描述 判断一个 9x9 的数独是否有效。只需要根据以下规则，验证已经填入的数字是否有效即可。 数字 1-9 在每一行只能出现一次。 数字 1-9 在每一列只能出现一次。 数字 1-9 在每一个以粗实线分隔的 3">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/02/09/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E5%85%AD%E9%A2%98/","name":"LeetCode No.36 · StriveZs 的研究手记","description":"LeetCode No.36 · 编程、LeetCode、OJ。LeetCode第三十六题 ¶ 题目描述 判断一个 9x9 的数独是否有效。只需要根据以下规则，验证已经填入的数字是否有效即可。 数字 1-9 在每一行只能出现一次。 数字 1-9 在每一列只能出现一次。 数字 1-9 在每一个以粗实线分隔的 3","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.36","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/02/09/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E5%85%AD%E9%A2%98/","datePublished":"2021-02-09"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.02.09　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.36</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.36"># LeetCode No.36
+
+# LeetCode第三十六题
+
+## 题目描述
+判断一个 9x9 的数独是否有效。只需要根据以下规则，验证已经填入的数字是否有效即可。
+
+数字 1-9 在每一行只能出现一次。
+数字 1-9 在每一列只能出现一次。
+数字 1-9 在每一个以粗实线分隔的 3x3 宫内只能出现一次。
+
+![figure.2](https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Sudoku-by-L2G-20050714.svg/250px-Sudoku-by-L2G-20050714.svg.png)
+
+上图是一个部分填充的有效的数独。
+
+数独部分空格内已填入了数字，空白格用 &#x27;.&#x27; 表示。
+```
+示例 1:
+
+输入:
+[
+  [&quot;5&quot;,&quot;3&quot;,&quot;.&quot;,&quot;.&quot;,&quot;7&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;],
+  [&quot;6&quot;,&quot;.&quot;,&quot;.&quot;,&quot;1&quot;,&quot;9&quot;,&quot;5&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;],
+  [&quot;.&quot;,&quot;9&quot;,&quot;8&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;6&quot;,&quot;.&quot;],
+  [&quot;8&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;6&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;3&quot;],
+  [&quot;4&quot;,&quot;.&quot;,&quot;.&quot;,&quot;8&quot;,&quot;.&quot;,&quot;3&quot;,&quot;.&quot;,&quot;.&quot;,&quot;1&quot;],
+  [&quot;7&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;2&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;6&quot;],
+  [&quot;.&quot;,&quot;6&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;2&quot;,&quot;8&quot;,&quot;.&quot;],
+  [&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;4&quot;,&quot;1&quot;,&quot;9&quot;,&quot;.&quot;,&quot;.&quot;,&quot;5&quot;],
+  [&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;8&quot;,&quot;.&quot;,&quot;.&quot;,&quot;7&quot;,&quot;9&quot;]
+]
+输出: true
+示例 2:
+
+输入:
+[
+  [&quot;8&quot;,&quot;3&quot;,&quot;.&quot;,&quot;.&quot;,&quot;7&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;],
+  [&quot;6&quot;,&quot;.&quot;,&quot;.&quot;,&quot;1&quot;,&quot;9&quot;,&quot;5&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;],
+  [&quot;.&quot;,&quot;9&quot;,&quot;8&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;6&quot;,&quot;.&quot;],
+  [&quot;8&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;6&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;3&quot;],
+  [&quot;4&quot;,&quot;.&quot;,&quot;.&quot;,&quot;8&quot;,&quot;.&quot;,&quot;3&quot;,&quot;.&quot;,&quot;.&quot;,&quot;1&quot;],
+  [&quot;7&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;2&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;6&quot;],
+  [&quot;.&quot;,&quot;6&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;2&quot;,&quot;8&quot;,&quot;.&quot;],
+  [&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;4&quot;,&quot;1&quot;,&quot;9&quot;,&quot;.&quot;,&quot;.&quot;,&quot;5&quot;],
+  [&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;8&quot;,&quot;.&quot;,&quot;.&quot;,&quot;7&quot;,&quot;9&quot;]
+]
+输出: false
+解释: 除了第一行的第一个数字从 5 改为 8 以外，空格内其他数字均与 示例1 相同。
+     但由于位于左上角的 3x3 宫内有两个 8 存在, 因此这个数独是无效的。
+说明:
+
+一个有效的数独（部分已被填充）不一定是可解的。
+只需要根据以上规则，验证已经填入的数字是否有效即可。
+给定数独序列只包含数字 1-9 和字符 &#x27;.&#x27; 。
+给定数独永远是 9x9 形式的。
+```
+
+## 思维导图
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/有效的数独.png)
+
+## 代码
+```
+class Solution(object):
+    def isValidSudoku(self, board):
+        &quot;&quot;&quot;
+        :type board: List[List[str]]
+        :rtype: bool
+        核心思想：
+                实际就是一个大模拟
+                分别进行如下判断如果有不满足的情况则结束判断，最坏时间复杂度情况就是判断全部情况
+                1. 判断每行
+                2. 判断每列
+                3. 判断每个格子
+                针对每行每列可以采用去掉所有&quot;.&quot;然后set判断长度是否一致
+        &quot;&quot;&quot;
+        nums = list(str(i) for i in range(1,10))
+        # dictList = dict(zip(nums,[0 for i in range(10)]))
+        # print(dictList)
+        # 判断每行
+        for i in range(9):
+            dictList = dict(zip(nums,[0 for i in range(10)]))
+            for j in range(9):
+                if board[i][j] == &#x27;.&#x27;:
+                    continue
+                dictList[board[i][j]] += 1
+                if dictList[board[i][j]] &gt;= 2:
+                    return False
+
+        # 判断每列
+        for i in range(9):
+            dictList = dict(zip(nums,[0 for i in range(10)]))
+            for j in range(9):
+                if board[j][i] == &#x27;.&#x27;:
+                    continue
+                dictList[board[j][i]] += 1
+                if dictList[board[j][i]] &gt;= 2:
+                    return False
+
+        # 判断每个格子
+        for i in range(9):
+            dictList = dict(zip(nums, [0 for i in range(10)]))
+            remainder = i % 3 # 余数
+            consult = int(i / 3) # 商
+            for j in range(3):
+                for k in range(3):
+                    if board[j+consult*3][k+remainder*3] == &#x27;.&#x27;:
+                        continue
+                    dictList[board[j+consult*3][k+remainder*3]] += 1
+                    if dictList[board[j+consult*3][k+remainder*3]] &gt;= 2:
+                        return False
+        return True
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.isValidSudoku([
+  [&quot;5&quot;,&quot;3&quot;,&quot;.&quot;,&quot;.&quot;,&quot;7&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;],
+  [&quot;6&quot;,&quot;.&quot;,&quot;.&quot;,&quot;1&quot;,&quot;9&quot;,&quot;5&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;],
+  [&quot;.&quot;,&quot;9&quot;,&quot;8&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;6&quot;,&quot;.&quot;],
+  [&quot;8&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;6&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;3&quot;],
+  [&quot;4&quot;,&quot;.&quot;,&quot;.&quot;,&quot;8&quot;,&quot;.&quot;,&quot;3&quot;,&quot;.&quot;,&quot;.&quot;,&quot;1&quot;],
+  [&quot;7&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;2&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;6&quot;],
+  [&quot;.&quot;,&quot;6&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;2&quot;,&quot;8&quot;,&quot;.&quot;],
+  [&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;4&quot;,&quot;1&quot;,&quot;9&quot;,&quot;.&quot;,&quot;.&quot;,&quot;5&quot;],
+  [&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;.&quot;,&quot;8&quot;,&quot;.&quot;,&quot;.&quot;,&quot;7&quot;,&quot;5&quot;]
+]))
+```
+</textarea></div><article><h1>LeetCode第三十六题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>判断一个 9x9 的数独是否有效。只需要根据以下规则，验证已经填入的数字是否有效即可。</p>
+<p>数字 1-9 在每一行只能出现一次。<br>
+数字 1-9 在每一列只能出现一次。<br>
+数字 1-9 在每一个以粗实线分隔的 3x3 宫内只能出现一次。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Sudoku-by-L2G-20050714.svg/250px-Sudoku-by-L2G-20050714.svg.png" alt="figure.2"></p>
+<p>上图是一个部分填充的有效的数独。</p>
+<p>数独部分空格内已填入了数字，空白格用 ‘.’ 表示。</p>
+<figure><table><tr><td><pre>示例 1:<br><br>输入:<br>[<br>  ["5","3",".",".","7",".",".",".","."],<br>  ["6",".",".","1","9","5",".",".","."],<br>  [".","9","8",".",".",".",".","6","."],<br>  ["8",".",".",".","6",".",".",".","3"],<br>  ["4",".",".","8",".","3",".",".","1"],<br>  ["7",".",".",".","2",".",".",".","6"],<br>  [".","6",".",".",".",".","2","8","."],<br>  [".",".",".","4","1","9",".",".","5"],<br>  [".",".",".",".","8",".",".","7","9"]<br>]<br>输出: true<br>示例 2:<br><br>输入:<br>[<br>  ["8","3",".",".","7",".",".",".","."],<br>  ["6",".",".","1","9","5",".",".","."],<br>  [".","9","8",".",".",".",".","6","."],<br>  ["8",".",".",".","6",".",".",".","3"],<br>  ["4",".",".","8",".","3",".",".","1"],<br>  ["7",".",".",".","2",".",".",".","6"],<br>  [".","6",".",".",".",".","2","8","."],<br>  [".",".",".","4","1","9",".",".","5"],<br>  [".",".",".",".","8",".",".","7","9"]<br>]<br>输出: false<br>解释: 除了第一行的第一个数字从 5 改为 8 以外，空格内其他数字均与 示例1 相同。<br>     但由于位于左上角的 3x3 宫内有两个 8 存在, 因此这个数独是无效的。<br>说明:<br><br>一个有效的数独（部分已被填充）不一定是可解的。<br>只需要根据以上规则，验证已经填入的数字是否有效即可。<br>给定数独序列只包含数字 1-9 和字符 '.' 。<br>给定数独永远是 9x9 形式的。<br></pre></td></tr></table></figure>
+<h2><a>¶</a>思维导图</h2>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/%E6%9C%89%E6%95%88%E7%9A%84%E6%95%B0%E7%8B%AC.png" alt="figure.1"></p>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def isValidSudoku(self, board):<br>        """<br>        :type board: List[List[str]]<br>        :rtype: bool<br>        核心思想：<br>                实际就是一个大模拟<br>                分别进行如下判断如果有不满足的情况则结束判断，最坏时间复杂度情况就是判断全部情况<br>                1. 判断每行<br>                2. 判断每列<br>                3. 判断每个格子<br>                针对每行每列可以采用去掉所有"."然后set判断长度是否一致<br>        """<br>        nums = list(str(i) for i in range(1,10))<br>        # dictList = dict(zip(nums,[0 for i in range(10)]))<br>        # print(dictList)<br>        # 判断每行<br>        for i in range(9):<br>            dictList = dict(zip(nums,[0 for i in range(10)]))<br>            for j in range(9):<br>                if board[i][j] == '.':<br>                    continue<br>                dictList[board[i][j]] += 1<br>                if dictList[board[i][j]] &gt;= 2:<br>                    return False<br><br>        # 判断每列<br>        for i in range(9):<br>            dictList = dict(zip(nums,[0 for i in range(10)]))<br>            for j in range(9):<br>                if board[j][i] == '.':<br>                    continue<br>                dictList[board[j][i]] += 1<br>                if dictList[board[j][i]] &gt;= 2:<br>                    return False<br><br>        # 判断每个格子<br>        for i in range(9):<br>            dictList = dict(zip(nums, [0 for i in range(10)]))<br>            remainder = i % 3 # 余数<br>            consult = int(i / 3) # 商<br>            for j in range(3):<br>                for k in range(3):<br>                    if board[j+consult*3][k+remainder*3] == '.':<br>                        continue<br>                    dictList[board[j+consult*3][k+remainder*3]] += 1<br>                    if dictList[board[j+consult*3][k+remainder*3]] &gt;= 2:<br>                        return False<br>        return True<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.isValidSudoku([<br>  ["5","3",".",".","7",".",".",".","."],<br>  ["6",".",".","1","9","5",".",".","."],<br>  [".","9","8",".",".",".",".","6","."],<br>  ["8",".",".",".","6",".",".",".","3"],<br>  ["4",".",".","8",".","3",".",".","1"],<br>  ["7",".",".",".","2",".",".",".","6"],<br>  [".","6",".",".",".",".","2","8","."],<br>  [".",".",".","4","1","9",".",".","5"],<br>  [".",".",".",".","8",".",".","7","5"]<br>]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/02/11/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.37 ↗</a><a href="../../../../2021/02/07/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%BA%94%E9%A2%98/index.html">LeetCode No.35 ↗</a><a href="../../../../2021/02/11/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E5%85%AB%E9%A2%98/index.html">LeetCode No.38 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

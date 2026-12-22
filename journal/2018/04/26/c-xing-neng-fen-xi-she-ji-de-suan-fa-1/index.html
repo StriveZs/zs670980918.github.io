@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++性能分析涉及的算法 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/04/26/c-xing-neng-fen-xi-she-ji-de-suan-fa-1/">
+<meta name="description" content="C++性能分析涉及的算法 · C/C++、算法。查看原文配图（旧图床）↗ 用于测试空间复杂度的算法，顺序查找 在数组中从左至右查找第一个与x相等的元素。如果找到则返回它第一次出现的位置。如果没有则返回-1 顺序查找的两种方法： （1）普通的方法： #include&lt;iostream&gt; using namesp">
+<meta property="og:title" content="C++性能分析涉及的算法 · StriveZs 的研究手记">
+<meta property="og:description" content="C++性能分析涉及的算法 · C/C++、算法。查看原文配图（旧图床）↗ 用于测试空间复杂度的算法，顺序查找 在数组中从左至右查找第一个与x相等的元素。如果找到则返回它第一次出现的位置。如果没有则返回-1 顺序查找的两种方法： （1）普通的方法： #include&lt;iostream&gt; using namesp">
+<meta property="og:url" content="https://strivezs.com/2018/04/26/c-xing-neng-fen-xi-she-ji-de-suan-fa-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++性能分析涉及的算法 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++性能分析涉及的算法 · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++性能分析涉及的算法 · C/C++、算法。查看原文配图（旧图床）↗ 用于测试空间复杂度的算法，顺序查找 在数组中从左至右查找第一个与x相等的元素。如果找到则返回它第一次出现的位置。如果没有则返回-1 顺序查找的两种方法： （1）普通的方法： #include&lt;iostream&gt; using namesp">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/04/26/c-xing-neng-fen-xi-she-ji-de-suan-fa-1/","name":"C++性能分析涉及的算法 · StriveZs 的研究手记","description":"C++性能分析涉及的算法 · C/C++、算法。查看原文配图（旧图床）↗ 用于测试空间复杂度的算法，顺序查找 在数组中从左至右查找第一个与x相等的元素。如果找到则返回它第一次出现的位置。如果没有则返回-1 顺序查找的两种方法： （1）普通的方法： #include\u003ciostream> using namesp","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++性能分析涉及的算法","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/04/26/c-xing-neng-fen-xi-she-ji-de-suan-fa-1/","datePublished":"2018-04-26"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.04.26　 /　 C/C++ · 算法</div><h1>C++性能分析涉及的算法</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++性能分析涉及的算法"># C++性能分析涉及的算法
+
+（旧站配图链接已移除）   用于测试空间复杂度的算法，顺序查找  在数组中从左至右查找第一个与x相等的元素。如果找到则返回它第一次出现的位置。如果没有则返回-1 顺序查找的两种方法： （1）普通的方法：
+```
+#include&lt;iostream&gt;
+
+using namespace std;
+
+//整数类型的查找
+int sequentialSearch(int a\[\],int n,int x)
+{
+    int i=0;
+    int flag = -1;
+    for (i;i&lt;n;i++)
+    {
+        if(a\[i\] == x)
+            {
+                flag = i;
+                break;
+            }
+    }
+    return flag;
+}
+//函数重载 针对float类型
+int sequentialSearch(float a\[\],int n,float x)
+{
+    int i=0;
+    int flag = -1;
+    for (i;i&lt;n;i++)
+    {
+        if(a\[i\] == x)
+            {
+                flag = i;
+                break;
+            }
+    }
+    return flag;
+}
+
+int main()
+{
+    int a\[10\];
+    float b\[10\];
+    int n = 5;
+    for(int i = 0;i &lt; 10;i++)
+    {
+        a\[i\] = i;
+        b\[i\] = i + 0.1;
+    }
+    cout&lt;&lt;&quot;对整数使用顺序查找5出现的位置:&quot;&lt;&lt;sequentialSearch(a,10,5)&lt;&lt;endl;
+    cout&lt;&lt;&quot;对浮点数使用顺序查找2.1出现的位置:&quot;&lt;&lt;sequentialSearch(b,10,2.1)&lt;&lt;endl;
+    return 0;
+}
+```
+结果： （旧站配图链接已移除） 顺序查找的递归实现：
+```
+#include&lt;iostream&gt;
+
+using namespace std;
+
+//整数类型的查找
+int RsequentialSearch(int a\[\],int n,int x)
+{
+    if(n &lt; 1)
+        return -1;
+    if(a\[n-1\] == x)
+        return n;
+    return RsequentialSearch(a,n-1,x);
+}
+int main()
+{
+    int a\[10\];
+    for(int i = 0;i &lt; 10;i++)
+        a\[i\]=i;
+    cout&lt;&lt;&quot;对整数使用顺序查找3出现的位置:&quot;&lt;&lt;RsequentialSearch(a,9,3)&lt;&lt;endl;
+    return 0;
+}
+```
+结果： （旧站配图链接已移除）   时间复杂度的涉及的算法，一个程序的时间复杂度可以通过它进行的for循环次数进行计算。 普通的多项式计算：
+```
+#include&lt;iostream&gt;
+using namespace std;
+
+int ployEval(int coeff\[\],int n,const &amp;x)
+{
+    int y=1,value=coeff\[0\];
+    for (int i = 1;i&lt;= n;i++)
+    {
+        y *= x;
+        value += y*coeff\[i\];
+    }
+    return value;
+}
+//coeff\[i\] 为ai
+//构造的多项式计算为：a0\*x^4+a1\*x^3+a2\*x^2+a1\*x^1+a0*x^0
+int main()
+{
+    int test;
+    int coeff\[5\]={1,2,3,4,5},n=4,x=2;
+    test = ployEval(coeff,n,x);
+    cout&lt;&lt;&quot;test=&quot;&lt;&lt;test&lt;&lt;endl;
+    return 0;
+}
+```
+结果： （旧站配图链接已移除） 这里看出由于循环次数比较多所以时间复杂度比较大 这里可以使用horner法则进行多项式的拆分即可将 a0\*x^4+a1\*x^3+a2\*x^2+a1\*x^1+a0\*x^0拆分为如下式子： (((((x\*a1)+a0)\*x+a2)\*x+a3)*x+a4)  
+```
+#include&lt;iostream&gt;
+using namespace std;
+//利用霍尔法则进行多项式的变化：(((((x\*a1)+a0)\*x+a2)\*x+a3)\*x+a4)
+int horner(int coeff\[\],int n,const &amp;x)
+{
+    int value = coeff\[n\];
+    for(int i=1;i&lt;=n;i++)
+    {
+        value = value * x +coeff\[n-i\];
+    }
+    return value;
+}
+int main()
+{
+    int test,hornertest;
+    int coeff\[5\]={1,2,3,4,5},n=4,x=2;
+
+    hornertest = horner(coeff,n,x);
+    cout&lt;&lt;&quot;horner apply:&quot;&lt;&lt;hornertest&lt;&lt;endl;
+    return 0;
+}
+```
+结果： （旧站配图链接已移除） 跟上面的结果对比发现通过霍尔法则可以将时间复杂度缩短很多   End！~
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span>   用于测试空间复杂度的算法，顺序查找  在数组中从左至右查找第一个与x相等的元素。如果找到则返回它第一次出现的位置。如果没有则返回-1 顺序查找的两种方法： （1）普通的方法：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br><br>using namespace std;<br><br>//整数类型的查找<br>int sequentialSearch(int a\[\],int n,int x)<br>{<br>    int i=0;<br>    int flag = -1;<br>    for (i;i&lt;n;i++)<br>    {<br>        if(a\[i\] == x)<br>            {<br>                flag = i;<br>                break;<br>            }<br>    }<br>    return flag;<br>}<br>//函数重载 针对float类型<br>int sequentialSearch(float a\[\],int n,float x)<br>{<br>    int i=0;<br>    int flag = -1;<br>    for (i;i&lt;n;i++)<br>    {<br>        if(a\[i\] == x)<br>            {<br>                flag = i;<br>                break;<br>            }<br>    }<br>    return flag;<br>}<br><br>int main()<br>{<br>    int a\[10\];<br>    float b\[10\];<br>    int n = 5;<br>    for(int i = 0;i &lt; 10;i++)<br>    {<br>        a\[i\] = i;<br>        b\[i\] = i + 0.1;<br>    }<br>    cout&lt;&lt;"对整数使用顺序查找5出现的位置:"&lt;&lt;sequentialSearch(a,10,5)&lt;&lt;endl;<br>    cout&lt;&lt;"对浮点数使用顺序查找2.1出现的位置:"&lt;&lt;sequentialSearch(b,10,2.1)&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span> 顺序查找的递归实现：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br><br>using namespace std;<br><br>//整数类型的查找<br>int RsequentialSearch(int a\[\],int n,int x)<br>{<br>    if(n &lt; 1)<br>        return -1;<br>    if(a\[n-1\] == x)<br>        return n;<br>    return RsequentialSearch(a,n-1,x);<br>}<br>int main()<br>{<br>    int a\[10\];<br>    for(int i = 0;i &lt; 10;i++)<br>        a\[i\]=i;<br>    cout&lt;&lt;"对整数使用顺序查找3出现的位置:"&lt;&lt;RsequentialSearch(a,9,3)&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span>   时间复杂度的涉及的算法，一个程序的时间复杂度可以通过它进行的for循环次数进行计算。 普通的多项式计算：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>using namespace std;<br><br>int ployEval(int coeff\[\],int n,const &amp;x)<br>{<br>    int y=1,value=coeff\[0\];<br>    for (int i = 1;i&lt;= n;i++)<br>    {<br>        y *= x;<br>        value += y*coeff\[i\];<br>    }<br>    return value;<br>}<br>//coeff\[i\] 为ai<br>//构造的多项式计算为：a0\*x^4+a1\*x^3+a2\*x^2+a1\*x^1+a0*x^0<br>int main()<br>{<br>    int test;<br>    int coeff\[5\]={1,2,3,4,5},n=4,x=2;<br>    test = ployEval(coeff,n,x);<br>    cout&lt;&lt;"test="&lt;&lt;test&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span> 这里看出由于循环次数比较多所以时间复杂度比较大 这里可以使用horner法则进行多项式的拆分即可将 a0*x<sup>4+a1*x</sup>3+a2*x<sup>2+a1*x</sup>1+a0*x^0拆分为如下式子： (((((x*a1)+a0)*x+a2)*x+a3)*x+a4)</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>using namespace std;<br>//利用霍尔法则进行多项式的变化：(((((x\*a1)+a0)\*x+a2)\*x+a3)\*x+a4)<br>int horner(int coeff\[\],int n,const &amp;x)<br>{<br>    int value = coeff\[n\];<br>    for(int i=1;i&lt;=n;i++)<br>    {<br>        value = value * x +coeff\[n-i\];<br>    }<br>    return value;<br>}<br>int main()<br>{<br>    int test,hornertest;<br>    int coeff\[5\]={1,2,3,4,5},n=4,x=2;<br><br>    hornertest = horner(coeff,n,x);<br>    cout&lt;&lt;"horner apply:"&lt;&lt;hornertest&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span> 跟上面的结果对比发现通过霍尔法则可以将时间复杂度缩短很多   End！~</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E4%B8%8E%E7%BB%93%E6%9E%84">算法与结构</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=%E7%AE%97%E6%B3%95">算法</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/22/tan-lan-suan-fa-c-1/index.html">贪婪算法C++实现 ↗</a><a href="../../../../2018/08/19/ji-yu-ga-de-tsp-suan-fa-1/index.html">基于GA的TSP算法 ↗</a><a href="../../../../2021/03/01/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/index.html">动态规划 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

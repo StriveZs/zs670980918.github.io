@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Python报RuntimeError NCCL Error 2 unhandled system error · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/08/05/Python%E6%8A%A5RuntimeError%20NCCL%20Error%202%20unhandled%20system%20error/">
+<meta name="description" content="Python报RuntimeError NCCL Error 2 unhandled system error · 编程。Python报RuntimeError NCCL Error 2 unhandled system error docker exec -it --user root -e NVIDIA_">
+<meta property="og:title" content="Python报RuntimeError NCCL Error 2 unhandled system error · StriveZs 的研究手记">
+<meta property="og:description" content="Python报RuntimeError NCCL Error 2 unhandled system error · 编程。Python报RuntimeError NCCL Error 2 unhandled system error docker exec -it --user root -e NVIDIA_">
+<meta property="og:url" content="https://strivezs.com/2021/08/05/Python%E6%8A%A5RuntimeError%20NCCL%20Error%202%20unhandled%20system%20error/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Python报RuntimeError NCCL Error 2 unhandled system error · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python报RuntimeError NCCL Error 2 unhandled system error · StriveZs 的研究手记">
+<meta name="twitter:description" content="Python报RuntimeError NCCL Error 2 unhandled system error · 编程。Python报RuntimeError NCCL Error 2 unhandled system error docker exec -it --user root -e NVIDIA_">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/08/05/Python%E6%8A%A5RuntimeError%20NCCL%20Error%202%20unhandled%20system%20error/","name":"Python报RuntimeError NCCL Error 2 unhandled system error · StriveZs 的研究手记","description":"Python报RuntimeError NCCL Error 2 unhandled system error · 编程。Python报RuntimeError NCCL Error 2 unhandled system error docker exec -it --user root -e NVIDIA_","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Python报RuntimeError NCCL Error 2 unhandled system error","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/08/05/Python%E6%8A%A5RuntimeError%20NCCL%20Error%202%20unhandled%20system%20error/","datePublished":"2021-08-05"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.08.05　 /　 编程</div><h1>Python报RuntimeError NCCL Error 2 unhandled system error</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Python报RuntimeError NCCL Error 2 unhandled system error"># Python报RuntimeError NCCL Error 2 unhandled system error
+```
+docker exec  -it --user root  -e NVIDIA_VISIBLE_DEVICES=0,1,2,3 remote /bin/bash
+```
+上面的命令，目前好像没用了。。。  
+
+github别人的方法，我通过自己创建了一个新的容器，然后在这基础上进行了配置，发现不会出现RuntimeError: NCCL Error 2: unhandled system error的问题了。
+```
+docker exec  -it --user root --gpus all --ipc=host  -e NVIDIA_VISIBLE_DEVICES=0,1,2,3 remote /bin/bash
+```
+需要重新创建一个容器！！！
+
+然后重新配置环境就好了。
+</textarea></div><article><h1>Python报RuntimeError NCCL Error 2 unhandled system error</h1>
+<figure><table><tr><td><pre>docker exec  -it --user root  -e NVIDIA_VISIBLE_DEVICES=0,1,2,3 remote /bin/bash<br></pre></td></tr></table></figure>
+<p>上面的命令，目前好像没用了。。。</p>
+<p>github别人的方法，我通过自己创建了一个新的容器，然后在这基础上进行了配置，发现不会出现RuntimeError: NCCL Error 2: unhandled system error的问题了。</p>
+<figure><table><tr><td><pre>docker exec  -it --user root --gpus all --ipc=host  -e NVIDIA_VISIBLE_DEVICES=0,1,2,3 remote /bin/bash<br></pre></td></tr></table></figure>
+<p>需要重新创建一个容器！！！</p>
+<p>然后重新配置环境就好了。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/02/06/JAVA%E5%AD%A6%E5%89%8D%E7%9F%A5%E8%AF%86%E5%82%A8%E5%A4%87/index.html">JAVA学前知识储备 ↗</a><a href="../../../../2021/02/02/Python%E2%80%94itertools%E5%BA%93%E4%BD%BF%E7%94%A8/index.html">Python—itertools库使用 ↗</a><a href="../../../../2021/01/11/Python%E4%B8%ADround%E5%9B%9B%E8%88%8D%E4%BA%94%E5%85%A5%E6%88%90%E5%81%B6%E7%9A%84%E9%97%AE%E9%A2%98/index.html">Python中round四舍五入成偶的问题 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

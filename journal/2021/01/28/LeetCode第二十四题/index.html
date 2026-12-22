@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.24 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/01/28/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E9%A2%98/">
+<meta name="description" content="LeetCode No.24 · 编程、LeetCode、OJ。LeetCode第二十四题 ¶ 题目描述 给定一个链表，两两交换其中相邻的节点，并返回交换后的链表。 你不能只是单纯的改变节点内部的值，而是需要实际的进行节点交换。 示例 1： 输入：head = [1,2,3,4] 输出：[2,1,4,3] 示">
+<meta property="og:title" content="LeetCode No.24 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.24 · 编程、LeetCode、OJ。LeetCode第二十四题 ¶ 题目描述 给定一个链表，两两交换其中相邻的节点，并返回交换后的链表。 你不能只是单纯的改变节点内部的值，而是需要实际的进行节点交换。 示例 1： 输入：head = [1,2,3,4] 输出：[2,1,4,3] 示">
+<meta property="og:url" content="https://strivezs.com/2021/01/28/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.24 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.24 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.24 · 编程、LeetCode、OJ。LeetCode第二十四题 ¶ 题目描述 给定一个链表，两两交换其中相邻的节点，并返回交换后的链表。 你不能只是单纯的改变节点内部的值，而是需要实际的进行节点交换。 示例 1： 输入：head = [1,2,3,4] 输出：[2,1,4,3] 示">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/01/28/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E9%A2%98/","name":"LeetCode No.24 · StriveZs 的研究手记","description":"LeetCode No.24 · 编程、LeetCode、OJ。LeetCode第二十四题 ¶ 题目描述 给定一个链表，两两交换其中相邻的节点，并返回交换后的链表。 你不能只是单纯的改变节点内部的值，而是需要实际的进行节点交换。 示例 1： 输入：head = [1,2,3,4] 输出：[2,1,4,3] 示","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.24","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/01/28/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E9%A2%98/","datePublished":"2021-01-28"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.01.28　 /　 编程 · LeetCode · OJ · 链表</div><h1>LeetCode No.24</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.24"># LeetCode No.24
+
+# LeetCode第二十四题
+
+## 题目描述
+给定一个链表，两两交换其中相邻的节点，并返回交换后的链表。
+
+你不能只是单纯的改变节点内部的值，而是需要实际的进行节点交换。
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/0vYhrJ.jpg)
+
+```
+示例 1：
+
+输入：head = [1,2,3,4]
+输出：[2,1,4,3]
+示例 2：
+
+输入：head = []
+输出：[]
+示例 3：
+
+输入：head = [1]
+输出：[1]
+ 
+提示：
+
+链表中节点的数目在范围 [0, 100] 内
+0 &lt;= Node.val &lt;= 100
+```
+
+## 代码
+除了本题的办法，同样也可以采用递归的方法进行操作，因此都是相同的操作。
+
+```
+# Definition for singly-linked list.
+# class ListNode(object):
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution(object):
+    def swapPairs(self, head):
+        &quot;&quot;&quot;
+        :type head: ListNode
+        :rtype: ListNode
+        &quot;&quot;&quot;
+        if head == None:
+            return None
+
+        if head.next == None:
+            return head
+
+        res = ListNode(None)
+        res = head
+
+        while True:
+            if head == None:
+                break
+            if head.next == None:
+                break
+            temp = head.val
+            nextNode = head.next
+            head.val = nextNode.val
+            nextNode.val = temp
+            head = head.next.next
+        return res
+```
+</textarea></div><article><h1>LeetCode第二十四题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个链表，两两交换其中相邻的节点，并返回交换后的链表。</p>
+<p>你不能只是单纯的改变节点内部的值，而是需要实际的进行节点交换。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/0vYhrJ.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：head = [1,2,3,4]<br>输出：[2,1,4,3]<br>示例 2：<br><br>输入：head = []<br>输出：[]<br>示例 3：<br><br>输入：head = [1]<br>输出：[1]<br> <br>提示：<br><br>链表中节点的数目在范围 [0, 100] 内<br>0 &lt;= Node.val &lt;= 100<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>除了本题的办法，同样也可以采用递归的方法进行操作，因此都是相同的操作。</p>
+<figure><table><tr><td><pre># Definition for singly-linked list.<br># class ListNode(object):<br>#     def __init__(self, val=0, next=None):<br>#         self.val = val<br>#         self.next = next<br>class Solution(object):<br>    def swapPairs(self, head):<br>        """<br>        :type head: ListNode<br>        :rtype: ListNode<br>        """<br>        if head == None:<br>            return None<br><br>        if head.next == None:<br>            return head<br><br>        res = ListNode(None)<br>        res = head<br><br>        while True:<br>            if head == None:<br>                break<br>            if head.next == None:<br>                break<br>            temp = head.val<br>            nextNode = head.next<br>            head.val = nextNode.val<br>            nextNode.val = temp<br>            head = head.next.next<br>        return res<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E9%93%BE%E8%A1%A8">链表</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/01/29/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%94%E9%A2%98/index.html">LeetCode No.25 ↗</a><a href="../../../../2021/01/28/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%89%E9%A2%98/index.html">LeetCode No.23 ↗</a><a href="../../../../2021/01/25/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%80%E9%A2%98/index.html">LeetCode No.21 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

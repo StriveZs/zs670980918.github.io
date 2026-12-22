@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1083（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1083-yi-ji-1/">
+<meta name="description" content="Pat_1083（乙级） · PAT。1083 是否存在相等的差 （20 分) 原文地址 给定 N 张卡片，正面分别写上 1、2、……、N，然后全部翻面，洗牌，在背面分别写上 1、2、……、N。将每张牌的正反两面数字相减（大减小），得到 N 个非负差值，其中是否存在相等的差？ ¶ 输入格式： 输入第一行给出一">
+<meta property="og:title" content="Pat_1083（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1083（乙级） · PAT。1083 是否存在相等的差 （20 分) 原文地址 给定 N 张卡片，正面分别写上 1、2、……、N，然后全部翻面，洗牌，在背面分别写上 1、2、……、N。将每张牌的正反两面数字相减（大减小），得到 N 个非负差值，其中是否存在相等的差？ ¶ 输入格式： 输入第一行给出一">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1083-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1083（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1083（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1083（乙级） · PAT。1083 是否存在相等的差 （20 分) 原文地址 给定 N 张卡片，正面分别写上 1、2、……、N，然后全部翻面，洗牌，在背面分别写上 1、2、……、N。将每张牌的正反两面数字相减（大减小），得到 N 个非负差值，其中是否存在相等的差？ ¶ 输入格式： 输入第一行给出一">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1083-yi-ji-1/","name":"Pat_1083（乙级） · StriveZs 的研究手记","description":"Pat_1083（乙级） · PAT。1083 是否存在相等的差 （20 分) 原文地址 给定 N 张卡片，正面分别写上 1、2、……、N，然后全部翻面，洗牌，在背面分别写上 1、2、……、N。将每张牌的正反两面数字相减（大减小），得到 N 个非负差值，其中是否存在相等的差？ ¶ 输入格式： 输入第一行给出一","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1083（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1083-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1083（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1083（乙级）"># Pat_1083（乙级）
+
+1083 是否存在相等的差 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805260780945408)
+
+给定 N 张卡片，正面分别写上 1、2、……、N，然后全部翻面，洗牌，在背面分别写上 1、2、……、N。将每张牌的正反两面数字相减（大减小），得到 N 个非负差值，其中是否存在相等的差？
+
+### 输入格式：
+
+输入第一行给出一个正整数 N（2 ≤ N ≤ 10 000），随后一行给出 1 到 N 的一个洗牌后的排列，第 i 个数表示正面写了 i 的那张卡片背面的数字。
+
+### 输出格式：
+
+按照“差值 重复次数”的格式从大到小输出重复的差值及其重复的次数，每行输出一个结果。
+
+### 输入样例：
+
+    8
+    3 5 8 6 2 1 4 7
+    
+
+### 输出样例：
+
+    5 2
+    3 3
+    2 2
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;map&gt;
+#include&lt;vector&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+
+struct Node{
+    int t1;
+    int t2;
+};
+
+bool cmp(Node a,Node b){
+    return a.t1 &gt; b.t1;
+}
+
+int main(){
+    map&lt;int,int&gt; dir;
+    map&lt;int,int&gt;::iterator pos;
+    vector&lt;Node&gt; dir_vec;
+    vector&lt;Node&gt;::iterator pos1;
+    int num;
+    cin&gt;&gt;num;
+    for(int i=0;i&lt;num;i++){
+        int cha,temp;
+        cin&gt;&gt;temp;
+        if(temp &gt; i+1){
+            cha = temp - (i+1);
+        }
+        else{
+            cha = (i+1) - temp;
+        }
+        if(dir.count(cha) == 0){
+            dir\[cha\] = 1;
+        }
+        else{
+            dir\[cha\] += 1;
+        }
+    }
+    for(pos=dir.begin();pos!=dir.end();pos++){
+        Node node = {(\*pos).first,(\*pos).second};
+        if((*pos).second &gt; 1){
+            dir\_vec.push\_back(node);
+        }
+    }
+    if(dir_vec.empty()){
+        cout&lt;&lt;endl;
+    }
+    else{
+       sort(dir\_vec.begin(),dir\_vec.end(),cmp);
+        for(pos1 = dir\_vec.begin();pos1!=dir\_vec.end();pos1++){
+            cout&lt;&lt;(\*pos1).t1&lt;&lt;&quot; &quot;&lt;&lt;(\*pos1).t2&lt;&lt;endl;
+        }
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1083 是否存在相等的差 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805260780945408" rel="noreferrer">原文地址</a></p>
+<p>给定 N 张卡片，正面分别写上 1、2、……、N，然后全部翻面，洗牌，在背面分别写上 1、2、……、N。将每张牌的正反两面数字相减（大减小），得到 N 个非负差值，其中是否存在相等的差？</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出一个正整数 N（2 ≤ N ≤ 10 000），随后一行给出 1 到 N 的一个洗牌后的排列，第 i 个数表示正面写了 i 的那张卡片背面的数字。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>按照“差值 重复次数”的格式从大到小输出重复的差值及其重复的次数，每行输出一个结果。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>8
+3 5 8 6 2 1 4 7
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>5 2
+3 3
+2 2
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;map&gt;<br>#include&lt;vector&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br><br>struct Node{<br>    int t1;<br>    int t2;<br>};<br><br>bool cmp(Node a,Node b){<br>    return a.t1 &gt; b.t1;<br>}<br><br>int main(){<br>    map&lt;int,int&gt; dir;<br>    map&lt;int,int&gt;::iterator pos;<br>    vector&lt;Node&gt; dir_vec;<br>    vector&lt;Node&gt;::iterator pos1;<br>    int num;<br>    cin&gt;&gt;num;<br>    for(int i=0;i&lt;num;i++){<br>        int cha,temp;<br>        cin&gt;&gt;temp;<br>        if(temp &gt; i+1){<br>            cha = temp - (i+1);<br>        }<br>        else{<br>            cha = (i+1) - temp;<br>        }<br>        if(dir.count(cha) == 0){<br>            dir\[cha\] = 1;<br>        }<br>        else{<br>            dir\[cha\] += 1;<br>        }<br>    }<br>    for(pos=dir.begin();pos!=dir.end();pos++){<br>        Node node = {(\*pos).first,(\*pos).second};<br>        if((*pos).second &gt; 1){<br>            dir\_vec.push\_back(node);<br>        }<br>    }<br>    if(dir_vec.empty()){<br>        cout&lt;&lt;endl;<br>    }<br>    else{<br>       sort(dir\_vec.begin(),dir\_vec.end(),cmp);<br>        for(pos1 = dir\_vec.begin();pos1!=dir\_vec.end();pos1++){<br>            cout&lt;&lt;(\*pos1).t1&lt;&lt;" "&lt;&lt;(\*pos1).t2&lt;&lt;endl;<br>        }<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1084-yi-ji-1/index.html">Pat_1084（乙级） ↗</a><a href="../../../../2019/03/18/pat-1082-yi-ji-1/index.html">Pat_1082（乙级） ↗</a><a href="../../../../2019/03/18/pat-1085-yi-ji-1/index.html">Pat_1085（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>轮盘赌选择算法 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/03/25/lun-pan-du-xuan-ze-suan-fa-1/">
+<meta name="description" content="轮盘赌选择算法 · 轮盘赌算法。查看原文配图（旧图床）↗ 轮盘赌算法：我所接触到的轮盘赌算法是我在用遗传算法解决旅行商问题时所用到的，用它来选择能够遗传下来的算子。 正所谓物竞天择，适者生存嘛。 它的基本思想：各个个体被选中的概率与其适应度函数值大小成正比。设群体大小为N，个体xi的适应度为 f(xi)，则个">
+<meta property="og:title" content="轮盘赌选择算法 · StriveZs 的研究手记">
+<meta property="og:description" content="轮盘赌选择算法 · 轮盘赌算法。查看原文配图（旧图床）↗ 轮盘赌算法：我所接触到的轮盘赌算法是我在用遗传算法解决旅行商问题时所用到的，用它来选择能够遗传下来的算子。 正所谓物竞天择，适者生存嘛。 它的基本思想：各个个体被选中的概率与其适应度函数值大小成正比。设群体大小为N，个体xi的适应度为 f(xi)，则个">
+<meta property="og:url" content="https://strivezs.com/2018/03/25/lun-pan-du-xuan-ze-suan-fa-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="轮盘赌选择算法 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="轮盘赌选择算法 · StriveZs 的研究手记">
+<meta name="twitter:description" content="轮盘赌选择算法 · 轮盘赌算法。查看原文配图（旧图床）↗ 轮盘赌算法：我所接触到的轮盘赌算法是我在用遗传算法解决旅行商问题时所用到的，用它来选择能够遗传下来的算子。 正所谓物竞天择，适者生存嘛。 它的基本思想：各个个体被选中的概率与其适应度函数值大小成正比。设群体大小为N，个体xi的适应度为 f(xi)，则个">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/03/25/lun-pan-du-xuan-ze-suan-fa-1/","name":"轮盘赌选择算法 · StriveZs 的研究手记","description":"轮盘赌选择算法 · 轮盘赌算法。查看原文配图（旧图床）↗ 轮盘赌算法：我所接触到的轮盘赌算法是我在用遗传算法解决旅行商问题时所用到的，用它来选择能够遗传下来的算子。 正所谓物竞天择，适者生存嘛。 它的基本思想：各个个体被选中的概率与其适应度函数值大小成正比。设群体大小为N，个体xi的适应度为 f(xi)，则个","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"轮盘赌选择算法","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/03/25/lun-pan-du-xuan-ze-suan-fa-1/","datePublished":"2018-03-25"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.03.25　 /　 轮盘赌算法</div><h1>轮盘赌选择算法</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="轮盘赌选择算法"># 轮盘赌选择算法
+
+（旧站配图链接已移除） 轮盘赌算法：我所接触到的轮盘赌算法是我在用遗传算法解决旅行商问题时所用到的，用它来选择能够遗传下来的算子。 正所谓物竞天择，适者生存嘛。 它的基本思想：各个个体被选中的概率与其适应度函数值大小成正比。设群体大小为N，个体xi的适应度为 f(xi)，则个体xi的选择概率为： （旧站配图链接已移除） （旧站配图链接已移除） 正如适应度轮盘所显示的，适应度高的会被选择的概率就高，而适应度正是根据基因的好坏所进行的积累。 根据这个特性就可以在遗传算法中应用： 通过如下过程来模拟： 1.在某个区间内（一般是0到1）生成一个随机数 2.根据各个染色体的适应度来和该随机数进行比较 3.如果某个染色体的适应度大于该随机数则该染色体被选中 这样就可以得到遗传的一代染色体。 能够很好的进行优秀父代的选择。 （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 轮盘赌算法：我所接触到的轮盘赌算法是我在用遗传算法解决旅行商问题时所用到的，用它来选择能够遗传下来的算子。 正所谓物竞天择，适者生存嘛。 它的基本思想：各个个体被选中的概率与其适应度函数值大小成正比。设群体大小为N，个体xi的适应度为 f(xi)，则个体xi的选择概率为： <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span> 正如适应度轮盘所显示的，适应度高的会被选择的概率就高，而适应度正是根据基因的好坏所进行的积累。 根据这个特性就可以在遗传算法中应用： 通过如下过程来模拟： 1.在某个区间内（一般是0到1）生成一个随机数 2.根据各个染色体的适应度来和该随机数进行比较 3.如果某个染色体的适应度大于该随机数则该染色体被选中 这样就可以得到遗传的一代染色体。 能够很好的进行优秀父代的选择。 <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%95%B0%E5%AD%A6%E4%B8%8E%E4%BC%98%E5%8C%96">数学与优化</a><a href="../../../../archive.html?tag=%E8%BD%AE%E7%9B%98%E8%B5%8C%E7%AE%97%E6%B3%95">轮盘赌算法</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/03/24/mo-ni-tui-huo-suan-fa-saa-1/index.html">模拟退火算法（SAA） ↗</a><a href="../../../../2018/04/28/shi-yong-zui-xiao-er-cheng-fa-lai-ni-he-zhi-xian-c-python-1/index.html">使用最小二乘法来拟合直线（C++&amp;Python） ↗</a><a href="../../../../2018/07/10/yong-yi-chuan-suan-fa-ga-qiu-yi-yuan-han-shu-zui-xiao-zhi-1/index.html">用遗传算法（GA）求一元函数最小值 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

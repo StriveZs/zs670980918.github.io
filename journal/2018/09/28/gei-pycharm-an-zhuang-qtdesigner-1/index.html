@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>给PyCharm安装QtDesigner · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/09/28/gei-pycharm-an-zhuang-qtdesigner-1/">
+<meta name="description" content="给PyCharm安装QtDesigner · Python、PyQt5、QtDesigner。查看原文配图（旧图床）↗ 今天介绍给PyCharm安装外部工具QtDesigner 首先你要给你的PyCharm安装pyqt5 具体安装方法我提供三种 1. 使用PyCharm自带的安装工具进行安装 在setting">
+<meta property="og:title" content="给PyCharm安装QtDesigner · StriveZs 的研究手记">
+<meta property="og:description" content="给PyCharm安装QtDesigner · Python、PyQt5、QtDesigner。查看原文配图（旧图床）↗ 今天介绍给PyCharm安装外部工具QtDesigner 首先你要给你的PyCharm安装pyqt5 具体安装方法我提供三种 1. 使用PyCharm自带的安装工具进行安装 在setting">
+<meta property="og:url" content="https://strivezs.com/2018/09/28/gei-pycharm-an-zhuang-qtdesigner-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="给PyCharm安装QtDesigner · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="给PyCharm安装QtDesigner · StriveZs 的研究手记">
+<meta name="twitter:description" content="给PyCharm安装QtDesigner · Python、PyQt5、QtDesigner。查看原文配图（旧图床）↗ 今天介绍给PyCharm安装外部工具QtDesigner 首先你要给你的PyCharm安装pyqt5 具体安装方法我提供三种 1. 使用PyCharm自带的安装工具进行安装 在setting">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/09/28/gei-pycharm-an-zhuang-qtdesigner-1/","name":"给PyCharm安装QtDesigner · StriveZs 的研究手记","description":"给PyCharm安装QtDesigner · Python、PyQt5、QtDesigner。查看原文配图（旧图床）↗ 今天介绍给PyCharm安装外部工具QtDesigner 首先你要给你的PyCharm安装pyqt5 具体安装方法我提供三种 1. 使用PyCharm自带的安装工具进行安装 在setting","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"给PyCharm安装QtDesigner","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/09/28/gei-pycharm-an-zhuang-qtdesigner-1/","datePublished":"2018-09-28"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.09.28　 /　 Python · PyQt5 · QtDesigner</div><h1>给PyCharm安装QtDesigner</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="给PyCharm安装QtDesigner"># 给PyCharm安装QtDesigner
+
+（旧站配图链接已移除）
+
+**今天介绍给PyCharm安装外部工具QtDesigner**
+
+首先你要给你的PyCharm安装pyqt5 具体安装方法我提供三种 1\. 使用PyCharm自带的安装工具进行安装 在setting中的Project Interpreter中搜索安装pyqt5以及pyqt5-tool （旧站配图链接已移除） 2.直接使用pip命令进行安装
+```
+E:\\python\\Scripts&gt;pip install pyqt5
+```
+个人不是很推荐这种方法，由于直接使用pip安装下载速度实在是太慢，而且pyqt5的轮子大概有90mb所以要下很久很久。 3.直接下载轮子，然后使用pip命令安装即可
+```
+E:\\python\\Scripts&gt;pip install G:\\PyQt5-5.11.2-5.11.1-cp35.cp36.cp37.cp38-none-win_amd64.whl
+```
+至于轮子的下载地址，大家可以自行去这个网站去找https://www.lfd.uci.edu/~gohlke/pythonlibs/#twisted  上面几乎有大部分常用的轮子。下载下来之后按照上面的命令安装即可。 接下来是安装QtDesigner 打开PyCharm，选择Settings -&gt; Tools -&gt; External Tools，点击左上角的绿色加号。 （旧站配图链接已移除） Name填入QtDesigner（方便后续使用，名称无所谓）。Program选择我们安装的PyQt5-tools下面的designer.exe。Working directory则选择我们的工作目录。然后点击OK，则添加了QtDesigner作为PyCharm的外置工具。 按照下图配置： （旧站配图链接已移除） 然后添加PyUIC（UI转换工具），PyUIC的Program为Python.exe，在Python的安装目录下面的Scripts目录下，Working directory设为$ProjectFileDir$，Parameters则填入如下代码：
+
+-m PyQt5.uic.pyuic  $FileName$ -o $FileNameWithoutExtension$.py
+
+如图： （旧站配图链接已移除） 最后添加pyrcc用于PyQt5的资源文件转码。具体配置与上述内容相同，Parameters填入：
+
+$FileName$ -o $FileNameWithoutExtension$_rc.py
+
+如图： （旧站配图链接已移除） **配置完成！** 在PyCharm中启动QtDesigner （旧站配图链接已移除） 就可以进行QtDesigner的操作了。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span></p>
+<p><strong>今天介绍给PyCharm安装外部工具QtDesigner</strong></p>
+<p>首先你要给你的PyCharm安装pyqt5 具体安装方法我提供三种 1. 使用PyCharm自带的安装工具进行安装 在setting中的Project Interpreter中搜索安装pyqt5以及pyqt5-tool <span class="oldimage">（旧站配图链接已移除）</span> 2.直接使用pip命令进行安装</p>
+<figure><table><tr><td><pre>E:\\python\\Scripts&gt;pip install pyqt5<br></pre></td></tr></table></figure>
+<p>个人不是很推荐这种方法，由于直接使用pip安装下载速度实在是太慢，而且pyqt5的轮子大概有90mb所以要下很久很久。 3.直接下载轮子，然后使用pip命令安装即可</p>
+<figure><table><tr><td><pre>E:\\python\\Scripts&gt;pip install G:\\PyQt5-5.11.2-5.11.1-cp35.cp36.cp37.cp38-none-win_amd64.whl<br></pre></td></tr></table></figure>
+<p>至于轮子的下载地址，大家可以自行去这个网站去找https://www.lfd.uci.edu/~gohlke/pythonlibs/#twisted  上面几乎有大部分常用的轮子。下载下来之后按照上面的命令安装即可。 接下来是安装QtDesigner 打开PyCharm，选择Settings -&gt; Tools -&gt; External Tools，点击左上角的绿色加号。 <span class="oldimage">（旧站配图链接已移除）</span> Name填入QtDesigner（方便后续使用，名称无所谓）。Program选择我们安装的PyQt5-tools下面的designer.exe。Working directory则选择我们的工作目录。然后点击OK，则添加了QtDesigner作为PyCharm的外置工具。 按照下图配置： <span class="oldimage">（旧站配图链接已移除）</span> 然后添加PyUIC（UI转换工具），PyUIC的Program为Python.exe，在Python的安装目录下面的Scripts目录下，Working directory设为$ProjectFileDir$，Parameters则填入如下代码：</p>
+<p>-m PyQt5.uic.pyuic  $FileName$ -o $<a href="http://FileNameWithoutExtension$.py" rel="noreferrer">FileNameWithoutExtension$.py</a></p>
+<p>如图： <span class="oldimage">（旧站配图链接已移除）</span> 最后添加pyrcc用于PyQt5的资源文件转码。具体配置与上述内容相同，Parameters填入：</p>
+<p>$FileName$ -o $FileNameWithoutExtension$_rc.py</p>
+<p>如图： <span class="oldimage">（旧站配图链接已移除）</span> <strong>配置完成！</strong> 在PyCharm中启动QtDesigner <span class="oldimage">（旧站配图链接已移除）</span> 就可以进行QtDesigner的操作了。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=PyQt5">PyQt5</a><a href="../../../../archive.html?tag=QtDesigner">QtDesigner</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/10/08/shi-yong-qtdesigner-shi-xian-yi-ge-jian-dan-de-jie-mian-ju-ti-liu-cheng-1/index.html">使用QtDesigner实现一个简单的界面（具体流程） ↗</a><a href="../../../../2018/04/14/pyqt5-xue-xi-bi-ji-qi-1/index.html">PyQt5学习笔记（七） ↗</a><a href="../../../../2018/03/31/pyqt5-xue-xi-bi-ji-liu-1/index.html">PyQt5学习笔记（六） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

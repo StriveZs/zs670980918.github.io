@@ -1,0 +1,378 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++实现模板（template）链表类 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/06/09/c-shi-xian-mo-ban-template-lian-biao-lei-1/">
+<meta name="description" content="C++实现模板（template）链表类 · C/C++、Template、链表。查看原文配图（旧图床）↗ 链表相信都很熟悉了就不过多的介绍，如果需要自行翻阅数据结构。这里面使用到了之前结点类 创建LinkedList.h头文件 代码： #ifndef LINKEDLIST_CLASS #define LIN">
+<meta property="og:title" content="C++实现模板（template）链表类 · StriveZs 的研究手记">
+<meta property="og:description" content="C++实现模板（template）链表类 · C/C++、Template、链表。查看原文配图（旧图床）↗ 链表相信都很熟悉了就不过多的介绍，如果需要自行翻阅数据结构。这里面使用到了之前结点类 创建LinkedList.h头文件 代码： #ifndef LINKEDLIST_CLASS #define LIN">
+<meta property="og:url" content="https://strivezs.com/2018/06/09/c-shi-xian-mo-ban-template-lian-biao-lei-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++实现模板（template）链表类 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++实现模板（template）链表类 · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++实现模板（template）链表类 · C/C++、Template、链表。查看原文配图（旧图床）↗ 链表相信都很熟悉了就不过多的介绍，如果需要自行翻阅数据结构。这里面使用到了之前结点类 创建LinkedList.h头文件 代码： #ifndef LINKEDLIST_CLASS #define LIN">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/06/09/c-shi-xian-mo-ban-template-lian-biao-lei-1/","name":"C++实现模板（template）链表类 · StriveZs 的研究手记","description":"C++实现模板（template）链表类 · C/C++、Template、链表。查看原文配图（旧图床）↗ 链表相信都很熟悉了就不过多的介绍，如果需要自行翻阅数据结构。这里面使用到了之前结点类 创建LinkedList.h头文件 代码： #ifndef LINKEDLIST_CLASS #define LIN","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++实现模板（template）链表类","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/06/09/c-shi-xian-mo-ban-template-lian-biao-lei-1/","datePublished":"2018-06-09"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.06.09　 /　 C/C++ · Template · 链表</div><h1>C++实现模板（template）链表类</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++实现模板（template）链表类"># C++实现模板（template）链表类
+
+（旧站配图链接已移除） 链表相信都很熟悉了就不过多的介绍，如果需要自行翻阅数据结构。这里面使用到了之前结点类 创建LinkedList.h头文件 代码：
+```
+#ifndef LINKEDLIST_CLASS
+#define LINKEDLIST_CLASS
+#include &lt;iostream&gt;
+#include &lt;cstdlib&gt;
+#include &quot;Node.h&quot;
+
+using namespace std;
+
+template &lt;class T&gt;
+class LinkedList
+{
+   private:
+      Node&lt;T&gt; \*front, \*rear;
+      Node&lt;T&gt; \*prevPtr, \*currPtr;
+      int size;
+      int position;
+      Node&lt;T&gt; \*GetNode(const T&amp; item,Node&lt;T&gt; \*ptrNext=NULL);
+      void FreeNode(Node&lt;T&gt; *p);
+      void CopyList(const LinkedList&lt;T&gt;&amp; L);
+   public:
+      LinkedList(void);
+      LinkedList(const LinkedList&lt;T&gt;&amp; L);
+      ~LinkedList(void);
+      LinkedList&lt;T&gt;&amp; operator= (const LinkedList&lt;T&gt;&amp; L);
+      int ListSize(void) const;
+      int ListEmpty(void) const;
+      void Reset(int pos = 0);
+      void Next(void);
+      int EndOfList(void) const;
+      int CurrentPosition(void) const;
+      void InsertFront(const T&amp; item);
+      void InsertRear(const T&amp; item);
+      void InsertAt(const T&amp; item);
+      void InsertAfter(const T&amp; item);
+           T DeleteFront(void);
+      void DeleteAt(void);
+            T&amp; Data(void);
+      void ClearList(void);
+};
+template &lt;class T&gt;
+Node&lt;T&gt; *LinkedList&lt;T&gt;::GetNode(const T&amp; item,
+                      Node&lt;T&gt;* ptrNext)
+{
+   Node&lt;T&gt; *p;
+   p = new Node&lt;T&gt;(item,ptrNext);
+   if (p == NULL)
+   {
+      cout &lt;&lt; &quot;Memory allocation failure!\\n&quot;;
+      exit(1);
+   }
+   return p;
+}
+template &lt;class T&gt;
+void LinkedList&lt;T&gt;::FreeNode(Node&lt;T&gt; *p)
+{
+   delete p;
+}
+template &lt;class T&gt;
+void LinkedList&lt;T&gt;::CopyList(const LinkedList&lt;T&gt;&amp; L)
+{
+   Node&lt;T&gt; *p = L.front;
+   int pos;
+   while (p != NULL)
+   {
+      InsertRear(p-&gt;data);
+      p = p-&gt;NextNode();
+   }
+    if (position == -1)
+     return;
+     prevPtr = NULL;
+   currPtr = front;
+   for (pos = 0; pos != position; pos++)
+   {
+      prevPtr = currPtr;
+      currPtr = currPtr-&gt;NextNode();
+   }
+}
+template &lt;class T&gt;
+LinkedList&lt;T&gt;::LinkedList(void): front(NULL), rear(NULL),
+      prevPtr(NULL),currPtr(NULL), size(0), position(-1)
+{}
+template &lt;class T&gt;
+LinkedList&lt;T&gt;::LinkedList(const LinkedList&lt;T&gt;&amp; L)
+{
+   front = rear = NULL;
+   prevPtr = currPtr = NULL;
+   size = 0;
+   position = -1;
+   CopyList(L);
+}
+template &lt;class T&gt;
+void LinkedList&lt;T&gt;::ClearList(void)
+{
+   Node&lt;T&gt; \*currPosition, \*nextPosition;
+   currPosition = front;
+   while(currPosition != NULL)
+   {
+	  nextPosition = currPosition-&gt;NextNode();
+      FreeNode(currPosition);
+      currPosition = nextPosition;
+   }
+   front = rear = NULL;
+   prevPtr = currPtr = NULL;
+   size = 0;
+   position = -1;
+}
+template &lt;class T&gt;
+LinkedList&lt;T&gt;::~LinkedList(void)
+{
+    ClearList();
+}
+template &lt;class T&gt;
+LinkedList&lt;T&gt;&amp; LinkedList&lt;T&gt;::operator=(const LinkedList&lt;T&gt;&amp; L)
+{
+   if (this == &amp;L)
+      return *this;
+   ClearList();
+   CopyList(L);
+   return *this;
+}
+template &lt;class T&gt;
+int LinkedList&lt;T&gt;::ListSize(void) const
+{
+   return size;
+}
+template &lt;class T&gt;
+int LinkedList&lt;T&gt;::ListEmpty(void) const
+{
+   return size==0;
+}
+template &lt;class T&gt;
+void LinkedList&lt;T&gt;::Next(void)
+{
+   if (currPtr != NULL)
+   {
+      prevPtr = currPtr;
+      currPtr = currPtr-&gt;NextNode();
+      position++;
+   }
+}
+template &lt;class T&gt;
+int LinkedList&lt;T&gt;::EndOfList(void) const
+{
+   return currPtr == NULL;
+}
+template &lt;class T&gt;
+int LinkedList&lt;T&gt;::CurrentPosition(void) const
+{
+   return position;
+}
+template &lt;class T&gt;
+void LinkedList&lt;T&gt;::Reset(int pos)
+{
+   int startPos;
+    if (front == NULL)
+      return;
+   if (pos &lt; 0 || pos &gt; size-1)
+   {
+      cerr &lt;&lt; &quot;Reset: Invalid list position: &quot; &lt;&lt; pos &lt;&lt; endl;
+      return;
+   }
+   if(pos == 0)
+   {
+      prevPtr = NULL;
+      currPtr = front;
+      position = 0;
+   }
+   else
+     {
+       currPtr = front-&gt;NextNode();
+       prevPtr = front;
+       startPos = 1;
+    for(position=startPos; position != pos; position++)
+	   {
+	       prevPtr = currPtr;
+	       currPtr = currPtr-&gt;NextNode();
+      }
+   }
+}
+template &lt;class T&gt;
+T&amp; LinkedList&lt;T&gt;::Data(void)
+{
+    if (size == 0 || currPtr == NULL)
+        {
+            cerr &lt;&lt; &quot;Data: invalid reference!&quot; &lt;&lt; endl;
+            exit(1);
+        }
+    return currPtr-&gt;data;
+}
+template &lt;class T&gt;
+void LinkedList&lt;T&gt;::InsertFront(const T&amp; item)
+{
+    if (front != NULL)
+      Reset();
+    InsertAt(item);
+}
+template &lt;class T&gt;
+void LinkedList&lt;T&gt;::InsertRear(const T&amp; item)
+{
+   Node&lt;T&gt; *newNode;
+   prevPtr = rear;
+   newNode = GetNode(item);
+   if (rear == NULL)
+      front = rear = newNode;
+   else
+   {
+      rear-&gt;InsertAfter(newNode);
+      rear = newNode;
+   }
+   currPtr = rear;
+   position = size;
+   size++;
+}
+template &lt;class T&gt;
+void LinkedList&lt;T&gt;::InsertAt(const T&amp; item)
+{
+   Node&lt;T&gt; *newNode;
+   if (prevPtr == NULL)
+   {
+      newNode = GetNode(item,front);
+      front = newNode;
+   }
+   else
+   {
+      newNode = GetNode(item);
+      prevPtr-&gt;InsertAfter(newNode);
+   }
+   if (prevPtr == rear)
+   {
+      rear = newNode;
+      position = size;
+   }
+     currPtr = newNode;
+   size++;
+}
+template &lt;class T&gt;
+void LinkedList&lt;T&gt;::InsertAfter(const T&amp; item)
+{
+   Node&lt;T&gt; *p;
+   p = GetNode(item);
+   if (front == NULL)
+   {
+      front = currPtr = rear = p;
+      position = 0;
+   }
+   else
+   {
+      if (currPtr == NULL)
+      currPtr = prevPtr;
+      currPtr-&gt;InsertAfter(p);
+      if (currPtr == rear)
+      {
+        rear = p;
+        position = size;
+      }
+      else
+       position++;
+      prevPtr = currPtr;
+      currPtr = p;
+   }
+   size++;
+}
+template &lt;class T&gt;
+T LinkedList&lt;T&gt;::DeleteFront(void)
+{
+   T item;
+   Reset();
+   if (front == NULL)
+   {
+      cerr &lt;&lt; &quot;Invalid deletion!&quot; &lt;&lt; endl;
+      exit(1);
+   }
+   item = currPtr-&gt;data;
+   DeleteAt();
+   return item;
+}
+template &lt;class T&gt;
+void LinkedList&lt;T&gt;::DeleteAt(void)
+{
+   Node&lt;T&gt; *p;
+   if (currPtr == NULL)
+   {
+      cerr &lt;&lt; &quot;Invalid deletion!&quot; &lt;&lt; endl;
+      exit(1);
+   }
+     if (prevPtr == NULL)
+   {
+      p = front;
+      front = front-&gt;NextNode();
+   }
+   else
+    p = prevPtr-&gt;DeleteAfter();
+   if (p == rear)
+   {
+      rear = prevPtr;
+      position--;
+   }
+   currPtr = p-&gt;NextNode();
+   FreeNode(p);
+   size--;
+}
+#endif
+```
+使用： 代码：
+```
+#include&lt;iostream&gt;
+#include &quot;LinkedList.h&quot;
+using namespace std;
+
+int main()
+{
+	LinkedList&lt;int&gt; A, B;
+	int a=0;
+	cout&lt;&lt;&quot;输入4个数用于创建链表A：&quot;;
+	for(int i=0;i&lt;4;i++)
+	{
+	    cin&gt;&gt;a;
+		A.InsertRear(a);
+	}
+    cout&lt;&lt;&quot;输入3个数用于创建链表A：&quot;;
+	for(int i=0;i&lt;3;i++)
+	{
+	    cin&gt;&gt;a;
+		B.InsertRear(a);
+	}
+	A.Reset();
+    B.Reset();
+	cout &lt;&lt; &quot;将B中的元素复制到链表A的尾部……&quot; &lt;&lt; endl;
+	B.Reset();
+	while(!B.EndOfList())
+	{
+		A.InsertRear(B.Data());
+		B.Next();
+	}
+	A.Reset();
+	cout &lt;&lt; &quot;合并之后，链表A的元素为：&quot; ;
+	while(!A.EndOfList())
+	{
+		cout &lt;&lt; A.Data() &lt;&lt; &quot;   &quot;;
+		A.Next();
+	}
+	cout &lt;&lt; endl;
+}
+```
+结果： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 链表相信都很熟悉了就不过多的介绍，如果需要自行翻阅数据结构。这里面使用到了之前结点类 创建LinkedList.h头文件 代码：</p>
+<figure><table><tr><td><pre>#ifndef LINKEDLIST_CLASS<br>#define LINKEDLIST_CLASS<br>#include &lt;iostream&gt;<br>#include &lt;cstdlib&gt;<br>#include "Node.h"<br><br>using namespace std;<br><br>template &lt;class T&gt;<br>class LinkedList<br>{<br>   private:<br>      Node&lt;T&gt; \*front, \*rear;<br>      Node&lt;T&gt; \*prevPtr, \*currPtr;<br>      int size;<br>      int position;<br>      Node&lt;T&gt; \*GetNode(const T&amp; item,Node&lt;T&gt; \*ptrNext=NULL);<br>      void FreeNode(Node&lt;T&gt; *p);<br>      void CopyList(const LinkedList&lt;T&gt;&amp; L);<br>   public:<br>      LinkedList(void);<br>      LinkedList(const LinkedList&lt;T&gt;&amp; L);<br>      ~LinkedList(void);<br>      LinkedList&lt;T&gt;&amp; operator= (const LinkedList&lt;T&gt;&amp; L);<br>      int ListSize(void) const;<br>      int ListEmpty(void) const;<br>      void Reset(int pos = 0);<br>      void Next(void);<br>      int EndOfList(void) const;<br>      int CurrentPosition(void) const;<br>      void InsertFront(const T&amp; item);<br>      void InsertRear(const T&amp; item);<br>      void InsertAt(const T&amp; item);<br>      void InsertAfter(const T&amp; item);<br>           T DeleteFront(void);<br>      void DeleteAt(void);<br>            T&amp; Data(void);<br>      void ClearList(void);<br>};<br>template &lt;class T&gt;<br>Node&lt;T&gt; *LinkedList&lt;T&gt;::GetNode(const T&amp; item,<br>                      Node&lt;T&gt;* ptrNext)<br>{<br>   Node&lt;T&gt; *p;<br>   p = new Node&lt;T&gt;(item,ptrNext);<br>   if (p == NULL)<br>   {<br>      cout &lt;&lt; "Memory allocation failure!\\n";<br>      exit(1);<br>   }<br>   return p;<br>}<br>template &lt;class T&gt;<br>void LinkedList&lt;T&gt;::FreeNode(Node&lt;T&gt; *p)<br>{<br>   delete p;<br>}<br>template &lt;class T&gt;<br>void LinkedList&lt;T&gt;::CopyList(const LinkedList&lt;T&gt;&amp; L)<br>{<br>   Node&lt;T&gt; *p = L.front;<br>   int pos;<br>   while (p != NULL)<br>   {<br>      InsertRear(p-&gt;data);<br>      p = p-&gt;NextNode();<br>   }<br>    if (position == -1)<br>     return;<br>     prevPtr = NULL;<br>   currPtr = front;<br>   for (pos = 0; pos != position; pos++)<br>   {<br>      prevPtr = currPtr;<br>      currPtr = currPtr-&gt;NextNode();<br>   }<br>}<br>template &lt;class T&gt;<br>LinkedList&lt;T&gt;::LinkedList(void): front(NULL), rear(NULL),<br>      prevPtr(NULL),currPtr(NULL), size(0), position(-1)<br>{}<br>template &lt;class T&gt;<br>LinkedList&lt;T&gt;::LinkedList(const LinkedList&lt;T&gt;&amp; L)<br>{<br>   front = rear = NULL;<br>   prevPtr = currPtr = NULL;<br>   size = 0;<br>   position = -1;<br>   CopyList(L);<br>}<br>template &lt;class T&gt;<br>void LinkedList&lt;T&gt;::ClearList(void)<br>{<br>   Node&lt;T&gt; \*currPosition, \*nextPosition;<br>   currPosition = front;<br>   while(currPosition != NULL)<br>   {<br>	  nextPosition = currPosition-&gt;NextNode();<br>      FreeNode(currPosition);<br>      currPosition = nextPosition;<br>   }<br>   front = rear = NULL;<br>   prevPtr = currPtr = NULL;<br>   size = 0;<br>   position = -1;<br>}<br>template &lt;class T&gt;<br>LinkedList&lt;T&gt;::~LinkedList(void)<br>{<br>    ClearList();<br>}<br>template &lt;class T&gt;<br>LinkedList&lt;T&gt;&amp; LinkedList&lt;T&gt;::operator=(const LinkedList&lt;T&gt;&amp; L)<br>{<br>   if (this == &amp;L)<br>      return *this;<br>   ClearList();<br>   CopyList(L);<br>   return *this;<br>}<br>template &lt;class T&gt;<br>int LinkedList&lt;T&gt;::ListSize(void) const<br>{<br>   return size;<br>}<br>template &lt;class T&gt;<br>int LinkedList&lt;T&gt;::ListEmpty(void) const<br>{<br>   return size==0;<br>}<br>template &lt;class T&gt;<br>void LinkedList&lt;T&gt;::Next(void)<br>{<br>   if (currPtr != NULL)<br>   {<br>      prevPtr = currPtr;<br>      currPtr = currPtr-&gt;NextNode();<br>      position++;<br>   }<br>}<br>template &lt;class T&gt;<br>int LinkedList&lt;T&gt;::EndOfList(void) const<br>{<br>   return currPtr == NULL;<br>}<br>template &lt;class T&gt;<br>int LinkedList&lt;T&gt;::CurrentPosition(void) const<br>{<br>   return position;<br>}<br>template &lt;class T&gt;<br>void LinkedList&lt;T&gt;::Reset(int pos)<br>{<br>   int startPos;<br>    if (front == NULL)<br>      return;<br>   if (pos &lt; 0 || pos &gt; size-1)<br>   {<br>      cerr &lt;&lt; "Reset: Invalid list position: " &lt;&lt; pos &lt;&lt; endl;<br>      return;<br>   }<br>   if(pos == 0)<br>   {<br>      prevPtr = NULL;<br>      currPtr = front;<br>      position = 0;<br>   }<br>   else<br>     {<br>       currPtr = front-&gt;NextNode();<br>       prevPtr = front;<br>       startPos = 1;<br>    for(position=startPos; position != pos; position++)<br>	   {<br>	       prevPtr = currPtr;<br>	       currPtr = currPtr-&gt;NextNode();<br>      }<br>   }<br>}<br>template &lt;class T&gt;<br>T&amp; LinkedList&lt;T&gt;::Data(void)<br>{<br>    if (size == 0 || currPtr == NULL)<br>        {<br>            cerr &lt;&lt; "Data: invalid reference!" &lt;&lt; endl;<br>            exit(1);<br>        }<br>    return currPtr-&gt;data;<br>}<br>template &lt;class T&gt;<br>void LinkedList&lt;T&gt;::InsertFront(const T&amp; item)<br>{<br>    if (front != NULL)<br>      Reset();<br>    InsertAt(item);<br>}<br>template &lt;class T&gt;<br>void LinkedList&lt;T&gt;::InsertRear(const T&amp; item)<br>{<br>   Node&lt;T&gt; *newNode;<br>   prevPtr = rear;<br>   newNode = GetNode(item);<br>   if (rear == NULL)<br>      front = rear = newNode;<br>   else<br>   {<br>      rear-&gt;InsertAfter(newNode);<br>      rear = newNode;<br>   }<br>   currPtr = rear;<br>   position = size;<br>   size++;<br>}<br>template &lt;class T&gt;<br>void LinkedList&lt;T&gt;::InsertAt(const T&amp; item)<br>{<br>   Node&lt;T&gt; *newNode;<br>   if (prevPtr == NULL)<br>   {<br>      newNode = GetNode(item,front);<br>      front = newNode;<br>   }<br>   else<br>   {<br>      newNode = GetNode(item);<br>      prevPtr-&gt;InsertAfter(newNode);<br>   }<br>   if (prevPtr == rear)<br>   {<br>      rear = newNode;<br>      position = size;<br>   }<br>     currPtr = newNode;<br>   size++;<br>}<br>template &lt;class T&gt;<br>void LinkedList&lt;T&gt;::InsertAfter(const T&amp; item)<br>{<br>   Node&lt;T&gt; *p;<br>   p = GetNode(item);<br>   if (front == NULL)<br>   {<br>      front = currPtr = rear = p;<br>      position = 0;<br>   }<br>   else<br>   {<br>      if (currPtr == NULL)<br>      currPtr = prevPtr;<br>      currPtr-&gt;InsertAfter(p);<br>      if (currPtr == rear)<br>      {<br>        rear = p;<br>        position = size;<br>      }<br>      else<br>       position++;<br>      prevPtr = currPtr;<br>      currPtr = p;<br>   }<br>   size++;<br>}<br>template &lt;class T&gt;<br>T LinkedList&lt;T&gt;::DeleteFront(void)<br>{<br>   T item;<br>   Reset();<br>   if (front == NULL)<br>   {<br>      cerr &lt;&lt; "Invalid deletion!" &lt;&lt; endl;<br>      exit(1);<br>   }<br>   item = currPtr-&gt;data;<br>   DeleteAt();<br>   return item;<br>}<br>template &lt;class T&gt;<br>void LinkedList&lt;T&gt;::DeleteAt(void)<br>{<br>   Node&lt;T&gt; *p;<br>   if (currPtr == NULL)<br>   {<br>      cerr &lt;&lt; "Invalid deletion!" &lt;&lt; endl;<br>      exit(1);<br>   }<br>     if (prevPtr == NULL)<br>   {<br>      p = front;<br>      front = front-&gt;NextNode();<br>   }<br>   else<br>    p = prevPtr-&gt;DeleteAfter();<br>   if (p == rear)<br>   {<br>      rear = prevPtr;<br>      position--;<br>   }<br>   currPtr = p-&gt;NextNode();<br>   FreeNode(p);<br>   size--;<br>}<br>#endif<br></pre></td></tr></table></figure>
+<p>使用： 代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include "LinkedList.h"<br>using namespace std;<br><br>int main()<br>{<br>	LinkedList&lt;int&gt; A, B;<br>	int a=0;<br>	cout&lt;&lt;"输入4个数用于创建链表A：";<br>	for(int i=0;i&lt;4;i++)<br>	{<br>	    cin&gt;&gt;a;<br>		A.InsertRear(a);<br>	}<br>    cout&lt;&lt;"输入3个数用于创建链表A：";<br>	for(int i=0;i&lt;3;i++)<br>	{<br>	    cin&gt;&gt;a;<br>		B.InsertRear(a);<br>	}<br>	A.Reset();<br>    B.Reset();<br>	cout &lt;&lt; "将B中的元素复制到链表A的尾部……" &lt;&lt; endl;<br>	B.Reset();<br>	while(!B.EndOfList())<br>	{<br>		A.InsertRear(B.Data());<br>		B.Next();<br>	}<br>	A.Reset();<br>	cout &lt;&lt; "合并之后，链表A的元素为：" ;<br>	while(!A.EndOfList())<br>	{<br>		cout &lt;&lt; A.Data() &lt;&lt; "   ";<br>		A.Next();<br>	}<br>	cout &lt;&lt; endl;<br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E4%B8%8E%E7%BB%93%E6%9E%84">算法与结构</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=Template">Template</a><a href="../../../../archive.html?tag=%E9%93%BE%E8%A1%A8">链表</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/06/08/c-shi-xian-chuang-jian-mo-ban-template-jie-dian-lei-1/index.html">c++实现创建模板（template）结点类 ↗</a><a href="../../../../2021/07/31/%E9%93%BE%E8%A1%A8%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/index.html">链表归并排序 ↗</a><a href="../../../../2021/07/31/%E9%93%BE%E8%A1%A8%E6%8F%92%E5%85%A5%E6%8E%92%E5%BA%8F/index.html">链表插入排序 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

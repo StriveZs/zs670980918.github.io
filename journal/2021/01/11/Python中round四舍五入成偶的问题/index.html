@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Python中round四舍五入成偶的问题 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/01/11/Python%E4%B8%ADround%E5%9B%9B%E8%88%8D%E4%BA%94%E5%85%A5%E6%88%90%E5%81%B6%E7%9A%84%E9%97%AE%E9%A2%98/">
+<meta name="description" content="Python中round四舍五入成偶的问题 · Python、round。Python中round四舍五入成偶的问题 今天在编写代码的时候发现了一个round的小问题，我对1.5使用round()得到的是2，但是我对2.5使用round（）的时候同样也得到的是2，经过我搜索发现，python3中round（）">
+<meta property="og:title" content="Python中round四舍五入成偶的问题 · StriveZs 的研究手记">
+<meta property="og:description" content="Python中round四舍五入成偶的问题 · Python、round。Python中round四舍五入成偶的问题 今天在编写代码的时候发现了一个round的小问题，我对1.5使用round()得到的是2，但是我对2.5使用round（）的时候同样也得到的是2，经过我搜索发现，python3中round（）">
+<meta property="og:url" content="https://strivezs.com/2021/01/11/Python%E4%B8%ADround%E5%9B%9B%E8%88%8D%E4%BA%94%E5%85%A5%E6%88%90%E5%81%B6%E7%9A%84%E9%97%AE%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Python中round四舍五入成偶的问题 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python中round四舍五入成偶的问题 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Python中round四舍五入成偶的问题 · Python、round。Python中round四舍五入成偶的问题 今天在编写代码的时候发现了一个round的小问题，我对1.5使用round()得到的是2，但是我对2.5使用round（）的时候同样也得到的是2，经过我搜索发现，python3中round（）">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/01/11/Python%E4%B8%ADround%E5%9B%9B%E8%88%8D%E4%BA%94%E5%85%A5%E6%88%90%E5%81%B6%E7%9A%84%E9%97%AE%E9%A2%98/","name":"Python中round四舍五入成偶的问题 · StriveZs 的研究手记","description":"Python中round四舍五入成偶的问题 · Python、round。Python中round四舍五入成偶的问题 今天在编写代码的时候发现了一个round的小问题，我对1.5使用round()得到的是2，但是我对2.5使用round（）的时候同样也得到的是2，经过我搜索发现，python3中round（）","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Python中round四舍五入成偶的问题","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/01/11/Python%E4%B8%ADround%E5%9B%9B%E8%88%8D%E4%BA%94%E5%85%A5%E6%88%90%E5%81%B6%E7%9A%84%E9%97%AE%E9%A2%98/","datePublished":"2021-01-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.01.11　 /　 Python · round</div><h1>Python中round四舍五入成偶的问题</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Python中round四舍五入成偶的问题"># Python中round四舍五入成偶的问题
+今天在编写代码的时候发现了一个round的小问题，我对1.5使用round()得到的是2，但是我对2.5使用round（）的时候同样也得到的是2，经过我搜索发现，python3中round（）会对1.5 2.5这类到相邻整数距离相同的数字取偶数整数，而不是按照大家正常认为的四舍五入。  
+
+
+在Python2和Python3中对于round()函数的取值的的区别
+
+例：
+
+1.  Python2中对round()函数的取值
+```
+print(round(24.5))
+输出结果：
+
+25
+```
+
+2.  当Python中对同样的数进行round()函数的取值
+```
+print(round(24.5))
+输出结果：
+
+24
+```
+
+在Python2中和Python3中对同一个数进行round()取值时，结果却不同
+
+很简单，在Python2中对于round()取值就是数学概念进行四舍五入
+
+ 
+
+下面是Python3中对不同数的进行round()函数的取值
+```
+print(round(22.5))
+print(round(23.5))
+print(round(22.51))
+ 
+输出结果：
+
+22
+24
+23
+```
+
+当对22.5取值是舍
+
+当对23.5取值是进
+
+当对22.51取值是进
+
+这样就可以证明了：
+
+①.当被修约的值为5时，如果他前面的数为偶数且被修约数的后面没有数时则舍弃；
+
+②.当被修约的值为5时，如果他前面的数为奇数时则进位；
+
+③.当被修约的值为5时，如果他前面的数为偶数时且被修约数的后面还有数时，则进位。
+</textarea></div><article><h1>Python中round四舍五入成偶的问题</h1>
+<p>今天在编写代码的时候发现了一个round的小问题，我对1.5使用round()得到的是2，但是我对2.5使用round（）的时候同样也得到的是2，经过我搜索发现，python3中round（）会对1.5 2.5这类到相邻整数距离相同的数字取偶数整数，而不是按照大家正常认为的四舍五入。</p>
+<p>在Python2和Python3中对于round()函数的取值的的区别</p>
+<p>例：</p>
+<ol>
+<li>Python2中对round()函数的取值</li>
+</ol>
+<figure><table><tr><td><pre>print(round(24.5))<br>输出结果：<br><br>25<br></pre></td></tr></table></figure>
+<ol>
+<li>当Python中对同样的数进行round()函数的取值</li>
+</ol>
+<figure><table><tr><td><pre>print(round(24.5))<br>输出结果：<br><br>24<br></pre></td></tr></table></figure>
+<p>在Python2中和Python3中对同一个数进行round()取值时，结果却不同</p>
+<p>很简单，在Python2中对于round()取值就是数学概念进行四舍五入</p>
+<p>下面是Python3中对不同数的进行round()函数的取值</p>
+<figure><table><tr><td><pre>print(round(22.5))<br>print(round(23.5))<br>print(round(22.51))<br> <br>输出结果：<br><br>22<br>24<br>23<br></pre></td></tr></table></figure>
+<p>当对22.5取值是舍</p>
+<p>当对23.5取值是进</p>
+<p>当对22.51取值是进</p>
+<p>这样就可以证明了：</p>
+<p>①.当被修约的值为5时，如果他前面的数为偶数且被修约数的后面没有数时则舍弃；</p>
+<p>②.当被修约的值为5时，如果他前面的数为奇数时则进位；</p>
+<p>③.当被修约的值为5时，如果他前面的数为偶数时且被修约数的后面还有数时，则进位。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=round">round</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/02/02/Python%E2%80%94itertools%E5%BA%93%E4%BD%BF%E7%94%A8/index.html">Python—itertools库使用 ↗</a><a href="../../../../2019/01/19/python-sui-ji-mi-ma-sheng-cheng-bing-pan-duan-qiang-du-1/index.html">Python随机密码生成并判断强度 ↗</a><a href="../../../../2019/01/15/python-de-pep8-feng-ge-1/index.html">Python的PEP8风格 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

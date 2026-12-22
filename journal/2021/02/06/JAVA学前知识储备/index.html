@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>JAVA学前知识储备 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/02/06/JAVA%E5%AD%A6%E5%89%8D%E7%9F%A5%E8%AF%86%E5%82%A8%E5%A4%87/">
+<meta name="description" content="JAVA学前知识储备 · Java、知识点。JAVA学前知识储备 ¶ JAVA的三大版本 JAVASE是用于桌面端的开发 JAVAME适用于嵌入式小型设备的开发 JAVAEE是WEB端的开发 ¶ JDK JRE JVM 用一张图来说明： JDK: Java Development Kit 开发者工具 JRE:">
+<meta property="og:title" content="JAVA学前知识储备 · StriveZs 的研究手记">
+<meta property="og:description" content="JAVA学前知识储备 · Java、知识点。JAVA学前知识储备 ¶ JAVA的三大版本 JAVASE是用于桌面端的开发 JAVAME适用于嵌入式小型设备的开发 JAVAEE是WEB端的开发 ¶ JDK JRE JVM 用一张图来说明： JDK: Java Development Kit 开发者工具 JRE:">
+<meta property="og:url" content="https://strivezs.com/2021/02/06/JAVA%E5%AD%A6%E5%89%8D%E7%9F%A5%E8%AF%86%E5%82%A8%E5%A4%87/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="JAVA学前知识储备 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JAVA学前知识储备 · StriveZs 的研究手记">
+<meta name="twitter:description" content="JAVA学前知识储备 · Java、知识点。JAVA学前知识储备 ¶ JAVA的三大版本 JAVASE是用于桌面端的开发 JAVAME适用于嵌入式小型设备的开发 JAVAEE是WEB端的开发 ¶ JDK JRE JVM 用一张图来说明： JDK: Java Development Kit 开发者工具 JRE:">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/02/06/JAVA%E5%AD%A6%E5%89%8D%E7%9F%A5%E8%AF%86%E5%82%A8%E5%A4%87/","name":"JAVA学前知识储备 · StriveZs 的研究手记","description":"JAVA学前知识储备 · Java、知识点。JAVA学前知识储备 ¶ JAVA的三大版本 JAVASE是用于桌面端的开发 JAVAME适用于嵌入式小型设备的开发 JAVAEE是WEB端的开发 ¶ JDK JRE JVM 用一张图来说明： JDK: Java Development Kit 开发者工具 JRE:","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"JAVA学前知识储备","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/02/06/JAVA%E5%AD%A6%E5%89%8D%E7%9F%A5%E8%AF%86%E5%82%A8%E5%A4%87/","datePublished":"2021-02-06"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.02.06　 /　 Java · 知识点</div><h1>JAVA学前知识储备</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="JAVA学前知识储备"># JAVA学前知识储备
+## JAVA的三大版本
+- JAVASE是用于桌面端的开发
+- JAVAME适用于嵌入式小型设备的开发
+- JAVAEE是WEB端的开发
+
+## JDK JRE JVM
+用一张图来说明：  
+
+![figure.1](https://ss1.bdstatic.com/70cFuXSh_Q1YnxGkpoWK1HF6hhy/it/u=485650522,435650293&amp;fm=11&amp;gp=0.jpg)
+
+- JDK: Java Development Kit 开发者工具
+- JRE: Java Runtime Enviroment 运行时环境
+- JVM: Java Virtual Machine 虚拟机
+
+## Hello World
+新建一个文件，来编写hello world代码，注意文件名的后缀是.java结尾，而且文件名和类名要一样(区分大小写)。  
+
+代码:
+
+```
+public class hello{
+    public static void main(String [] args){
+        System.out.print(&quot;Hello World&quot;);
+    }
+}
+```
+结果:  
+
+![figure.2](https://gitee.com/zyp521/upload_image/raw/master/PY0gco.png)
+
+## JAVA运行机制
+- 编译型
+- 解释型
+
+## 设置IDEA背景图
+1. 设置里面搜索 Set Background Image  ，右键点击第一个，给设置背景的方法添加个快捷键 随便设置一个 不常用的（ctrl alt 0）
+
+![figure.3](https://gitee.com/zyp521/upload_image/raw/master/gJ12if.png)
+
+2. 点击OK之后 按下你设置的快捷键 来选择你心仪的图片~~  其中的Opacity滚动条是用来调节透明度的~
+
+![figure.4](https://gitee.com/zyp521/upload_image/raw/master/JjstyW.png)
+
+效果:
+
+![figure.5](https://gitee.com/zyp521/upload_image/raw/master/VtCq3O.png)
+</textarea></div><article><h1>JAVA学前知识储备</h1>
+<h2><a>¶</a>JAVA的三大版本</h2>
+<ul>
+<li>JAVASE是用于桌面端的开发</li>
+<li>JAVAME适用于嵌入式小型设备的开发</li>
+<li>JAVAEE是WEB端的开发</li>
+</ul>
+<h2><a>¶</a>JDK JRE JVM</h2>
+<p>用一张图来说明：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://ss1.bdstatic.com/70cFuXSh_Q1YnxGkpoWK1HF6hhy/it/u=485650522,435650293&amp;fm=11&amp;gp=0.jpg" alt="figure.1"></p>
+<ul>
+<li>JDK: Java Development Kit 开发者工具</li>
+<li>JRE: Java Runtime Enviroment 运行时环境</li>
+<li>JVM: Java Virtual Machine 虚拟机</li>
+</ul>
+<h2><a>¶</a>Hello World</h2>
+<p>新建一个文件，来编写hello world代码，注意文件名的后缀是.java结尾，而且文件名和类名要一样(区分大小写)。</p>
+<p>代码:</p>
+<figure><table><tr><td><pre>public class hello{<br>    public static void main(String [] args){<br>        System.out.print("Hello World");<br>    }<br>}<br></pre></td></tr></table></figure>
+<p>结果:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/PY0gco.png" alt="figure.2"></p>
+<h2><a>¶</a>JAVA运行机制</h2>
+<ul>
+<li>编译型</li>
+<li>解释型</li>
+</ul>
+<h2><a>¶</a>设置IDEA背景图</h2>
+<ol>
+<li>设置里面搜索 Set Background Image  ，右键点击第一个，给设置背景的方法添加个快捷键 随便设置一个 不常用的（ctrl alt 0）</li>
+</ol>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/gJ12if.png" alt="figure.3"></p>
+<ol>
+<li>点击OK之后 按下你设置的快捷键 来选择你心仪的图片~~  其中的Opacity滚动条是用来调节透明度的~</li>
+</ol>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/JjstyW.png" alt="figure.4"></p>
+<p>效果:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/VtCq3O.png" alt="figure.5"></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Java">Java</a><a href="../../../../archive.html?tag=%E7%9F%A5%E8%AF%86%E7%82%B9">知识点</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/07/04/java-an-zhuang-yi-ji-huan-jing-pei-zhi-1/index.html">Java安装以及环境配置 ↗</a><a href="../../../../2018/04/06/shi-yong-java-he-javafx-shi-xian-jing-zi-you-xi-1/index.html">使用java和javafx实现井字游戏 ↗</a><a href="../../../../2021/07/23/%E6%B3%A2%E5%85%B0%E5%BC%8F%E5%92%8C%E9%80%86%E6%B3%A2%E5%85%B0%E5%BC%8F/index.html">LeetCode 波兰式和逆波兰式 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

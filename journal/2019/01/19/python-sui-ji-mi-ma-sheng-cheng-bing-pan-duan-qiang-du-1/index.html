@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Python随机密码生成并判断强度 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/01/19/python-sui-ji-mi-ma-sheng-cheng-bing-pan-duan-qiang-du-1/">
+<meta name="description" content="Python随机密码生成并判断强度 · Python、随机密码。查看原文配图（旧图床）↗ 能够根据需求生成指定长度的密码。 密码满足的规则（密码至少包含以下四条规则中的三条）： 1.大写字母（A-Z） 2.小写字母（a-z） 3.数字（0-9） 4.特殊字符（!,%,@,#等等） 密码强度判断的规则： 1.打">
+<meta property="og:title" content="Python随机密码生成并判断强度 · StriveZs 的研究手记">
+<meta property="og:description" content="Python随机密码生成并判断强度 · Python、随机密码。查看原文配图（旧图床）↗ 能够根据需求生成指定长度的密码。 密码满足的规则（密码至少包含以下四条规则中的三条）： 1.大写字母（A-Z） 2.小写字母（a-z） 3.数字（0-9） 4.特殊字符（!,%,@,#等等） 密码强度判断的规则： 1.打">
+<meta property="og:url" content="https://strivezs.com/2019/01/19/python-sui-ji-mi-ma-sheng-cheng-bing-pan-duan-qiang-du-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Python随机密码生成并判断强度 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python随机密码生成并判断强度 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Python随机密码生成并判断强度 · Python、随机密码。查看原文配图（旧图床）↗ 能够根据需求生成指定长度的密码。 密码满足的规则（密码至少包含以下四条规则中的三条）： 1.大写字母（A-Z） 2.小写字母（a-z） 3.数字（0-9） 4.特殊字符（!,%,@,#等等） 密码强度判断的规则： 1.打">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/01/19/python-sui-ji-mi-ma-sheng-cheng-bing-pan-duan-qiang-du-1/","name":"Python随机密码生成并判断强度 · StriveZs 的研究手记","description":"Python随机密码生成并判断强度 · Python、随机密码。查看原文配图（旧图床）↗ 能够根据需求生成指定长度的密码。 密码满足的规则（密码至少包含以下四条规则中的三条）： 1.大写字母（A-Z） 2.小写字母（a-z） 3.数字（0-9） 4.特殊字符（!,%,@,#等等） 密码强度判断的规则： 1.打","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Python随机密码生成并判断强度","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/01/19/python-sui-ji-mi-ma-sheng-cheng-bing-pan-duan-qiang-du-1/","datePublished":"2019-01-19"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.01.19　 /　 Python · 随机密码</div><h1>Python随机密码生成并判断强度</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Python随机密码生成并判断强度"># Python随机密码生成并判断强度
+
+（旧站配图链接已移除） 能够根据需求生成指定长度的密码。 密码满足的规则（密码至少包含以下四条规则中的三条）： 1.大写字母（A-Z） 2.小写字母（a-z） 3.数字（0-9） 4.特殊字符（!,%,@,#等等） 密码强度判断的规则： 1.打分规则说明 2.如果密码中小写字母和大写字母的个数相差不超过2 则认为得分应该较高 3.如果密码中数字的个数小于等于密码总长度的一般是认为得分较高 4.如果得到的密码中含有标签符号则认为得分较高 代码：
+```
+import string
+import random
+lowercase = string.ascii_lowercase #所有小写字母
+uppercase = string.ascii_uppercase #所有大写字母
+digits = string.digits #所有数字
+punction = string.punctuation #所有标点符号
+
+def judge(str1, r1, r2, r3, r4):
+    grade = 0  # 计分器
+    if abs(r1 - r2) &gt;= 0 and abs(r1 - r2) &lt;= 2:
+        grade = grade + 50
+    else:
+        grade = grade + 30
+    if r3 &lt;= round(int(length) / 2):
+        grade = grade + 30
+    else:
+        grade = grade + 20
+    if r4 == 0:
+        grade = grade - 0  # 不加分
+    else:
+        grade = grade + 20
+
+    if grade &gt;= 80:
+        print(&quot;该密码强度为高&quot;)
+    elif grade &lt; 80 and grade &gt;= 70:
+        print(&quot;该密码强度为较高&quot;)
+    elif grade &lt; 70 and grade &gt;= 60:
+        print(&quot;该密码强度为中等&quot;)
+    else:
+        print(&quot;该密码强度为较差&quot;)  # 由于采用随机生成也个字符所占的比例差不多 所以不存在很差的密码
+
+length = input(&#x27;请输入你想要的密码长度：&#x27;)
+#使用round防止在除法时得出小数
+r1 = random.randint(1,round(int(length)*2/5)) #乘以五分之二来确保随机出来的小写字母的个数不会过大
+r2 = random.randint(1,round((int(length)-r1)*2/5)) #乘以五分之二保证生成的大谢罪不会过多导致数字和标点符号过少
+r3 = random.randint(1,(int(length)-r1-r2))
+r4 = int(length)-r1-r2-r3
+#保存用于密码强度判断
+d1=r1
+d2=r2
+d3=r3
+d4=r4
+print(&#x27;小写字母的长度:&#x27;,r1)
+print(&#x27;大写字母的长度:&#x27;,r2)
+print(&#x27;数字的长度:&#x27;,r3)
+print(&#x27;标点符号的长度:&#x27;,r4)
+
+list = \[\] #用来存储随机出来的数据
+while r1 !=0 or r2!=0 or r3!=0 or r4!=0:
+    m = random.randint(1,4)  #四选1来生成一种字符
+    if m == 1 and r1&gt;0:
+        num = random.randint(0,len(lowercase)-1)
+        list.append(lowercase\[num\])
+        r1 = r1-1
+    if m == 2 and r2&gt;0:
+        num = random.randint(0,len(uppercase)-1)
+        list.append(uppercase\[num\])
+        r2 = r2-1
+    if m == 3 and r3&gt;0:
+        num = random.randint(0,len(digits)-1)
+        list.append(digits\[num\])
+        r3 = r3-1
+    if m==4 and r4&gt;0:
+        num = random.randint(0,len(punction)-1)
+        list.append(punction\[num\])
+        r4 = r4-1
+
+print(&#x27;随机生成的密码为&#x27;,end=&#x27;&#x27;)
+str1 = &#x27;&#x27;.join(list)
+print(str1)
+
+judge(str1,d1,d2,d3,d4)
+```
+使用： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 能够根据需求生成指定长度的密码。 密码满足的规则（密码至少包含以下四条规则中的三条）： 1.大写字母（A-Z） 2.小写字母（a-z） 3.数字（0-9） 4.特殊字符（!,%,@,#等等） 密码强度判断的规则： 1.打分规则说明 2.如果密码中小写字母和大写字母的个数相差不超过2 则认为得分应该较高 3.如果密码中数字的个数小于等于密码总长度的一般是认为得分较高 4.如果得到的密码中含有标签符号则认为得分较高 代码：</p>
+<figure><table><tr><td><pre>import string<br>import random<br>lowercase = string.ascii_lowercase #所有小写字母<br>uppercase = string.ascii_uppercase #所有大写字母<br>digits = string.digits #所有数字<br>punction = string.punctuation #所有标点符号<br><br>def judge(str1, r1, r2, r3, r4):<br>    grade = 0  # 计分器<br>    if abs(r1 - r2) &gt;= 0 and abs(r1 - r2) &lt;= 2:<br>        grade = grade + 50<br>    else:<br>        grade = grade + 30<br>    if r3 &lt;= round(int(length) / 2):<br>        grade = grade + 30<br>    else:<br>        grade = grade + 20<br>    if r4 == 0:<br>        grade = grade - 0  # 不加分<br>    else:<br>        grade = grade + 20<br><br>    if grade &gt;= 80:<br>        print("该密码强度为高")<br>    elif grade &lt; 80 and grade &gt;= 70:<br>        print("该密码强度为较高")<br>    elif grade &lt; 70 and grade &gt;= 60:<br>        print("该密码强度为中等")<br>    else:<br>        print("该密码强度为较差")  # 由于采用随机生成也个字符所占的比例差不多 所以不存在很差的密码<br><br>length = input('请输入你想要的密码长度：')<br>#使用round防止在除法时得出小数<br>r1 = random.randint(1,round(int(length)*2/5)) #乘以五分之二来确保随机出来的小写字母的个数不会过大<br>r2 = random.randint(1,round((int(length)-r1)*2/5)) #乘以五分之二保证生成的大谢罪不会过多导致数字和标点符号过少<br>r3 = random.randint(1,(int(length)-r1-r2))<br>r4 = int(length)-r1-r2-r3<br>#保存用于密码强度判断<br>d1=r1<br>d2=r2<br>d3=r3<br>d4=r4<br>print('小写字母的长度:',r1)<br>print('大写字母的长度:',r2)<br>print('数字的长度:',r3)<br>print('标点符号的长度:',r4)<br><br>list = \[\] #用来存储随机出来的数据<br>while r1 !=0 or r2!=0 or r3!=0 or r4!=0:<br>    m = random.randint(1,4)  #四选1来生成一种字符<br>    if m == 1 and r1&gt;0:<br>        num = random.randint(0,len(lowercase)-1)<br>        list.append(lowercase\[num\])<br>        r1 = r1-1<br>    if m == 2 and r2&gt;0:<br>        num = random.randint(0,len(uppercase)-1)<br>        list.append(uppercase\[num\])<br>        r2 = r2-1<br>    if m == 3 and r3&gt;0:<br>        num = random.randint(0,len(digits)-1)<br>        list.append(digits\[num\])<br>        r3 = r3-1<br>    if m==4 and r4&gt;0:<br>        num = random.randint(0,len(punction)-1)<br>        list.append(punction\[num\])<br>        r4 = r4-1<br><br>print('随机生成的密码为',end='')<br>str1 = ''.join(list)<br>print(str1)<br><br>judge(str1,d1,d2,d3,d4)<br></pre></td></tr></table></figure>
+<p>使用： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=%E9%9A%8F%E6%9C%BA%E5%AF%86%E7%A0%81">随机密码</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/01/15/python-de-pep8-feng-ge-1/index.html">Python的PEP8风格 ↗</a><a href="../../../../2018/10/08/shi-yong-qtdesigner-shi-xian-yi-ge-jian-dan-de-jie-mian-ju-ti-liu-cheng-1/index.html">使用QtDesigner实现一个简单的界面（具体流程） ↗</a><a href="../../../../2018/09/28/gei-pycharm-an-zhuang-qtdesigner-1/index.html">给PyCharm安装QtDesigner ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

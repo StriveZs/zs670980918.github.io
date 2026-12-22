@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1046（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1046-yi-ji-1/">
+<meta name="description" content="Pat_1046（乙级） · PAT。1046 划拳 （15 分） 原文地址 划拳是古老中国酒文化的一个有趣的组成部分。酒桌上两人划拳的方法为：每人口中喊出一个数字，同时用手比划出一个数字。如果谁比划出的数字正好等于两人喊出的数字之和，谁就赢了，输家罚一杯酒。两人同赢或两人同输则继续下一轮，直到唯一的赢家出现">
+<meta property="og:title" content="Pat_1046（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1046（乙级） · PAT。1046 划拳 （15 分） 原文地址 划拳是古老中国酒文化的一个有趣的组成部分。酒桌上两人划拳的方法为：每人口中喊出一个数字，同时用手比划出一个数字。如果谁比划出的数字正好等于两人喊出的数字之和，谁就赢了，输家罚一杯酒。两人同赢或两人同输则继续下一轮，直到唯一的赢家出现">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1046-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1046（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1046（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1046（乙级） · PAT。1046 划拳 （15 分） 原文地址 划拳是古老中国酒文化的一个有趣的组成部分。酒桌上两人划拳的方法为：每人口中喊出一个数字，同时用手比划出一个数字。如果谁比划出的数字正好等于两人喊出的数字之和，谁就赢了，输家罚一杯酒。两人同赢或两人同输则继续下一轮，直到唯一的赢家出现">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1046-yi-ji-1/","name":"Pat_1046（乙级） · StriveZs 的研究手记","description":"Pat_1046（乙级） · PAT。1046 划拳 （15 分） 原文地址 划拳是古老中国酒文化的一个有趣的组成部分。酒桌上两人划拳的方法为：每人口中喊出一个数字，同时用手比划出一个数字。如果谁比划出的数字正好等于两人喊出的数字之和，谁就赢了，输家罚一杯酒。两人同赢或两人同输则继续下一轮，直到唯一的赢家出现","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1046（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1046-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1046（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1046（乙级）"># Pat_1046（乙级）
+
+1046 划拳 （15 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805277847568384)
+
+划拳是古老中国酒文化的一个有趣的组成部分。酒桌上两人划拳的方法为：每人口中喊出一个数字，同时用手比划出一个数字。如果谁比划出的数字正好等于两人喊出的数字之和，谁就赢了，输家罚一杯酒。两人同赢或两人同输则继续下一轮，直到唯一的赢家出现。 下面给出甲、乙两人的划拳记录，请你统计他们最后分别喝了多少杯酒。
+
+### 输入格式：
+
+输入第一行先给出一个正整数 N（≤100），随后 N 行，每行给出一轮划拳的记录，格式为：
+
+    甲喊 甲划 乙喊 乙划
+    
+
+其中`喊`是喊出的数字，`划`是划出的数字，均为不超过 100 的正整数（两只手一起划）。
+
+### 输出格式：
+
+在一行中先后输出甲、乙两人喝酒的杯数，其间以一个空格分隔。
+
+### 输入样例：
+
+    5
+    8 10 9 12
+    5 10 5 10
+    3 8 5 12
+    12 18 1 13
+    4 16 12 15
+    
+
+### 输出样例：
+
+    1 2
+
+代码：
+```
+#include&lt;iostream&gt;
+
+using namespace std;
+
+int main(){
+    int num=0,Jia=0,Yi=0;
+    cin&gt;&gt;num;
+    for(int i=0;i&lt;num;i++){
+        int jia\_han,jia\_hua,yi\_han,yi\_hua,sum;
+        cin&gt;&gt;jia\_han&gt;&gt;jia\_hua&gt;&gt;yi\_han&gt;&gt;yi\_hua;
+        sum = jia\_han + yi\_han;
+        if(jia\_hua == sum &amp;&amp; yi\_hua == sum){
+            continue;
+        }
+        else if(sum == jia_hua){
+            Yi++;
+        }
+        else if(sum == yi_hua){
+            Jia++;
+        }
+    }
+    cout&lt;&lt;Jia&lt;&lt;&quot; &quot;&lt;&lt;Yi&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1046 划拳 （15 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805277847568384" rel="noreferrer">原文地址</a></p>
+<p>划拳是古老中国酒文化的一个有趣的组成部分。酒桌上两人划拳的方法为：每人口中喊出一个数字，同时用手比划出一个数字。如果谁比划出的数字正好等于两人喊出的数字之和，谁就赢了，输家罚一杯酒。两人同赢或两人同输则继续下一轮，直到唯一的赢家出现。 下面给出甲、乙两人的划拳记录，请你统计他们最后分别喝了多少杯酒。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行先给出一个正整数 N（≤100），随后 N 行，每行给出一轮划拳的记录，格式为：</p>
+<pre><code>甲喊 甲划 乙喊 乙划
+</code></pre>
+<p>其中<code>喊</code>是喊出的数字，<code>划</code>是划出的数字，均为不超过 100 的正整数（两只手一起划）。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中先后输出甲、乙两人喝酒的杯数，其间以一个空格分隔。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>5
+8 10 9 12
+5 10 5 10
+3 8 5 12
+12 18 1 13
+4 16 12 15
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>1 2
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br><br>using namespace std;<br><br>int main(){<br>    int num=0,Jia=0,Yi=0;<br>    cin&gt;&gt;num;<br>    for(int i=0;i&lt;num;i++){<br>        int jia\_han,jia\_hua,yi\_han,yi\_hua,sum;<br>        cin&gt;&gt;jia\_han&gt;&gt;jia\_hua&gt;&gt;yi\_han&gt;&gt;yi\_hua;<br>        sum = jia\_han + yi\_han;<br>        if(jia\_hua == sum &amp;&amp; yi\_hua == sum){<br>            continue;<br>        }<br>        else if(sum == jia_hua){<br>            Yi++;<br>        }<br>        else if(sum == yi_hua){<br>            Jia++;<br>        }<br>    }<br>    cout&lt;&lt;Jia&lt;&lt;" "&lt;&lt;Yi&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1047-yi-ji-1/index.html">Pat_1047（乙级） ↗</a><a href="../../../../2019/03/12/pat-1045-yi-ji-1/index.html">Pat_1045（乙级） ↗</a><a href="../../../../2019/03/12/pat-1048-yi-ji-1/index.html">Pat_1048（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

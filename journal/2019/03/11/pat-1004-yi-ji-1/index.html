@@ -1,0 +1,176 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1004（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/11/pat-1004-yi-ji-1/">
+<meta name="description" content="Pat_1004（乙级） · PAT。1004 成绩排名 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805321640296448 读入 n（&gt;0）名学生的姓名、学号、成绩，分别输出成绩最高和成绩最低学生的">
+<meta property="og:title" content="Pat_1004（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1004（乙级） · PAT。1004 成绩排名 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805321640296448 读入 n（&gt;0）名学生的姓名、学号、成绩，分别输出成绩最高和成绩最低学生的">
+<meta property="og:url" content="https://strivezs.com/2019/03/11/pat-1004-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1004（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1004（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1004（乙级） · PAT。1004 成绩排名 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805321640296448 读入 n（&gt;0）名学生的姓名、学号、成绩，分别输出成绩最高和成绩最低学生的">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/11/pat-1004-yi-ji-1/","name":"Pat_1004（乙级） · StriveZs 的研究手记","description":"Pat_1004（乙级） · PAT。1004 成绩排名 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805321640296448 读入 n（>0）名学生的姓名、学号、成绩，分别输出成绩最高和成绩最低学生的","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1004（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/11/pat-1004-yi-ji-1/","datePublished":"2019-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.11　 /　 PAT</div><h1>Pat_1004（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1004（乙级）"># Pat_1004（乙级）
+
+1004 成绩排名 （20 分） 地址：https://pintia.cn/problem-sets/994805260223102976/problems/994805321640296448
+
+读入 n（&gt;0）名学生的姓名、学号、成绩，分别输出成绩最高和成绩最低学生的姓名和学号。
+
+### 输入格式：
+
+每个测试输入包含 1 个测试用例，格式为
+
+    第 1 行：正整数 n
+    第 2 行：第 1 个学生的姓名 学号 成绩
+    第 3 行：第 2 个学生的姓名 学号 成绩
+      ... ... ...
+    第 n+1 行：第 n 个学生的姓名 学号 成绩
+    
+
+其中`姓名`和`学号`均为不超过 10 个字符的字符串，成绩为 0 到 100 之间的一个整数，这里保证在一组测试用例中没有两个学生的成绩是相同的。
+
+### 输出格式：
+
+对每个测试用例输出 2 行，第 1 行是成绩最高学生的姓名和学号，第 2 行是成绩最低学生的姓名和学号，字符串间有 1 空格。
+
+### 输入样例：
+
+    3
+    Joe Math990112 89
+    Mike CS991301 100
+    Mary EE990830 95
+    
+
+### 输出样例：
+
+    Mike CS991301
+    Joe Math990112
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string&gt;
+#include&lt;deque&gt;
+
+using namespace std;
+
+struct paixu{
+    string name;
+    string ID;
+    int grade;
+};
+
+void zijian(int n\[\],int len){
+    int t = len;
+    bool flag = false;
+    do{
+        if((n\[t\]-1)&gt;=0){
+            n\[t\]--;
+            flag = true;
+        }
+        else{
+            n\[t\] = 9;
+            t--;
+        }
+    }while(flag!=true);
+}
+
+bool equalZero(int n\[\],int len){
+    bool flag = true;
+    for(int i=0;i&lt;len;i++){
+        if(n\[i\]!=0){
+            flag = false;
+            break;
+        }
+    }
+    return flag;
+}
+//选择排序
+void Sorted(deque&lt;paixu&gt; test){
+    int t;
+    for(int i=0;i&lt;test.size()-1;i++){
+       t = i;
+       for(int j=i+1;j&lt;test.size();j++){
+            if(test\[j\].grade &gt; test\[t\].grade){
+                swap(test\[i\],test\[j\]);
+            }
+       }
+    }
+}
+
+int main(){
+    deque&lt;paixu&gt; mess;
+    deque&lt;paixu&gt; result;
+    string number;
+    cin&gt;&gt;number;
+    int BigNum\[number.length()\];
+    for(int i=number.length()-1;i&gt;=0;i--){
+        BigNum\[i\] = number\[i\] - &#x27;0&#x27;;
+    }
+    while(equalZero(BigNum,number.length()) == false){
+        paixu text;
+        string s1;
+        string s2;
+        int num;
+        cin&gt;&gt;s1;
+        cin&gt;&gt;s2;
+        cin&gt;&gt;num;
+        text.name = s1;
+        text.ID = s2;
+        text.grade = num;
+        mess.push_back(text);
+        zijian(BigNum,number.length()-1);
+    }
+    int t;
+    for(int i=0;i&lt;mess.size()-1;i++){
+       t =  i;
+       for(int j=i+1;j&lt;mess.size();j++){
+            if(mess\[j\].grade &gt; mess\[t\].grade){
+                swap(mess\[t\],mess\[j\]);
+            }
+       }
+    }
+    /*for(int i=0;i&lt;mess.size();i++){
+        cout&lt;&lt;mess\[i\].grade&lt;&lt;endl;
+    }*/
+    cout&lt;&lt;mess\[0\].name&lt;&lt;&quot; &quot;&lt;&lt;mess\[0\].ID&lt;&lt;endl;
+    cout&lt;&lt;mess\[mess.size()-1\].name&lt;&lt;&quot; &quot;&lt;&lt;mess\[mess.size()-1\].ID&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1004 成绩排名 （20 分） 地址：<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805321640296448" rel="noreferrer">https://pintia.cn/problem-sets/994805260223102976/problems/994805321640296448</a></p>
+<p>读入 n（&gt;0）名学生的姓名、学号、成绩，分别输出成绩最高和成绩最低学生的姓名和学号。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>每个测试输入包含 1 个测试用例，格式为</p>
+<pre><code>第 1 行：正整数 n
+第 2 行：第 1 个学生的姓名 学号 成绩
+第 3 行：第 2 个学生的姓名 学号 成绩
+  ... ... ...
+第 n+1 行：第 n 个学生的姓名 学号 成绩
+</code></pre>
+<p>其中<code>姓名</code>和<code>学号</code>均为不超过 10 个字符的字符串，成绩为 0 到 100 之间的一个整数，这里保证在一组测试用例中没有两个学生的成绩是相同的。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>对每个测试用例输出 2 行，第 1 行是成绩最高学生的姓名和学号，第 2 行是成绩最低学生的姓名和学号，字符串间有 1 空格。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>3
+Joe Math990112 89
+Mike CS991301 100
+Mary EE990830 95
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>Mike CS991301
+Joe Math990112
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string&gt;<br>#include&lt;deque&gt;<br><br>using namespace std;<br><br>struct paixu{<br>    string name;<br>    string ID;<br>    int grade;<br>};<br><br>void zijian(int n\[\],int len){<br>    int t = len;<br>    bool flag = false;<br>    do{<br>        if((n\[t\]-1)&gt;=0){<br>            n\[t\]--;<br>            flag = true;<br>        }<br>        else{<br>            n\[t\] = 9;<br>            t--;<br>        }<br>    }while(flag!=true);<br>}<br><br>bool equalZero(int n\[\],int len){<br>    bool flag = true;<br>    for(int i=0;i&lt;len;i++){<br>        if(n\[i\]!=0){<br>            flag = false;<br>            break;<br>        }<br>    }<br>    return flag;<br>}<br>//选择排序<br>void Sorted(deque&lt;paixu&gt; test){<br>    int t;<br>    for(int i=0;i&lt;test.size()-1;i++){<br>       t = i;<br>       for(int j=i+1;j&lt;test.size();j++){<br>            if(test\[j\].grade &gt; test\[t\].grade){<br>                swap(test\[i\],test\[j\]);<br>            }<br>       }<br>    }<br>}<br><br>int main(){<br>    deque&lt;paixu&gt; mess;<br>    deque&lt;paixu&gt; result;<br>    string number;<br>    cin&gt;&gt;number;<br>    int BigNum\[number.length()\];<br>    for(int i=number.length()-1;i&gt;=0;i--){<br>        BigNum\[i\] = number\[i\] - '0';<br>    }<br>    while(equalZero(BigNum,number.length()) == false){<br>        paixu text;<br>        string s1;<br>        string s2;<br>        int num;<br>        cin&gt;&gt;s1;<br>        cin&gt;&gt;s2;<br>        cin&gt;&gt;num;<br>        text.name = s1;<br>        text.ID = s2;<br>        text.grade = num;<br>        mess.push_back(text);<br>        zijian(BigNum,number.length()-1);<br>    }<br>    int t;<br>    for(int i=0;i&lt;mess.size()-1;i++){<br>       t =  i;<br>       for(int j=i+1;j&lt;mess.size();j++){<br>            if(mess\[j\].grade &gt; mess\[t\].grade){<br>                swap(mess\[t\],mess\[j\]);<br>            }<br>       }<br>    }<br>    /*for(int i=0;i&lt;mess.size();i++){<br>        cout&lt;&lt;mess\[i\].grade&lt;&lt;endl;<br>    }*/<br>    cout&lt;&lt;mess\[0\].name&lt;&lt;" "&lt;&lt;mess\[0\].ID&lt;&lt;endl;<br>    cout&lt;&lt;mess\[mess.size()-1\].name&lt;&lt;" "&lt;&lt;mess\[mess.size()-1\].ID&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/11/pat-1005-yi-ji-1/index.html">Pat_1005（乙级） ↗</a><a href="../../../../2019/03/11/pat-1003-yi-ji-1/index.html">Pat_1003（乙级） ↗</a><a href="../../../../2019/03/11/pat-1006-yi-ji-1/index.html">Pat_1006（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.32 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/02/04/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%BA%8C%E9%A2%98/">
+<meta name="description" content="LeetCode No.32 · 编程、LeetCode、OJ。LeetCode第三十二题 ¶ 题目描述 给你一个只包含 ‘(’ 和 ‘)’ 的字符串，找出最长有效（格式正确且连续）括号子串的长度。 示例 1： 输入：s = &quot;(()&quot; 输出：2 解释：最长有效括号子串是 &quot;()&quot; 示例 2： 输入：s = ">
+<meta property="og:title" content="LeetCode No.32 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.32 · 编程、LeetCode、OJ。LeetCode第三十二题 ¶ 题目描述 给你一个只包含 ‘(’ 和 ‘)’ 的字符串，找出最长有效（格式正确且连续）括号子串的长度。 示例 1： 输入：s = &quot;(()&quot; 输出：2 解释：最长有效括号子串是 &quot;()&quot; 示例 2： 输入：s = ">
+<meta property="og:url" content="https://strivezs.com/2021/02/04/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%BA%8C%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.32 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.32 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.32 · 编程、LeetCode、OJ。LeetCode第三十二题 ¶ 题目描述 给你一个只包含 ‘(’ 和 ‘)’ 的字符串，找出最长有效（格式正确且连续）括号子串的长度。 示例 1： 输入：s = &quot;(()&quot; 输出：2 解释：最长有效括号子串是 &quot;()&quot; 示例 2： 输入：s = ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/02/04/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%BA%8C%E9%A2%98/","name":"LeetCode No.32 · StriveZs 的研究手记","description":"LeetCode No.32 · 编程、LeetCode、OJ。LeetCode第三十二题 ¶ 题目描述 给你一个只包含 ‘(’ 和 ‘)’ 的字符串，找出最长有效（格式正确且连续）括号子串的长度。 示例 1： 输入：s = \"(()\" 输出：2 解释：最长有效括号子串是 \"()\" 示例 2： 输入：s = ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.32","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/02/04/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%BA%8C%E9%A2%98/","datePublished":"2021-02-04"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.02.04　 /　 编程 · LeetCode · OJ · 动态规划 · 栈</div><h1>LeetCode No.32</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.32"># LeetCode No.32
+
+# LeetCode第三十二题
+## 题目描述
+给你一个只包含 &#x27;(&#x27; 和 &#x27;)&#x27; 的字符串，找出最长有效（格式正确且连续）括号子串的长度。
+
+ 
+```
+示例 1：
+
+输入：s = &quot;(()&quot;
+输出：2
+解释：最长有效括号子串是 &quot;()&quot;
+示例 2：
+
+输入：s = &quot;)()())&quot;
+输出：4
+解释：最长有效括号子串是 &quot;()()&quot;
+示例 3：
+
+输入：s = &quot;&quot;
+输出：0
+ 
+
+提示：
+
+0 &lt;= s.length &lt;= 3 * 104
+s[i] 为 &#x27;(&#x27; 或 &#x27;)&#x27;
+```
+
+## 代码
+```
+class Solution(object):
+    def longestValidParentheses(self, s):
+        &quot;&quot;&quot;
+        :type s: str
+        :rtype: int
+        核心思想：使用动态规划求解问题
+                碰到&quot;)&quot; 为基础长度为2
+                内部连在一起的的长度为dp[i-1]
+                外部连在一起的长度为dp[i-dp[i-1]-2]
+                状态转移方程为：2 + dp[i-1] + dp[i-dp[i-1]-2]
+        &quot;&quot;&quot;
+        length = len(s)
+        if length == 0:
+            return 0
+        dp = [0] * length
+        for i in range(1,length):
+        	# 当遇到右括号时，尝试向前匹配左括号
+            if s[i] == &#x27;)&#x27;:
+                pre = i - dp[i-1] -1
+                # 如果是左括号，则更新匹配长度
+                if pre &gt;= 0 and s[pre] == &#x27;(&#x27;:
+                    dp[i] = dp[i-1] + 2
+                    # 处理独立的括号对的情形 类似()()、()(())
+                    if pre &gt; 0:
+                        dp[i] += dp[pre-1]
+        return max(dp)
+    
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.longestValidParentheses(s = &quot;()(())))&quot;))
+```
+</textarea></div><article><h1>LeetCode第三十二题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给你一个只包含 ‘(’ 和 ‘)’ 的字符串，找出最长有效（格式正确且连续）括号子串的长度。</p>
+<p></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：s = "(()"<br>输出：2<br>解释：最长有效括号子串是 "()"<br>示例 2：<br><br>输入：s = ")()())"<br>输出：4<br>解释：最长有效括号子串是 "()()"<br>示例 3：<br><br>输入：s = ""<br>输出：0<br> <br><br>提示：<br><br>0 &lt;= s.length &lt;= 3 * 104<br>s[i] 为 '(' 或 ')'<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def longestValidParentheses(self, s):<br>        """<br>        :type s: str<br>        :rtype: int<br>        核心思想：使用动态规划求解问题<br>                碰到")" 为基础长度为2<br>                内部连在一起的的长度为dp[i-1]<br>                外部连在一起的长度为dp[i-dp[i-1]-2]<br>                状态转移方程为：2 + dp[i-1] + dp[i-dp[i-1]-2]<br>        """<br>        length = len(s)<br>        if length == 0:<br>            return 0<br>        dp = [0] * length<br>        for i in range(1,length):<br>        	# 当遇到右括号时，尝试向前匹配左括号<br>            if s[i] == ')':<br>                pre = i - dp[i-1] -1<br>                # 如果是左括号，则更新匹配长度<br>                if pre &gt;= 0 and s[pre] == '(':<br>                    dp[i] = dp[i-1] + 2<br>                    # 处理独立的括号对的情形 类似()()、()(())<br>                    if pre &gt; 0:<br>                        dp[i] += dp[pre-1]<br>        return max(dp)<br>    <br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.longestValidParentheses(s = "()(())))"))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92">动态规划</a><a href="../../../../archive.html?tag=%E6%A0%88">栈</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/01/25/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E9%A2%98/index.html">LeetCode No.20 ↗</a><a href="../../../../2021/04/01/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B8%80%E9%A2%98/index.html">LeetCode No.71 ↗</a><a href="../../../../2021/04/15/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%9B%9B%E9%A2%98/index.html">LeetCode No.84 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

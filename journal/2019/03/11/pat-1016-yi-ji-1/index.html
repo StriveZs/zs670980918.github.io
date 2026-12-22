@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1016（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/11/pat-1016-yi-ji-1/">
+<meta name="description" content="Pat_1016（乙级） · PAT。1016 部分A+B （15 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805306310115328 正整数 A 的“D​A​​（为 1 位整数）部分”定义为由 A 中所有 ">
+<meta property="og:title" content="Pat_1016（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1016（乙级） · PAT。1016 部分A+B （15 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805306310115328 正整数 A 的“D​A​​（为 1 位整数）部分”定义为由 A 中所有 ">
+<meta property="og:url" content="https://strivezs.com/2019/03/11/pat-1016-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1016（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1016（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1016（乙级） · PAT。1016 部分A+B （15 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805306310115328 正整数 A 的“D​A​​（为 1 位整数）部分”定义为由 A 中所有 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/11/pat-1016-yi-ji-1/","name":"Pat_1016（乙级） · StriveZs 的研究手记","description":"Pat_1016（乙级） · PAT。1016 部分A+B （15 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805306310115328 正整数 A 的“D​A​​（为 1 位整数）部分”定义为由 A 中所有 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1016（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/11/pat-1016-yi-ji-1/","datePublished":"2019-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.11　 /　 PAT</div><h1>Pat_1016（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1016（乙级）"># Pat_1016（乙级）
+
+1016 部分A+B （15 分） 地址：https://pintia.cn/problem-sets/994805260223102976/problems/994805306310115328
+
+正整数 A 的“D​A​​（为 1 位整数）部分”定义为由 A 中所有 D​A​​ 组成的新整数 P​A​​。例如：给定 A=3862767，D​A​​=6，则 A 的“6 部分”P​A​​ 是 66，因为 A 中有 2 个 6。 现给定 A、D​A​​、B、D​B​​，请编写程序计算 P​A​​+P​B​​。
+
+### 输入格式：
+
+输入在一行中依次给出 A、D​A​​、B、D​B​​，中间以空格分隔，其中 0&lt;A,B&lt;10​10​​。
+
+### 输出格式：
+
+在一行中输出 P​A​​+P​B​​ 的值。
+
+### 输入样例 1：
+
+    3862767 6 13530293 3
+    
+
+### 输出样例 1：
+
+    399
+    
+
+### 输入样例 2：
+
+    3862767 1 13530293 8
+    
+
+### 输出样例 2：
+
+    0
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+
+using namespace std;
+
+int charToint(char t,int num){
+    if(num == 0){
+        return 0;
+    }
+    else{
+        int result=0,temp=0,t1;
+        temp = t - &#x27;0&#x27;;
+        result = temp;
+        num--;
+        while(num&gt;0){
+            result = result*10 + temp;
+            num--;
+        }
+        return result;
+    }
+}
+int main(){
+    string A,Da,B,Db;
+    int Pa,Pb,numA=0,numB=0;
+    cin&gt;&gt;A&gt;&gt;Da&gt;&gt;B&gt;&gt;Db;
+    for(int i=0;i&lt;A.length();i++){
+        if(A\[i\] == Da\[0\]){
+            numA++;
+        }
+    }
+    for(int i=0;i&lt;B.length();i++){
+        if(B\[i\] == Db\[0\]){
+            numB++;
+        }
+    }
+    //cout&lt;&lt;&quot;test&quot;&lt;&lt;endl;
+    Pa = charToint(Da\[0\],numA);
+    Pb = charToint(Db\[0\],numB);
+    cout&lt;&lt;Pa + Pb&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1016 部分A+B （15 分） 地址：<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805306310115328" rel="noreferrer">https://pintia.cn/problem-sets/994805260223102976/problems/994805306310115328</a></p>
+<p>正整数 A 的“D​A​​（为 1 位整数）部分”定义为由 A 中所有 D​A​​ 组成的新整数 P​A​​。例如：给定 A=3862767，D​A​​=6，则 A 的“6 部分”P​A​​ 是 66，因为 A 中有 2 个 6。 现给定 A、D​A​​、B、D​B​​，请编写程序计算 P​A​​+P​B​​。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在一行中依次给出 A、D​A​​、B、D​B​​，中间以空格分隔，其中 0&lt;A,B&lt;10​10​​。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出 P​A​​+P​B​​ 的值。</p>
+<h3><a>¶</a>输入样例 1：</h3>
+<pre><code>3862767 6 13530293 3
+</code></pre>
+<h3><a>¶</a>输出样例 1：</h3>
+<pre><code>399
+</code></pre>
+<h3><a>¶</a>输入样例 2：</h3>
+<pre><code>3862767 1 13530293 8
+</code></pre>
+<h3><a>¶</a>输出样例 2：</h3>
+<pre><code>0
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br><br>using namespace std;<br><br>int charToint(char t,int num){<br>    if(num == 0){<br>        return 0;<br>    }<br>    else{<br>        int result=0,temp=0,t1;<br>        temp = t - '0';<br>        result = temp;<br>        num--;<br>        while(num&gt;0){<br>            result = result*10 + temp;<br>            num--;<br>        }<br>        return result;<br>    }<br>}<br>int main(){<br>    string A,Da,B,Db;<br>    int Pa,Pb,numA=0,numB=0;<br>    cin&gt;&gt;A&gt;&gt;Da&gt;&gt;B&gt;&gt;Db;<br>    for(int i=0;i&lt;A.length();i++){<br>        if(A\[i\] == Da\[0\]){<br>            numA++;<br>        }<br>    }<br>    for(int i=0;i&lt;B.length();i++){<br>        if(B\[i\] == Db\[0\]){<br>            numB++;<br>        }<br>    }<br>    //cout&lt;&lt;"test"&lt;&lt;endl;<br>    Pa = charToint(Da\[0\],numA);<br>    Pb = charToint(Db\[0\],numB);<br>    cout&lt;&lt;Pa + Pb&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/11/pat-1017-yi-ji-1/index.html">Pat_1017（乙级） ↗</a><a href="../../../../2019/03/11/pat-1015-yi-ji-1/index.html">Pat_1015（乙级） ↗</a><a href="../../../../2019/03/11/pat-1018-yi-ji-1/index.html">Pat_1018（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

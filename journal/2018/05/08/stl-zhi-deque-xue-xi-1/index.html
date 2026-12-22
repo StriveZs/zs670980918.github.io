@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>STL之deque学习 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/08/stl-zhi-deque-xue-xi-1/">
+<meta name="description" content="STL之deque学习 · C/C++、STL、deque。查看原文配图（旧图床）↗ deque双向队列： deque双向队列是一种双向开口的连续线性空间，可以高效的在头尾两端插入和删除元素，deque在接口上和vector非常相似，下面列出deque的常用成员函数： 构造析构函数： deque&lt;类型&gt;c 创">
+<meta property="og:title" content="STL之deque学习 · StriveZs 的研究手记">
+<meta property="og:description" content="STL之deque学习 · C/C++、STL、deque。查看原文配图（旧图床）↗ deque双向队列： deque双向队列是一种双向开口的连续线性空间，可以高效的在头尾两端插入和删除元素，deque在接口上和vector非常相似，下面列出deque的常用成员函数： 构造析构函数： deque&lt;类型&gt;c 创">
+<meta property="og:url" content="https://strivezs.com/2018/05/08/stl-zhi-deque-xue-xi-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="STL之deque学习 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="STL之deque学习 · StriveZs 的研究手记">
+<meta name="twitter:description" content="STL之deque学习 · C/C++、STL、deque。查看原文配图（旧图床）↗ deque双向队列： deque双向队列是一种双向开口的连续线性空间，可以高效的在头尾两端插入和删除元素，deque在接口上和vector非常相似，下面列出deque的常用成员函数： 构造析构函数： deque&lt;类型&gt;c 创">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/08/stl-zhi-deque-xue-xi-1/","name":"STL之deque学习 · StriveZs 的研究手记","description":"STL之deque学习 · C/C++、STL、deque。查看原文配图（旧图床）↗ deque双向队列： deque双向队列是一种双向开口的连续线性空间，可以高效的在头尾两端插入和删除元素，deque在接口上和vector非常相似，下面列出deque的常用成员函数： 构造析构函数： deque\u003c类型>c 创","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"STL之deque学习","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/08/stl-zhi-deque-xue-xi-1/","datePublished":"2018-05-08"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.08　 /　 C/C++ · STL · deque</div><h1>STL之deque学习</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="STL之deque学习"># STL之deque学习
+
+（旧站配图链接已移除）
+
+*   deque双向队列：
+
+deque双向队列是一种双向开口的连续线性空间，可以高效的在头尾两端插入和删除元素，deque在接口上和vector非常相似，下面列出deque的常用成员函数：   构造析构函数： deque&lt;类型&gt;c  创建一个名称为c的空元素类型的deque deque&lt;类型&gt;c(a2)  用c2来初始化c1 deque&lt;类型&gt;c（n）  创建deque，含有n个数据，数据均有基础构造函数初始化 deque&lt;类型&gt;c（n，t）  创建一个含有n个t构成的deque deque&lt;类型&gt;c（start,end）创建一个以（start，end）区间的deque c ~deque&lt;类型&gt;（）   析构函数   赋值函数： 可以直接使用c\[i\]=x 直接进行赋值 c.assign（n，elem）  将n个elem赋值给c   数据访问： c.at（index）   返回索引index所指的数据  如果index大于最大边界 则抛出一个异常 c.front（）  返回deque第一个数据 c.back（）  返回最后一个数据 c.begin（）   返回指向第一个数据的迭代器 注意： deque&lt;int&gt;::iterator pos;  声明一个迭代器变量 使用pos=c.begin（）  来接收返回值不能使用int定义的变量接收否则会报错！ c.end（）同理。 c.end（）   返回指向最后一个数据的下一个位置的迭代器 c.rbegin（）  返回逆向队列的第一个数据 c.rend（）  返回逆向队列指向最后一个数据的下一个位置的迭代器   加入数据： c.push\_back（elem）  在尾部加入一个数据 c.push\_from（elem）  在头部插入一个数据 c.insert（pos，elem）  在pos位置后面插入一个elem  返回新的数据位置 c.insert（pos，n，elem）  在pos位置后面插入n个elem，无返回值   删除数据： c.pop\_back（）  删除最后一个数据 c.pop\_from（）  删除头部数据 c.erase（pos）  删除pos位置的数据，返回下一个数据的位置   其他操作： c.empty（）  判断容器是否为空 c.max_size（）  返回容器中最大数据的数量 c.resize（num）  重新指定队列长度 c.size（）  返回容器实际数据值 c.swap（s）  将c和s的元素互换 swap（c，s）   deque从逻辑上看是连续的内存，本质是由一段段固定大小的连续的空间组成。 （旧站配图链接已移除） 采用一小块连续的内存索引缓存结点，每个缓存结点也是一段连续的空间，可以存储多个数据，当索引内存空间满载时，需要申请一块更大的内存做索引。   使用：
+```
+#include&lt;iostream&gt;
+#include&lt;deque&gt;
+#include &lt;cstdio&gt;
+
+using namespace std;
+
+int main()
+{
+    deque&lt;int&gt; test1(20);  //创建一个数据大小为20的deque
+    deque&lt;int&gt;::iterator pos1;  //声明deque test1的迭代器变量为pos
+
+    //初始化
+    for(int i=0;i&lt;20;i++)
+        test1\[i\]=i;
+    cout&lt;&lt;&quot;输出test1初始化数据：&quot;&lt;&lt;endl;
+    for(int i=0;i&lt;20;i++)
+        cout&lt;&lt;test1\[i\]&lt;&lt;&quot; &quot;;
+    cout&lt;&lt;endl;
+
+    cout&lt;&lt;&quot;用test1初始化test2的数据：&quot;&lt;&lt;endl;
+    deque&lt;int&gt; test2(test1);  //用test1初始化test2
+    for(int i=0;i&lt;20;i++)
+        cout&lt;&lt;test2\[i\]&lt;&lt;&quot; &quot;;
+    cout&lt;&lt;endl;
+
+    deque&lt;int&gt; test3(4);
+    test3.assign(5,5);
+    for(int i=0;i&lt;5;i++)
+        cout&lt;&lt;test3\[i\]&lt;&lt;&quot; &quot;;
+    cout&lt;&lt;endl;
+
+    cout&lt;&lt;&quot;对test1进行相关操作：&quot;&lt;&lt;endl;
+    cout&lt;&lt;&quot;test1.front():&quot;&lt;&lt;test1.front()&lt;&lt;endl;
+    cout&lt;&lt;&quot;test1.back():&quot;&lt;&lt;test1.back()&lt;&lt;endl;
+    //这里要注意的test1.begin（） 需要使用声明迭代器的变量来接收  输出时使用*pos1来输出  pos1为地址
+    cout&lt;&lt;&quot;通过使用迭代器进行test1的数据输出：&quot;&lt;&lt;endl;
+    for(pos1=test1.begin();pos1!=test1.end();pos1++)
+        cout&lt;&lt;*pos1&lt;&lt;&quot; &quot;;
+    cout&lt;&lt;endl;
+    int s=1;
+    deque&lt;int&gt;test4;
+    cout&lt;&lt;&quot;使用push\_back和push\_front使用：&quot;&lt;&lt;endl;
+    test4.push_front(1);
+    test4.push_back(0);
+    cout&lt;&lt;&quot;size（）使用：&quot;&lt;&lt;test4.size()&lt;&lt;endl;
+    cout&lt;&lt;&quot;pop\_back和pop\_from的使用：&quot;&lt;&lt;endl;
+    test4.pop_back();
+    //test4.pop_front();
+    cout&lt;&lt;&quot;当前的大小:&quot;&lt;&lt;test4.size()&lt;&lt;endl;
+    cout&lt;&lt;&quot;对test3进行插入操作：&quot;;
+    test3.insert(test3.begin()+1,3);  //要注意插入操作 插入下标位置使用的是test.begin()+i
+    for(pos1=test3.begin();pos1!=test3.end();pos1++)
+        cout&lt;&lt;*pos1&lt;&lt;&quot; &quot;;
+    cout&lt;&lt;endl;
+    cout&lt;&lt;&quot;判断容器test3是否为空：&quot;&lt;&lt;test3.empty()&lt;&lt;endl;
+    deque&lt;int&gt;test5(10);
+    cout&lt;&lt;&quot;输入test5当前的大小:&quot;&lt;&lt;test5.size()&lt;&lt;&quot;  \\n输出最大数据的数量：&quot;&lt;&lt;test5.max_size()&lt;&lt;endl;
+    return 0;
+}
+```
+结果： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span></p>
+<ul>
+<li>deque双向队列：</li>
+</ul>
+<p>deque双向队列是一种双向开口的连续线性空间，可以高效的在头尾两端插入和删除元素，deque在接口上和vector非常相似，下面列出deque的常用成员函数：   构造析构函数： deque&lt;类型&gt;c  创建一个名称为c的空元素类型的deque deque&lt;类型&gt;c(a2)  用c2来初始化c1 deque&lt;类型&gt;c（n）  创建deque，含有n个数据，数据均有基础构造函数初始化 deque&lt;类型&gt;c（n，t）  创建一个含有n个t构成的deque deque&lt;类型&gt;c（start,end）创建一个以（start，end）区间的deque c ~deque&lt;类型&gt;（）   析构函数   赋值函数： 可以直接使用c[i]=x 直接进行赋值 c.assign（n，elem）  将n个elem赋值给c   数据访问： <a href="http://c.at" rel="noreferrer">c.at</a>（index）   返回索引index所指的数据  如果index大于最大边界 则抛出一个异常 c.front（）  返回deque第一个数据 c.back（）  返回最后一个数据 c.begin（）   返回指向第一个数据的迭代器 注意： deque::iterator pos;  声明一个迭代器变量 使用pos=c.begin（）  来接收返回值不能使用int定义的变量接收否则会报错！ c.end（）同理。 c.end（）   返回指向最后一个数据的下一个位置的迭代器 c.rbegin（）  返回逆向队列的第一个数据 c.rend（）  返回逆向队列指向最后一个数据的下一个位置的迭代器   加入数据： c.push_back（elem）  在尾部加入一个数据 c.push_from（elem）  在头部插入一个数据 c.insert（pos，elem）  在pos位置后面插入一个elem  返回新的数据位置 c.insert（pos，n，elem）  在pos位置后面插入n个elem，无返回值   删除数据： c.pop_back（）  删除最后一个数据 c.pop_from（）  删除头部数据 c.erase（pos）  删除pos位置的数据，返回下一个数据的位置   其他操作： c.empty（）  判断容器是否为空 c.max_size（）  返回容器中最大数据的数量 c.resize（num）  重新指定队列长度 c.size（）  返回容器实际数据值 c.swap（s）  将c和s的元素互换 swap（c，s）   deque从逻辑上看是连续的内存，本质是由一段段固定大小的连续的空间组成。 <span class="oldimage">（旧站配图链接已移除）</span> 采用一小块连续的内存索引缓存结点，每个缓存结点也是一段连续的空间，可以存储多个数据，当索引内存空间满载时，需要申请一块更大的内存做索引。   使用：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;deque&gt;<br>#include &lt;cstdio&gt;<br><br>using namespace std;<br><br>int main()<br>{<br>    deque&lt;int&gt; test1(20);  //创建一个数据大小为20的deque<br>    deque&lt;int&gt;::iterator pos1;  //声明deque test1的迭代器变量为pos<br><br>    //初始化<br>    for(int i=0;i&lt;20;i++)<br>        test1\[i\]=i;<br>    cout&lt;&lt;"输出test1初始化数据："&lt;&lt;endl;<br>    for(int i=0;i&lt;20;i++)<br>        cout&lt;&lt;test1\[i\]&lt;&lt;" ";<br>    cout&lt;&lt;endl;<br><br>    cout&lt;&lt;"用test1初始化test2的数据："&lt;&lt;endl;<br>    deque&lt;int&gt; test2(test1);  //用test1初始化test2<br>    for(int i=0;i&lt;20;i++)<br>        cout&lt;&lt;test2\[i\]&lt;&lt;" ";<br>    cout&lt;&lt;endl;<br><br>    deque&lt;int&gt; test3(4);<br>    test3.assign(5,5);<br>    for(int i=0;i&lt;5;i++)<br>        cout&lt;&lt;test3\[i\]&lt;&lt;" ";<br>    cout&lt;&lt;endl;<br><br>    cout&lt;&lt;"对test1进行相关操作："&lt;&lt;endl;<br>    cout&lt;&lt;"test1.front():"&lt;&lt;test1.front()&lt;&lt;endl;<br>    cout&lt;&lt;"test1.back():"&lt;&lt;test1.back()&lt;&lt;endl;<br>    //这里要注意的test1.begin（） 需要使用声明迭代器的变量来接收  输出时使用*pos1来输出  pos1为地址<br>    cout&lt;&lt;"通过使用迭代器进行test1的数据输出："&lt;&lt;endl;<br>    for(pos1=test1.begin();pos1!=test1.end();pos1++)<br>        cout&lt;&lt;*pos1&lt;&lt;" ";<br>    cout&lt;&lt;endl;<br>    int s=1;<br>    deque&lt;int&gt;test4;<br>    cout&lt;&lt;"使用push\_back和push\_front使用："&lt;&lt;endl;<br>    test4.push_front(1);<br>    test4.push_back(0);<br>    cout&lt;&lt;"size（）使用："&lt;&lt;test4.size()&lt;&lt;endl;<br>    cout&lt;&lt;"pop\_back和pop\_from的使用："&lt;&lt;endl;<br>    test4.pop_back();<br>    //test4.pop_front();<br>    cout&lt;&lt;"当前的大小:"&lt;&lt;test4.size()&lt;&lt;endl;<br>    cout&lt;&lt;"对test3进行插入操作：";<br>    test3.insert(test3.begin()+1,3);  //要注意插入操作 插入下标位置使用的是test.begin()+i<br>    for(pos1=test3.begin();pos1!=test3.end();pos1++)<br>        cout&lt;&lt;*pos1&lt;&lt;" ";<br>    cout&lt;&lt;endl;<br>    cout&lt;&lt;"判断容器test3是否为空："&lt;&lt;test3.empty()&lt;&lt;endl;<br>    deque&lt;int&gt;test5(10);<br>    cout&lt;&lt;"输入test5当前的大小:"&lt;&lt;test5.size()&lt;&lt;"  \\n输出最大数据的数量："&lt;&lt;test5.max_size()&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=STL">STL</a><a href="../../../../archive.html?tag=deque">deque</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/09/stl-zhi-stack-xue-xi-1/index.html">STL之Stack学习 ↗</a><a href="../../../../2018/05/07/c-zhi-stl-jie-shao-1/index.html">C++之STL介绍 ↗</a><a href="../../../../2018/05/13/stl-zhi-heap-1/index.html">STL之heap ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

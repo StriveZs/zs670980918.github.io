@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++之vector使用 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/06/c-zhi-vector-shi-yong-1/">
+<meta name="description" content="C++之vector使用 · C/C++、vector。查看原文配图（旧图床）↗ 使用vector创建数组对象 C++标准库提供了被封装的动态数组—vector，而且这种封装的数组可以具有各种类型。 vector它不是类，它是类的一个模板。 使用vector动态定义数组的形式为： vector&lt;元素类型&gt;数组">
+<meta property="og:title" content="C++之vector使用 · StriveZs 的研究手记">
+<meta property="og:description" content="C++之vector使用 · C/C++、vector。查看原文配图（旧图床）↗ 使用vector创建数组对象 C++标准库提供了被封装的动态数组—vector，而且这种封装的数组可以具有各种类型。 vector它不是类，它是类的一个模板。 使用vector动态定义数组的形式为： vector&lt;元素类型&gt;数组">
+<meta property="og:url" content="https://strivezs.com/2018/05/06/c-zhi-vector-shi-yong-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++之vector使用 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++之vector使用 · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++之vector使用 · C/C++、vector。查看原文配图（旧图床）↗ 使用vector创建数组对象 C++标准库提供了被封装的动态数组—vector，而且这种封装的数组可以具有各种类型。 vector它不是类，它是类的一个模板。 使用vector动态定义数组的形式为： vector&lt;元素类型&gt;数组">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/06/c-zhi-vector-shi-yong-1/","name":"C++之vector使用 · StriveZs 的研究手记","description":"C++之vector使用 · C/C++、vector。查看原文配图（旧图床）↗ 使用vector创建数组对象 C++标准库提供了被封装的动态数组—vector，而且这种封装的数组可以具有各种类型。 vector它不是类，它是类的一个模板。 使用vector动态定义数组的形式为： vector\u003c元素类型>数组","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++之vector使用","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/06/c-zhi-vector-shi-yong-1/","datePublished":"2018-05-06"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.06　 /　 C/C++ · vector</div><h1>C++之vector使用</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++之vector使用"># C++之vector使用
+
+（旧站配图链接已移除） 使用vector创建数组对象   C++标准库提供了被封装的动态数组—vector，而且这种封装的数组可以具有各种类型。 vector它不是类，它是类的一个模板。 使用vector动态定义数组的形式为： vector&lt;元素类型&gt;数组对象名（数组长度）;   例如： vector&lt;int&gt;array(5);  //创建一个长度为5的动态整形数组对象   与普通数组不同的是，用vector定义的数组对象所有的元素都会被初始化。如果数组的元素类型为基本数据类型，则所有元素都会被以0初始化。如果数组元素为类类型，则会调用类的默认构造函数初始化。   创建数组的元素初值也可以自己选择： 但是只能为相同的初值 vector&lt;元素类型&gt;数组对象名（数组长度,元素初值）; 对vector数组对象元素的访问方式为：数组对象名\[下标表达式\]; 可以使用它的成员函数size（）来得到数组的大小。   计算数组平均值：使用到了size（） 代码：
+```
+#include&lt;iostream&gt;
+
+#include&lt;vector&gt;
+
+using namespace std;
+
+
+
+double average(const vector&lt;double&gt;&amp;arr)
+
+{
+
+    double sum=0;
+
+    for(int i=0;i&lt;arr.size();i++)
+
+        sum += arr\[i\];
+
+    return sum/arr.size();
+
+}
+
+int main()
+
+{
+
+    int n;
+
+    cout&lt;&lt;&quot;请输入n的值：&quot;;
+
+    cin&gt;&gt;n;
+
+
+
+    vector&lt;double&gt;arr(n,0);
+
+    cout&lt;&lt;&quot;输入n个数组元素:&quot;&lt;&lt;endl;
+
+    for(int i=0;i&lt;n;i++)
+
+        cin&gt;&gt;arr\[i\];
+
+
+
+    cout&lt;&lt;&quot;平均值为：&quot;&lt;&lt;average(arr)&lt;&lt;endl;
+
+    return 0;
+
+}
+```
+  结果： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 使用vector创建数组对象   C++标准库提供了被封装的动态数组—vector，而且这种封装的数组可以具有各种类型。 vector它不是类，它是类的一个模板。 使用vector动态定义数组的形式为： vector&lt;元素类型&gt;数组对象名（数组长度）;   例如： vectorarray(5);  //创建一个长度为5的动态整形数组对象   与普通数组不同的是，用vector定义的数组对象所有的元素都会被初始化。如果数组的元素类型为基本数据类型，则所有元素都会被以0初始化。如果数组元素为类类型，则会调用类的默认构造函数初始化。   创建数组的元素初值也可以自己选择： 但是只能为相同的初值 vector&lt;元素类型&gt;数组对象名（数组长度,元素初值）; 对vector数组对象元素的访问方式为：数组对象名[下标表达式]; 可以使用它的成员函数size（）来得到数组的大小。   计算数组平均值：使用到了size（） 代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br><br>#include&lt;vector&gt;<br><br>using namespace std;<br><br><br><br>double average(const vector&lt;double&gt;&amp;arr)<br><br>{<br><br>    double sum=0;<br><br>    for(int i=0;i&lt;arr.size();i++)<br><br>        sum += arr\[i\];<br><br>    return sum/arr.size();<br><br>}<br><br>int main()<br><br>{<br><br>    int n;<br><br>    cout&lt;&lt;"请输入n的值：";<br><br>    cin&gt;&gt;n;<br><br><br><br>    vector&lt;double&gt;arr(n,0);<br><br>    cout&lt;&lt;"输入n个数组元素:"&lt;&lt;endl;<br><br>    for(int i=0;i&lt;n;i++)<br><br>        cin&gt;&gt;arr\[i\];<br><br><br><br>    cout&lt;&lt;"平均值为："&lt;&lt;average(arr)&lt;&lt;endl;<br><br>    return 0;<br><br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=vector">vector</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/07/c-zhi-stl-jie-shao-1/index.html">C++之STL介绍 ↗</a><a href="../../../../2018/05/08/stl-zhi-deque-xue-xi-1/index.html">STL之deque学习 ↗</a><a href="../../../../2018/05/04/c-dong-tai-nei-cun-de-shi-yong-1/index.html">C++动态内存的使用 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

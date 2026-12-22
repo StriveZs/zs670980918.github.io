@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>offset max-pooling · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/07/19/offset%20max-pooling/">
+<meta name="description" content="offset max-pooling · offset pooling、pooling、神经网络。offset max-pooling 下面再让我们来继续学习有关 offset 池化的内容，为了简单起见，我们暂时不用二维的图像作为例子，而是采用一维作为示例，来讲解池化: 如上图所示，我们在x轴上有20个神经元">
+<meta property="og:title" content="offset max-pooling · StriveZs 的研究手记">
+<meta property="og:description" content="offset max-pooling · offset pooling、pooling、神经网络。offset max-pooling 下面再让我们来继续学习有关 offset 池化的内容，为了简单起见，我们暂时不用二维的图像作为例子，而是采用一维作为示例，来讲解池化: 如上图所示，我们在x轴上有20个神经元">
+<meta property="og:url" content="https://strivezs.com/2020/07/19/offset%20max-pooling/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="offset max-pooling · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="offset max-pooling · StriveZs 的研究手记">
+<meta name="twitter:description" content="offset max-pooling · offset pooling、pooling、神经网络。offset max-pooling 下面再让我们来继续学习有关 offset 池化的内容，为了简单起见，我们暂时不用二维的图像作为例子，而是采用一维作为示例，来讲解池化: 如上图所示，我们在x轴上有20个神经元">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/07/19/offset%20max-pooling/","name":"offset max-pooling · StriveZs 的研究手记","description":"offset max-pooling · offset pooling、pooling、神经网络。offset max-pooling 下面再让我们来继续学习有关 offset 池化的内容，为了简单起见，我们暂时不用二维的图像作为例子，而是采用一维作为示例，来讲解池化: 如上图所示，我们在x轴上有20个神经元","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"offset max-pooling","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/07/19/offset%20max-pooling/","datePublished":"2020-07-19"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.07.19　 /　 offset pooling · pooling · 神经网络</div><h1>offset max-pooling</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="offset max-pooling"># offset max-pooling
+下面再让我们来继续学习有关 offset 池化的内容，为了简单起见，我们暂时不用二维的图像作为例子，而是采用一维作为示例，来讲解池化:
+
+![figure.8](https://gitee.com/zyp521/upload_image/raw/master/QRMKRn.png)
+
+如上图所示，我们在x轴上有20个神经元，如果我们选择池化size=3的非重叠池化，那么根据我们之前所学的方法应该是：对上面20个，从1位置开始进行分组，每3个连续的神经元为一组，然后计算魅族的最大值(最大池化)，19、20号神经元被丢弃，如下图所示:
+
+![figure.9](https://gitee.com/zyp521/upload_image/raw/master/Sk1PRb.png)
+
+我们也可以在20号神经元后面，人为的添加一个数值为0的神经元编号21，与19、20成为一组，这样可以分成7组：[1,2,3],[4,5,6],...[19,20,21]，最后计算每组的最大值，这就是我们以前所学的CNN中池化层的源码实现方法。  
+
+上面我们说到，如果我们只分6组的话，我们除了以1作为初始位置进行连续组合之外，也可以从位置2或者3开始进行组合，也就是说我们其实有三种池化组合方法：  
+- 从1开始：[1,2,3],...,[16,17,18]
+- 从2开始：[2,3,4],...,[17,18,19]
+- 从3开始：[3,4,5],...,[18,19,20]
+
+对应图片如下：
+
+![figure.10](https://gitee.com/zyp521/upload_image/raw/master/uItSPi.png)
+
+对于之前的CNN，一般只采用从第一种从1开始的组合就可以了，但是在OverFeat中，是把上述三种方法的池化结果，分别送入到网络的下一层，这样的话，我们的网络在最后输出的时候，就会出现3中预测结果了。  
+
+我们前面说的是一维的情况，如果是2维的图片的话，那么(x,y)就会有9种取值情况(3×3)；如果我们在做图片分类的时候，在网络的某一池化层加入了这种offset池化方法，然后把9种池化结果，分别送入后面的网络层，最后我们的图片分类输出结果就可以得到9个预测结果(每个类别都可以得到9种概率值，然后我们对每个类别的9种概率，取其最大值，做为此类别的概率预测值)
+</textarea></div><article><h1>offset max-pooling</h1>
+<p>下面再让我们来继续学习有关 offset 池化的内容，为了简单起见，我们暂时不用二维的图像作为例子，而是采用一维作为示例，来讲解池化:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/QRMKRn.png" alt="figure.8"></p>
+<p>如上图所示，我们在x轴上有20个神经元，如果我们选择池化size=3的非重叠池化，那么根据我们之前所学的方法应该是：对上面20个，从1位置开始进行分组，每3个连续的神经元为一组，然后计算魅族的最大值(最大池化)，19、20号神经元被丢弃，如下图所示:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/Sk1PRb.png" alt="figure.9"></p>
+<p>我们也可以在20号神经元后面，人为的添加一个数值为0的神经元编号21，与19、20成为一组，这样可以分成7组：[1,2,3],[4,5,6],…[19,20,21]，最后计算每组的最大值，这就是我们以前所学的CNN中池化层的源码实现方法。</p>
+<p>上面我们说到，如果我们只分6组的话，我们除了以1作为初始位置进行连续组合之外，也可以从位置2或者3开始进行组合，也就是说我们其实有三种池化组合方法：</p>
+<ul>
+<li>从1开始：[1,2,3],…,[16,17,18]</li>
+<li>从2开始：[2,3,4],…,[17,18,19]</li>
+<li>从3开始：[3,4,5],…,[18,19,20]</li>
+</ul>
+<p>对应图片如下：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/uItSPi.png" alt="figure.10"></p>
+<p>对于之前的CNN，一般只采用从第一种从1开始的组合就可以了，但是在OverFeat中，是把上述三种方法的池化结果，分别送入到网络的下一层，这样的话，我们的网络在最后输出的时候，就会出现3中预测结果了。</p>
+<p>我们前面说的是一维的情况，如果是2维的图片的话，那么(x,y)就会有9种取值情况(3×3)；如果我们在做图片分类的时候，在网络的某一池化层加入了这种offset池化方法，然后把9种池化结果，分别送入后面的网络层，最后我们的图片分类输出结果就可以得到9个预测结果(每个类别都可以得到9种概率值，然后我们对每个类别的9种概率，取其最大值，做为此类别的概率预测值)</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89">计算机视觉</a><a href="../../../../archive.html?tag=offset%20pooling">offset pooling</a><a href="../../../../archive.html?tag=pooling">pooling</a><a href="../../../../archive.html?tag=%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C">神经网络</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2020/05/22/%E4%BD%BF%E7%94%A8%E7%99%BE%E5%BA%A6%20AI%20Studio%E6%9D%A5%E8%B7%91%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/index.html">使用百度 AI Studio来跑深度学习 ↗</a><a href="../../../../2020/07/30/%E9%AB%98%E6%96%AF%E6%A8%A1%E7%B3%8A%28%E9%AB%98%E6%96%AF%E6%BB%A4%E6%B3%A2%29/index.html">高斯模糊(高斯滤波) ↗</a><a href="../../../../2020/07/08/Non-Maximum%20Suppression%28NMS%29%20%E9%9D%9E%E6%9E%81%E5%A4%A7%E5%80%BC%E6%8A%91%E5%88%B6/index.html">Non-Maximum Suppression(NMS) ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

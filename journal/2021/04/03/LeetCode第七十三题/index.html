@@ -1,0 +1,119 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.73 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/04/03/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B8%89%E9%A2%98/">
+<meta name="description" content="LeetCode No.73 · 编程、LeetCode、OJ。LeetCode第七十三题—矩阵置零 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个 m x n 的矩阵，如果一个元素为 0 ，则将其所在行和列的所有元素都设为 0 。请使用 原地 算法。 进阶：">
+<meta property="og:title" content="LeetCode No.73 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.73 · 编程、LeetCode、OJ。LeetCode第七十三题—矩阵置零 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个 m x n 的矩阵，如果一个元素为 0 ，则将其所在行和列的所有元素都设为 0 。请使用 原地 算法。 进阶：">
+<meta property="og:url" content="https://strivezs.com/2021/04/03/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B8%89%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.73 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.73 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.73 · 编程、LeetCode、OJ。LeetCode第七十三题—矩阵置零 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个 m x n 的矩阵，如果一个元素为 0 ，则将其所在行和列的所有元素都设为 0 。请使用 原地 算法。 进阶：">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/04/03/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B8%89%E9%A2%98/","name":"LeetCode No.73 · StriveZs 的研究手记","description":"LeetCode No.73 · 编程、LeetCode、OJ。LeetCode第七十三题—矩阵置零 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个 m x n 的矩阵，如果一个元素为 0 ，则将其所在行和列的所有元素都设为 0 。请使用 原地 算法。 进阶：","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.73","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/04/03/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B8%89%E9%A2%98/","datePublished":"2021-04-03"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.04.03　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.73</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.73"># LeetCode No.73
+
+# LeetCode第七十三题—矩阵置零
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给定一个 m x n 的矩阵，如果一个元素为 0 ，则将其所在行和列的所有元素都设为 0 。请使用 原地 算法。
+
+进阶：
+
+一个直观的解决方案是使用  O(mn) 的额外空间，但这并不是一个好的解决方案。
+一个简单的改进方案是使用 O(m + n) 的额外空间，但这仍然不是最好的解决方案。
+你能想出一个仅使用常量空间的解决方案吗？
+
+![figure.1](https://assets.leetcode.com/uploads/2020/08/17/mat1.jpg)
+```
+
+示例 1：
+
+
+输入：matrix = [[1,1,1],[1,0,1],[1,1,1]]
+输出：[[1,0,1],[0,0,0],[1,0,1]]
+```
+![figure.2](https://assets.leetcode.com/uploads/2020/08/17/mat2.jpg)
+```
+示例 2：
+
+
+输入：matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]
+输出：[[0,0,0,0],[0,4,5,0],[0,3,1,0]]
+ 
+
+提示：
+
+m == matrix.length
+n == matrix[0].length
+1 &lt;= m, n &lt;= 200
+-231 &lt;= matrix[i][j] &lt;= 231 - 1
+```
+
+## 代码
+```
+import numpy as np
+
+class Solution(object):
+    def setZeroes(self, matrix):
+        &quot;&quot;&quot;
+        :type matrix: List[List[int]]
+        :rtype: None Do not return anything, modify matrix in-place instead.
+
+        核心思想：
+                观察例子可以看出被变成0的值不会被判断为需要将其所在的行和列置为0
+                可以考虑使用一个和输入矩阵对应大小的标志矩阵(用来表示当前访问的位置是本来0还是被变成0的 要进行区分，才能避免出现上述情况)
+                然后就是依次遍历矩阵，当一个值等于0的之后，则把它所在行和列的值均变为0，并且修改对应的标志矩阵
+        &quot;&quot;&quot;
+        row = len(matrix) # 行数
+        colum = len(matrix[0]) # 列数
+        flagMatrix = np.ones(shape=(row,colum),dtype=bool) # 标志矩阵
+        # print(flagMatrix)
+        for i in range(row):
+            for j in range(colum):
+                if flagMatrix[i][j] and matrix[i][j] == 0:
+                    # 将所在行的所有元素均设为0
+                    for k in range(colum):
+                        # 去除本来就为0的情况
+                        if matrix[i][k] == 0:
+                            continue
+                        matrix[i][k] = 0
+                        flagMatrix[i][k] = False
+                    # 将所在列的所有元素均设为0
+                    for k in range(row):
+                        # 去除本来就为0的情况
+                        if matrix[k][j] == 0:
+                            continue
+                        matrix[k][j] = 0
+                        flagMatrix[k][j] = False
+        return matrix
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.setZeroes(matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]))
+```
+</textarea></div><article><h1>LeetCode第七十三题—矩阵置零</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个 m x n 的矩阵，如果一个元素为 0 ，则将其所在行和列的所有元素都设为 0 。请使用 原地 算法。</p>
+<p>进阶：</p>
+<p>一个直观的解决方案是使用  O(mn) 的额外空间，但这并不是一个好的解决方案。<br>
+一个简单的改进方案是使用 O(m + n) 的额外空间，但这仍然不是最好的解决方案。<br>
+你能想出一个仅使用常量空间的解决方案吗？</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2020/08/17/mat1.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre><br>示例 1：<br><br><br>输入：matrix = [[1,1,1],[1,0,1],[1,1,1]]<br>输出：[[1,0,1],[0,0,0],[1,0,1]]<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2020/08/17/mat2.jpg" alt="figure.2"></p>
+<figure><table><tr><td><pre>示例 2：<br><br><br>输入：matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]<br>输出：[[0,0,0,0],[0,4,5,0],[0,3,1,0]]<br> <br><br>提示：<br><br>m == matrix.length<br>n == matrix[0].length<br>1 &lt;= m, n &lt;= 200<br>-231 &lt;= matrix[i][j] &lt;= 231 - 1<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>import numpy as np<br><br>class Solution(object):<br>    def setZeroes(self, matrix):<br>        """<br>        :type matrix: List[List[int]]<br>        :rtype: None Do not return anything, modify matrix in-place instead.<br><br>        核心思想：<br>                观察例子可以看出被变成0的值不会被判断为需要将其所在的行和列置为0<br>                可以考虑使用一个和输入矩阵对应大小的标志矩阵(用来表示当前访问的位置是本来0还是被变成0的 要进行区分，才能避免出现上述情况)<br>                然后就是依次遍历矩阵，当一个值等于0的之后，则把它所在行和列的值均变为0，并且修改对应的标志矩阵<br>        """<br>        row = len(matrix) # 行数<br>        colum = len(matrix[0]) # 列数<br>        flagMatrix = np.ones(shape=(row,colum),dtype=bool) # 标志矩阵<br>        # print(flagMatrix)<br>        for i in range(row):<br>            for j in range(colum):<br>                if flagMatrix[i][j] and matrix[i][j] == 0:<br>                    # 将所在行的所有元素均设为0<br>                    for k in range(colum):<br>                        # 去除本来就为0的情况<br>                        if matrix[i][k] == 0:<br>                            continue<br>                        matrix[i][k] = 0<br>                        flagMatrix[i][k] = False<br>                    # 将所在列的所有元素均设为0<br>                    for k in range(row):<br>                        # 去除本来就为0的情况<br>                        if matrix[k][j] == 0:<br>                            continue<br>                        matrix[k][j] = 0<br>                        flagMatrix[k][j] = False<br>        return matrix<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.setZeroes(matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/04/04/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E5%9B%9B%E9%A2%98/index.html">LeetCode No.74 ↗</a><a href="../../../../2021/04/02/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.72 ↗</a><a href="../../../../2021/04/05/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%BA%94%E9%A2%98/index.html">LeetCode No.75 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.109 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/05/16/LeetCode%E7%AC%AC109%E9%A2%98/">
+<meta name="description" content="LeetCode No.109 · 编程、LeetCode、OJ。LeetCode第109题—将有序链表转换为二叉搜索树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个单链表，其中的元素按升序排序，将其转换为高度平衡的二叉搜索树。 本题中，一个高度平衡二叉树是">
+<meta property="og:title" content="LeetCode No.109 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.109 · 编程、LeetCode、OJ。LeetCode第109题—将有序链表转换为二叉搜索树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个单链表，其中的元素按升序排序，将其转换为高度平衡的二叉搜索树。 本题中，一个高度平衡二叉树是">
+<meta property="og:url" content="https://strivezs.com/2021/05/16/LeetCode%E7%AC%AC109%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.109 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.109 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.109 · 编程、LeetCode、OJ。LeetCode第109题—将有序链表转换为二叉搜索树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个单链表，其中的元素按升序排序，将其转换为高度平衡的二叉搜索树。 本题中，一个高度平衡二叉树是">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/05/16/LeetCode%E7%AC%AC109%E9%A2%98/","name":"LeetCode No.109 · StriveZs 的研究手记","description":"LeetCode No.109 · 编程、LeetCode、OJ。LeetCode第109题—将有序链表转换为二叉搜索树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个单链表，其中的元素按升序排序，将其转换为高度平衡的二叉搜索树。 本题中，一个高度平衡二叉树是","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.109","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/05/16/LeetCode%E7%AC%AC109%E9%A2%98/","datePublished":"2021-05-16"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.05.16　 /　 编程 · LeetCode · OJ · 链表 · 二叉树</div><h1>LeetCode No.109</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.109"># LeetCode No.109
+
+# LeetCode第109题—将有序链表转换为二叉搜索树
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给定一个单链表，其中的元素按升序排序，将其转换为高度平衡的二叉搜索树。
+
+本题中，一个高度平衡二叉树是指一个二叉树每个节点 的左右两个子树的高度差的绝对值不超过 1。
+```
+示例:
+
+给定的有序链表： [-10, -3, 0, 5, 9],
+
+一个可能的答案是：[0, -3, 9, -10, null, 5], 它可以表示下面这个高度平衡二叉搜索树：
+
+      0
+     / \
+   -3   9
+   /   /
+ -10  5
+```
+## 代码
+两种办法，一种是非常蠢直接转换，但是十分不推荐，另一种是使用快慢指针寻找链表的中间节点的方法。
+
+```
+# Definition for singly-linked list.
+class ListNode(object):
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+# Definition for a binary tree node.
+class TreeNode(object):
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+class Solution(object):
+    res = []
+    def balancedBST(self,partNode):
+        &quot;&quot;&quot;
+            我们需要将中间的节点作为根节点，这样就划分成一个分而治之的问题了
+            分治思想：每个划分的部分都是以中间节点作为当前子树的根节点
+        &quot;&quot;&quot;
+        if len(partNode) == 1:
+            return TreeNode(partNode[0])
+        middle = int(len(partNode)/2)
+        node = TreeNode(partNode[middle])
+        node.left = self.balancedBST(partNode[0:middle])
+        if middle == len(partNode)-1:
+            node.right = None
+        else:
+            node.right = self.balancedBST(partNode[middle+1:])
+        return node
+    def nodeList2SortedList(self,node):
+        &quot;&quot;&quot;
+            递归得到有序列表
+        &quot;&quot;&quot;
+        if node != None:
+            self.res.append(node.val)
+            self.nodeList2SortedList(node.next)
+
+    def fastSlowPointer(self,head):
+        &quot;&quot;&quot;
+            快慢指针寻找链表中点，快指针走两步，慢指针走一步，这样当快指针走到结束时，就可以很容易的找到链表的中点
+        &quot;&quot;&quot;
+        if head == None:
+            return None
+        if head.next == None: # 下一个节点为null
+            return TreeNode(head.val)
+        # 快慢指针寻找中间节点
+        fastPointer = head
+        slowPointer = head
+        pre = None # 用于划分左右子树
+        while fastPointer != None and fastPointer.next != None:
+            fastPointer = fastPointer.next.next
+            pre = slowPointer # 最终得到中间节点的前一个节点，用于划分左右子树
+            slowPointer = slowPointer.next
+        pre.next = None # 分割链表
+        # 构造树以及左右子树
+        middleNode = TreeNode(slowPointer.val)
+        middleNode.left = self.fastSlowPointer(head) # 左子树
+        middleNode.right = self.fastSlowPointer(slowPointer.next)
+        return middleNode
+
+    def sortedListToBST(self, head):
+        &quot;&quot;&quot;
+        :type head: ListNode
+        :rtype: TreeNode
+        核心思想：
+            高度平衡的二叉树：每个节点的左右子树的高度差绝对值不超过1
+            而且有要求是二叉搜索树，因此中序遍历要是升序
+
+            类似上一道题，这里我想一个比较蠢的办法就是将有序链表先转换为有序数组
+            然后在使用108题的方法，将有序数组转换为二叉搜索树
+
+            还有一个办法就是按照上一题的操作，只不过从计算列表中点，变成了找列表的中点
+        &quot;&quot;&quot;
+        if head == None:
+            return None
+        self.res = []
+        self.nodeList2SortedList(head)
+        return self.balancedBST(self.res)
+    def sortedListToBSTNewVersion(self, head):
+        &quot;&quot;&quot;
+        :type head: ListNode
+        :rtype: TreeNode
+        核心思想：
+            高度平衡的二叉树：每个节点的左右子树的高度差绝对值不超过1
+            而且有要求是二叉搜索树，因此中序遍历要是升序
+
+            类似上一道题，这里我想一个比较蠢的办法就是将有序链表先转换为有序数组
+            然后在使用108题的方法，将有序数组转换为二叉搜索树
+
+            还有一个办法就是按照上一题的操作，只不过从计算列表中点，变成了找列表的中点
+        &quot;&quot;&quot;
+        return self.fastSlowPointer(head)
+```
+</textarea></div><article><h1>LeetCode第109题—将有序链表转换为二叉搜索树</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个单链表，其中的元素按升序排序，将其转换为高度平衡的二叉搜索树。</p>
+<p>本题中，一个高度平衡二叉树是指一个二叉树每个节点 的左右两个子树的高度差的绝对值不超过 1。</p>
+<figure><table><tr><td><pre>示例:<br><br>给定的有序链表： [-10, -3, 0, 5, 9],<br><br>一个可能的答案是：[0, -3, 9, -10, null, 5], 它可以表示下面这个高度平衡二叉搜索树：<br><br>      0<br>     / \<br>   -3   9<br>   /   /<br> -10  5<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>两种办法，一种是非常蠢直接转换，但是十分不推荐，另一种是使用快慢指针寻找链表的中间节点的方法。</p>
+<figure><table><tr><td><pre># Definition for singly-linked list.<br>class ListNode(object):<br>    def __init__(self, val=0, next=None):<br>        self.val = val<br>        self.next = next<br># Definition for a binary tree node.<br>class TreeNode(object):<br>    def __init__(self, val=0, left=None, right=None):<br>        self.val = val<br>        self.left = left<br>        self.right = right<br>class Solution(object):<br>    res = []<br>    def balancedBST(self,partNode):<br>        """<br>            我们需要将中间的节点作为根节点，这样就划分成一个分而治之的问题了<br>            分治思想：每个划分的部分都是以中间节点作为当前子树的根节点<br>        """<br>        if len(partNode) == 1:<br>            return TreeNode(partNode[0])<br>        middle = int(len(partNode)/2)<br>        node = TreeNode(partNode[middle])<br>        node.left = self.balancedBST(partNode[0:middle])<br>        if middle == len(partNode)-1:<br>            node.right = None<br>        else:<br>            node.right = self.balancedBST(partNode[middle+1:])<br>        return node<br>    def nodeList2SortedList(self,node):<br>        """<br>            递归得到有序列表<br>        """<br>        if node != None:<br>            self.res.append(node.val)<br>            self.nodeList2SortedList(node.next)<br><br>    def fastSlowPointer(self,head):<br>        """<br>            快慢指针寻找链表中点，快指针走两步，慢指针走一步，这样当快指针走到结束时，就可以很容易的找到链表的中点<br>        """<br>        if head == None:<br>            return None<br>        if head.next == None: # 下一个节点为null<br>            return TreeNode(head.val)<br>        # 快慢指针寻找中间节点<br>        fastPointer = head<br>        slowPointer = head<br>        pre = None # 用于划分左右子树<br>        while fastPointer != None and fastPointer.next != None:<br>            fastPointer = fastPointer.next.next<br>            pre = slowPointer # 最终得到中间节点的前一个节点，用于划分左右子树<br>            slowPointer = slowPointer.next<br>        pre.next = None # 分割链表<br>        # 构造树以及左右子树<br>        middleNode = TreeNode(slowPointer.val)<br>        middleNode.left = self.fastSlowPointer(head) # 左子树<br>        middleNode.right = self.fastSlowPointer(slowPointer.next)<br>        return middleNode<br><br>    def sortedListToBST(self, head):<br>        """<br>        :type head: ListNode<br>        :rtype: TreeNode<br>        核心思想：<br>            高度平衡的二叉树：每个节点的左右子树的高度差绝对值不超过1<br>            而且有要求是二叉搜索树，因此中序遍历要是升序<br><br>            类似上一道题，这里我想一个比较蠢的办法就是将有序链表先转换为有序数组<br>            然后在使用108题的方法，将有序数组转换为二叉搜索树<br><br>            还有一个办法就是按照上一题的操作，只不过从计算列表中点，变成了找列表的中点<br>        """<br>        if head == None:<br>            return None<br>        self.res = []<br>        self.nodeList2SortedList(head)<br>        return self.balancedBST(self.res)<br>    def sortedListToBSTNewVersion(self, head):<br>        """<br>        :type head: ListNode<br>        :rtype: TreeNode<br>        核心思想：<br>            高度平衡的二叉树：每个节点的左右子树的高度差绝对值不超过1<br>            而且有要求是二叉搜索树，因此中序遍历要是升序<br><br>            类似上一道题，这里我想一个比较蠢的办法就是将有序链表先转换为有序数组<br>            然后在使用108题的方法，将有序数组转换为二叉搜索树<br><br>            还有一个办法就是按照上一题的操作，只不过从计算列表中点，变成了找列表的中点<br>        """<br>        return self.fastSlowPointer(head)<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E9%93%BE%E8%A1%A8">链表</a><a href="../../../../archive.html?tag=%E4%BA%8C%E5%8F%89%E6%A0%91">二叉树</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/04/24/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.92 ↗</a><a href="../../../../2021/04/17/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AD%E9%A2%98/index.html">LeetCode No.86 ↗</a><a href="../../../../2021/04/13/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%B8%89%E9%A2%98/index.html">LeetCode No.83 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

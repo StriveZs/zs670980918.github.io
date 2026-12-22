@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.86 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/04/17/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AD%E9%A2%98/">
+<meta name="description" content="LeetCode No.86 · 编程、LeetCode、OJ。LeetCode第八十六题题—分隔链表 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个链表的头节点 head 和一个特定值 x ，请你对链表进行分隔，使得所有 小于 x 的节点都出现在 大于或等于">
+<meta property="og:title" content="LeetCode No.86 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.86 · 编程、LeetCode、OJ。LeetCode第八十六题题—分隔链表 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个链表的头节点 head 和一个特定值 x ，请你对链表进行分隔，使得所有 小于 x 的节点都出现在 大于或等于">
+<meta property="og:url" content="https://strivezs.com/2021/04/17/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AD%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.86 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.86 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.86 · 编程、LeetCode、OJ。LeetCode第八十六题题—分隔链表 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个链表的头节点 head 和一个特定值 x ，请你对链表进行分隔，使得所有 小于 x 的节点都出现在 大于或等于">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/04/17/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AD%E9%A2%98/","name":"LeetCode No.86 · StriveZs 的研究手记","description":"LeetCode No.86 · 编程、LeetCode、OJ。LeetCode第八十六题题—分隔链表 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个链表的头节点 head 和一个特定值 x ，请你对链表进行分隔，使得所有 小于 x 的节点都出现在 大于或等于","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.86","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/04/17/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AD%E9%A2%98/","datePublished":"2021-04-17"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.04.17　 /　 编程 · LeetCode · OJ · 链表</div><h1>LeetCode No.86</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.86"># LeetCode No.86
+
+# LeetCode第八十六题题—分隔链表
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给你一个链表的头节点 head 和一个特定值 x ，请你对链表进行分隔，使得所有 小于 x 的节点都出现在 大于或等于 x 的节点之前。
+
+你应当 保留 两个分区中每个节点的初始相对位置。
+
+ ![figure.1](https://assets.leetcode.com/uploads/2021/01/04/partition.jpg)
+ 
+```
+示例 1：
+
+输入：head = [1,4,3,2,5,2], x = 3
+输出：[1,2,2,4,3,5]
+示例 2：
+
+输入：head = [2,1], x = 2
+输出：[1,2]
+ 
+提示：
+
+链表中节点的数目在范围 [0, 200] 内
+-100 &lt;= Node.val &lt;= 100
+-200 &lt;= x &lt;= 200
+```
+
+## 代码
+```
+class ListNode(object):
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+class Solution(object):
+    def partition(self, head, x):
+        &quot;&quot;&quot;
+        :type head: ListNode
+        :type x: int
+        :rtype: ListNode
+
+        核心思想：大于x的第一个节点后面小于x的节点全部放到第一个节点前面(保持节点间的相对位置不变，不需要排序)
+                1.小于 x 部分的链表按照原始顺序 记为 p
+                2.大于等于 x 部分的链表按照原始顺序 记为 q
+                3.拼接两个链表，p --&gt; q
+        &quot;&quot;&quot;
+        a = left = ListNode()
+        b = right = ListNode()
+        while head != None:
+            if head.val &lt; x:
+                left.next = head
+                left = left.next
+            else:
+                right.next = head
+                right = right.next
+            head = head.next
+        left.next = b.next # 拼接
+        right.next = None
+        return a.next
+```
+</textarea></div><article><h1>LeetCode第八十六题题—分隔链表</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给你一个链表的头节点 head 和一个特定值 x ，请你对链表进行分隔，使得所有 小于 x 的节点都出现在 大于或等于 x 的节点之前。</p>
+<p>你应当 保留 两个分区中每个节点的初始相对位置。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2021/01/04/partition.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：head = [1,4,3,2,5,2], x = 3<br>输出：[1,2,2,4,3,5]<br>示例 2：<br><br>输入：head = [2,1], x = 2<br>输出：[1,2]<br> <br>提示：<br><br>链表中节点的数目在范围 [0, 200] 内<br>-100 &lt;= Node.val &lt;= 100<br>-200 &lt;= x &lt;= 200<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class ListNode(object):<br>    def __init__(self, val=0, next=None):<br>        self.val = val<br>        self.next = next<br><br>class Solution(object):<br>    def partition(self, head, x):<br>        """<br>        :type head: ListNode<br>        :type x: int<br>        :rtype: ListNode<br><br>        核心思想：大于x的第一个节点后面小于x的节点全部放到第一个节点前面(保持节点间的相对位置不变，不需要排序)<br>                1.小于 x 部分的链表按照原始顺序 记为 p<br>                2.大于等于 x 部分的链表按照原始顺序 记为 q<br>                3.拼接两个链表，p --&gt; q<br>        """<br>        a = left = ListNode()<br>        b = right = ListNode()<br>        while head != None:<br>            if head.val &lt; x:<br>                left.next = head<br>                left = left.next<br>            else:<br>                right.next = head<br>                right = right.next<br>            head = head.next<br>        left.next = b.next # 拼接<br>        right.next = None<br>        return a.next<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E9%93%BE%E8%A1%A8">链表</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/04/13/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%B8%89%E9%A2%98/index.html">LeetCode No.83 ↗</a><a href="../../../../2021/04/12/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.82 ↗</a><a href="../../../../2021/04/24/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.92 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

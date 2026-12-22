@@ -1,0 +1,213 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>MAC安装Cesium环境 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/04/25/MAC%E5%AE%89%E8%A3%85Cesium%E7%8E%AF%E5%A2%83/">
+<meta name="description" content="MAC安装Cesium环境 · macOS、Cesium。MAC安装Cesium环境 ¶ 配置NodeJs+nvm+npm 访问github官方地址，根据官方的文档来安装Mac版本的nvm， click here 这里建议用 nvm 安装管理Node.js cURL: curl -o- https://raw">
+<meta property="og:title" content="MAC安装Cesium环境 · StriveZs 的研究手记">
+<meta property="og:description" content="MAC安装Cesium环境 · macOS、Cesium。MAC安装Cesium环境 ¶ 配置NodeJs+nvm+npm 访问github官方地址，根据官方的文档来安装Mac版本的nvm， click here 这里建议用 nvm 安装管理Node.js cURL: curl -o- https://raw">
+<meta property="og:url" content="https://strivezs.com/2021/04/25/MAC%E5%AE%89%E8%A3%85Cesium%E7%8E%AF%E5%A2%83/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="MAC安装Cesium环境 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MAC安装Cesium环境 · StriveZs 的研究手记">
+<meta name="twitter:description" content="MAC安装Cesium环境 · macOS、Cesium。MAC安装Cesium环境 ¶ 配置NodeJs+nvm+npm 访问github官方地址，根据官方的文档来安装Mac版本的nvm， click here 这里建议用 nvm 安装管理Node.js cURL: curl -o- https://raw">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/04/25/MAC%E5%AE%89%E8%A3%85Cesium%E7%8E%AF%E5%A2%83/","name":"MAC安装Cesium环境 · StriveZs 的研究手记","description":"MAC安装Cesium环境 · macOS、Cesium。MAC安装Cesium环境 ¶ 配置NodeJs+nvm+npm 访问github官方地址，根据官方的文档来安装Mac版本的nvm， click here 这里建议用 nvm 安装管理Node.js cURL: curl -o- https://raw","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"MAC安装Cesium环境","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/04/25/MAC%E5%AE%89%E8%A3%85Cesium%E7%8E%AF%E5%A2%83/","datePublished":"2021-04-25"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.04.25　 /　 macOS · Cesium</div><h1>MAC安装Cesium环境</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="MAC安装Cesium环境"># MAC安装Cesium环境
+## 配置NodeJs+nvm+npm
+访问github官方地址，根据官方的文档来安装Mac版本的nvm，[click here](https://github.com/nvm-sh/nvm)
+
+这里建议用[nvm](https://github.com/nvm-sh/nvm)安装管理Node.js
+
+**cURL:**
+```
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.2/install.sh | bash
+```
+**Wget:**
+```
+wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.2/install.sh | bash
+```
+nvm安装好后，重启终端，然后安装Node.js：
+```
+nvm ls-remote
+```
+使用上述命令来查看远程node版本，然后根据需要安装最新版本的Nodejs：
+```
+nvm install 10.15.1
+```
+
+安装完成之后可以使用
+```
+nvm list
+```
+来查看已经安装的nodejs版本，并且使用
+```
+nvm use 版本号
+```
+来使用对应版本的nodejs。
+
+```
+nvm use 10.15.1
+```
+
+可以使用如下命令查看当前node版本
+```
+node -v
+```
+
+我最新版本的NodeJs报错，这里就是使用10.15.1版本的NodeJs
+
+### NodeJs卸载
+首先使用nvm的命令停止活跃的NodeJs
+```
+nvm deactivate
+```
+
+然后使用下面命令下载对应版本的NodeJs
+```
+nvm uninstall xxx版本号
+```
+
+## 安装cesium
+访问Cesium官方网站，[click here](https://cesium.com/downloads/)，使用如下命令安装最新版本的Cesium
+
+```
+npm install cesium
+```
+
+另外一种办法是去官方下载CesiumJs，这里我采用的是去官方下载。
+下载完成之后进入到对应的目录中执行下面安装命令:
+
+```
+cd ~/Cesium-1.80
+npm install
+```
+
+## 运行Cesium
+安装完成之后，会在Cesium文件夹中生成一个node_moudles文件夹。如下所示是:
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/Gdg5sO.png)
+
+
+然后运行执行下面命令运行cesium服务。
+
+```
+①：npm start
+②：node servcer.cjs
+```
+
+然后访问[Connect to http://localhost:8080/](http://localhost:8080/)
+出现下述界面则表示成功了：
+
+![figure.2](https://gitee.com/zyp521/upload_image/raw/master/OGMzZZ.png)
+
+也可以访问Demo界面(HelloWorld):[http://localhost:8383/Apps/HelloWorld.html](http://localhost:8383/Apps/HelloWorld.html)
+
+![figure.4](https://gitee.com/zyp521/upload_image/raw/master/BGTark.png)
+
+两个关键的网址:
+- [http://localhost:8383/Build/Documentation/index.html](http://localhost:8383/Build/Documentation/index.html)  这是所有API说明文档
+  - 某一个模块的所有函数，属性
+  - 部分效果截图
+  - 部分函数，属性调用代码示例
+- [http://localhost:8383/Apps/Sandcastle/index.html](http://localhost:8383/Apps/Sandcastle/index.html)  这是沙盒
+  - 可以浏览当前版本的一些功能特性
+  - 一个可运行的代码库
+  - 新建一个页面用于代码测试
+  - 导出测试代码
+
+## 比较好的学习方式
+- (1)先浏览一遍沙盒的所有示例，Cesium能做什么，能做成什么样
+- (2)做自己需要的功能时，查找到相关示例的代码，最好是看看深层次代码
+- (3)如果时进行深层次的研究，则需要对WebGLass有更新层次的了解
+- (4)用它做自己感兴趣的项目
+
+## 问题整理
+这里注意一下，如果你使用默认的8080端口，出现访问失败的情况，可能是你的端口号被占用了，可以使用mac命令来杀死端口号，但是这里我建议修改成其他的端口号来进行访问即可。
+
+修改目录中的server.cjs文件
+
+![figure.3](https://gitee.com/zyp521/upload_image/raw/master/O2yuiN.png)
+
+这里我用的是8383
+</textarea></div><article><h1>MAC安装Cesium环境</h1>
+<h2><a>¶</a>配置NodeJs+nvm+npm</h2>
+<p>访问github官方地址，根据官方的文档来安装Mac版本的nvm，<a href="https://github.com/nvm-sh/nvm" rel="noreferrer">click here</a></p>
+<p>这里建议用<a href="https://github.com/nvm-sh/nvm" rel="noreferrer">nvm</a>安装管理Node.js</p>
+<p><strong>cURL:</strong></p>
+<figure><table><tr><td><pre>curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.2/install.sh | bash<br></pre></td></tr></table></figure>
+<p><strong>Wget:</strong></p>
+<figure><table><tr><td><pre>wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.2/install.sh | bash<br></pre></td></tr></table></figure>
+<p>nvm安装好后，重启终端，然后安装Node.js：</p>
+<figure><table><tr><td><pre>nvm ls-remote<br></pre></td></tr></table></figure>
+<p>使用上述命令来查看远程node版本，然后根据需要安装最新版本的Nodejs：</p>
+<figure><table><tr><td><pre>nvm install 10.15.1<br></pre></td></tr></table></figure>
+<p>安装完成之后可以使用</p>
+<figure><table><tr><td><pre>nvm list<br></pre></td></tr></table></figure>
+<p>来查看已经安装的nodejs版本，并且使用</p>
+<figure><table><tr><td><pre>nvm use 版本号<br></pre></td></tr></table></figure>
+<p>来使用对应版本的nodejs。</p>
+<figure><table><tr><td><pre>nvm use 10.15.1<br></pre></td></tr></table></figure>
+<p>可以使用如下命令查看当前node版本</p>
+<figure><table><tr><td><pre>node -v<br></pre></td></tr></table></figure>
+<p>我最新版本的NodeJs报错，这里就是使用10.15.1版本的NodeJs</p>
+<h3><a>¶</a>NodeJs卸载</h3>
+<p>首先使用nvm的命令停止活跃的NodeJs</p>
+<figure><table><tr><td><pre>nvm deactivate<br></pre></td></tr></table></figure>
+<p>然后使用下面命令下载对应版本的NodeJs</p>
+<figure><table><tr><td><pre>nvm uninstall xxx版本号<br></pre></td></tr></table></figure>
+<h2><a>¶</a>安装cesium</h2>
+<p>访问Cesium官方网站，<a href="https://cesium.com/downloads/" rel="noreferrer">click here</a>，使用如下命令安装最新版本的Cesium</p>
+<figure><table><tr><td><pre>npm install cesium<br></pre></td></tr></table></figure>
+<p>另外一种办法是去官方下载CesiumJs，这里我采用的是去官方下载。<br>
+下载完成之后进入到对应的目录中执行下面安装命令:</p>
+<figure><table><tr><td><pre>cd ~/Cesium-1.80<br>npm install<br></pre></td></tr></table></figure>
+<h2><a>¶</a>运行Cesium</h2>
+<p>安装完成之后，会在Cesium文件夹中生成一个node_moudles文件夹。如下所示是:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/Gdg5sO.png" alt="figure.1"></p>
+<p>然后运行执行下面命令运行cesium服务。</p>
+<figure><table><tr><td><pre>①：npm start<br>②：node servcer.cjs<br></pre></td></tr></table></figure>
+<p>然后访问<a href="http://localhost:8080/" rel="noreferrer">Connect to http://localhost:8080/</a><br>
+出现下述界面则表示成功了：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/OGMzZZ.png" alt="figure.2"></p>
+<p>也可以访问Demo界面(HelloWorld):<a href="http://localhost:8383/Apps/HelloWorld.html" rel="noreferrer">http://localhost:8383/Apps/HelloWorld.html</a></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/BGTark.png" alt="figure.4"></p>
+<p>两个关键的网址:</p>
+<ul>
+<li><a href="http://localhost:8383/Build/Documentation/index.html" rel="noreferrer">http://localhost:8383/Build/Documentation/index.html</a>  这是所有API说明文档
+<ul>
+<li>某一个模块的所有函数，属性</li>
+<li>部分效果截图</li>
+<li>部分函数，属性调用代码示例</li>
+</ul>
+</li>
+<li><a href="http://localhost:8383/Apps/Sandcastle/index.html" rel="noreferrer">http://localhost:8383/Apps/Sandcastle/index.html</a>  这是沙盒
+<ul>
+<li>可以浏览当前版本的一些功能特性</li>
+<li>一个可运行的代码库</li>
+<li>新建一个页面用于代码测试</li>
+<li>导出测试代码</li>
+</ul>
+</li>
+</ul>
+<h2><a>¶</a>比较好的学习方式</h2>
+<ul>
+<li>(1)先浏览一遍沙盒的所有示例，Cesium能做什么，能做成什么样</li>
+<li>(2)做自己需要的功能时，查找到相关示例的代码，最好是看看深层次代码</li>
+<li>(3)如果时进行深层次的研究，则需要对WebGLass有更新层次的了解</li>
+<li>(4)用它做自己感兴趣的项目</li>
+</ul>
+<h2><a>¶</a>问题整理</h2>
+<p>这里注意一下，如果你使用默认的8080端口，出现访问失败的情况，可能是你的端口号被占用了，可以使用mac命令来杀死端口号，但是这里我建议修改成其他的端口号来进行访问即可。</p>
+<p>修改目录中的server.cjs文件</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/O2yuiN.png" alt="figure.3"></p>
+<p>这里我用的是8383</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=macOS">macOS</a><a href="../../../../archive.html?tag=Cesium">Cesium</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/05/17/MAC%2BPyCharm%2BFlask%2BVue.js/index.html">MAC+PyCharm+Flask+Vue.js ↗</a><a href="../../../../2021/04/10/MAC%E8%BF%9E%E6%8E%A5%E5%AE%9E%E9%AA%8C%E5%AE%A4%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/index.html">MAC连接实验室远程服务器 ↗</a><a href="../../../../2021/07/09/MAC%2BVSCode%2BLatex%20%E9%85%8D%E7%BD%AELatex%E7%BC%96%E5%86%99%E7%8E%AF%E5%A2%83/index.html">MAC+VSCode+Latex 配置Latex编写环境 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

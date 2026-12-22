@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.106 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/05/12/LeetCode%E7%AC%AC106%E9%A2%98/">
+<meta name="description" content="LeetCode No.106 · 编程、LeetCode、OJ。LeetCode第106题—从中序与后序遍历序列构造二叉树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 根据一棵树的中序遍历与后序遍历构造二叉树。 注意: 你可以假设树中没有重复的元素。 例如，给出 ">
+<meta property="og:title" content="LeetCode No.106 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.106 · 编程、LeetCode、OJ。LeetCode第106题—从中序与后序遍历序列构造二叉树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 根据一棵树的中序遍历与后序遍历构造二叉树。 注意: 你可以假设树中没有重复的元素。 例如，给出 ">
+<meta property="og:url" content="https://strivezs.com/2021/05/12/LeetCode%E7%AC%AC106%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.106 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.106 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.106 · 编程、LeetCode、OJ。LeetCode第106题—从中序与后序遍历序列构造二叉树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 根据一棵树的中序遍历与后序遍历构造二叉树。 注意: 你可以假设树中没有重复的元素。 例如，给出 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/05/12/LeetCode%E7%AC%AC106%E9%A2%98/","name":"LeetCode No.106 · StriveZs 的研究手记","description":"LeetCode No.106 · 编程、LeetCode、OJ。LeetCode第106题—从中序与后序遍历序列构造二叉树 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 根据一棵树的中序遍历与后序遍历构造二叉树。 注意: 你可以假设树中没有重复的元素。 例如，给出 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.106","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/05/12/LeetCode%E7%AC%AC106%E9%A2%98/","datePublished":"2021-05-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.05.12　 /　 编程 · LeetCode · OJ · 二叉树</div><h1>LeetCode No.106</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.106"># LeetCode No.106
+
+# LeetCode第106题—从中序与后序遍历序列构造二叉树
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+根据一棵树的中序遍历与后序遍历构造二叉树。
+
+注意:
+你可以假设树中没有重复的元素。
+```
+例如，给出
+
+中序遍历 inorder = [9,3,15,20,7]
+后序遍历 postorder = [9,15,7,20,3]
+返回如下的二叉树：
+
+    3
+   / \
+  9  20
+    /  \
+   15   7
+```
+
+## 代码
+我只改了我105题一行代码。其实就是把后序遍历的节点从队尾读取，而对于前序遍历的话则是从队首读取就可以了
+```
+# Definition for a binary tree node.
+class TreeNode(object):
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+class Solution(object):
+    def irritationBuildTree(self,postorder,inorder):
+        if len(postorder) == 0: # 则证明没有根节点了
+            return None
+        curRoot = postorder.pop() # 获得当前子树根节点
+        node = TreeNode(curRoot) # 生成节点
+        index = inorder.index(curRoot) # 获得当前根节点在中序遍历中的位置，左边划分为左子树，右边为右子树
+        node.left = self.irritationBuildTree(postorder[:index],inorder[:index]) # 递归构建左子树
+        node.right = self.irritationBuildTree(postorder[index:],inorder[index+1:]) # 递归构建右子树
+        return node
+    def buildTree(self, inorder, postorder):
+        &quot;&quot;&quot;
+        :type inorder: List[int]
+        :type postorder: List[int]
+        :rtype: TreeNode
+
+        核心思想：
+            类似上一道题，只不过从前序遍历变成了后序遍历
+            后序遍历的话，最后的元素为当前子树的根节点，其他的同理
+        &quot;&quot;&quot;
+        return self.irritationBuildTree(postorder, inorder)
+```
+</textarea></div><article><h1>LeetCode第106题—从中序与后序遍历序列构造二叉树</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>根据一棵树的中序遍历与后序遍历构造二叉树。</p>
+<p>注意:<br>
+你可以假设树中没有重复的元素。</p>
+<figure><table><tr><td><pre>例如，给出<br><br>中序遍历 inorder = [9,3,15,20,7]<br>后序遍历 postorder = [9,15,7,20,3]<br>返回如下的二叉树：<br><br>    3<br>   / \<br>  9  20<br>    /  \<br>   15   7<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>我只改了我105题一行代码。其实就是把后序遍历的节点从队尾读取，而对于前序遍历的话则是从队首读取就可以了</p>
+<figure><table><tr><td><pre># Definition for a binary tree node.<br>class TreeNode(object):<br>    def __init__(self, val=0, left=None, right=None):<br>        self.val = val<br>        self.left = left<br>        self.right = right<br>class Solution(object):<br>    def irritationBuildTree(self,postorder,inorder):<br>        if len(postorder) == 0: # 则证明没有根节点了<br>            return None<br>        curRoot = postorder.pop() # 获得当前子树根节点<br>        node = TreeNode(curRoot) # 生成节点<br>        index = inorder.index(curRoot) # 获得当前根节点在中序遍历中的位置，左边划分为左子树，右边为右子树<br>        node.left = self.irritationBuildTree(postorder[:index],inorder[:index]) # 递归构建左子树<br>        node.right = self.irritationBuildTree(postorder[index:],inorder[index+1:]) # 递归构建右子树<br>        return node<br>    def buildTree(self, inorder, postorder):<br>        """<br>        :type inorder: List[int]<br>        :type postorder: List[int]<br>        :rtype: TreeNode<br><br>        核心思想：<br>            类似上一道题，只不过从前序遍历变成了后序遍历<br>            后序遍历的话，最后的元素为当前子树的根节点，其他的同理<br>        """<br>        return self.irritationBuildTree(postorder, inorder)<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E4%BA%8C%E5%8F%89%E6%A0%91">二叉树</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/05/13/LeetCode%E7%AC%AC107%E9%A2%98/index.html">LeetCode No.107 ↗</a><a href="../../../../2021/05/11/LeetCode%E7%AC%AC105%E9%A2%98/index.html">LeetCode No.105 ↗</a><a href="../../../../2021/05/14/LeetCode%E7%AC%AC108%E9%A2%98/index.html">LeetCode No.108 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

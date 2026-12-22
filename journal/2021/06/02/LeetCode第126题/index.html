@@ -1,0 +1,173 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.126 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/06/02/LeetCode%E7%AC%AC126%E9%A2%98/">
+<meta name="description" content="LeetCode No.126 · 编程、LeetCode、OJ。LeetCode第126题—单词接龙II 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 按字典 wordList 完成从单词 beginWord 到单词 endWord 转化，一个表示此过程的 转换序列">
+<meta property="og:title" content="LeetCode No.126 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.126 · 编程、LeetCode、OJ。LeetCode第126题—单词接龙II 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 按字典 wordList 完成从单词 beginWord 到单词 endWord 转化，一个表示此过程的 转换序列">
+<meta property="og:url" content="https://strivezs.com/2021/06/02/LeetCode%E7%AC%AC126%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.126 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.126 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.126 · 编程、LeetCode、OJ。LeetCode第126题—单词接龙II 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 按字典 wordList 完成从单词 beginWord 到单词 endWord 转化，一个表示此过程的 转换序列">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/06/02/LeetCode%E7%AC%AC126%E9%A2%98/","name":"LeetCode No.126 · StriveZs 的研究手记","description":"LeetCode No.126 · 编程、LeetCode、OJ。LeetCode第126题—单词接龙II 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 按字典 wordList 完成从单词 beginWord 到单词 endWord 转化，一个表示此过程的 转换序列","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.126","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/06/02/LeetCode%E7%AC%AC126%E9%A2%98/","datePublished":"2021-06-02"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.06.02　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.126</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.126"># LeetCode No.126
+
+# LeetCode第126题—单词接龙II
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+按字典 wordList 完成从单词 beginWord 到单词 endWord 转化，一个表示此过程的 转换序列 是形式上像 beginWord -&gt; s1 -&gt; s2 -&gt; ... -&gt; sk 这样的单词序列，并满足：
+
+每对相邻的单词之间仅有单个字母不同。
+转换过程中的每个单词 si（1 &lt;= i &lt;= k）必须是字典 wordList 中的单词。注意，beginWord 不必是字典 wordList 中的单词。
+sk == endWord
+给你两个单词 beginWord 和 endWord ，以及一个字典 wordList 。请你找出并返回所有从 beginWord 到 endWord 的 最短转换序列 ，如果不存在这样的转换序列，返回一个空列表。每个序列都应该以单词列表 [beginWord, s1, s2, ..., sk] 的形式返回。
+
+```
+
+示例 1：
+
+输入：beginWord = &quot;hit&quot;, endWord = &quot;cog&quot;, wordList = [&quot;hot&quot;,&quot;dot&quot;,&quot;dog&quot;,&quot;lot&quot;,&quot;log&quot;,&quot;cog&quot;]
+输出：[[&quot;hit&quot;,&quot;hot&quot;,&quot;dot&quot;,&quot;dog&quot;,&quot;cog&quot;],[&quot;hit&quot;,&quot;hot&quot;,&quot;lot&quot;,&quot;log&quot;,&quot;cog&quot;]]
+解释：存在 2 种最短的转换序列：
+&quot;hit&quot; -&gt; &quot;hot&quot; -&gt; &quot;dot&quot; -&gt; &quot;dog&quot; -&gt; &quot;cog&quot;
+&quot;hit&quot; -&gt; &quot;hot&quot; -&gt; &quot;lot&quot; -&gt; &quot;log&quot; -&gt; &quot;cog&quot;
+示例 2：
+
+输入：beginWord = &quot;hit&quot;, endWord = &quot;cog&quot;, wordList = [&quot;hot&quot;,&quot;dot&quot;,&quot;dog&quot;,&quot;lot&quot;,&quot;log&quot;]
+输出：[]
+解释：endWord &quot;cog&quot; 不在字典 wordList 中，所以不存在符合要求的转换序列。
+ 
+
+提示：
+
+1 &lt;= beginWord.length &lt;= 7
+endWord.length == beginWord.length
+1 &lt;= wordList.length &lt;= 5000
+wordList[i].length == beginWord.length
+beginWord、endWord 和 wordList[i] 由小写英文字母组成
+beginWord != endWord
+wordList 中的所有单词 互不相同
+```
+## 解题思路
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/IMG_0713.PNG)
+
+## 代码
+回溯法做的. 不知道为什么，我写的代码，一个测试用例提交报错，我同样在本地测试一点问题都没有。不知道啥情况了，代码整体思想没有问题。
+
+```
+class Solution(object):
+    def one_chart_different(self, str1, str2):
+        &quot;&quot;&quot;
+        判断输入的两个字符串是不是只有一个不一样, 默认输入的两个字符串长度相同
+        :param str1: String
+        :param str2: String
+        :return: Boolean True/False
+        &quot;&quot;&quot;
+        num = 0
+        for i in range(len(str1)):
+            if str1[i] != str2[i]:
+                num += 1
+            if num &gt; 1:
+                return False
+        if num == 0:
+            return False
+        return True
+    # fixme: BFS深度度优先搜索寻找最短路径 实质上就是暴力搜索  回溯法
+    res_path = dict()
+    min_dist = float(&#x27;inf&#x27;)
+    def BFS_Search(self, start, ends, path, visited, adjacent_matrix):
+        inf = float(&#x27;inf&#x27;)
+        # 如果满足则存储路径和距离
+        if start == ends:
+            path_node = path.split(&#x27;,&#x27;)
+            distance = len(path_node)
+            if distance &lt; self.min_dist:
+                self.min_dist = distance
+            if path not in self.res_path.keys():
+                self.res_path[path] = distance
+            return
+
+        n = len(adjacent_matrix)
+        for i in range(n):
+            if adjacent_matrix[start][i] != inf and not visited[i]:
+                t = path
+                path = path + &#x27;,&#x27; + str(i)
+                visited[i] = True
+                self.BFS_Search(i, ends, path, visited, adjacent_matrix)
+                path = t
+                visited[i] = False
+
+
+    def findLadders(self, beginWord, endWord, wordList):
+        &quot;&quot;&quot;
+        :type beginWord: str
+        :type endWord: str
+        :type wordList: List[str]
+        :rtype: List[List[str]]
+        根据给定的字典list构造一个图，考虑使用邻接矩阵构建一个图
+        &quot;&quot;&quot;
+        inf = float(&#x27;inf&#x27;)
+        if endWord not in wordList:
+            return []
+        if beginWord not in wordList:
+            nodeList = [beginWord] + wordList  # 构造所有节点列表
+        else:
+            nodeList = wordList
+        numList = [i for i in range(len(nodeList))] # 构造每个节点对应的数字状态
+        node_num_dict = dict(zip(nodeList,numList)) # 构建对应关系的字典
+        num_node_dict = dict(zip(numList,nodeList)) # 构造反向对应关系
+        adjacent_matrix = [[inf for _ in range(len(nodeList))] for _ in range(len(nodeList))] # 邻接矩阵
+        # 构建邻接矩阵
+        for i in nodeList:
+            for j in nodeList:
+                if i != j:
+                    if len(i) == len(j):
+                        if self.one_chart_different(i,j):
+                            adjacent_matrix[node_num_dict[i]][node_num_dict[j]] = 1
+                            adjacent_matrix[node_num_dict[j]][node_num_dict[i]] = 1
+        # 使用BFS回溯法搜索
+        visited = [False] * len(adjacent_matrix)
+        visited[0] = True
+        self.BFS_Search(nodeList.index(beginWord),nodeList.index(endWord),str(nodeList.index(beginWord)),visited,adjacent_matrix)
+        res = []
+        for item in self.res_path.keys():
+            if self.res_path[item] == self.min_dist:
+                temp = []
+                path = item.split(&#x27;,&#x27;)
+                for i in range(len(path)):
+                    temp.append(num_node_dict[int(path[i])])
+                res.append(temp)
+        return res
+
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.findLadders(beginWord = &quot;hot&quot;, endWord = &quot;dog&quot;, wordList = [&quot;hot&quot;,&quot;dog&quot;,&quot;dot&quot;]))
+```
+</textarea></div><article><h1>LeetCode第126题—单词接龙II</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>按字典 wordList 完成从单词 beginWord 到单词 endWord 转化，一个表示此过程的 转换序列 是形式上像 beginWord -&gt; s1 -&gt; s2 -&gt; … -&gt; sk 这样的单词序列，并满足：</p>
+<p>每对相邻的单词之间仅有单个字母不同。<br>
+转换过程中的每个单词 si（1 &lt;= i &lt;= k）必须是字典 wordList 中的单词。注意，beginWord 不必是字典 wordList 中的单词。<br>
+sk == endWord<br>
+给你两个单词 beginWord 和 endWord ，以及一个字典 wordList 。请你找出并返回所有从 beginWord 到 endWord 的 最短转换序列 ，如果不存在这样的转换序列，返回一个空列表。每个序列都应该以单词列表 [beginWord, s1, s2, …, sk] 的形式返回。</p>
+<figure><table><tr><td><pre><br>示例 1：<br><br>输入：beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log","cog"]<br>输出：[["hit","hot","dot","dog","cog"],["hit","hot","lot","log","cog"]]<br>解释：存在 2 种最短的转换序列：<br>"hit" -&gt; "hot" -&gt; "dot" -&gt; "dog" -&gt; "cog"<br>"hit" -&gt; "hot" -&gt; "lot" -&gt; "log" -&gt; "cog"<br>示例 2：<br><br>输入：beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log"]<br>输出：[]<br>解释：endWord "cog" 不在字典 wordList 中，所以不存在符合要求的转换序列。<br> <br><br>提示：<br><br>1 &lt;= beginWord.length &lt;= 7<br>endWord.length == beginWord.length<br>1 &lt;= wordList.length &lt;= 5000<br>wordList[i].length == beginWord.length<br>beginWord、endWord 和 wordList[i] 由小写英文字母组成<br>beginWord != endWord<br>wordList 中的所有单词 互不相同<br></pre></td></tr></table></figure>
+<h2><a>¶</a>解题思路</h2>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/IMG_0713.PNG" alt="figure.1"></p>
+<h2><a>¶</a>代码</h2>
+<p>回溯法做的. 不知道为什么，我写的代码，一个测试用例提交报错，我同样在本地测试一点问题都没有。不知道啥情况了，代码整体思想没有问题。</p>
+<figure><table><tr><td><pre>class Solution(object):<br>    def one_chart_different(self, str1, str2):<br>        """<br>        判断输入的两个字符串是不是只有一个不一样, 默认输入的两个字符串长度相同<br>        :param str1: String<br>        :param str2: String<br>        :return: Boolean True/False<br>        """<br>        num = 0<br>        for i in range(len(str1)):<br>            if str1[i] != str2[i]:<br>                num += 1<br>            if num &gt; 1:<br>                return False<br>        if num == 0:<br>            return False<br>        return True<br>    # fixme: BFS深度度优先搜索寻找最短路径 实质上就是暴力搜索  回溯法<br>    res_path = dict()<br>    min_dist = float('inf')<br>    def BFS_Search(self, start, ends, path, visited, adjacent_matrix):<br>        inf = float('inf')<br>        # 如果满足则存储路径和距离<br>        if start == ends:<br>            path_node = path.split(',')<br>            distance = len(path_node)<br>            if distance &lt; self.min_dist:<br>                self.min_dist = distance<br>            if path not in self.res_path.keys():<br>                self.res_path[path] = distance<br>            return<br><br>        n = len(adjacent_matrix)<br>        for i in range(n):<br>            if adjacent_matrix[start][i] != inf and not visited[i]:<br>                t = path<br>                path = path + ',' + str(i)<br>                visited[i] = True<br>                self.BFS_Search(i, ends, path, visited, adjacent_matrix)<br>                path = t<br>                visited[i] = False<br><br><br>    def findLadders(self, beginWord, endWord, wordList):<br>        """<br>        :type beginWord: str<br>        :type endWord: str<br>        :type wordList: List[str]<br>        :rtype: List[List[str]]<br>        根据给定的字典list构造一个图，考虑使用邻接矩阵构建一个图<br>        """<br>        inf = float('inf')<br>        if endWord not in wordList:<br>            return []<br>        if beginWord not in wordList:<br>            nodeList = [beginWord] + wordList  # 构造所有节点列表<br>        else:<br>            nodeList = wordList<br>        numList = [i for i in range(len(nodeList))] # 构造每个节点对应的数字状态<br>        node_num_dict = dict(zip(nodeList,numList)) # 构建对应关系的字典<br>        num_node_dict = dict(zip(numList,nodeList)) # 构造反向对应关系<br>        adjacent_matrix = [[inf for _ in range(len(nodeList))] for _ in range(len(nodeList))] # 邻接矩阵<br>        # 构建邻接矩阵<br>        for i in nodeList:<br>            for j in nodeList:<br>                if i != j:<br>                    if len(i) == len(j):<br>                        if self.one_chart_different(i,j):<br>                            adjacent_matrix[node_num_dict[i]][node_num_dict[j]] = 1<br>                            adjacent_matrix[node_num_dict[j]][node_num_dict[i]] = 1<br>        # 使用BFS回溯法搜索<br>        visited = [False] * len(adjacent_matrix)<br>        visited[0] = True<br>        self.BFS_Search(nodeList.index(beginWord),nodeList.index(endWord),str(nodeList.index(beginWord)),visited,adjacent_matrix)<br>        res = []<br>        for item in self.res_path.keys():<br>            if self.res_path[item] == self.min_dist:<br>                temp = []<br>                path = item.split(',')<br>                for i in range(len(path)):<br>                    temp.append(num_node_dict[int(path[i])])<br>                res.append(temp)<br>        return res<br><br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.findLadders(beginWord = "hot", endWord = "dog", wordList = ["hot","dog","dot"]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/06/03/LeetCode%E7%AC%AC127%E9%A2%98/index.html">LeetCode No.127 ↗</a><a href="../../../../2021/06/08/LeetCode%E7%AC%AC128%E9%A2%98/index.html">LeetCode No.128 ↗</a><a href="../../../../2021/06/01/LeetCode%E7%AC%AC125%E9%A2%98/index.html">LeetCode No.125 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

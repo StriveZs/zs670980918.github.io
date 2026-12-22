@@ -1,0 +1,222 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++实现模板（template）实现队列类 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/06/13/c-shi-xian-mo-ban-template-shi-xian-dui-lie-lei-1/">
+<meta name="description" content="C++实现模板（template）实现队列类 · 查看原文配图（旧图床）↗ queue.h头文件 代码： #ifndef QUEUE_CLASS #define QUEUE_CLASS #include #include #include “LinkedList.h” using namespace std;">
+<meta property="og:title" content="C++实现模板（template）实现队列类 · StriveZs 的研究手记">
+<meta property="og:description" content="C++实现模板（template）实现队列类 · 查看原文配图（旧图床）↗ queue.h头文件 代码： #ifndef QUEUE_CLASS #define QUEUE_CLASS #include #include #include “LinkedList.h” using namespace std;">
+<meta property="og:url" content="https://strivezs.com/2018/06/13/c-shi-xian-mo-ban-template-shi-xian-dui-lie-lei-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++实现模板（template）实现队列类 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++实现模板（template）实现队列类 · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++实现模板（template）实现队列类 · 查看原文配图（旧图床）↗ queue.h头文件 代码： #ifndef QUEUE_CLASS #define QUEUE_CLASS #include #include #include “LinkedList.h” using namespace std;">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/06/13/c-shi-xian-mo-ban-template-shi-xian-dui-lie-lei-1/","name":"C++实现模板（template）实现队列类 · StriveZs 的研究手记","description":"C++实现模板（template）实现队列类 · 查看原文配图（旧图床）↗ queue.h头文件 代码： #ifndef QUEUE_CLASS #define QUEUE_CLASS #include #include #include “LinkedList.h” using namespace std;","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++实现模板（template）实现队列类","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/06/13/c-shi-xian-mo-ban-template-shi-xian-dui-lie-lei-1/","datePublished":"2018-06-13"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.06.13　 /　 </div><h1>C++实现模板（template）实现队列类</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++实现模板（template）实现队列类"># C++实现模板（template）实现队列类
+
+（旧站配图链接已移除）   queue.h头文件 代码：
+
+#ifndef QUEUE_CLASS
+#define QUEUE_CLASS
+#include &lt;iostream&gt;
+#include &lt;cstdlib&gt;
+#include &quot;LinkedList.h&quot;
+
+using namespace std;
+
+template &lt;class T&gt;
+class Queue
+{
+    private:
+        LinkedList&lt;T&gt; queueList;
+    public:
+        Queue(void);
+        void QInsert(const T&amp; elt);
+        T QDelete(void);
+        T QFront(void);
+        int QLength(void) const;
+        int QEmpty(void) const;
+        void QClear(void);
+};
+template &lt;class T&gt;
+Queue&lt;T&gt;::Queue(void)
+{}
+template &lt;class T&gt;
+int Queue&lt;T&gt;::QLength(void) const
+{
+    return queueList.ListSize();
+}
+template &lt;class T&gt;
+int Queue&lt;T&gt;::QEmpty(void) const
+{
+    return queueList.ListEmpty();
+}
+template &lt;class T&gt;
+void Queue&lt;T&gt;::QClear(void)
+{
+    queueList.ClearList();
+}
+template &lt;class T&gt;
+void Queue&lt;T&gt;::QInsert(const T&amp; elt)
+{
+    queueList.InsertRear(elt);
+}
+template &lt;class T&gt;
+T Queue&lt;T&gt;::QDelete(void)
+{
+    if (queueList.ListEmpty())
+    {
+        cerr &lt;&lt; &quot;Calling QDelete for an empty queue!&quot; &lt;&lt; endl;
+        exit(1);
+    }
+    return queueList.DeleteFront();
+}
+template &lt;class T&gt;
+T Queue&lt;T&gt;::QFront(void)
+{
+    if (queueList.ListEmpty())
+    {
+        cerr &lt;&lt; &quot;Calling QFront for an empty queue!&quot; &lt;&lt; endl;
+        exit(1);
+    }
+    queueList.Reset();
+    return queueList.Data();
+}
+#endif
+
+使用：
+
+#include &quot;queue.h&quot;
+#include&lt;iostream&gt;
+
+using namespace std;
+int main()
+{
+	Queue&lt;int&gt; A;
+	cout&lt;&lt;&quot;输入6个数值用来创建队列:&quot;;
+	int a=0;
+	for(int i=0;i&lt;=5;i++)
+	{
+	    cin&gt;&gt;a;
+		A.QInsert(a);
+	}
+	cout&lt;&lt;&quot;创建成功！&quot;&lt;&lt;endl;
+	cout &lt;&lt; &quot;显示队列中的所有元素为：&quot; ;
+	while(!A.QEmpty())
+	{
+		cout &lt;&lt; A.QFront() &lt;&lt; &quot;   &quot;;
+		A.QDelete();
+	}
+	cout&lt;&lt;endl;
+	cout&lt;&lt;&quot;判断队列是否为空：&quot;&lt;&lt;(A.QEmpty()==0?&quot;为空&quot;:&quot;不为空&quot;)&lt;&lt;endl;
+	cout &lt;&lt; endl;
+	cout&lt;&lt;&quot;开始清空队列！&quot;&lt;&lt;endl;
+	A.QClear();
+	cout&lt;&lt;&quot;队列成功清空！&quot;&lt;&lt;endl;
+	return 0;
+}
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span>   queue.h头文件 代码：</p>
+<p>#ifndef QUEUE_CLASS<br>
+#define QUEUE_CLASS<br>
+#include <br>
+#include <br>
+#include “LinkedList.h”</p>
+<p>using namespace std;</p>
+<p>template <br>
+class Queue<br>
+{<br>
+private:<br>
+LinkedList queueList;<br>
+public:<br>
+Queue(void);<br>
+void QInsert(const T&amp; elt);<br>
+T QDelete(void);<br>
+T QFront(void);<br>
+int QLength(void) const;<br>
+int QEmpty(void) const;<br>
+void QClear(void);<br>
+};<br>
+template <br>
+Queue::Queue(void)<br>
+{}<br>
+template <br>
+int Queue::QLength(void) const<br>
+{<br>
+return queueList.ListSize();<br>
+}<br>
+template <br>
+int Queue::QEmpty(void) const<br>
+{<br>
+return queueList.ListEmpty();<br>
+}<br>
+template <br>
+void Queue::QClear(void)<br>
+{<br>
+queueList.ClearList();<br>
+}<br>
+template <br>
+void Queue::QInsert(const T&amp; elt)<br>
+{<br>
+queueList.InsertRear(elt);<br>
+}<br>
+template <br>
+T Queue::QDelete(void)<br>
+{<br>
+if (queueList.ListEmpty())<br>
+{<br>
+cerr &lt;&lt; “Calling QDelete for an empty queue!” &lt;&lt; endl;<br>
+exit(1);<br>
+}<br>
+return queueList.DeleteFront();<br>
+}<br>
+template <br>
+T Queue::QFront(void)<br>
+{<br>
+if (queueList.ListEmpty())<br>
+{<br>
+cerr &lt;&lt; “Calling QFront for an empty queue!” &lt;&lt; endl;<br>
+exit(1);<br>
+}<br>
+queueList.Reset();<br>
+return queueList.Data();<br>
+}<br>
+#endif</p>
+<p>使用：</p>
+<p>#include “queue.h”<br>
+#include</p>
+<p>using namespace std;<br>
+int main()<br>
+{<br>
+Queue A;<br>
+cout&lt;&lt;“输入6个数值用来创建队列:”;<br>
+int a=0;<br>
+for(int i=0;i&lt;=5;i++)<br>
+{<br>
+cin&gt;&gt;a;<br>
+A.QInsert(a);<br>
+}<br>
+cout&lt;&lt;“创建成功！”&lt;&lt;endl;<br>
+cout &lt;&lt; “显示队列中的所有元素为：” ;<br>
+while(!A.QEmpty())<br>
+{<br>
+cout &lt;&lt; A.QFront() &lt;&lt; "   ";<br>
+A.QDelete();<br>
+}<br>
+cout&lt;&lt;endl;<br>
+cout&lt;&lt;“判断队列是否为空：”&lt;&lt;(A.QEmpty()==0?“为空”:“不为空”)&lt;&lt;endl;<br>
+cout &lt;&lt; endl;<br>
+cout&lt;&lt;“开始清空队列！”&lt;&lt;endl;<br>
+A.QClear();<br>
+cout&lt;&lt;“队列成功清空！”&lt;&lt;endl;<br>
+return 0;<br>
+}</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/06/08/c-shi-xian-chuang-jian-mo-ban-template-jie-dian-lei-1/index.html">c++实现创建模板（template）结点类 ↗</a><a href="../../../../2018/06/06/shi-yong-tkinter-shi-xian-dan-qiu-xiao-you-xi-1/index.html">使用tkinter实现弹球小游戏 ↗</a><a href="../../../../2018/07/04/java-an-zhuang-yi-ji-huan-jing-pei-zhi-1/index.html">Java安装以及环境配置 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

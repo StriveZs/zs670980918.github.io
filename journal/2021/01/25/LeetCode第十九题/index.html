@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.19 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/01/25/LeetCode%E7%AC%AC%E5%8D%81%E4%B9%9D%E9%A2%98/">
+<meta name="description" content="LeetCode No.19 · 编程、LeetCode、OJ。LeetCode第十九题 ¶ 题目描述 给你一个链表，删除链表的倒数第 n 个结点，并且返回链表的头结点。 进阶：你能尝试使用一趟扫描实现吗？ 示例 1： 输入：head = [1,2,3,4,5], n = 2 输出：[1,2,3,5] 示例 ">
+<meta property="og:title" content="LeetCode No.19 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.19 · 编程、LeetCode、OJ。LeetCode第十九题 ¶ 题目描述 给你一个链表，删除链表的倒数第 n 个结点，并且返回链表的头结点。 进阶：你能尝试使用一趟扫描实现吗？ 示例 1： 输入：head = [1,2,3,4,5], n = 2 输出：[1,2,3,5] 示例 ">
+<meta property="og:url" content="https://strivezs.com/2021/01/25/LeetCode%E7%AC%AC%E5%8D%81%E4%B9%9D%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.19 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.19 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.19 · 编程、LeetCode、OJ。LeetCode第十九题 ¶ 题目描述 给你一个链表，删除链表的倒数第 n 个结点，并且返回链表的头结点。 进阶：你能尝试使用一趟扫描实现吗？ 示例 1： 输入：head = [1,2,3,4,5], n = 2 输出：[1,2,3,5] 示例 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/01/25/LeetCode%E7%AC%AC%E5%8D%81%E4%B9%9D%E9%A2%98/","name":"LeetCode No.19 · StriveZs 的研究手记","description":"LeetCode No.19 · 编程、LeetCode、OJ。LeetCode第十九题 ¶ 题目描述 给你一个链表，删除链表的倒数第 n 个结点，并且返回链表的头结点。 进阶：你能尝试使用一趟扫描实现吗？ 示例 1： 输入：head = [1,2,3,4,5], n = 2 输出：[1,2,3,5] 示例 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.19","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/01/25/LeetCode%E7%AC%AC%E5%8D%81%E4%B9%9D%E9%A2%98/","datePublished":"2021-01-25"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.01.25　 /　 编程 · LeetCode · OJ · 链表 · 双指针</div><h1>LeetCode No.19</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.19"># LeetCode No.19
+
+# LeetCode第十九题
+## 题目描述
+给你一个链表，删除链表的倒数第 n 个结点，并且返回链表的头结点。
+
+进阶：你能尝试使用一趟扫描实现吗？
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/OMbmD5.jpg)
+
+```
+示例 1：
+
+输入：head = [1,2,3,4,5], n = 2
+输出：[1,2,3,5]
+示例 2：
+
+输入：head = [1], n = 1
+输出：[]
+示例 3：
+
+输入：head = [1,2], n = 1
+输出：[1]
+ 
+
+提示：
+
+链表中结点的数目为 sz
+1 &lt;= sz &lt;= 30
+0 &lt;= Node.val &lt;= 100
+1 &lt;= n &lt;= sz
+```
+
+## 代码
+```
+# Definition for singly-linked list.
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+class Solution:
+    def removeNthFromEnd(self, head, n):
+        &quot;&quot;&quot;
+            基本思想：由于是寻找从后往前数第n个，因此第一遍先正数n个，然后第二遍再从头开始往后遍历同时第一遍正数的从n开始为空之后，这样第二遍数的就变为到空还有n个
+            然后在去掉第倒数n个节点就行了。
+        &quot;&quot;&quot;
+        a = head
+        b = head
+        # 第一遍数n个
+        for i in range(n):
+            if a.next:
+                a = a.next
+            else:
+                return head.next
+        # 接着数第一遍的同时，第二遍从头开始
+        while a.next:
+            a = a.next
+            b = b.next
+        b.next = b.next.next
+        return head
+
+```
+</textarea></div><article><h1>LeetCode第十九题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给你一个链表，删除链表的倒数第 n 个结点，并且返回链表的头结点。</p>
+<p>进阶：你能尝试使用一趟扫描实现吗？</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/OMbmD5.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：head = [1,2,3,4,5], n = 2<br>输出：[1,2,3,5]<br>示例 2：<br><br>输入：head = [1], n = 1<br>输出：[]<br>示例 3：<br><br>输入：head = [1,2], n = 1<br>输出：[1]<br> <br><br>提示：<br><br>链表中结点的数目为 sz<br>1 &lt;= sz &lt;= 30<br>0 &lt;= Node.val &lt;= 100<br>1 &lt;= n &lt;= sz<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre># Definition for singly-linked list.<br>class ListNode:<br>    def __init__(self, val=0, next=None):<br>        self.val = val<br>        self.next = next<br><br>class Solution:<br>    def removeNthFromEnd(self, head, n):<br>        """<br>            基本思想：由于是寻找从后往前数第n个，因此第一遍先正数n个，然后第二遍再从头开始往后遍历同时第一遍正数的从n开始为空之后，这样第二遍数的就变为到空还有n个<br>            然后在去掉第倒数n个节点就行了。<br>        """<br>        a = head<br>        b = head<br>        # 第一遍数n个<br>        for i in range(n):<br>            if a.next:<br>                a = a.next<br>            else:<br>                return head.next<br>        # 接着数第一遍的同时，第二遍从头开始<br>        while a.next:<br>            a = a.next<br>            b = b.next<br>        b.next = b.next.next<br>        return head<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E9%93%BE%E8%A1%A8">链表</a><a href="../../../../archive.html?tag=%E5%8F%8C%E6%8C%87%E9%92%88">双指针</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/07/08/LeetCode%E7%AC%AC141%E9%A2%98/index.html">LeetCode No.141 ↗</a><a href="../../../../2021/07/09/LeetCode%E7%AC%AC142%E9%A2%98/index.html">LeetCode No.142 ↗</a><a href="../../../../2021/08/05/LeetCode%E7%AC%AC160%E9%A2%98/index.html">LeetCode No.160 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

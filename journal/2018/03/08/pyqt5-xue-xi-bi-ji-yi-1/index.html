@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>PyQt5 学习笔记（一） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/03/08/pyqt5-xue-xi-bi-ji-yi-1/">
+<meta name="description" content="PyQt5 学习笔记（一） · Python、PyQt5。查看原文配图（旧图床）↗ ¶ PyQt简介： ¶ PyQt 实现了一个Python模块集。它有超过300类，将近6000个函数和方法。它是一个多平台的工具包，可以运行在所有主要操作系统上，包括UNIX，Windows和Mac。 PyQt采用双许可证，开">
+<meta property="og:title" content="PyQt5 学习笔记（一） · StriveZs 的研究手记">
+<meta property="og:description" content="PyQt5 学习笔记（一） · Python、PyQt5。查看原文配图（旧图床）↗ ¶ PyQt简介： ¶ PyQt 实现了一个Python模块集。它有超过300类，将近6000个函数和方法。它是一个多平台的工具包，可以运行在所有主要操作系统上，包括UNIX，Windows和Mac。 PyQt采用双许可证，开">
+<meta property="og:url" content="https://strivezs.com/2018/03/08/pyqt5-xue-xi-bi-ji-yi-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="PyQt5 学习笔记（一） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PyQt5 学习笔记（一） · StriveZs 的研究手记">
+<meta name="twitter:description" content="PyQt5 学习笔记（一） · Python、PyQt5。查看原文配图（旧图床）↗ ¶ PyQt简介： ¶ PyQt 实现了一个Python模块集。它有超过300类，将近6000个函数和方法。它是一个多平台的工具包，可以运行在所有主要操作系统上，包括UNIX，Windows和Mac。 PyQt采用双许可证，开">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/03/08/pyqt5-xue-xi-bi-ji-yi-1/","name":"PyQt5 学习笔记（一） · StriveZs 的研究手记","description":"PyQt5 学习笔记（一） · Python、PyQt5。查看原文配图（旧图床）↗ ¶ PyQt简介： ¶ PyQt 实现了一个Python模块集。它有超过300类，将近6000个函数和方法。它是一个多平台的工具包，可以运行在所有主要操作系统上，包括UNIX，Windows和Mac。 PyQt采用双许可证，开","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"PyQt5 学习笔记（一）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/03/08/pyqt5-xue-xi-bi-ji-yi-1/","datePublished":"2018-03-08"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.03.08　 /　 Python · PyQt5</div><h1>PyQt5 学习笔记（一）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="PyQt5 学习笔记（一）"># PyQt5 学习笔记（一）
+
+（旧站配图链接已移除）
+
+### PyQt简介：
+
+### **PyQt**实现了一个Python模块集。它有超过300类，将近6000个函数和方法。它是一个多平台的工具包，可以运行在所有主要操作系统上，包括UNIX，Windows和Mac。 **PyQt采用双许可证，开发人员可以选择GPL和商业许可。在此之前，GPL的版本只能用在Unix上，从PyQt的版本4开始，GPL许可证可用于所有支持的平台。**
+
+闲话讲了一堆接下来就是笔记了  不慌 23333
+
+～(￣▽￣～)(～￣▽￣)～
+
+（旧站配图链接已移除）   app = QApplication(sys.argv)  pyqt对象要在这个应用程序对象上建立 w = QWidget()  创建一个pyqt5 窗口 w.resize()  设置窗口大小 w.move 将窗口移动到指定位置 w.setWindowTitle(‘’)设置窗口标题 w.show（） 窗口显示 sys.exit(app.exec_())  系统exit（）方法确保程序干净的退出 必须有才能显示窗口否则会闪退 窗口界面常用格式： **import sys** ** from PyQt5.QtWidgets import QApplication,QWidget** ** from PyQt5.QtGui import QIcon** ** class Example(QWidget):** **     def \_\_init\_\_(self):** **         super().\_\_init\_\_()** **         self.initUI()  #界面绘制交给InitUi方法** **def initUI(self):self.show()if \_\_name\_\_ == &#x27;\_\_main\_\_&#x27;:** **     app = QApplication(sys.argv)** **     ex = Example()** **     sys.exit(app.exec_())** 相关语句解释： 设置窗口位置 **self.setGeometry(300,300,300,220)  #设置窗口的位置和大小** 设置窗口标题 **self.setWindowTitle(&#x27;Icon&#x27;)  #设置窗口标题** 设置窗口的图标 **self.setWindowIcon(QIcon(&#x27;qwe.jpeg&#x27;))** 创建一个按钮： **btn = QPushButton(&#x27;Button&#x27;,self)** 设置按钮的尺寸: **btn.resize(btn.sizeHint())** **btn.sizeHint（） 为显示默认尺寸** End！ （旧站配图链接已移除） **代码记录（一）（旧站附件链接已移除）**
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span></p>
+<h3><a>¶</a>PyQt简介：</h3>
+<h3><a>¶</a><strong>PyQt</strong>实现了一个Python模块集。它有超过300类，将近6000个函数和方法。它是一个多平台的工具包，可以运行在所有主要操作系统上，包括UNIX，Windows和Mac。 <strong>PyQt采用双许可证，开发人员可以选择GPL和商业许可。在此之前，GPL的版本只能用在Unix上，从PyQt的版本4开始，GPL许可证可用于所有支持的平台。</strong></h3>
+<p>闲话讲了一堆接下来就是笔记了  不慌 23333</p>
+<p>～(￣▽￣～)(～￣▽￣)～</p>
+<p><span class="oldimage">（旧站配图链接已移除）</span>   app = QApplication(sys.argv)  pyqt对象要在这个应用程序对象上建立 w = QWidget()  创建一个pyqt5 窗口 w.resize()  设置窗口大小 w.move 将窗口移动到指定位置 w.setWindowTitle(‘’)设置窗口标题 w.show（） 窗口显示 sys.exit(app.exec_())  系统exit（）方法确保程序干净的退出 必须有才能显示窗口否则会闪退 窗口界面常用格式： <strong>import sys</strong> ** from PyQt5.QtWidgets import QApplication,QWidget** ** from PyQt5.QtGui import QIcon** ** class Example(QWidget):** **     def __init__(self):** **         super().__init__()** **         self.initUI()  #界面绘制交给InitUi方法** <strong>def initUI(self):self.show()if __name__ == ‘__main__’:</strong> **     app = QApplication(sys.argv)** **     ex = Example()** **     sys.exit(app.exec_())** 相关语句解释： 设置窗口位置 <strong>self.setGeometry(300,300,300,220)  #设置窗口的位置和大小</strong> 设置窗口标题 <strong>self.setWindowTitle(‘Icon’)  #设置窗口标题</strong> 设置窗口的图标 <strong>self.setWindowIcon(QIcon(‘qwe.jpeg’))</strong> 创建一个按钮： <strong>btn = QPushButton(‘Button’,self)</strong> 设置按钮的尺寸: <strong>btn.resize(btn.sizeHint())</strong> <strong>btn.sizeHint（） 为显示默认尺寸</strong> End！ <span class="oldimage">（旧站配图链接已移除）</span> <strong>代码记录（一）（旧站附件链接已移除）</strong></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=PyQt5">PyQt5</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/03/10/pyqt5-xue-xi-bi-ji-er-1/index.html">PyQt5学习笔记（二） ↗</a><a href="../../../../2018/03/12/pyqt5-xue-xi-bi-ji-san-1/index.html">PyQt5学习笔记（三） ↗</a><a href="../../../../2018/03/18/pyqt5-xue-xi-bi-ji-si-1/index.html">PyQt5学习笔记（四） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

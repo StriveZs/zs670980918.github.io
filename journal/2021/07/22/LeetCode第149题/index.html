@@ -1,0 +1,153 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.149 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/07/22/LeetCode%E7%AC%AC149%E9%A2%98/">
+<meta name="description" content="LeetCode No.149 · 编程、LeetCode、OJ。LeetCode第149题—直线上最多的点数 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个数组 points ，其中 points[i] = [xi, yi] 表示 X-Y 平面上的一个点。求">
+<meta property="og:title" content="LeetCode No.149 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.149 · 编程、LeetCode、OJ。LeetCode第149题—直线上最多的点数 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个数组 points ，其中 points[i] = [xi, yi] 表示 X-Y 平面上的一个点。求">
+<meta property="og:url" content="https://strivezs.com/2021/07/22/LeetCode%E7%AC%AC149%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.149 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.149 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.149 · 编程、LeetCode、OJ。LeetCode第149题—直线上最多的点数 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个数组 points ，其中 points[i] = [xi, yi] 表示 X-Y 平面上的一个点。求">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/07/22/LeetCode%E7%AC%AC149%E9%A2%98/","name":"LeetCode No.149 · StriveZs 的研究手记","description":"LeetCode No.149 · 编程、LeetCode、OJ。LeetCode第149题—直线上最多的点数 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个数组 points ，其中 points[i] = [xi, yi] 表示 X-Y 平面上的一个点。求","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.149","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/07/22/LeetCode%E7%AC%AC149%E9%A2%98/","datePublished":"2021-07-22"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.07.22　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.149</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.149"># LeetCode No.149
+
+# LeetCode第149题—直线上最多的点数
+
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给你一个数组 points ，其中 points[i] = [xi, yi] 表示 X-Y 平面上的一个点。求最多有多少个点在同一条直线上。
+
+![figure.1](https://assets.leetcode.com/uploads/2021/02/25/plane1.jpg)
+ 
+```
+示例 1：
+
+输入：points = [[1,1],[2,2],[3,3]]
+输出：3
+```
+
+![figure.2](https://assets.leetcode.com/uploads/2021/02/25/plane2.jpg)
+
+```
+示例 2：
+输入：points = [[1,1],[3,2],[5,3],[4,1],[2,3],[1,4]]
+输出：4
+
+提示：
+
+1 &lt;= points.length &lt;= 300
+points[i].length == 2
+-104 &lt;= xi, yi &lt;= 104
+points 中的所有点 互不相同
+```
+## 代码
+```
+from fractions import Fraction
+class Solution(object):
+    # 统计在直线上点的个数
+    def num_points_on_line(self, k, b, points):
+        num = 0
+        for i in range(len(points)):
+            if points[i][0] * k + b == points[i][1]:
+                num += 1
+        return num
+
+    def time_out(self, points):
+        &quot;&quot;&quot;
+        暴力搜索的方法，目前自己能想到的方法
+        找到两个点求出斜率，然后确定还有多少个点在上面，找到最大的, 暴力搜索不出意外的Time out了，下面尝试对代码进行优化
+        :type points: List[List[int]]
+        :rtype: int
+        &quot;&quot;&quot;
+        if len(points) == 1:
+            return 1
+        if len(points) == 2:
+            return 2
+        max_num = 0
+        for i in range(len(points)):
+            for j in range(len(points)):
+                if i == j:
+                    continue
+                if points[i][0] - points[j][0] == 0: # 为纵轴的情况
+                    cur_num = 0
+                    for m in range(len(points)):
+                        if points[m][0] == points[i][0]:
+                            cur_num += 1
+                else:
+                    k = Fraction((points[i][1] - points[j][1]) , (points[i][0] - points[j][0]))
+                    b = points[i][1] - k * points[i][0]
+                    cur_num = self.num_points_on_line(k, b, points)
+                if cur_num &gt; max_num:
+                    max_num = cur_num
+        return max_num
+
+    def maxPoints(self, points):
+        &quot;&quot;&quot;
+        不出意料的暴力搜索的代码直接裂开了，我最开始的那个暴力算法冗余度太高了，后面需要进行优化，这里使用哈希表进行记忆
+        可以使用如下方法：
+            固定一个点来统计和其他的点的斜率
+            最后再将斜率和b相同的点个数统计，返回最大的值
+            考虑用字典来记录，字典：{斜率: [位于当前斜率上的点]}
+        :type points: List[List[int]]
+        :rtype: int
+        &quot;&quot;&quot;
+        if len(points) == 1:
+            return 1
+        if len(points) == 2:
+            return 2
+        max_num = 0
+        k_num = dict()
+        for i in range(len(points)):
+            for j in range(len(points)):
+                if i == j:
+                    continue
+                if points[i][0] - points[j][0] == 0: # 为纵轴的情况  斜率不存在用对应的x值的字符串表示
+                    if str(points[i][0]) not in k_num.keys():
+                        k_num[str(points[i][0])] = []
+                    if points[i] not in k_num[str(points[i][0])]:
+                        k_num[str(points[i][0])].append(points[i])
+                    if points[j] not in k_num[str(points[i][0])]:
+                        k_num[str(points[i][0])].append(points[j])
+                    if len(k_num[str(points[i][0])]) &gt; max_num:
+                        max_num = len(k_num[str(points[i][0])])
+                else:
+                    k = Fraction((points[i][1] - points[j][1]) , (points[i][0] - points[j][0]))
+                    b = points[i][1] - k * points[i][0]
+                    key = str(k)+&#x27;,&#x27;+str(b)
+                    if key not in k_num.keys():
+                        k_num[key] = []
+                    if points[i] not in k_num[key]:
+                        k_num[key].append(points[i])
+                    if points[j] not in k_num[key]:
+                        k_num[key].append(points[j])
+                    if len(k_num[key]) &gt; max_num:
+                        max_num = len(k_num[key])
+        return max_num
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.maxPoints([[0,0],[4,5],[7,8],[8,9],[5,6],[3,4],[1,1]]))
+
+```
+</textarea></div><article><h1>LeetCode第149题—直线上最多的点数</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给你一个数组 points ，其中 points[i] = [xi, yi] 表示 X-Y 平面上的一个点。求最多有多少个点在同一条直线上。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2021/02/25/plane1.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：points = [[1,1],[2,2],[3,3]]<br>输出：3<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2021/02/25/plane2.jpg" alt="figure.2"></p>
+<figure><table><tr><td><pre>示例 2：<br>输入：points = [[1,1],[3,2],[5,3],[4,1],[2,3],[1,4]]<br>输出：4<br><br>提示：<br><br>1 &lt;= points.length &lt;= 300<br>points[i].length == 2<br>-104 &lt;= xi, yi &lt;= 104<br>points 中的所有点 互不相同<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>from fractions import Fraction<br>class Solution(object):<br>    # 统计在直线上点的个数<br>    def num_points_on_line(self, k, b, points):<br>        num = 0<br>        for i in range(len(points)):<br>            if points[i][0] * k + b == points[i][1]:<br>                num += 1<br>        return num<br><br>    def time_out(self, points):<br>        """<br>        暴力搜索的方法，目前自己能想到的方法<br>        找到两个点求出斜率，然后确定还有多少个点在上面，找到最大的, 暴力搜索不出意外的Time out了，下面尝试对代码进行优化<br>        :type points: List[List[int]]<br>        :rtype: int<br>        """<br>        if len(points) == 1:<br>            return 1<br>        if len(points) == 2:<br>            return 2<br>        max_num = 0<br>        for i in range(len(points)):<br>            for j in range(len(points)):<br>                if i == j:<br>                    continue<br>                if points[i][0] - points[j][0] == 0: # 为纵轴的情况<br>                    cur_num = 0<br>                    for m in range(len(points)):<br>                        if points[m][0] == points[i][0]:<br>                            cur_num += 1<br>                else:<br>                    k = Fraction((points[i][1] - points[j][1]) , (points[i][0] - points[j][0]))<br>                    b = points[i][1] - k * points[i][0]<br>                    cur_num = self.num_points_on_line(k, b, points)<br>                if cur_num &gt; max_num:<br>                    max_num = cur_num<br>        return max_num<br><br>    def maxPoints(self, points):<br>        """<br>        不出意料的暴力搜索的代码直接裂开了，我最开始的那个暴力算法冗余度太高了，后面需要进行优化，这里使用哈希表进行记忆<br>        可以使用如下方法：<br>            固定一个点来统计和其他的点的斜率<br>            最后再将斜率和b相同的点个数统计，返回最大的值<br>            考虑用字典来记录，字典：{斜率: [位于当前斜率上的点]}<br>        :type points: List[List[int]]<br>        :rtype: int<br>        """<br>        if len(points) == 1:<br>            return 1<br>        if len(points) == 2:<br>            return 2<br>        max_num = 0<br>        k_num = dict()<br>        for i in range(len(points)):<br>            for j in range(len(points)):<br>                if i == j:<br>                    continue<br>                if points[i][0] - points[j][0] == 0: # 为纵轴的情况  斜率不存在用对应的x值的字符串表示<br>                    if str(points[i][0]) not in k_num.keys():<br>                        k_num[str(points[i][0])] = []<br>                    if points[i] not in k_num[str(points[i][0])]:<br>                        k_num[str(points[i][0])].append(points[i])<br>                    if points[j] not in k_num[str(points[i][0])]:<br>                        k_num[str(points[i][0])].append(points[j])<br>                    if len(k_num[str(points[i][0])]) &gt; max_num:<br>                        max_num = len(k_num[str(points[i][0])])<br>                else:<br>                    k = Fraction((points[i][1] - points[j][1]) , (points[i][0] - points[j][0]))<br>                    b = points[i][1] - k * points[i][0]<br>                    key = str(k)+','+str(b)<br>                    if key not in k_num.keys():<br>                        k_num[key] = []<br>                    if points[i] not in k_num[key]:<br>                        k_num[key].append(points[i])<br>                    if points[j] not in k_num[key]:<br>                        k_num[key].append(points[j])<br>                    if len(k_num[key]) &gt; max_num:<br>                        max_num = len(k_num[key])<br>        return max_num<br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.maxPoints([[0,0],[4,5],[7,8],[8,9],[5,6],[3,4],[1,1]]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/07/23/LeetCode%E7%AC%AC150%E9%A2%98/index.html">LeetCode No.150 ↗</a><a href="../../../../2021/07/21/LeetCode%E7%AC%AC148%E9%A2%98/index.html">LeetCode No.148 ↗</a><a href="../../../../2021/07/20/LeetCode%E7%AC%AC147%E9%A2%98/index.html">LeetCode No.147 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

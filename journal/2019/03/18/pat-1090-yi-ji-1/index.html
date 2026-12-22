@@ -1,0 +1,148 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1090（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1090-yi-ji-1/">
+<meta name="description" content="Pat_1090（乙级） · PAT。1090 危险品装箱 （25 分) 原文地址 集装箱运输货物时，我们必须特别小心，不能把不相容的货物装在一只箱子里。比如氧化剂绝对不能跟易燃液体同箱，否则很容易造成爆炸。 本题给定一张不相容物品的清单，需要你检查每一张集装箱货品清单，判断它们是否能装在同一只箱子里。 ¶ ">
+<meta property="og:title" content="Pat_1090（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1090（乙级） · PAT。1090 危险品装箱 （25 分) 原文地址 集装箱运输货物时，我们必须特别小心，不能把不相容的货物装在一只箱子里。比如氧化剂绝对不能跟易燃液体同箱，否则很容易造成爆炸。 本题给定一张不相容物品的清单，需要你检查每一张集装箱货品清单，判断它们是否能装在同一只箱子里。 ¶ ">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1090-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1090（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1090（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1090（乙级） · PAT。1090 危险品装箱 （25 分) 原文地址 集装箱运输货物时，我们必须特别小心，不能把不相容的货物装在一只箱子里。比如氧化剂绝对不能跟易燃液体同箱，否则很容易造成爆炸。 本题给定一张不相容物品的清单，需要你检查每一张集装箱货品清单，判断它们是否能装在同一只箱子里。 ¶ ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1090-yi-ji-1/","name":"Pat_1090（乙级） · StriveZs 的研究手记","description":"Pat_1090（乙级） · PAT。1090 危险品装箱 （25 分) 原文地址 集装箱运输货物时，我们必须特别小心，不能把不相容的货物装在一只箱子里。比如氧化剂绝对不能跟易燃液体同箱，否则很容易造成爆炸。 本题给定一张不相容物品的清单，需要你检查每一张集装箱货品清单，判断它们是否能装在同一只箱子里。 ¶ ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1090（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1090-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1090（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1090（乙级）"># Pat_1090（乙级）
+
+1090 危险品装箱 （25 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/1038429484026175488)
+
+集装箱运输货物时，我们必须特别小心，不能把不相容的货物装在一只箱子里。比如氧化剂绝对不能跟易燃液体同箱，否则很容易造成爆炸。 本题给定一张不相容物品的清单，需要你检查每一张集装箱货品清单，判断它们是否能装在同一只箱子里。
+
+### 输入格式：
+
+输入第一行给出两个正整数：N (≤10​4​​) 是成对的不相容物品的对数；M (≤100) 是集装箱货品清单的单数。 随后数据分两大块给出。第一块有 N 行，每行给出一对不相容的物品。第二块有 M 行，每行给出一箱货物的清单，格式如下：
+
+    K G[1] G[2] ... G[K]
+    
+
+其中 `K` (≤1000) 是物品件数，`G[i]` 是物品的编号。简单起见，每件物品用一个 5 位数的编号代表。两个数字之间用空格分隔。
+
+### 输出格式：
+
+对每箱货物清单，判断是否可以安全运输。如果没有不相容物品，则在一行中输出 `Yes`，否则输出 `No`。
+
+### 输入样例：
+
+    6 3
+    20001 20002
+    20003 20004
+    20005 20006
+    20003 20001
+    20005 20004
+    20004 20006
+    4 00001 20004 00002 20003
+    5 98823 20002 20003 20006 10010
+    3 12345 67890 23333
+    
+
+### 输出样例：
+
+    No
+    Yes
+    Yes
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;map&gt;
+#include&lt;vector&gt;
+#include&lt;algorithm&gt;
+#include&lt;cstdio&gt;
+//注意本题不要使用 string 作为map的key和value 这样会在测试点四种使用C++读取时会花费大量的时间导致超时 
+//而是用int scanf则会大大缩短时间
+using namespace std;
+
+int main(){
+    map&lt;int,vector&lt;int&gt; &gt; dir;
+    //map&lt;string,vector&lt;string&gt; &gt;::iterator pos;
+    int N,M;
+    scanf(&quot;%d %d&quot;,&amp;N,&amp;M);
+    //创建每个元素对应的不能够相容的名称列表
+    for(int i=0;i&lt;N;i++){
+        int t1,t2;
+        scanf(&quot;%d %d&quot;,&amp;t1,&amp;t2);
+        dir\[t1\].push_back(t2);
+        dir\[t2\].push_back(t1);
+    }
+    /*for(pos=dir.begin();pos!=dir.end();pos++){
+        cout&lt;&lt;(*pos).first&lt;&lt;&quot; : &quot;;
+        for(int i=0;i&lt;((*pos).second).size();i++){
+            cout&lt;&lt;((*pos).second)\[i\]&lt;&lt;&quot; &quot;;
+        }
+        cout&lt;&lt;endl;
+    }*/
+    for(int i=0;i&lt;M;i++){
+        bool flag = false;
+        int num;
+        scanf(&quot;%d&quot;,&amp;num);
+        vector&lt;int&gt; list1;
+        for(int j=0;j&lt;num;j++){
+            int temp;
+            scanf(&quot;%d&quot;,&amp;temp);
+            //遍历key值对应的value容器中是否存在于list1中如果存在则为No
+            if(!flag){
+                for(int k=0;k&lt;dir\[temp\].size();k++){
+                   if(count(list1.begin(),list1.end(),dir\[temp\]\[k\]) != 0){
+                        flag = true;
+                    }
+                }
+            }
+            list1.push_back(temp);
+        }
+        if(flag){
+            cout&lt;&lt;&quot;No&quot;&lt;&lt;endl;
+        }
+        else{
+            cout&lt;&lt;&quot;Yes&quot;&lt;&lt;endl;
+        }
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1090 危险品装箱 （25 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/1038429484026175488" rel="noreferrer">原文地址</a></p>
+<p>集装箱运输货物时，我们必须特别小心，不能把不相容的货物装在一只箱子里。比如氧化剂绝对不能跟易燃液体同箱，否则很容易造成爆炸。 本题给定一张不相容物品的清单，需要你检查每一张集装箱货品清单，判断它们是否能装在同一只箱子里。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出两个正整数：N (≤10​4​​) 是成对的不相容物品的对数；M (≤100) 是集装箱货品清单的单数。 随后数据分两大块给出。第一块有 N 行，每行给出一对不相容的物品。第二块有 M 行，每行给出一箱货物的清单，格式如下：</p>
+<pre><code>K G[1] G[2] ... G[K]
+</code></pre>
+<p>其中 <code>K</code> (≤1000) 是物品件数，<code>G[i]</code> 是物品的编号。简单起见，每件物品用一个 5 位数的编号代表。两个数字之间用空格分隔。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>对每箱货物清单，判断是否可以安全运输。如果没有不相容物品，则在一行中输出 <code>Yes</code>，否则输出 <code>No</code>。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>6 3
+20001 20002
+20003 20004
+20005 20006
+20003 20001
+20005 20004
+20004 20006
+4 00001 20004 00002 20003
+5 98823 20002 20003 20006 10010
+3 12345 67890 23333
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>No
+Yes
+Yes
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;map&gt;<br>#include&lt;vector&gt;<br>#include&lt;algorithm&gt;<br>#include&lt;cstdio&gt;<br>//注意本题不要使用 string 作为map的key和value 这样会在测试点四种使用C++读取时会花费大量的时间导致超时 <br>//而是用int scanf则会大大缩短时间<br>using namespace std;<br><br>int main(){<br>    map&lt;int,vector&lt;int&gt; &gt; dir;<br>    //map&lt;string,vector&lt;string&gt; &gt;::iterator pos;<br>    int N,M;<br>    scanf("%d %d",&amp;N,&amp;M);<br>    //创建每个元素对应的不能够相容的名称列表<br>    for(int i=0;i&lt;N;i++){<br>        int t1,t2;<br>        scanf("%d %d",&amp;t1,&amp;t2);<br>        dir\[t1\].push_back(t2);<br>        dir\[t2\].push_back(t1);<br>    }<br>    /*for(pos=dir.begin();pos!=dir.end();pos++){<br>        cout&lt;&lt;(*pos).first&lt;&lt;" : ";<br>        for(int i=0;i&lt;((*pos).second).size();i++){<br>            cout&lt;&lt;((*pos).second)\[i\]&lt;&lt;" ";<br>        }<br>        cout&lt;&lt;endl;<br>    }*/<br>    for(int i=0;i&lt;M;i++){<br>        bool flag = false;<br>        int num;<br>        scanf("%d",&amp;num);<br>        vector&lt;int&gt; list1;<br>        for(int j=0;j&lt;num;j++){<br>            int temp;<br>            scanf("%d",&amp;temp);<br>            //遍历key值对应的value容器中是否存在于list1中如果存在则为No<br>            if(!flag){<br>                for(int k=0;k&lt;dir\[temp\].size();k++){<br>                   if(count(list1.begin(),list1.end(),dir\[temp\]\[k\]) != 0){<br>                        flag = true;<br>                    }<br>                }<br>            }<br>            list1.push_back(temp);<br>        }<br>        if(flag){<br>            cout&lt;&lt;"No"&lt;&lt;endl;<br>        }<br>        else{<br>            cout&lt;&lt;"Yes"&lt;&lt;endl;<br>        }<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1091-yi-ji-1/index.html">Pat_1091（乙级） ↗</a><a href="../../../../2019/03/18/pat-1092-yi-ji-1/index.html">Pat_1092（乙级） ↗</a><a href="../../../../2019/03/18/pat-1088-yi-ji-1/index.html">Pat_1088（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

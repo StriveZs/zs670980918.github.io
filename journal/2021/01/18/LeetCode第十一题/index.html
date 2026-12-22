@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.11 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/01/18/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%80%E9%A2%98/">
+<meta name="description" content="LeetCode No.11 · 编程、LeetCode、OJ。LeetCode第十一题 ¶ 题目描述 给你 n 个非负整数 a1，a2，…，an，每个数代表坐标中的一个点 (i, ai) 。在坐标内画 n 条垂直线，垂直线 i 的两个端点分别为 (i, ai) 和 (i, 0) 。找出其中的两条线，使得它们">
+<meta property="og:title" content="LeetCode No.11 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.11 · 编程、LeetCode、OJ。LeetCode第十一题 ¶ 题目描述 给你 n 个非负整数 a1，a2，…，an，每个数代表坐标中的一个点 (i, ai) 。在坐标内画 n 条垂直线，垂直线 i 的两个端点分别为 (i, ai) 和 (i, 0) 。找出其中的两条线，使得它们">
+<meta property="og:url" content="https://strivezs.com/2021/01/18/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%80%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.11 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.11 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.11 · 编程、LeetCode、OJ。LeetCode第十一题 ¶ 题目描述 给你 n 个非负整数 a1，a2，…，an，每个数代表坐标中的一个点 (i, ai) 。在坐标内画 n 条垂直线，垂直线 i 的两个端点分别为 (i, ai) 和 (i, 0) 。找出其中的两条线，使得它们">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/01/18/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%80%E9%A2%98/","name":"LeetCode No.11 · StriveZs 的研究手记","description":"LeetCode No.11 · 编程、LeetCode、OJ。LeetCode第十一题 ¶ 题目描述 给你 n 个非负整数 a1，a2，…，an，每个数代表坐标中的一个点 (i, ai) 。在坐标内画 n 条垂直线，垂直线 i 的两个端点分别为 (i, ai) 和 (i, 0) 。找出其中的两条线，使得它们","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.11","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/01/18/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%80%E9%A2%98/","datePublished":"2021-01-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.01.18　 /　 编程 · LeetCode · OJ · 双指针</div><h1>LeetCode No.11</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.11"># LeetCode No.11
+
+# LeetCode第十一题
+## 题目描述
+给你 n 个非负整数 a1，a2，...，an，每个数代表坐标中的一个点 (i, ai) 。在坐标内画 n 条垂直线，垂直线 i 的两个端点分别为 (i, ai) 和 (i, 0) 。找出其中的两条线，使得它们与 x 轴共同构成的容器可以容纳最多的水。
+
+说明：你不能倾斜容器。
+
+ 
+
+示例 1：  
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/RoxA9E.jpg)
+
+```
+输入：[1,8,6,2,5,4,8,3,7]
+输出：49 
+解释：图中垂直线代表输入数组 [1,8,6,2,5,4,8,3,7]。在此情况下，容器能够容纳水（表示为蓝色部分）的最大值为 49。
+示例 2：
+
+输入：height = [1,1]
+输出：1
+示例 3：
+
+输入：height = [4,3,2,1,4]
+输出：16
+示例 4：
+
+输入：height = [1,2,1]
+输出：2
+ 
+
+提示：
+
+n = height.length
+2 &lt;= n &lt;= 3 * 104
+0 &lt;= height[i] &lt;= 3 * 104
+```
+
+## 代码
+```
+class Solution(object):
+    def maxArea(self, height):
+        &quot;&quot;&quot;
+        从两头往中间靠，记录最佳
+        :type height: List[int]
+        :rtype: int
+        &quot;&quot;&quot;
+        best = 0
+        i = 0
+        j = len(height) - 1
+        while i &lt; j:
+            temp = (j - i) * min(height[i], height[j])  # 计算盛水容量
+            if temp &gt; best:
+                best = temp
+            if height[i] &lt; height[j]:
+                i += 1
+            else:
+                j -= 1
+        return best
+
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.maxArea([1,8,6,2,5,4,8,3,7]))
+
+```
+</textarea></div><article><h1>LeetCode第十一题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给你 n 个非负整数 a1，a2，…，an，每个数代表坐标中的一个点 (i, ai) 。在坐标内画 n 条垂直线，垂直线 i 的两个端点分别为 (i, ai) 和 (i, 0) 。找出其中的两条线，使得它们与 x 轴共同构成的容器可以容纳最多的水。</p>
+<p>说明：你不能倾斜容器。</p>
+<p></p>
+<p>示例 1：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/RoxA9E.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>输入：[1,8,6,2,5,4,8,3,7]<br>输出：49 <br>解释：图中垂直线代表输入数组 [1,8,6,2,5,4,8,3,7]。在此情况下，容器能够容纳水（表示为蓝色部分）的最大值为 49。<br>示例 2：<br><br>输入：height = [1,1]<br>输出：1<br>示例 3：<br><br>输入：height = [4,3,2,1,4]<br>输出：16<br>示例 4：<br><br>输入：height = [1,2,1]<br>输出：2<br> <br><br>提示：<br><br>n = height.length<br>2 &lt;= n &lt;= 3 * 104<br>0 &lt;= height[i] &lt;= 3 * 104<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def maxArea(self, height):<br>        """<br>        从两头往中间靠，记录最佳<br>        :type height: List[int]<br>        :rtype: int<br>        """<br>        best = 0<br>        i = 0<br>        j = len(height) - 1<br>        while i &lt; j:<br>            temp = (j - i) * min(height[i], height[j])  # 计算盛水容量<br>            if temp &gt; best:<br>                best = temp<br>            if height[i] &lt; height[j]:<br>                i += 1<br>            else:<br>                j -= 1<br>        return best<br><br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.maxArea([1,8,6,2,5,4,8,3,7]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E5%8F%8C%E6%8C%87%E9%92%88">双指针</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/01/22/LeetCode%E7%AC%AC%E5%8D%81%E5%85%AD%E9%A2%98/index.html">LeetCode No.16 ↗</a><a href="../../../../2021/01/23/LeetCode%E7%AC%AC%E5%8D%81%E5%85%AB%E9%A2%98/index.html">LeetCode No.18 ↗</a><a href="../../../../2021/01/25/LeetCode%E7%AC%AC%E5%8D%81%E4%B9%9D%E9%A2%98/index.html">LeetCode No.19 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

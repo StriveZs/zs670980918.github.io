@@ -1,0 +1,140 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1065（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1065-yi-ji-1/">
+<meta name="description" content="Pat_1065（乙级） · PAT。1065 单身狗 （25 分) 原文地址 “单身狗”是中文对于单身人士的一种爱称。本题请你从上万人的大型派对中找出落单的客人，以便给予特殊关爱。 ¶ 输入格式： 输入第一行给出一个正整数 N（≤ 50 000），是已知夫妻/伴侣的对数；随后 N 行，每行给出一对夫妻/伴侣">
+<meta property="og:title" content="Pat_1065（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1065（乙级） · PAT。1065 单身狗 （25 分) 原文地址 “单身狗”是中文对于单身人士的一种爱称。本题请你从上万人的大型派对中找出落单的客人，以便给予特殊关爱。 ¶ 输入格式： 输入第一行给出一个正整数 N（≤ 50 000），是已知夫妻/伴侣的对数；随后 N 行，每行给出一对夫妻/伴侣">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1065-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1065（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1065（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1065（乙级） · PAT。1065 单身狗 （25 分) 原文地址 “单身狗”是中文对于单身人士的一种爱称。本题请你从上万人的大型派对中找出落单的客人，以便给予特殊关爱。 ¶ 输入格式： 输入第一行给出一个正整数 N（≤ 50 000），是已知夫妻/伴侣的对数；随后 N 行，每行给出一对夫妻/伴侣">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1065-yi-ji-1/","name":"Pat_1065（乙级） · StriveZs 的研究手记","description":"Pat_1065（乙级） · PAT。1065 单身狗 （25 分) 原文地址 “单身狗”是中文对于单身人士的一种爱称。本题请你从上万人的大型派对中找出落单的客人，以便给予特殊关爱。 ¶ 输入格式： 输入第一行给出一个正整数 N（≤ 50 000），是已知夫妻/伴侣的对数；随后 N 行，每行给出一对夫妻/伴侣","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1065（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1065-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1065（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1065（乙级）"># Pat_1065（乙级）
+
+1065 单身狗 （25 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805266942377984)
+
+“单身狗”是中文对于单身人士的一种爱称。本题请你从上万人的大型派对中找出落单的客人，以便给予特殊关爱。
+
+### 输入格式：
+
+输入第一行给出一个正整数 N（≤ 50 000），是已知夫妻/伴侣的对数；随后 N 行，每行给出一对夫妻/伴侣——为方便起见，每人对应一个 ID 号，为 5 位数字（从 00000 到 99999），ID 间以空格分隔；之后给出一个正整数 M（≤ 10 000），为参加派对的总人数；随后一行给出这 M 位客人的 ID，以空格分隔。题目保证无人重婚或脚踩两条船。
+
+### 输出格式：
+
+首先第一行输出落单客人的总人数；随后第二行按 ID 递增顺序列出落单的客人。ID 间用 1 个空格分隔，行的首尾不得有多余空格。
+
+### 输入样例：
+
+    3
+    11111 22222
+    33333 44444
+    55555 66666
+    7
+    55555 44444 10000 88888 22222 11111 23333
+    
+
+### 输出样例：
+
+    5
+    10000 23333 44444 55555 88888
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;algorithm&gt;
+#include&lt;map&gt;
+#include&lt;cstdio&gt;
+
+using namespace std;
+
+//统计如果小于10000则需要补零的个数
+int countZero(int t){
+    if(t - 10 &lt; 0){
+        return 4;
+    }
+    else if(t - 100 &lt; 0){
+        return 3;
+    }
+    else if(t - 1000 &lt; 0){
+        return 2;
+    }
+    else{
+        return 1;
+    }
+}
+
+int main(){
+    map&lt;int,int&gt; dir;
+    long int num1,num2,iter=0;
+    scanf(&quot;%ld&quot;,&amp;num1);
+    for(long int i=0;i&lt;num1;i++){
+        int t1,t2;
+        scanf(&quot;%d&quot;,&amp;t1);
+        scanf(&quot;%d&quot;,&amp;t2);
+        dir\[t1\] = t2;
+        dir\[t2\] = t1;
+    }
+    scanf(&quot;%ld&quot;,&amp;num2);
+    int list1\[num2\];
+    int loser\[num2\];
+    for(long int i=0;i&lt;num2;i++){
+        int temp;
+        scanf(&quot;%d&quot;,&amp;temp);
+        list1\[i\] = temp;
+    }
+    for(long int i=0;i&lt;num2;i++){
+        if(count(list1,list1+num2,dir\[list1\[i\]\]) == 0){
+            loser\[iter\] = list1\[i\];
+            iter++;
+        }
+    }
+    sort(loser,loser+iter);
+    cout&lt;&lt;iter&lt;&lt;endl;
+    int m=0;
+    for(long int i=0;i&lt;iter;i++){
+        if(i != 0){
+            cout&lt;&lt;&quot; &quot;;
+        }
+        if(loser\[i\] &lt; 10000){
+            int q = countZero(loser\[i\]);
+            for(int i=0;i&lt;q;i++){
+                cout&lt;&lt;0;
+            }
+        }
+        cout&lt;&lt;loser\[i\];
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1065 单身狗 （25 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805266942377984" rel="noreferrer">原文地址</a></p>
+<p>“单身狗”是中文对于单身人士的一种爱称。本题请你从上万人的大型派对中找出落单的客人，以便给予特殊关爱。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出一个正整数 N（≤ 50 000），是已知夫妻/伴侣的对数；随后 N 行，每行给出一对夫妻/伴侣——为方便起见，每人对应一个 ID 号，为 5 位数字（从 00000 到 99999），ID 间以空格分隔；之后给出一个正整数 M（≤ 10 000），为参加派对的总人数；随后一行给出这 M 位客人的 ID，以空格分隔。题目保证无人重婚或脚踩两条船。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>首先第一行输出落单客人的总人数；随后第二行按 ID 递增顺序列出落单的客人。ID 间用 1 个空格分隔，行的首尾不得有多余空格。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>3
+11111 22222
+33333 44444
+55555 66666
+7
+55555 44444 10000 88888 22222 11111 23333
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>5
+10000 23333 44444 55555 88888
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;algorithm&gt;<br>#include&lt;map&gt;<br>#include&lt;cstdio&gt;<br><br>using namespace std;<br><br>//统计如果小于10000则需要补零的个数<br>int countZero(int t){<br>    if(t - 10 &lt; 0){<br>        return 4;<br>    }<br>    else if(t - 100 &lt; 0){<br>        return 3;<br>    }<br>    else if(t - 1000 &lt; 0){<br>        return 2;<br>    }<br>    else{<br>        return 1;<br>    }<br>}<br><br>int main(){<br>    map&lt;int,int&gt; dir;<br>    long int num1,num2,iter=0;<br>    scanf("%ld",&amp;num1);<br>    for(long int i=0;i&lt;num1;i++){<br>        int t1,t2;<br>        scanf("%d",&amp;t1);<br>        scanf("%d",&amp;t2);<br>        dir\[t1\] = t2;<br>        dir\[t2\] = t1;<br>    }<br>    scanf("%ld",&amp;num2);<br>    int list1\[num2\];<br>    int loser\[num2\];<br>    for(long int i=0;i&lt;num2;i++){<br>        int temp;<br>        scanf("%d",&amp;temp);<br>        list1\[i\] = temp;<br>    }<br>    for(long int i=0;i&lt;num2;i++){<br>        if(count(list1,list1+num2,dir\[list1\[i\]\]) == 0){<br>            loser\[iter\] = list1\[i\];<br>            iter++;<br>        }<br>    }<br>    sort(loser,loser+iter);<br>    cout&lt;&lt;iter&lt;&lt;endl;<br>    int m=0;<br>    for(long int i=0;i&lt;iter;i++){<br>        if(i != 0){<br>            cout&lt;&lt;" ";<br>        }<br>        if(loser\[i\] &lt; 10000){<br>            int q = countZero(loser\[i\]);<br>            for(int i=0;i&lt;q;i++){<br>                cout&lt;&lt;0;<br>            }<br>        }<br>        cout&lt;&lt;loser\[i\];<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1066-yi-ji-1/index.html">Pat_1066（乙级） ↗</a><a href="../../../../2019/03/18/pat-1064-yi-ji-1/index.html">Pat_1064（乙级） ↗</a><a href="../../../../2019/03/18/pat-1067-yi-ji-1/index.html">Pat_1067（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Python数据分析学习笔记（一） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/03/22/python-shu-ju-fen-fen-xi-xue-xi-bi-ji-yi-1/">
+<meta name="description" content="Python数据分析学习笔记（一） · Python、数据分析、Numpy。查看原文配图（旧图床）↗ ¶ NumPy系统是Python的一种开源的数值计算扩展。这种工具可用来存储和处理大型矩阵，比Python自身的嵌套列表（nested list structure)结构要高效的多（该结构也可以用来表示矩阵（">
+<meta property="og:title" content="Python数据分析学习笔记（一） · StriveZs 的研究手记">
+<meta property="og:description" content="Python数据分析学习笔记（一） · Python、数据分析、Numpy。查看原文配图（旧图床）↗ ¶ NumPy系统是Python的一种开源的数值计算扩展。这种工具可用来存储和处理大型矩阵，比Python自身的嵌套列表（nested list structure)结构要高效的多（该结构也可以用来表示矩阵（">
+<meta property="og:url" content="https://strivezs.com/2018/03/22/python-shu-ju-fen-fen-xi-xue-xi-bi-ji-yi-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Python数据分析学习笔记（一） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python数据分析学习笔记（一） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Python数据分析学习笔记（一） · Python、数据分析、Numpy。查看原文配图（旧图床）↗ ¶ NumPy系统是Python的一种开源的数值计算扩展。这种工具可用来存储和处理大型矩阵，比Python自身的嵌套列表（nested list structure)结构要高效的多（该结构也可以用来表示矩阵（">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/03/22/python-shu-ju-fen-fen-xi-xue-xi-bi-ji-yi-1/","name":"Python数据分析学习笔记（一） · StriveZs 的研究手记","description":"Python数据分析学习笔记（一） · Python、数据分析、Numpy。查看原文配图（旧图床）↗ ¶ NumPy系统是Python的一种开源的数值计算扩展。这种工具可用来存储和处理大型矩阵，比Python自身的嵌套列表（nested list structure)结构要高效的多（该结构也可以用来表示矩阵（","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Python数据分析学习笔记（一）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/03/22/python-shu-ju-fen-fen-xi-xue-xi-bi-ji-yi-1/","datePublished":"2018-03-22"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.03.22　 /　 Python · 数据分析 · Numpy</div><h1>Python数据分析学习笔记（一）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Python数据分析学习笔记（一）"># Python数据分析学习笔记（一）
+
+（旧站配图链接已移除）
+
+### NumPy系统是Python的一种开源的数值计算扩展。这种工具可用来存储和处理大型矩阵，比Python自身的嵌套列表（nested list structure)结构要高效的多（该结构也可以用来表示矩阵（matrix））。
+
+这里是从numpy库的学习开始的。
+
+##### Numpy库学习
+
+（旧站配图链接已移除） import numpy as np  将numpy以np作为其简写别名 维度：一组数据的组织形式，可以一维二维甚至多维展开。 （旧站配图链接已移除） 一维数据：由对等关系的有序或无需数据构成，采用线性方式组织。可以使用列表、数组（不常用）和集合等表示。 列表中每一个数据元素的类型可以不同，数组中每一个数据元素的数据类型要相同 （旧站配图链接已移除） 二维数据：由多个一维数据构成，是一维数据的组合形成。 表格是典型的二维数据，表头是二维数据的一部分 （旧站配图链接已移除）   多维数据：由一维或微微数据在新维度上扩展形成 高维数据仅利用最基本的二元关系展示数据间的复杂结构 字典类型或者数据表示格式 键值对 字典型结构 （旧站配图链接已移除） 使用numpy进行两个一维数组（维度相同时）进行A\*\*2+B\*\*3运算。 数组对象可以去掉元素间运算所需的循环，使一维向量更像单个数据 numpy底层通过使用c语言来完成的   对于大型的数据运算，一个维度的所有数据类型往往相同，因此采用数组对象使用相同的数据类型可以节省运算和存储空间。   ndarray是一个多维数组对象，由两部分构成：1.实际的数据 2.描述这些数据的元数据（数据维度，数据类型等） ndarray数组一般要求所有元素类型相同，数组下标从0开始   ndarray：N维数组对象（矩阵），所有元素必须是相同类型。 ndarray属性：ndim属性，表示维度个数；shape属性，表示各维度大小；dtype属性，表示数据类型。 使用arange创建ndarray数组： a = np.array(数组内容) End! 今天就到这里。 （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span></p>
+<h3><a>¶</a>NumPy系统是Python的一种开源的数值计算扩展。这种工具可用来存储和处理大型矩阵，比Python自身的嵌套列表（nested list structure)结构要高效的多（该结构也可以用来表示矩阵（matrix））。</h3>
+<p>这里是从numpy库的学习开始的。</p>
+<h5><a>¶</a>Numpy库学习</h5>
+<p><span class="oldimage">（旧站配图链接已移除）</span> import numpy as np  将numpy以np作为其简写别名 维度：一组数据的组织形式，可以一维二维甚至多维展开。 <span class="oldimage">（旧站配图链接已移除）</span> 一维数据：由对等关系的有序或无需数据构成，采用线性方式组织。可以使用列表、数组（不常用）和集合等表示。 列表中每一个数据元素的类型可以不同，数组中每一个数据元素的数据类型要相同 <span class="oldimage">（旧站配图链接已移除）</span> 二维数据：由多个一维数据构成，是一维数据的组合形成。 表格是典型的二维数据，表头是二维数据的一部分 <span class="oldimage">（旧站配图链接已移除）</span>   多维数据：由一维或微微数据在新维度上扩展形成 高维数据仅利用最基本的二元关系展示数据间的复杂结构 字典类型或者数据表示格式 键值对 字典型结构 <span class="oldimage">（旧站配图链接已移除）</span> 使用numpy进行两个一维数组（维度相同时）进行A**2+B**3运算。 数组对象可以去掉元素间运算所需的循环，使一维向量更像单个数据 numpy底层通过使用c语言来完成的   对于大型的数据运算，一个维度的所有数据类型往往相同，因此采用数组对象使用相同的数据类型可以节省运算和存储空间。   ndarray是一个多维数组对象，由两部分构成：1.实际的数据 2.描述这些数据的元数据（数据维度，数据类型等） ndarray数组一般要求所有元素类型相同，数组下标从0开始   ndarray：N维数组对象（矩阵），所有元素必须是相同类型。 ndarray属性：ndim属性，表示维度个数；shape属性，表示各维度大小；dtype属性，表示数据类型。 使用arange创建ndarray数组： a = np.array(数组内容) End! 今天就到这里。 <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90">数据分析</a><a href="../../../../archive.html?tag=Numpy">Numpy</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/03/23/python-shu-ju-fen-xi-xue-xi-bi-ji-er-1/index.html">Python数据分析学习笔记（二） ↗</a><a href="../../../../2018/03/16/python-shu-ju-fen-xi-1/index.html">python数据分析 ↗</a><a href="../../../../2018/04/01/python-shu-ju-fen-xi-xue-xi-bi-ji-san-1/index.html">Python数据分析学习笔记（三） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

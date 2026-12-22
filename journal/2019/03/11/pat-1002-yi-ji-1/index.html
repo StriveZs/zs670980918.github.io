@@ -1,0 +1,130 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1002（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/11/pat-1002-yi-ji-1/">
+<meta name="description" content="Pat_1002（乙级） · PAT。1002 写出这个数 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805324509200384 读入一个正整数 n，计算其各位数字之和，用汉语拼音写出和的每一位数字。 ">
+<meta property="og:title" content="Pat_1002（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1002（乙级） · PAT。1002 写出这个数 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805324509200384 读入一个正整数 n，计算其各位数字之和，用汉语拼音写出和的每一位数字。 ">
+<meta property="og:url" content="https://strivezs.com/2019/03/11/pat-1002-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1002（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1002（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1002（乙级） · PAT。1002 写出这个数 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805324509200384 读入一个正整数 n，计算其各位数字之和，用汉语拼音写出和的每一位数字。 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/11/pat-1002-yi-ji-1/","name":"Pat_1002（乙级） · StriveZs 的研究手记","description":"Pat_1002（乙级） · PAT。1002 写出这个数 （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805324509200384 读入一个正整数 n，计算其各位数字之和，用汉语拼音写出和的每一位数字。 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1002（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/11/pat-1002-yi-ji-1/","datePublished":"2019-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.11　 /　 PAT</div><h1>Pat_1002（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1002（乙级）"># Pat_1002（乙级）
+
+1002 写出这个数 （20 分） 地址：https://pintia.cn/problem-sets/994805260223102976/problems/994805324509200384
+
+读入一个正整数 n，计算其各位数字之和，用汉语拼音写出和的每一位数字。
+
+### 输入格式：
+
+每个测试输入包含 1 个测试用例，即给出自然数 n 的值。这里保证 n 小于 10​100​​。
+
+### 输出格式：
+
+在一行内输出 n 的各位数字之和的每一位，拼音数字间有 1 空格，但一行中最后一个拼音数字后没有空格。
+
+### 输入样例：
+
+    1234567890987654321123456789
+    
+
+### 输出样例：
+
+    yi san wu
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string&gt;
+#include&lt;math.h&gt;
+
+using namespace std;
+void search_name(int temp){
+    switch(temp){
+        case 0:cout&lt;&lt;&quot;ling&quot;;break;
+        case 1:cout&lt;&lt;&quot;yi&quot;;break;
+        case 2:cout&lt;&lt;&quot;er&quot;;break;
+        case 3:cout&lt;&lt;&quot;san&quot;;break;
+        case 4:cout&lt;&lt;&quot;si&quot;;break;
+        case 5:cout&lt;&lt;&quot;wu&quot;;break;
+        case 6:cout&lt;&lt;&quot;liu&quot;;break;
+        case 7:cout&lt;&lt;&quot;qi&quot;;break;
+        case 8:cout&lt;&lt;&quot;ba&quot;;break;
+        case 9:cout&lt;&lt;&quot;jiu&quot;;break;
+    }
+}
+
+int pow10(int i){
+    int m=1;
+    while(i!=0){
+        m = m*10;
+        i--;
+    }
+    return m;
+}
+
+int main(){
+    string st1;
+    cin&gt;&gt;st1;
+    int sum = 0,temp,mess,t,m;
+    for(int i = 0;i&lt;st1.length();i++){
+        sum += st1\[i\] - &#x27;0&#x27;;
+    }
+    temp = sum/10;
+    if(temp == 0){
+        temp = sum%10;
+        search_name(temp);
+    }
+    else{
+        //cout&lt;&lt;sum&lt;&lt;endl;
+        temp = sum;
+        mess=0;
+        while(temp != 0){
+            temp = temp/10;
+            mess++;
+        }
+        //cout&lt;&lt;mess&lt;&lt;endl;
+        for(int i=mess-1;i&gt;=0;i--){
+            m = pow10(i);
+            //cout&lt;&lt;m&lt;&lt;endl;
+            if(i==0){
+                search_name(sum);
+            }
+            else{
+                t = sum/m;
+                search_name(t);
+                cout&lt;&lt;&quot; &quot;;
+                sum -= (m*t);
+                //cout&lt;&lt;sum&lt;&lt;endl;
+            }
+        }
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1002 写出这个数 （20 分） 地址：<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805324509200384" rel="noreferrer">https://pintia.cn/problem-sets/994805260223102976/problems/994805324509200384</a></p>
+<p>读入一个正整数 n，计算其各位数字之和，用汉语拼音写出和的每一位数字。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>每个测试输入包含 1 个测试用例，即给出自然数 n 的值。这里保证 n 小于 10​100​​。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行内输出 n 的各位数字之和的每一位，拼音数字间有 1 空格，但一行中最后一个拼音数字后没有空格。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>1234567890987654321123456789
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>yi san wu
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string&gt;<br>#include&lt;math.h&gt;<br><br>using namespace std;<br>void search_name(int temp){<br>    switch(temp){<br>        case 0:cout&lt;&lt;"ling";break;<br>        case 1:cout&lt;&lt;"yi";break;<br>        case 2:cout&lt;&lt;"er";break;<br>        case 3:cout&lt;&lt;"san";break;<br>        case 4:cout&lt;&lt;"si";break;<br>        case 5:cout&lt;&lt;"wu";break;<br>        case 6:cout&lt;&lt;"liu";break;<br>        case 7:cout&lt;&lt;"qi";break;<br>        case 8:cout&lt;&lt;"ba";break;<br>        case 9:cout&lt;&lt;"jiu";break;<br>    }<br>}<br><br>int pow10(int i){<br>    int m=1;<br>    while(i!=0){<br>        m = m*10;<br>        i--;<br>    }<br>    return m;<br>}<br><br>int main(){<br>    string st1;<br>    cin&gt;&gt;st1;<br>    int sum = 0,temp,mess,t,m;<br>    for(int i = 0;i&lt;st1.length();i++){<br>        sum += st1\[i\] - '0';<br>    }<br>    temp = sum/10;<br>    if(temp == 0){<br>        temp = sum%10;<br>        search_name(temp);<br>    }<br>    else{<br>        //cout&lt;&lt;sum&lt;&lt;endl;<br>        temp = sum;<br>        mess=0;<br>        while(temp != 0){<br>            temp = temp/10;<br>            mess++;<br>        }<br>        //cout&lt;&lt;mess&lt;&lt;endl;<br>        for(int i=mess-1;i&gt;=0;i--){<br>            m = pow10(i);<br>            //cout&lt;&lt;m&lt;&lt;endl;<br>            if(i==0){<br>                search_name(sum);<br>            }<br>            else{<br>                t = sum/m;<br>                search_name(t);<br>                cout&lt;&lt;" ";<br>                sum -= (m*t);<br>                //cout&lt;&lt;sum&lt;&lt;endl;<br>            }<br>        }<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/11/pat-1003-yi-ji-1/index.html">Pat_1003（乙级） ↗</a><a href="../../../../2019/03/11/pat-1001-yi-ji-1/index.html">Pat_1001（乙级） ↗</a><a href="../../../../2019/03/11/pat-1004-yi-ji-1/index.html">Pat_1004（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

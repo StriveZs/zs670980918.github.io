@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1033（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1033-yi-ji-1/">
+<meta name="description" content="Pat_1033（乙级） · PAT。1033 旧键盘打字 （20 分） 原文地址 旧键盘上坏了几个键，于是在敲一段文字的时候，对应的字符就不会出现。现在给出应该输入的一段文字、以及坏掉的那些键，打出的结果文字会是怎样？ ¶ 输入格式： 输入在 2 行中分别给出坏掉的那些键、以及应该输入的文字。其中对应英文字">
+<meta property="og:title" content="Pat_1033（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1033（乙级） · PAT。1033 旧键盘打字 （20 分） 原文地址 旧键盘上坏了几个键，于是在敲一段文字的时候，对应的字符就不会出现。现在给出应该输入的一段文字、以及坏掉的那些键，打出的结果文字会是怎样？ ¶ 输入格式： 输入在 2 行中分别给出坏掉的那些键、以及应该输入的文字。其中对应英文字">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1033-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1033（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1033（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1033（乙级） · PAT。1033 旧键盘打字 （20 分） 原文地址 旧键盘上坏了几个键，于是在敲一段文字的时候，对应的字符就不会出现。现在给出应该输入的一段文字、以及坏掉的那些键，打出的结果文字会是怎样？ ¶ 输入格式： 输入在 2 行中分别给出坏掉的那些键、以及应该输入的文字。其中对应英文字">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1033-yi-ji-1/","name":"Pat_1033（乙级） · StriveZs 的研究手记","description":"Pat_1033（乙级） · PAT。1033 旧键盘打字 （20 分） 原文地址 旧键盘上坏了几个键，于是在敲一段文字的时候，对应的字符就不会出现。现在给出应该输入的一段文字、以及坏掉的那些键，打出的结果文字会是怎样？ ¶ 输入格式： 输入在 2 行中分别给出坏掉的那些键、以及应该输入的文字。其中对应英文字","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1033（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1033-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1033（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1033（乙级）"># Pat_1033（乙级）
+
+1033 旧键盘打字 （20 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805288530460672)
+
+旧键盘上坏了几个键，于是在敲一段文字的时候，对应的字符就不会出现。现在给出应该输入的一段文字、以及坏掉的那些键，打出的结果文字会是怎样？
+
+### 输入格式：
+
+输入在 2 行中分别给出坏掉的那些键、以及应该输入的文字。其中对应英文字母的坏键以大写给出；每段文字是不超过 10​5​​ 个字符的串。可用的字符包括字母 \[`a`-`z`, `A`-`Z`\]、数字 `0`-`9`、以及下划线 `_`（代表空格）、`,`、`.`、`-`、`+`（代表上档键）。题目保证第 2 行输入的文字串非空。 注意：如果上档键坏掉了，那么大写的英文字母无法被打出。
+
+### 输出格式：
+
+在一行中输出能够被打出的结果文字。如果没有一个字符能被打出，则输出空行。
+
+### 输入样例：
+
+    7+IE.
+    7_This_is_a_test.
+    
+
+### 输出样例：
+
+    _hs_s_a_tst
+
+代码：（这里要仔细理解题意 只有+是上档键）
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+#include&lt;vector&gt;
+#include&lt;algorithm&gt;
+//这里只有+是上档键
+using namespace std;
+
+int main(){
+    string s1,s2,s3;
+    vector&lt;char&gt; list1;
+    vector&lt;char&gt;::iterator pos;
+    getline(cin,s1);
+    getline(cin,s2);
+    s3 = s2;
+    bool flag = false,flag1 = true;
+    transform(s1.begin(),s1.end(),s1.begin(),::toupper);
+    transform(s3.begin(),s3.end(),s3.begin(),::toupper);
+    for(int i=0;i&lt;s1.length();i++){
+        list1.push_back(s1\[i\]);
+    }
+    if(s1.find(&#x27;+&#x27;) != string::npos){
+        flag = true;
+    }
+    for(int i=0;i&lt;s2.length();i++){
+        if(find(list1.begin(),list1.end(),s3\[i\]) == list1.end()){
+            if(flag &amp;&amp; s2\[i\]!=&#x27;+&#x27;){
+                if(s2\[i\]&lt;&#x27;A&#x27;||s2\[i\]&gt;&#x27;Z&#x27;){
+                    cout&lt;&lt;s2\[i\];
+                }
+            }
+            else{
+                cout&lt;&lt;s2\[i\];
+            }
+        }
+    }
+    cout&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1033 旧键盘打字 （20 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805288530460672" rel="noreferrer">原文地址</a></p>
+<p>旧键盘上坏了几个键，于是在敲一段文字的时候，对应的字符就不会出现。现在给出应该输入的一段文字、以及坏掉的那些键，打出的结果文字会是怎样？</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在 2 行中分别给出坏掉的那些键、以及应该输入的文字。其中对应英文字母的坏键以大写给出；每段文字是不超过 10​5​​ 个字符的串。可用的字符包括字母 [<code>a</code>-<code>z</code>, <code>A</code>-<code>Z</code>]、数字 <code>0</code>-<code>9</code>、以及下划线 <code>_</code>（代表空格）、<code>,</code>、<code>.</code>、<code>-</code>、<code>+</code>（代表上档键）。题目保证第 2 行输入的文字串非空。 注意：如果上档键坏掉了，那么大写的英文字母无法被打出。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出能够被打出的结果文字。如果没有一个字符能被打出，则输出空行。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>7+IE.
+7_This_is_a_test.
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>_hs_s_a_tst
+</code></pre>
+<p>代码：（这里要仔细理解题意 只有+是上档键）</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br>#include&lt;vector&gt;<br>#include&lt;algorithm&gt;<br>//这里只有+是上档键<br>using namespace std;<br><br>int main(){<br>    string s1,s2,s3;<br>    vector&lt;char&gt; list1;<br>    vector&lt;char&gt;::iterator pos;<br>    getline(cin,s1);<br>    getline(cin,s2);<br>    s3 = s2;<br>    bool flag = false,flag1 = true;<br>    transform(s1.begin(),s1.end(),s1.begin(),::toupper);<br>    transform(s3.begin(),s3.end(),s3.begin(),::toupper);<br>    for(int i=0;i&lt;s1.length();i++){<br>        list1.push_back(s1\[i\]);<br>    }<br>    if(s1.find('+') != string::npos){<br>        flag = true;<br>    }<br>    for(int i=0;i&lt;s2.length();i++){<br>        if(find(list1.begin(),list1.end(),s3\[i\]) == list1.end()){<br>            if(flag &amp;&amp; s2\[i\]!='+'){<br>                if(s2\[i\]&lt;'A'||s2\[i\]&gt;'Z'){<br>                    cout&lt;&lt;s2\[i\];<br>                }<br>            }<br>            else{<br>                cout&lt;&lt;s2\[i\];<br>            }<br>        }<br>    }<br>    cout&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1034-yi-ji-1/index.html">Pat_1034（乙级） ↗</a><a href="../../../../2019/03/12/pat-1032-yi-ji-1/index.html">Pat_1032（乙级） ↗</a><a href="../../../../2019/03/12/pat-yi-ji-1/index.html">Pat_1035（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.84 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/04/15/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%9B%9B%E9%A2%98/">
+<meta name="description" content="LeetCode No.84 · 编程、LeetCode、OJ。LeetCode第八十四题—柱状图中的最大的矩形 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定 n 个非负整数，用来表示柱状图中各个柱子的高度。每个柱子彼此相邻，且宽度为 1 。 求在该柱状图中，能">
+<meta property="og:title" content="LeetCode No.84 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.84 · 编程、LeetCode、OJ。LeetCode第八十四题—柱状图中的最大的矩形 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定 n 个非负整数，用来表示柱状图中各个柱子的高度。每个柱子彼此相邻，且宽度为 1 。 求在该柱状图中，能">
+<meta property="og:url" content="https://strivezs.com/2021/04/15/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%9B%9B%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.84 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.84 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.84 · 编程、LeetCode、OJ。LeetCode第八十四题—柱状图中的最大的矩形 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定 n 个非负整数，用来表示柱状图中各个柱子的高度。每个柱子彼此相邻，且宽度为 1 。 求在该柱状图中，能">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/04/15/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%9B%9B%E9%A2%98/","name":"LeetCode No.84 · StriveZs 的研究手记","description":"LeetCode No.84 · 编程、LeetCode、OJ。LeetCode第八十四题—柱状图中的最大的矩形 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定 n 个非负整数，用来表示柱状图中各个柱子的高度。每个柱子彼此相邻，且宽度为 1 。 求在该柱状图中，能","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.84","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/04/15/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%9B%9B%E9%A2%98/","datePublished":"2021-04-15"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.04.15　 /　 编程 · LeetCode · OJ · 栈</div><h1>LeetCode No.84</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.84"># LeetCode No.84
+
+# LeetCode第八十四题—柱状图中的最大的矩形
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给定 n 个非负整数，用来表示柱状图中各个柱子的高度。每个柱子彼此相邻，且宽度为 1 。
+
+求在该柱状图中，能够勾勒出来的矩形的最大面积。
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/jn1rXo.jpg)
+
+以上是柱状图的示例，其中每个柱子的宽度为 1，给定的高度为 [2,1,5,6,2,3]。
+
+图中阴影部分为所能勾勒出的最大矩形面积，其面积为 10 个单位。
+
+![figure.2](https://gitee.com/zyp521/upload_image/raw/master/CpZgks.jpg)
+```
+示例:
+
+输入: [2,1,5,6,2,3]
+输出: 10
+```
+## 分析
+
+```
+例子分析：要保证栈为单调增栈
+    对于[2,1,5,6,2,3,0] 输入
+    stack:2  因为1 &lt; 2 因此计算2 得到面积为2  2出栈 1入栈
+    stack:1 因为5&gt;1 所以5入栈
+    stack:1 5 因为6&gt;5 所以6入栈
+    stack:1 5 6 因为 2&lt;6 因此计算6(栈顶) 得到面积6  6出栈 又因为 2&lt;5 因此接着计算5(当前栈顶) 得到面积10 5出栈  2入栈
+    stack:1 2 因为2&gt;3 所以3入栈
+    stack:1 2 3 访问结束，依次计算3 2 1 这里可以在高度柱表中引入一个0
+```
+计算图表:
+
+![figure.0](https://gitee.com/zyp521/upload_image/raw/master/ZzLRmf.jpg)
+
+## 代码
+```
+class Solution(object):
+    def TimeOut(self, heights):
+        &quot;&quot;&quot;
+        :type heights: List[int]
+        :rtype: int
+
+        感觉有点类似水桶漏水那道题
+        核心思想：
+                暴力法，依次遍历每个柱子，然后依次找它两边比它短的柱子，并累加面积即可
+                注意特别处理最两边的柱子
+                如果当前柱子的大小比前一个柱子大，则在上一个柱子面积上累加，只需要往后找比当前柱子长度大于等于的相邻柱子即可
+        &quot;&quot;&quot;
+        maxInt = 0
+        for i in range(len(heights)):
+            if heights[i] == 0:
+                continue
+            num = 0 # 计数菌 大于等于当前柱子值的柱子数目，如果存在比当前柱子数目小的柱子 则结束统计
+            for j in range(i+1,len(heights)):
+               if heights[j] &gt; heights[i]:
+                   num += 1
+               else:
+                   break
+            if i == 0:
+                maxInt = max(maxInt,(num+1) * heights[i])
+            elif heights[i - 1] &lt; heights[i]:
+                maxInt = max(maxInt,num * heights[i] + heights[i])
+            else:
+                pre = i
+                for j in range(0,i+1):
+                    if heights[i-j] &lt; heights[i]:
+                        break
+                    pre = i-j
+                maxInt = max(maxInt,(i-pre)*heights[i] + num*heights[i] + heights[i])
+        return maxInt
+    def largestRectangleArea(self, heights):
+        &quot;&quot;&quot;
+        :type heights: List[int]
+        :rtype: int
+
+        上一个暴力解法成功超时了，下面是参考带佬写的单调栈来求解，看评论JAVA版本的暴力解法是可以通过，Python党震怒
+        思路：
+            对于一个高度，如果能得到向左和向右的边界
+            那么就能对每个高度求一次面积
+            遍历所有高度，即可得出最大面积
+            使用单调栈，在出栈操作时得到前后边界并计算面积
+        单调栈介绍:
+        1.单调栈分为单调递增栈和单调递减栈
+            11. 单调递增栈即栈内元素保持单调递增的栈
+            12. 同理单调递减栈即栈内元素保持单调递减的栈
+
+        2.操作规则（下面都以单调递增栈为例）
+            21. 如果新的元素比栈顶元素大，就入栈
+            22. 如果新的元素较小，那就一直把栈内元素弹出来，直到栈顶比新元素小
+
+        3.加入这样一个规则之后，会有什么效果
+            31. 栈内的元素是递增的
+            32. 当元素出栈时，说明这个新元素是出栈元素向后找第一个比其小的元素
+        &quot;&quot;&quot;
+        maxInt = 0 # 最大值
+        stack = [] # 单调增栈
+        heights.insert(0,0) # 首尾＋一个0  防止下面right left超出边界
+        heights.append(0)
+        # 计算方式不是顺序计算，是先从最大的柱开始计算，依次计算小的柱
+        for i in range(len(heights)):
+            while len(stack) != 0 and heights[stack[len(stack)-1]] &gt; heights[i]:
+                # 找到了比当前栈顶小的元素 则结束开始计算当前栈顶对应的面积
+                cur = stack[len(stack)-1]
+                stack.pop()
+                left = stack[len(stack)-1] + 1
+                right = i - 1
+                maxInt = max(maxInt,(right-left+1) * heights[cur])
+            stack.append(i)
+        return maxInt
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.largestRectangleArea([2,1,5,6,2,3]))
+```
+</textarea></div><article><h1>LeetCode第八十四题—柱状图中的最大的矩形</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给定 n 个非负整数，用来表示柱状图中各个柱子的高度。每个柱子彼此相邻，且宽度为 1 。</p>
+<p>求在该柱状图中，能够勾勒出来的矩形的最大面积。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/jn1rXo.jpg" alt="figure.1"></p>
+<p>以上是柱状图的示例，其中每个柱子的宽度为 1，给定的高度为 [2,1,5,6,2,3]。</p>
+<p>图中阴影部分为所能勾勒出的最大矩形面积，其面积为 10 个单位。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/CpZgks.jpg" alt="figure.2"></p>
+<figure><table><tr><td><pre>示例:<br><br>输入: [2,1,5,6,2,3]<br>输出: 10<br></pre></td></tr></table></figure>
+<h2><a>¶</a>分析</h2>
+<figure><table><tr><td><pre>例子分析：要保证栈为单调增栈<br>    对于[2,1,5,6,2,3,0] 输入<br>    stack:2  因为1 &lt; 2 因此计算2 得到面积为2  2出栈 1入栈<br>    stack:1 因为5&gt;1 所以5入栈<br>    stack:1 5 因为6&gt;5 所以6入栈<br>    stack:1 5 6 因为 2&lt;6 因此计算6(栈顶) 得到面积6  6出栈 又因为 2&lt;5 因此接着计算5(当前栈顶) 得到面积10 5出栈  2入栈<br>    stack:1 2 因为2&gt;3 所以3入栈<br>    stack:1 2 3 访问结束，依次计算3 2 1 这里可以在高度柱表中引入一个0<br></pre></td></tr></table></figure>
+<p>计算图表:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/ZzLRmf.jpg" alt="figure.0"></p>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def TimeOut(self, heights):<br>        """<br>        :type heights: List[int]<br>        :rtype: int<br><br>        感觉有点类似水桶漏水那道题<br>        核心思想：<br>                暴力法，依次遍历每个柱子，然后依次找它两边比它短的柱子，并累加面积即可<br>                注意特别处理最两边的柱子<br>                如果当前柱子的大小比前一个柱子大，则在上一个柱子面积上累加，只需要往后找比当前柱子长度大于等于的相邻柱子即可<br>        """<br>        maxInt = 0<br>        for i in range(len(heights)):<br>            if heights[i] == 0:<br>                continue<br>            num = 0 # 计数菌 大于等于当前柱子值的柱子数目，如果存在比当前柱子数目小的柱子 则结束统计<br>            for j in range(i+1,len(heights)):<br>               if heights[j] &gt; heights[i]:<br>                   num += 1<br>               else:<br>                   break<br>            if i == 0:<br>                maxInt = max(maxInt,(num+1) * heights[i])<br>            elif heights[i - 1] &lt; heights[i]:<br>                maxInt = max(maxInt,num * heights[i] + heights[i])<br>            else:<br>                pre = i<br>                for j in range(0,i+1):<br>                    if heights[i-j] &lt; heights[i]:<br>                        break<br>                    pre = i-j<br>                maxInt = max(maxInt,(i-pre)*heights[i] + num*heights[i] + heights[i])<br>        return maxInt<br>    def largestRectangleArea(self, heights):<br>        """<br>        :type heights: List[int]<br>        :rtype: int<br><br>        上一个暴力解法成功超时了，下面是参考带佬写的单调栈来求解，看评论JAVA版本的暴力解法是可以通过，Python党震怒<br>        思路：<br>            对于一个高度，如果能得到向左和向右的边界<br>            那么就能对每个高度求一次面积<br>            遍历所有高度，即可得出最大面积<br>            使用单调栈，在出栈操作时得到前后边界并计算面积<br>        单调栈介绍:<br>        1.单调栈分为单调递增栈和单调递减栈<br>            11. 单调递增栈即栈内元素保持单调递增的栈<br>            12. 同理单调递减栈即栈内元素保持单调递减的栈<br><br>        2.操作规则（下面都以单调递增栈为例）<br>            21. 如果新的元素比栈顶元素大，就入栈<br>            22. 如果新的元素较小，那就一直把栈内元素弹出来，直到栈顶比新元素小<br><br>        3.加入这样一个规则之后，会有什么效果<br>            31. 栈内的元素是递增的<br>            32. 当元素出栈时，说明这个新元素是出栈元素向后找第一个比其小的元素<br>        """<br>        maxInt = 0 # 最大值<br>        stack = [] # 单调增栈<br>        heights.insert(0,0) # 首尾＋一个0  防止下面right left超出边界<br>        heights.append(0)<br>        # 计算方式不是顺序计算，是先从最大的柱开始计算，依次计算小的柱<br>        for i in range(len(heights)):<br>            while len(stack) != 0 and heights[stack[len(stack)-1]] &gt; heights[i]:<br>                # 找到了比当前栈顶小的元素 则结束开始计算当前栈顶对应的面积<br>                cur = stack[len(stack)-1]<br>                stack.pop()<br>                left = stack[len(stack)-1] + 1<br>                right = i - 1<br>                maxInt = max(maxInt,(right-left+1) * heights[cur])<br>            stack.append(i)<br>        return maxInt<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.largestRectangleArea([2,1,5,6,2,3]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E6%A0%88">栈</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/04/16/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%BA%94%E9%A2%98/index.html">LeetCode No.85 ↗</a><a href="../../../../2021/04/26/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E5%9B%9B%E9%A2%98/index.html">LeetCode No.94 ↗</a><a href="../../../../2021/04/01/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B8%80%E9%A2%98/index.html">LeetCode No.71 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>理解无偏估计量 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/08/25/%E7%90%86%E8%A7%A3%E6%97%A0%E5%81%8F%E4%BC%B0%E8%AE%A1%E9%87%8F/">
+<meta name="description" content="理解无偏估计量 · 理解无偏估计量 现实中常常有这样的问题，比如，想知道全体女性的身高均值 μ ，但是没有办法把每个女性都进行测量，只有抽样一些女性来对全体女性的身高进行估计. 那么根据抽样数据怎么样进行推断？什么样的推断方法可以称为好。 无偏性 比如我们抽样到的女性身高为: x 1 , x 2 , … , ">
+<meta property="og:title" content="理解无偏估计量 · StriveZs 的研究手记">
+<meta property="og:description" content="理解无偏估计量 · 理解无偏估计量 现实中常常有这样的问题，比如，想知道全体女性的身高均值 μ ，但是没有办法把每个女性都进行测量，只有抽样一些女性来对全体女性的身高进行估计. 那么根据抽样数据怎么样进行推断？什么样的推断方法可以称为好。 无偏性 比如我们抽样到的女性身高为: x 1 , x 2 , … , ">
+<meta property="og:url" content="https://strivezs.com/2020/08/25/%E7%90%86%E8%A7%A3%E6%97%A0%E5%81%8F%E4%BC%B0%E8%AE%A1%E9%87%8F/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="理解无偏估计量 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="理解无偏估计量 · StriveZs 的研究手记">
+<meta name="twitter:description" content="理解无偏估计量 · 理解无偏估计量 现实中常常有这样的问题，比如，想知道全体女性的身高均值 μ ，但是没有办法把每个女性都进行测量，只有抽样一些女性来对全体女性的身高进行估计. 那么根据抽样数据怎么样进行推断？什么样的推断方法可以称为好。 无偏性 比如我们抽样到的女性身高为: x 1 , x 2 , … , ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/08/25/%E7%90%86%E8%A7%A3%E6%97%A0%E5%81%8F%E4%BC%B0%E8%AE%A1%E9%87%8F/","name":"理解无偏估计量 · StriveZs 的研究手记","description":"理解无偏估计量 · 理解无偏估计量 现实中常常有这样的问题，比如，想知道全体女性的身高均值 μ ，但是没有办法把每个女性都进行测量，只有抽样一些女性来对全体女性的身高进行估计. 那么根据抽样数据怎么样进行推断？什么样的推断方法可以称为好。 无偏性 比如我们抽样到的女性身高为: x 1 , x 2 , … , ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"理解无偏估计量","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/08/25/%E7%90%86%E8%A7%A3%E6%97%A0%E5%81%8F%E4%BC%B0%E8%AE%A1%E9%87%8F/","datePublished":"2020-08-25"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.08.25　 /　 </div><h1>理解无偏估计量</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="理解无偏估计量"># 理解无偏估计量
+
+现实中常常有这样的问题，比如，想知道全体女性的身高均值 $ \mu $ ，但是没有办法把每个女性都进行测量，只有抽样一些女性来对全体女性的身高进行估计.
+
+那么根据抽样数据怎么样进行推断？什么样的推断方法可以称为好。
+
+## 无偏性
+
+比如我们抽样到的女性身高为: $ {x_{1},x_{2},\dots,x_{n}} $，那么:
+
+$ \overline{X}=\frac{x_{1}+x_{2}+\dots+x_{n}}{n} $
+
+这是对 $ \mu $ 一个不错的估计，为什么，因为它是无偏估计。
+
+首先，真正女性的身高均值为 $ \mu $ ，但是我们不能计算得到，只能通过估计得到其近似值 $ \overline{X} $：
+
+但是实际的估计均值和我们采样的数据相关，它是变化的，因此不同采样得到的 $ \overline{X} $ 是围绕 $ \mu $ 左右波动的。
+
+这个内容有点像打靶，只要命中在靶心周围就是不错的成绩:
+
+如果出现偏差的话，就出现类似如下图的效果，偏离靶心:
+
+因此无偏估计是好于有偏估计的。
+
+## 有效性
+
+打靶的时候，右边的成绩肯定更加优秀：
+
+进行估计的时候也是，估计量越靠近目标，效果越好，这个“靠近”可以用方差来衡量，方差越小的话，估计量的分布越接近于 $ \mu $。
+
+有效估计和无偏估计是不相关的，从下图可以看出，无论是否偏离靶心，方差更加密集的点更加有效(意味着方差越小):
+
+举个例子，从 $ N(\mu,\sigma^{2}) $ 中抽出10个样本: $ {x_{1},x_{2},\dots,x_{10}} $ 下面两个都是无偏估计量：
+
+$ T_{1}=\frac{x_{1}+x_{3}+2x_{10}}{4} $
+
+$ T_{2}=\frac{1}{10}\sum_{i=1}{10}x_{i} $
+
+但是后者比前者方差小，后者效果更好，并且在现实中不一定非要选择无偏估计量。
+
+## 一致性
+
+如果用以下式子去估计方差 $ \sigma^{2} $: $ S^{2}=\frac{1}{n}\sum_{i=1}^{n}(X_{i}-\overline{X})^{2} $ 会有一个偏差: $ \frac{1}{n}\sigma^{2} $。
+
+可以看到，随着采样个数n的增加，这个偏差会越来越小，那么这个估计就是一致的。如果参数样本够多，其实这种有偏但是一致的估计量也是可选的。
+
+## 总结
+
+判断一个估计量的好快，至少可以从一下三个方面来靠考虑 ：
+
+- 无偏
+
+- 有效
+
+- 一致
+
+实际操作中，要找到满足三个方面的估计量有时候并不容易，因此可以根据情况进行取舍。
+</textarea></div><article><h1><a></a>理解无偏估计量</h1>
+<p>现实中常常有这样的问题，比如，想知道全体女性的身高均值 <code><math><semantics><mrow><mi>μ</mi></mrow></semantics></math></code> ，但是没有办法把每个女性都进行测量，只有抽样一些女性来对全体女性的身高进行估计.</p>
+<p>那么根据抽样数据怎么样进行推断？什么样的推断方法可以称为好。</p>
+<h2><a></a>无偏性</h2>
+<p>比如我们抽样到的女性身高为: <code><math><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub></mrow></semantics></math></code>，那么:</p>
+<p><code><math><semantics><mrow><mover><mi>X</mi><mo>‾</mo></mover><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>x</mi><mi>n</mi></msub></mrow><mi>n</mi></mfrac></mrow></semantics></math></code></p>
+<p>这是对 <code><math><semantics><mrow><mi>μ</mi></mrow></semantics></math></code> 一个不错的估计，为什么，因为它是无偏估计。<br>
+首先，真正女性的身高均值为 <code><math><semantics><mrow><mi>μ</mi></mrow></semantics></math></code> ，但是我们不能计算得到，只能通过估计得到其近似值 <code><math><semantics><mrow><mover><mi>X</mi><mo>‾</mo></mover></mrow></semantics></math></code>：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/u7C5n2.png?ynotemdtimestamp=1598353714256" alt="figure.1"></p>
+<p>但是实际的估计均值和我们采样的数据相关，它是变化的，因此不同采样得到的 <code><math><semantics><mrow><mover><mi>X</mi><mo>‾</mo></mover></mrow></semantics></math></code> 是围绕 <code><math><semantics><mrow><mi>μ</mi></mrow></semantics></math></code> 左右波动的。</p>
+<p>这个内容有点像打靶，只要命中在靶心周围就是不错的成绩:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/JKHx0y.png?ynotemdtimestamp=1598353714256" alt="figure.2"></p>
+<p>如果出现偏差的话，就出现类似如下图的效果，偏离靶心:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/wKPLM1.png?ynotemdtimestamp=1598353714256" alt="figure.3"></p>
+<p>因此无偏估计是好于有偏估计的。</p>
+<h2><a></a>有效性</h2>
+<p>打靶的时候，右边的成绩肯定更加优秀：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/KCXASI.png?ynotemdtimestamp=1598353714256" alt="figure.4"></p>
+<p>进行估计的时候也是，估计量越靠近目标，效果越好，这个“靠近”可以用方差来衡量，方差越小的话，估计量的分布越接近于 <code><math><semantics><mrow><mi>μ</mi></mrow></semantics></math></code>。</p>
+<p>有效估计和无偏估计是不相关的，从下图可以看出，无论是否偏离靶心，方差更加密集的点更加有效(意味着方差越小):</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/bExIjC.png?ynotemdtimestamp=1598353714256" alt="figure.5"></p>
+<p>举个例子，从 <code><math><semantics><mrow><mi>N</mi><mo>(</mo><mi>μ</mi><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>)</mo></mrow></semantics></math></code> 中抽出10个样本: <code><math><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mi>x</mi><mn>10</mn></msub></mrow></semantics></math></code> 下面两个都是无偏估计量：</p>
+<p><code><math><semantics><mrow><msub><mi>T</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>3</mn></msub><mo>+</mo><mn>2</mn><msub><mi>x</mi><mn>10</mn></msub></mrow><mn>4</mn></mfrac></mrow></semantics></math></code></p>
+<p><code><math><semantics><mrow><msub><mi>T</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>10</mn></mfrac><msub><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow></msub><mn>10</mn><msub><mi>x</mi><mi>i</mi></msub></mrow></semantics></math></code></p>
+<p>但是后者比前者方差小，后者效果更好，并且在现实中不一定非要选择无偏估计量。</p>
+<h2><a></a>一致性</h2>
+<p>如果用以下式子去估计方差 <code><math><semantics><mrow><msup><mi>σ</mi><mn>2</mn></msup></mrow></semantics></math></code>: <code><math><semantics><mrow><msup><mi>S</mi><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><mo>(</mo><msub><mi>X</mi><mi>i</mi></msub><mo>−</mo><mover><mi>X</mi><mo>‾</mo></mover><msup><mo>)</mo><mn>2</mn></msup></mrow></semantics></math></code> 会有一个偏差: <code><math><semantics><mrow><mfrac><mn>1</mn><mi>n</mi></mfrac><msup><mi>σ</mi><mn>2</mn></msup></mrow></semantics></math></code>。</p>
+<p>可以看到，随着采样个数n的增加，这个偏差会越来越小，那么这个估计就是一致的。如果参数样本够多，其实这种有偏但是一致的估计量也是可选的。</p>
+<h2><a></a>总结</h2>
+<p>判断一个估计量的好快，至少可以从一下三个方面来靠考虑 ：</p>
+<ul>
+<li>无偏</li>
+<li>有效</li>
+<li>一致</li>
+</ul>
+<p>实际操作中，要找到满足三个方面的估计量有时候并不容易，因此可以根据情况进行取舍。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%95%B0%E5%AD%A6%E4%B8%8E%E4%BC%98%E5%8C%96">数学与优化</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2020/08/12/KKT%E6%9D%A1%E4%BB%B6%E4%BB%8B%E7%BB%8D/index.html">KKT条件介绍 ↗</a><a href="../../../../2020/11/15/Resolution%20%E5%BD%92%E7%BB%93%E5%8E%9F%E7%90%86/index.html">Resolution 归结原理 ↗</a><a href="../../../../2020/06/28/%E9%81%97%E4%BC%A0%E7%AE%97%E6%B3%95%EF%BC%88Genetic%20Algorithm%EF%BC%89/index.html">遗传算法（Genetic Algorithm） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.155 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/08/02/LeetCode%E7%AC%AC155%E9%A2%98/">
+<meta name="description" content="LeetCode No.155 · 编程、LeetCode、OJ。LeetCode第155题—最小栈 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 设计一个支持 push ，pop ，top 操作，并能在常数时间内检索到最小元素的栈。 push(x) —— 将元素 x">
+<meta property="og:title" content="LeetCode No.155 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.155 · 编程、LeetCode、OJ。LeetCode第155题—最小栈 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 设计一个支持 push ，pop ，top 操作，并能在常数时间内检索到最小元素的栈。 push(x) —— 将元素 x">
+<meta property="og:url" content="https://strivezs.com/2021/08/02/LeetCode%E7%AC%AC155%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.155 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.155 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.155 · 编程、LeetCode、OJ。LeetCode第155题—最小栈 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 设计一个支持 push ，pop ，top 操作，并能在常数时间内检索到最小元素的栈。 push(x) —— 将元素 x">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/08/02/LeetCode%E7%AC%AC155%E9%A2%98/","name":"LeetCode No.155 · StriveZs 的研究手记","description":"LeetCode No.155 · 编程、LeetCode、OJ。LeetCode第155题—最小栈 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 设计一个支持 push ，pop ，top 操作，并能在常数时间内检索到最小元素的栈。 push(x) —— 将元素 x","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.155","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/08/02/LeetCode%E7%AC%AC155%E9%A2%98/","datePublished":"2021-08-02"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.08.02　 /　 编程 · LeetCode · OJ · 栈</div><h1>LeetCode No.155</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.155"># LeetCode No.155
+
+# LeetCode第155题—最小栈
+
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+设计一个支持 push ，pop ，top 操作，并能在常数时间内检索到最小元素的栈。
+
+push(x) —— 将元素 x 推入栈中。
+pop() —— 删除栈顶的元素。
+top() —— 获取栈顶元素。
+getMin() —— 检索栈中的最小元素。
+ 
+```
+示例:
+
+输入：
+[&quot;MinStack&quot;,&quot;push&quot;,&quot;push&quot;,&quot;push&quot;,&quot;getMin&quot;,&quot;pop&quot;,&quot;top&quot;,&quot;getMin&quot;]
+[[],[-2],[0],[-3],[],[],[],[]]
+
+输出：
+[null,null,null,null,-3,null,0,-2]
+
+解释：
+MinStack minStack = new MinStack();
+minStack.push(-2);
+minStack.push(0);
+minStack.push(-3);
+minStack.getMin();   --&gt; 返回 -3.
+minStack.pop();
+minStack.top();      --&gt; 返回 0.
+minStack.getMin();   --&gt; 返回 -2.
+ 
+
+提示：
+
+pop、top 和 getMin 操作总是在 非空栈 上调用
+```
+
+## 代码
+别问，问就是Python大法好。
+```
+class MinStack(object):
+
+    def __init__(self):
+        &quot;&quot;&quot;
+        initialize your data structure here.
+        &quot;&quot;&quot;
+        self.stack = []
+
+
+    def push(self, val):
+        &quot;&quot;&quot;
+        :type val: int
+        :rtype: None
+        &quot;&quot;&quot;
+        self.stack.append(val)
+
+
+    def pop(self):
+        &quot;&quot;&quot;
+        :rtype: None
+        &quot;&quot;&quot;
+        if len(self.stack) == 0:
+            return None
+        else:
+            a = self.stack[-1]
+            self.stack.pop()
+            return a
+
+
+    def top(self):
+        &quot;&quot;&quot;
+        :rtype: int
+        &quot;&quot;&quot;
+        if len(self.stack) == 0:
+            return None
+        else:
+            a = self.stack[-1]
+            return a
+
+
+    def getMin(self):
+        &quot;&quot;&quot;
+        :rtype: int
+        &quot;&quot;&quot;
+        return min(self.stack)
+
+
+
+# Your MinStack object will be instantiated and called as such:
+# obj = MinStack()
+# obj.push(val)
+# obj.pop()
+# param_3 = obj.top()
+# param_4 = obj.getMin()
+```
+</textarea></div><article><h1>LeetCode第155题—最小栈</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>设计一个支持 push ，pop ，top 操作，并能在常数时间内检索到最小元素的栈。</p>
+<p>push(x) —— 将元素 x 推入栈中。<br>
+pop() —— 删除栈顶的元素。<br>
+top() —— 获取栈顶元素。<br>
+getMin() —— 检索栈中的最小元素。</p>
+<figure><table><tr><td><pre>示例:<br><br>输入：<br>["MinStack","push","push","push","getMin","pop","top","getMin"]<br>[[],[-2],[0],[-3],[],[],[],[]]<br><br>输出：<br>[null,null,null,null,-3,null,0,-2]<br><br>解释：<br>MinStack minStack = new MinStack();<br>minStack.push(-2);<br>minStack.push(0);<br>minStack.push(-3);<br>minStack.getMin();   --&gt; 返回 -3.<br>minStack.pop();<br>minStack.top();      --&gt; 返回 0.<br>minStack.getMin();   --&gt; 返回 -2.<br> <br><br>提示：<br><br>pop、top 和 getMin 操作总是在 非空栈 上调用<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>别问，问就是Python大法好。</p>
+<figure><table><tr><td><pre>class MinStack(object):<br><br>    def __init__(self):<br>        """<br>        initialize your data structure here.<br>        """<br>        self.stack = []<br><br><br>    def push(self, val):<br>        """<br>        :type val: int<br>        :rtype: None<br>        """<br>        self.stack.append(val)<br><br><br>    def pop(self):<br>        """<br>        :rtype: None<br>        """<br>        if len(self.stack) == 0:<br>            return None<br>        else:<br>            a = self.stack[-1]<br>            self.stack.pop()<br>            return a<br><br><br>    def top(self):<br>        """<br>        :rtype: int<br>        """<br>        if len(self.stack) == 0:<br>            return None<br>        else:<br>            a = self.stack[-1]<br>            return a<br><br><br>    def getMin(self):<br>        """<br>        :rtype: int<br>        """<br>        return min(self.stack)<br><br><br><br># Your MinStack object will be instantiated and called as such:<br># obj = MinStack()<br># obj.push(val)<br># obj.pop()<br># param_3 = obj.top()<br># param_4 = obj.getMin()<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E6%A0%88">栈</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/07/23/LeetCode%E7%AC%AC150%E9%A2%98/index.html">LeetCode No.150 ↗</a><a href="../../../../2021/07/18/LeetCode%E7%AC%AC145%E9%A2%98/index.html">LeetCode No.145 ↗</a><a href="../../../../2021/04/26/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E5%9B%9B%E9%A2%98/index.html">LeetCode No.94 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,184 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1017（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/11/pat-1017-yi-ji-1/">
+<meta name="description" content="Pat_1017（乙级） · PAT。1017 A除以B （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805305181847552 本题要求计算 A/B，其中 A 是不超过 1000 位的正整数，B 是 1">
+<meta property="og:title" content="Pat_1017（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1017（乙级） · PAT。1017 A除以B （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805305181847552 本题要求计算 A/B，其中 A 是不超过 1000 位的正整数，B 是 1">
+<meta property="og:url" content="https://strivezs.com/2019/03/11/pat-1017-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1017（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1017（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1017（乙级） · PAT。1017 A除以B （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805305181847552 本题要求计算 A/B，其中 A 是不超过 1000 位的正整数，B 是 1">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/11/pat-1017-yi-ji-1/","name":"Pat_1017（乙级） · StriveZs 的研究手记","description":"Pat_1017（乙级） · PAT。1017 A除以B （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805305181847552 本题要求计算 A/B，其中 A 是不超过 1000 位的正整数，B 是 1","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1017（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/11/pat-1017-yi-ji-1/","datePublished":"2019-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.11　 /　 PAT</div><h1>Pat_1017（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1017（乙级）"># Pat_1017（乙级）
+
+1017 A除以B （20 分） 地址：https://pintia.cn/problem-sets/994805260223102976/problems/994805305181847552
+
+本题要求计算 A/B，其中 A 是不超过 1000 位的正整数，B 是 1 位正整数。你需要输出商数 Q 和余数 R，使得 A=B×Q+R 成立。
+
+### 输入格式：
+
+输入在一行中依次给出 A 和 B，中间以 1 空格分隔。
+
+### 输出格式：
+
+在一行中依次输出 Q 和 R，中间以 1 空格分隔。
+
+### 输入样例：
+
+    123456789050987654321 7
+    
+
+### 输出样例：
+
+    17636684150141093474 3
+
+代码（大数除法）：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+
+bool getBiggerOne(string s1,string s2){
+    bool flag = false;
+    if(s1.length() &gt; s2.length()){
+        return flag;
+    }
+    else if(s1.length() &lt; s2.length()){
+        flag = true;
+        return flag;
+    }
+    else{
+        for(int i=0;i&lt;s1.length();i++){
+            if(s1\[i\] != s2\[i\]){
+                int temp1,temp2;
+                temp1 = s1\[i\] - &#x27;0&#x27;;
+                temp2 = s2\[i\] - &#x27;0&#x27;;
+                if(temp1 &gt; temp2){
+                    return false;
+                }
+                else{
+                    return true;
+                }
+            }
+        }
+    }
+}
+
+string BigNumberJian(string s1,string s2){
+    if(s1 == s2){
+        return &quot;0&quot;;
+    }
+    string result(10000,&#x27;0&#x27;);
+    bool flag = getBiggerOne(s1,s2);
+    if(flag){
+        swap(s1,s2);
+        //cout&lt;&lt;&quot;3&quot;&lt;&lt;endl;
+    }
+    reverse(s1.begin(),s1.end());
+    reverse(s2.begin(),s2.end());
+    for(int i=0;i&lt;s1.length();i++){
+        result\[i\] = s1\[i\];
+    }
+    for(int i=0;i&lt;s2.length();i++){
+        int temp1,temp2;
+        //cout&lt;&lt;&quot;1&quot;&lt;&lt;endl;
+        temp1 = result\[i\] - &#x27;0&#x27;;
+        temp2 = s2\[i\] - &#x27;0&#x27;;
+        if(temp1 &gt;= temp2){
+            //cout&lt;&lt;&quot;1&quot;&lt;&lt;endl;
+            result\[i\] = temp1 - temp2 + &#x27;0&#x27;;
+        }
+        else{
+            //cout&lt;&lt;&quot;2&quot;&lt;&lt;endl;
+            result\[i+1\] = result\[i+1\] - &#x27;0&#x27; - 1 + &#x27;0&#x27;;
+            result\[i\] = result\[i\] - &#x27;0&#x27; + 10 - (s2\[i\]-&#x27;0&#x27;) + &#x27;0&#x27;;
+        }
+    }
+    reverse(result.begin(),result.end());
+    result = result.substr(result.find\_first\_not_of(&#x27;0&#x27;));
+    //负号判断
+    if(flag){
+        reverse(result.begin(),result.end());
+        result += &#x27;-&#x27;;
+        reverse(result.begin(),result.end());
+    }
+    return result;
+}
+
+void BigNumberChu(){
+    string s1,s2,s(10000,&#x27;0&#x27;),res;
+    int len1,len2,disc;
+    cin&gt;&gt;s1&gt;&gt;s2;
+    if(getBiggerOne(s1,s2)){ //s1&lt;s2 则s1/s2商为0
+        cout&lt;&lt;&quot;0 &quot;;
+        cout&lt;&lt;s1&lt;&lt;endl;
+    }
+    else{
+        len1 = s1.length();
+        len2 = s2.length();
+        disc = len1 - len2; //记录除数和被除数之间位数之差 扩大除数disc个0
+        for(int i=0;i&lt;disc;i++){
+            s2 += &#x27;0&#x27;;
+        }
+        //cout&lt;&lt;s2&lt;&lt;endl;
+        while(disc&gt;=0){
+            int sum=0;
+            string temp = BigNumberJian(s1,s2);
+            while(true){
+                //cout&lt;&lt;temp&lt;&lt;&quot; &quot;;
+                if(temp.find\_first\_not_of(&#x27;-&#x27;)){
+                   break;
+                }
+                sum++;
+                s1 = temp;
+                temp = BigNumberJian(s1,s2);
+            }
+            //cout&lt;&lt;sum&lt;&lt;endl;
+            s\[s.length()-disc-1\] = sum + &#x27;0&#x27;;
+            disc--;
+            s2 = s2.substr(0,len2+disc);
+        }
+        if(s.find\_first\_not_of(&#x27;0&#x27;) == string::npos){
+            cout&lt;&lt;&quot;0 &quot;&lt;&lt;s1&lt;&lt;endl;
+        }
+        else{
+            string t = s.substr(s.find\_first\_not_of(&#x27;0&#x27;));
+            cout&lt;&lt;t&lt;&lt;&quot; &quot;&lt;&lt;s1&lt;&lt;endl;;
+        }
+    }
+}
+
+int main(){
+    //cout&lt;&lt;BigNumberJian(&quot;22222222&quot;,&quot;22222433&quot;)&lt;&lt;endl;
+    BigNumberChu();
+    return 0;
+}
+```
+</textarea></div><article><p>1017 A除以B （20 分） 地址：<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805305181847552" rel="noreferrer">https://pintia.cn/problem-sets/994805260223102976/problems/994805305181847552</a></p>
+<p>本题要求计算 A/B，其中 A 是不超过 1000 位的正整数，B 是 1 位正整数。你需要输出商数 Q 和余数 R，使得 A=B×Q+R 成立。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在一行中依次给出 A 和 B，中间以 1 空格分隔。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中依次输出 Q 和 R，中间以 1 空格分隔。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>123456789050987654321 7
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>17636684150141093474 3
+</code></pre>
+<p>代码（大数除法）：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br><br>bool getBiggerOne(string s1,string s2){<br>    bool flag = false;<br>    if(s1.length() &gt; s2.length()){<br>        return flag;<br>    }<br>    else if(s1.length() &lt; s2.length()){<br>        flag = true;<br>        return flag;<br>    }<br>    else{<br>        for(int i=0;i&lt;s1.length();i++){<br>            if(s1\[i\] != s2\[i\]){<br>                int temp1,temp2;<br>                temp1 = s1\[i\] - '0';<br>                temp2 = s2\[i\] - '0';<br>                if(temp1 &gt; temp2){<br>                    return false;<br>                }<br>                else{<br>                    return true;<br>                }<br>            }<br>        }<br>    }<br>}<br><br>string BigNumberJian(string s1,string s2){<br>    if(s1 == s2){<br>        return "0";<br>    }<br>    string result(10000,'0');<br>    bool flag = getBiggerOne(s1,s2);<br>    if(flag){<br>        swap(s1,s2);<br>        //cout&lt;&lt;"3"&lt;&lt;endl;<br>    }<br>    reverse(s1.begin(),s1.end());<br>    reverse(s2.begin(),s2.end());<br>    for(int i=0;i&lt;s1.length();i++){<br>        result\[i\] = s1\[i\];<br>    }<br>    for(int i=0;i&lt;s2.length();i++){<br>        int temp1,temp2;<br>        //cout&lt;&lt;"1"&lt;&lt;endl;<br>        temp1 = result\[i\] - '0';<br>        temp2 = s2\[i\] - '0';<br>        if(temp1 &gt;= temp2){<br>            //cout&lt;&lt;"1"&lt;&lt;endl;<br>            result\[i\] = temp1 - temp2 + '0';<br>        }<br>        else{<br>            //cout&lt;&lt;"2"&lt;&lt;endl;<br>            result\[i+1\] = result\[i+1\] - '0' - 1 + '0';<br>            result\[i\] = result\[i\] - '0' + 10 - (s2\[i\]-'0') + '0';<br>        }<br>    }<br>    reverse(result.begin(),result.end());<br>    result = result.substr(result.find\_first\_not_of('0'));<br>    //负号判断<br>    if(flag){<br>        reverse(result.begin(),result.end());<br>        result += '-';<br>        reverse(result.begin(),result.end());<br>    }<br>    return result;<br>}<br><br>void BigNumberChu(){<br>    string s1,s2,s(10000,'0'),res;<br>    int len1,len2,disc;<br>    cin&gt;&gt;s1&gt;&gt;s2;<br>    if(getBiggerOne(s1,s2)){ //s1&lt;s2 则s1/s2商为0<br>        cout&lt;&lt;"0 ";<br>        cout&lt;&lt;s1&lt;&lt;endl;<br>    }<br>    else{<br>        len1 = s1.length();<br>        len2 = s2.length();<br>        disc = len1 - len2; //记录除数和被除数之间位数之差 扩大除数disc个0<br>        for(int i=0;i&lt;disc;i++){<br>            s2 += '0';<br>        }<br>        //cout&lt;&lt;s2&lt;&lt;endl;<br>        while(disc&gt;=0){<br>            int sum=0;<br>            string temp = BigNumberJian(s1,s2);<br>            while(true){<br>                //cout&lt;&lt;temp&lt;&lt;" ";<br>                if(temp.find\_first\_not_of('-')){<br>                   break;<br>                }<br>                sum++;<br>                s1 = temp;<br>                temp = BigNumberJian(s1,s2);<br>            }<br>            //cout&lt;&lt;sum&lt;&lt;endl;<br>            s\[s.length()-disc-1\] = sum + '0';<br>            disc--;<br>            s2 = s2.substr(0,len2+disc);<br>        }<br>        if(s.find\_first\_not_of('0') == string::npos){<br>            cout&lt;&lt;"0 "&lt;&lt;s1&lt;&lt;endl;<br>        }<br>        else{<br>            string t = s.substr(s.find\_first\_not_of('0'));<br>            cout&lt;&lt;t&lt;&lt;" "&lt;&lt;s1&lt;&lt;endl;;<br>        }<br>    }<br>}<br><br>int main(){<br>    //cout&lt;&lt;BigNumberJian("22222222","22222433")&lt;&lt;endl;<br>    BigNumberChu();<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/11/pat-1018-yi-ji-1/index.html">Pat_1018（乙级） ↗</a><a href="../../../../2019/03/11/pat-1016-yi-ji-1/index.html">Pat_1016（乙级） ↗</a><a href="../../../../2019/03/11/pat-1019-yi-ji-1/index.html">Pat_1019（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

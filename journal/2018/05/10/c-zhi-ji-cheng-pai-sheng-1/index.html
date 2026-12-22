@@ -1,0 +1,227 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++之继承派生 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/10/c-zhi-ji-cheng-pai-sheng-1/">
+<meta name="description" content="C++之继承派生 · C/C++、继承。查看原文配图（旧图床）↗ 类的继承，是新的类从已有的类那里得到已有的特性。从另一个角度上看，从已有的类中产生新类的过程就是类的派生。 原有的类称为基类或父类，产生的新类称为派生类或子类。派生类也可以作为基类派生新的类，这样就形成了类的层次结构。 派生类的定义： clas">
+<meta property="og:title" content="C++之继承派生 · StriveZs 的研究手记">
+<meta property="og:description" content="C++之继承派生 · C/C++、继承。查看原文配图（旧图床）↗ 类的继承，是新的类从已有的类那里得到已有的特性。从另一个角度上看，从已有的类中产生新类的过程就是类的派生。 原有的类称为基类或父类，产生的新类称为派生类或子类。派生类也可以作为基类派生新的类，这样就形成了类的层次结构。 派生类的定义： clas">
+<meta property="og:url" content="https://strivezs.com/2018/05/10/c-zhi-ji-cheng-pai-sheng-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++之继承派生 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++之继承派生 · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++之继承派生 · C/C++、继承。查看原文配图（旧图床）↗ 类的继承，是新的类从已有的类那里得到已有的特性。从另一个角度上看，从已有的类中产生新类的过程就是类的派生。 原有的类称为基类或父类，产生的新类称为派生类或子类。派生类也可以作为基类派生新的类，这样就形成了类的层次结构。 派生类的定义： clas">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/10/c-zhi-ji-cheng-pai-sheng-1/","name":"C++之继承派生 · StriveZs 的研究手记","description":"C++之继承派生 · C/C++、继承。查看原文配图（旧图床）↗ 类的继承，是新的类从已有的类那里得到已有的特性。从另一个角度上看，从已有的类中产生新类的过程就是类的派生。 原有的类称为基类或父类，产生的新类称为派生类或子类。派生类也可以作为基类派生新的类，这样就形成了类的层次结构。 派生类的定义： clas","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++之继承派生","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/10/c-zhi-ji-cheng-pai-sheng-1/","datePublished":"2018-05-10"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.10　 /　 C/C++ · 继承</div><h1>C++之继承派生</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++之继承派生"># C++之继承派生
+
+（旧站配图链接已移除） 类的继承，是新的类从已有的类那里得到已有的特性。从另一个角度上看，从已有的类中产生新类的过程就是类的派生。 原有的类称为基类或父类，产生的新类称为派生类或子类。派生类也可以作为基类派生新的类，这样就形成了类的层次结构。   派生类的定义： class 派生类名称：继承方式 基类名1，继承方式 基类名2，继承方式 基类名3 { 派生类成员声明； } 代码：
+```
+#include&lt;iostream&gt;
+
+using namespace std;
+
+class Animal{
+public:
+    Animal(){};
+    ~Animal(){};
+    int age;
+};
+
+class Dog:public Animal
+{
+public:
+    Dog(){};
+    ~Dog(){};
+    int SetAge(int n);
+};
+
+int Dog::SetAge(int n)
+{
+    age=n;
+    cout&lt;&lt;&quot;age=&quot;&lt;&lt;age&lt;&lt;endl;
+}
+int main()
+{
+    Dog dog;
+    int n=10;
+    dog.SetAge(n);
+    return 0;
+}
+```
+截图： （旧站配图链接已移除） 一个派生类，可以同时有多个基类，这种情况称为多继承，这时的派生类同时得到多个已有类的特征。 一个派生类只有一个直接基类的情况称为单继承。 （旧站配图链接已移除） 继承方式关键字：public，protected，private分别表示公有继承，保护继承，私有继承。 1.公有继承，使得基类public（公有）和protected（保护）成员的访问属性在派生类中不变，而基类private（私有）成员不可访问 2.私有继承，使用基类public（公有）和protected（保护）成员都以private（私有）成员身份出现在派生类中，而基类private（私有）成员不可访问。 3.保护继承中，基类public（公有）和protected（保护）成员都已protected（保护）成员身份出现在派生类中，而基类private（私有）成员不可访问。   上面的代码就是使用public公有继承。   构造函数： 构造派生类的对象时，就要对基类的成员对象和新增成员对象进行初始化。 派生类构造函数的一般语法形式： 派生类名：：派生类名（参数表）：基类名1 （），基类名2（）…… { 派生类构造函数的其他初始化操作； }   如果对基类初始化时，需要调用基类带有形参的构造函数，派生类就必须声明构造函数。   析构函数： 同样也要调用基类的成员析构函数和该类的析构函数。   代码：
+```
+#include&lt;iostream&gt;
+
+using namespace std;
+
+class BaseClass
+{
+public:
+    BaseClass()
+    {
+        cout&lt;&lt;&quot;     BaseClass&#x27;s message:Create&quot;&lt;&lt;endl;
+    }
+    ~BaseClass()
+    {
+        cout&lt;&lt;&quot;     BaseClass&#x27;s message:Destroy&quot;&lt;&lt;endl;
+    }
+};
+
+class DerivedClass:public BaseClass
+{
+public:
+    DerivedClass()
+    {
+        cout&lt;&lt;&quot;     DerivedClass&#x27;s message:Create&quot;&lt;&lt;endl;
+    }
+    ~DerivedClass()
+    {
+        cout&lt;&lt;&quot;     DerivedClass&#x27;s message:Destroy&quot;&lt;&lt;endl;
+    }
+
+};
+int main()
+{
+    cout&lt;&lt;&quot;MessageBox:&quot;&lt;&lt;endl;
+    DerivedClass derivedclass;
+    return 0;
+}
+```
+  截图： （旧站配图链接已移除） 由截图可以看出继承构造和析构函数的使用：如果DerivedClass继承于基类BaseClass，则在使用DerivedClass类去声明一个对象时，会先创建一个BaseClass类的对象，然后在创建DerivedClass类的对象，上面是构造函数的调用情况，然后是析构函数的调用情况，是先调用DerivedClass的析构函数，然后再调用BaseClass的析构函数。   **在派生类中可以使用基类名：：基类成员来访问基类中的成员。** 访问方式也会在下面使用到   先介绍一下虚基类： 当某类的部分或全部直接基类是从另一个基类派生而来的，这些直接基类中，从上一级基类继承来的成员就拥有相同的名称，派生类的对象的这些同名成员在内存中同时拥有多个拷贝，我们可以使用作用于分辨符来唯一标识并分别访问他们，我们也可以**将直接基类的共同基类设置为虚基类，这时从不同的路径继承过来的该类成员在内存中只拥有一个拷贝**，这样就解决了同名成员的唯一标识问题。   虚基类的声明是在派生类的声明过程中，其语法格式为： class 派生类名：virtual 继承方式 基类名 在多继承情况下，虚基类关键字的作用范围和继承方式关键字相同，只对紧跟其后的基类起作用，声明了虚基类之后，虚基类的成员在进一步的派生中，和派生类一起维护一个内存数据拷贝。   图示： （旧站配图链接已移除） 使用 代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+
+using namespace std;
+
+class vehicle{
+public:
+    vehicle()
+    {
+        cout&lt;&lt;&quot;     Vehicle&#x27;s message:Create&quot;&lt;&lt;endl;
+    }
+    ~vehicle()
+    {
+        cout&lt;&lt;&quot;     Vehicle&#x27;s message:Destroy&quot;&lt;&lt;endl;
+    }
+    int Lunzi;  //轮子数目
+    int Price;  //价格
+
+    void SetLunZi(int n)
+    {
+        Lunzi=n;
+    }
+
+    void SetPrice(int n)
+    {
+        Price = n;
+    }
+};
+
+class bicycle:virtual public vehicle
+{
+public:
+    bicycle()
+    {
+        cout&lt;&lt;&quot;     bicycle&#x27;s message:Create&quot;&lt;&lt;endl;
+    }
+    ~bicycle()
+    {
+        cout&lt;&lt;&quot;     bicycle&#x27;s message:Destroy&quot;&lt;&lt;endl;
+    }
+    string PinPai;  //品牌
+    void SetPinPai(string a)
+    {
+        PinPai = a;
+    }
+};
+
+class motorcar:virtual public vehicle
+{
+public:
+    motorcar()
+    {
+        cout&lt;&lt;&quot;     motorcar&#x27;s message:Create&quot;&lt;&lt;endl;
+    }
+    ~motorcar()
+    {
+        cout&lt;&lt;&quot;     motorcar&#x27;s message:Destroy&quot;&lt;&lt;endl;
+    }
+    string PinPai;  //品牌
+    void SetPinPai(string a)
+    {
+        PinPai = a;
+    }
+};
+
+class motorcycle:public bicycle,public motorcar
+{
+public:
+    motorcycle()
+    {
+        cout&lt;&lt;&quot;     motorcycle&#x27;s message:Create&quot;&lt;&lt;endl;
+    }
+    ~motorcycle()
+    {
+        cout&lt;&lt;&quot;     motorcycle&#x27;s message:Destroy&quot;&lt;&lt;endl;
+    }
+    void SetMessage(string a,int b,int c,int d)
+    {
+        bicycle::SetPinPai(a);
+        vehicle::SetPrice(b);
+        vehicle::SetLunZi(c);
+        v=d;
+    }
+    void OutMessage()
+    {
+        cout&lt;&lt;&quot;     摩托车品牌名称：&quot;&lt;&lt;bicycle::PinPai&lt;&lt;endl;
+        cout&lt;&lt;&quot;     摩托车价格：&quot;&lt;&lt;vehicle::Price&lt;&lt;&quot;元&quot;&lt;&lt;endl;
+        cout&lt;&lt;&quot;     摩托车轮子数；&quot;&lt;&lt;vehicle::Lunzi&lt;&lt;&quot;个&quot;&lt;&lt;endl;
+        cout&lt;&lt;&quot;     摩托车速度：&quot;&lt;&lt;v&lt;&lt;&quot;km/h&quot;&lt;&lt;endl;
+    }
+private:
+    int v;  //速度
+};
+
+
+int main()
+{
+    cout&lt;&lt;&quot;MessageBox:&quot;&lt;&lt;endl;
+    motorcycle mb;
+    cout&lt;&lt;&quot;输入摩托车品牌名称：&quot;;
+    string s1;
+    cin&gt;&gt;s1;
+    cout&lt;&lt;&quot;输入摩托车价格：&quot;;
+    int a;
+    cin&gt;&gt;a;
+    cout&lt;&lt;&quot;输入摩托车轮子数；&quot;;
+    int b;
+    cin&gt;&gt;b;
+    cout&lt;&lt;&quot;输入摩托车速度：&quot;;
+    int c;
+    cin&gt;&gt;c;
+    mb.SetMessage(s1,a,b,c);
+    cout&lt;&lt;&quot;摩托车信息显示：&quot;&lt;&lt;endl;
+    mb.OutMessage();
+    return 0;
+}
+
+```
+截图： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 类的继承，是新的类从已有的类那里得到已有的特性。从另一个角度上看，从已有的类中产生新类的过程就是类的派生。 原有的类称为基类或父类，产生的新类称为派生类或子类。派生类也可以作为基类派生新的类，这样就形成了类的层次结构。   派生类的定义： class 派生类名称：继承方式 基类名1，继承方式 基类名2，继承方式 基类名3 { 派生类成员声明； } 代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br><br>using namespace std;<br><br>class Animal{<br>public:<br>    Animal(){};<br>    ~Animal(){};<br>    int age;<br>};<br><br>class Dog:public Animal<br>{<br>public:<br>    Dog(){};<br>    ~Dog(){};<br>    int SetAge(int n);<br>};<br><br>int Dog::SetAge(int n)<br>{<br>    age=n;<br>    cout&lt;&lt;"age="&lt;&lt;age&lt;&lt;endl;<br>}<br>int main()<br>{<br>    Dog dog;<br>    int n=10;<br>    dog.SetAge(n);<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>截图： <span class="oldimage">（旧站配图链接已移除）</span> 一个派生类，可以同时有多个基类，这种情况称为多继承，这时的派生类同时得到多个已有类的特征。 一个派生类只有一个直接基类的情况称为单继承。 <span class="oldimage">（旧站配图链接已移除）</span> 继承方式关键字：public，protected，private分别表示公有继承，保护继承，私有继承。 1.公有继承，使得基类public（公有）和protected（保护）成员的访问属性在派生类中不变，而基类private（私有）成员不可访问 2.私有继承，使用基类public（公有）和protected（保护）成员都以private（私有）成员身份出现在派生类中，而基类private（私有）成员不可访问。 3.保护继承中，基类public（公有）和protected（保护）成员都已protected（保护）成员身份出现在派生类中，而基类private（私有）成员不可访问。   上面的代码就是使用public公有继承。   构造函数： 构造派生类的对象时，就要对基类的成员对象和新增成员对象进行初始化。 派生类构造函数的一般语法形式： 派生类名：：派生类名（参数表）：基类名1 （），基类名2（）…… { 派生类构造函数的其他初始化操作； }   如果对基类初始化时，需要调用基类带有形参的构造函数，派生类就必须声明构造函数。   析构函数： 同样也要调用基类的成员析构函数和该类的析构函数。   代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br><br>using namespace std;<br><br>class BaseClass<br>{<br>public:<br>    BaseClass()<br>    {<br>        cout&lt;&lt;"     BaseClass's message:Create"&lt;&lt;endl;<br>    }<br>    ~BaseClass()<br>    {<br>        cout&lt;&lt;"     BaseClass's message:Destroy"&lt;&lt;endl;<br>    }<br>};<br><br>class DerivedClass:public BaseClass<br>{<br>public:<br>    DerivedClass()<br>    {<br>        cout&lt;&lt;"     DerivedClass's message:Create"&lt;&lt;endl;<br>    }<br>    ~DerivedClass()<br>    {<br>        cout&lt;&lt;"     DerivedClass's message:Destroy"&lt;&lt;endl;<br>    }<br><br>};<br>int main()<br>{<br>    cout&lt;&lt;"MessageBox:"&lt;&lt;endl;<br>    DerivedClass derivedclass;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>截图： <span class="oldimage">（旧站配图链接已移除）</span> 由截图可以看出继承构造和析构函数的使用：如果DerivedClass继承于基类BaseClass，则在使用DerivedClass类去声明一个对象时，会先创建一个BaseClass类的对象，然后在创建DerivedClass类的对象，上面是构造函数的调用情况，然后是析构函数的调用情况，是先调用DerivedClass的析构函数，然后再调用BaseClass的析构函数。   <strong>在派生类中可以使用基类名：：基类成员来访问基类中的成员。</strong> 访问方式也会在下面使用到   先介绍一下虚基类： 当某类的部分或全部直接基类是从另一个基类派生而来的，这些直接基类中，从上一级基类继承来的成员就拥有相同的名称，派生类的对象的这些同名成员在内存中同时拥有多个拷贝，我们可以使用作用于分辨符来唯一标识并分别访问他们，我们也可以<strong>将直接基类的共同基类设置为虚基类，这时从不同的路径继承过来的该类成员在内存中只拥有一个拷贝</strong>，这样就解决了同名成员的唯一标识问题。   虚基类的声明是在派生类的声明过程中，其语法格式为： class 派生类名：virtual 继承方式 基类名 在多继承情况下，虚基类关键字的作用范围和继承方式关键字相同，只对紧跟其后的基类起作用，声明了虚基类之后，虚基类的成员在进一步的派生中，和派生类一起维护一个内存数据拷贝。   图示： <span class="oldimage">（旧站配图链接已移除）</span> 使用 代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br><br>using namespace std;<br><br>class vehicle{<br>public:<br>    vehicle()<br>    {<br>        cout&lt;&lt;"     Vehicle's message:Create"&lt;&lt;endl;<br>    }<br>    ~vehicle()<br>    {<br>        cout&lt;&lt;"     Vehicle's message:Destroy"&lt;&lt;endl;<br>    }<br>    int Lunzi;  //轮子数目<br>    int Price;  //价格<br><br>    void SetLunZi(int n)<br>    {<br>        Lunzi=n;<br>    }<br><br>    void SetPrice(int n)<br>    {<br>        Price = n;<br>    }<br>};<br><br>class bicycle:virtual public vehicle<br>{<br>public:<br>    bicycle()<br>    {<br>        cout&lt;&lt;"     bicycle's message:Create"&lt;&lt;endl;<br>    }<br>    ~bicycle()<br>    {<br>        cout&lt;&lt;"     bicycle's message:Destroy"&lt;&lt;endl;<br>    }<br>    string PinPai;  //品牌<br>    void SetPinPai(string a)<br>    {<br>        PinPai = a;<br>    }<br>};<br><br>class motorcar:virtual public vehicle<br>{<br>public:<br>    motorcar()<br>    {<br>        cout&lt;&lt;"     motorcar's message:Create"&lt;&lt;endl;<br>    }<br>    ~motorcar()<br>    {<br>        cout&lt;&lt;"     motorcar's message:Destroy"&lt;&lt;endl;<br>    }<br>    string PinPai;  //品牌<br>    void SetPinPai(string a)<br>    {<br>        PinPai = a;<br>    }<br>};<br><br>class motorcycle:public bicycle,public motorcar<br>{<br>public:<br>    motorcycle()<br>    {<br>        cout&lt;&lt;"     motorcycle's message:Create"&lt;&lt;endl;<br>    }<br>    ~motorcycle()<br>    {<br>        cout&lt;&lt;"     motorcycle's message:Destroy"&lt;&lt;endl;<br>    }<br>    void SetMessage(string a,int b,int c,int d)<br>    {<br>        bicycle::SetPinPai(a);<br>        vehicle::SetPrice(b);<br>        vehicle::SetLunZi(c);<br>        v=d;<br>    }<br>    void OutMessage()<br>    {<br>        cout&lt;&lt;"     摩托车品牌名称："&lt;&lt;bicycle::PinPai&lt;&lt;endl;<br>        cout&lt;&lt;"     摩托车价格："&lt;&lt;vehicle::Price&lt;&lt;"元"&lt;&lt;endl;<br>        cout&lt;&lt;"     摩托车轮子数；"&lt;&lt;vehicle::Lunzi&lt;&lt;"个"&lt;&lt;endl;<br>        cout&lt;&lt;"     摩托车速度："&lt;&lt;v&lt;&lt;"km/h"&lt;&lt;endl;<br>    }<br>private:<br>    int v;  //速度<br>};<br><br><br>int main()<br>{<br>    cout&lt;&lt;"MessageBox:"&lt;&lt;endl;<br>    motorcycle mb;<br>    cout&lt;&lt;"输入摩托车品牌名称：";<br>    string s1;<br>    cin&gt;&gt;s1;<br>    cout&lt;&lt;"输入摩托车价格：";<br>    int a;<br>    cin&gt;&gt;a;<br>    cout&lt;&lt;"输入摩托车轮子数；";<br>    int b;<br>    cin&gt;&gt;b;<br>    cout&lt;&lt;"输入摩托车速度：";<br>    int c;<br>    cin&gt;&gt;c;<br>    mb.SetMessage(s1,a,b,c);<br>    cout&lt;&lt;"摩托车信息显示："&lt;&lt;endl;<br>    mb.OutMessage();<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>截图： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=%E7%BB%A7%E6%89%BF">继承</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/11/stl-zhi-queue-1/index.html">STL之queue ↗</a><a href="../../../../2018/05/09/stl-zhi-stack-xue-xi-1/index.html">STL之Stack学习 ↗</a><a href="../../../../2018/05/08/stl-zhi-deque-xue-xi-1/index.html">STL之deque学习 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

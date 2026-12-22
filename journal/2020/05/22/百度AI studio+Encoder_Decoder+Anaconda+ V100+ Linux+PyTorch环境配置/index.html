@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/05/22/%E7%99%BE%E5%BA%A6AI%20studio%2BEncoder_Decoder%2BAnaconda%2B%20V100%2B%20Linux%2BPyTorch%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">
+<meta name="description" content="百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置 · Anaconda、Linux。百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置 这里主要以我的毕设代码需要的">
+<meta property="og:title" content="百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置 · StriveZs 的研究手记">
+<meta property="og:description" content="百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置 · Anaconda、Linux。百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置 这里主要以我的毕设代码需要的">
+<meta property="og:url" content="https://strivezs.com/2020/05/22/%E7%99%BE%E5%BA%A6AI%20studio%2BEncoder_Decoder%2BAnaconda%2B%20V100%2B%20Linux%2BPyTorch%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置 · StriveZs 的研究手记">
+<meta name="twitter:description" content="百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置 · Anaconda、Linux。百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置 这里主要以我的毕设代码需要的">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/05/22/%E7%99%BE%E5%BA%A6AI%20studio%2BEncoder_Decoder%2BAnaconda%2B%20V100%2B%20Linux%2BPyTorch%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/","name":"百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置 · StriveZs 的研究手记","description":"百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置 · Anaconda、Linux。百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置 这里主要以我的毕设代码需要的","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/05/22/%E7%99%BE%E5%BA%A6AI%20studio%2BEncoder_Decoder%2BAnaconda%2B%20V100%2B%20Linux%2BPyTorch%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/","datePublished":"2020-05-22"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.05.22　 /　 Anaconda · Linux</div><h1>百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置"># 百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置
+这里主要以我的毕设代码需要的环境进行配置的，该内容配合miniconda可以扩展到其他的环境下。
+
+## 环境配置
+### dataset存储
+由于在百度AI Studio中每次项目终止后，data数据集文件夹会按照数据集中的内容重置，因此我需要将需要的数据自行解压到work文件夹下，这样需要的内容就可以保存下载来了。具体解压代码：
+```
+rar x abc.rar /home/aistudio/work/..../
+```
+
+### Miniconda
+**问题**：由于我之前直接在linux下的python进行pytorch的安装，这种情况只能在项目未关闭的情况下使用，但是当我第二天重启之后发现自动重置了，我之前安装的没了，因此下面我重新装了一个miniconda进行包管理，这样在下次重启之后不会被重置了。
+
+#### 安装miniconda及其配置
+```
+下载：
+wget -c https://mirrors.tuna.tsinghua.edu.cn/anaconda/miniconda/Miniconda3-4.7.12.1-Linux-x86_64.sh
+安装：
+bash Miniconda3-4.7.12.1-Linux-x86_64.sh
+
+激活conda：
+source ~/miniconda3/bin/avtivate
+
+更换清华源：
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/ 
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/ 
+conda config --set show_channel_urls yes
+```
+完成上述操作后，重启一下终端
+
+#### 配置PyTorch环境
+创建conda新环境并且配置需要的包
+```
+激活conda
+source ~/miniconda3/bin/activate
+
+创建环境
+conda create --name Env_PyTorch python=3.7
+
+进入创建好的环境
+conda activate Env_Pytoch
+
+安装PyTorch
+conda install pytorch==1.2.0 torchvision==0.4.0 cudatoolkit=9.2
+(去除掉-c pytorch才是使用清华源进行安装的否则仍然是原有的源安装)
+
+配置其他的需要的包
+conda install ipython
+conda install scikit-image
+conda install scipy==1.2.0
+conda install tqdm
+conda install pillow=6.1
+conda install h5py
+conda install nltk
+```
+#### 验证是否安装PyTorch成功
+```
+python
+&gt;&gt;&gt;import torch &gt;&gt;&gt;print(torch.cuda.is_available()) 
+&gt;&gt;&gt;print(torch.__version__)
+```
+
+**注意**：每次重启终端都要重新运行
+```
+source ~/work/miniconda3/bin/activate 
+conda activate Env_PyTorch
+```
+
+## 常见问题
+我想把本地项目文件上传至Notebook项目中, 但文件数量比较多, 怎么上传? （详见官方帮助文档） 
+- 请将项目文件打成zip包后, 在Notebook环境中上传. 如果项目文件较大(&gt;30mb), 请使用数据集功能上传, 然后挂载到项目中.
+- 最后在项目中通过unzip命令进行解压缩(请注意需要解压到work目录下)
+如：将压缩文件text.zip在指定目录/tmp下解压缩，如果已有相同的文件存在，要求unzip命令不覆盖原 先的文件。
+```
+unzip -n test.zip -d /tmp
+```
+- 如执意需要.rar包, 由于该格式为RAR共享软件独有
+使用如下语句：
+```
+rar 即可得到命令格式和所有参数
+rar x abc.rar /home/aistudio/work/..../
+```
+</textarea></div><article><h1>百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置</h1>
+<p>这里主要以我的毕设代码需要的环境进行配置的，该内容配合miniconda可以扩展到其他的环境下。</p>
+<h2><a>¶</a>环境配置</h2>
+<h3><a>¶</a>dataset存储</h3>
+<p>由于在百度AI Studio中每次项目终止后，data数据集文件夹会按照数据集中的内容重置，因此我需要将需要的数据自行解压到work文件夹下，这样需要的内容就可以保存下载来了。具体解压代码：</p>
+<figure><table><tr><td><pre>rar x abc.rar /home/aistudio/work/..../<br></pre></td></tr></table></figure>
+<h3><a>¶</a>Miniconda</h3>
+<p><strong>问题</strong>：由于我之前直接在linux下的python进行pytorch的安装，这种情况只能在项目未关闭的情况下使用，但是当我第二天重启之后发现自动重置了，我之前安装的没了，因此下面我重新装了一个miniconda进行包管理，这样在下次重启之后不会被重置了。</p>
+<h4><a>¶</a>安装miniconda及其配置</h4>
+<figure><table><tr><td><pre>下载：<br>wget -c https://mirrors.tuna.tsinghua.edu.cn/anaconda/miniconda/Miniconda3-4.7.12.1-Linux-x86_64.sh<br>安装：<br>bash Miniconda3-4.7.12.1-Linux-x86_64.sh<br><br>激活conda：<br>source ~/miniconda3/bin/avtivate<br><br>更换清华源：<br>conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/ <br>conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/ <br>conda config --set show_channel_urls yes<br></pre></td></tr></table></figure>
+<p>完成上述操作后，重启一下终端</p>
+<h4><a>¶</a>配置PyTorch环境</h4>
+<p>创建conda新环境并且配置需要的包</p>
+<figure><table><tr><td><pre>激活conda<br>source ~/miniconda3/bin/activate<br><br>创建环境<br>conda create --name Env_PyTorch python=3.7<br><br>进入创建好的环境<br>conda activate Env_Pytoch<br><br>安装PyTorch<br>conda install pytorch==1.2.0 torchvision==0.4.0 cudatoolkit=9.2<br>(去除掉-c pytorch才是使用清华源进行安装的否则仍然是原有的源安装)<br><br>配置其他的需要的包<br>conda install ipython<br>conda install scikit-image<br>conda install scipy==1.2.0<br>conda install tqdm<br>conda install pillow=6.1<br>conda install h5py<br>conda install nltk<br></pre></td></tr></table></figure>
+<h4><a>¶</a>验证是否安装PyTorch成功</h4>
+<figure><table><tr><td><pre>python<br>&gt;&gt;&gt;import torch &gt;&gt;&gt;print(torch.cuda.is_available()) <br>&gt;&gt;&gt;print(torch.__version__)<br></pre></td></tr></table></figure>
+<p><strong>注意</strong>：每次重启终端都要重新运行</p>
+<figure><table><tr><td><pre>source ~/work/miniconda3/bin/activate <br>conda activate Env_PyTorch<br></pre></td></tr></table></figure>
+<h2><a>¶</a>常见问题</h2>
+<p>我想把本地项目文件上传至Notebook项目中, 但文件数量比较多, 怎么上传? （详见官方帮助文档）</p>
+<ul>
+<li>请将项目文件打成zip包后, 在Notebook环境中上传. 如果项目文件较大(&gt;30mb), 请使用数据集功能上传, 然后挂载到项目中.</li>
+<li>最后在项目中通过unzip命令进行解压缩(请注意需要解压到work目录下)<br>
+如：将压缩文件text.zip在指定目录/tmp下解压缩，如果已有相同的文件存在，要求unzip命令不覆盖原 先的文件。</li>
+</ul>
+<figure><table><tr><td><pre>unzip -n test.zip -d /tmp<br></pre></td></tr></table></figure>
+<ul>
+<li>如执意需要.rar包, 由于该格式为RAR共享软件独有<br>
+使用如下语句：</li>
+</ul>
+<figure><table><tr><td><pre>rar 即可得到命令格式和所有参数<br>rar x abc.rar /home/aistudio/work/..../<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a href="../../../../archive.html?tag=Anaconda">Anaconda</a><a href="../../../../archive.html?tag=Linux">Linux</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2020/09/27/%E4%BD%BF%E7%94%A8Google%20Colaboratory%E8%B7%91%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/index.html">使用Google Colaboratory跑深度学习 ↗</a><a href="../../../../2019/12/30/%E4%BD%BF%E7%94%A8FileZilla%E8%AE%BF%E9%97%AE%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8ESC%EF%BC%88Centos%EF%BC%89/index.html">使用FileZilla通过sftp连接以Linux为内核的云服务器 ↗</a><a href="../../../../2021/06/10/PyCharm%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/index.html">PyCharm连接远程服务器 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

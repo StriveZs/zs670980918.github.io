@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Anaconda`s problem of pip · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/01/13/Anaconda%E5%9C%A8%E6%96%B0%E5%BB%BA%E4%B8%80%E4%B8%AA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E5%90%8E%E5%AE%89%E8%A3%85pip%E5%B9%B6%E8%A7%A3%E5%86%B3%E7%9B%B8%E5%85%B3%E9%97%AE%E9%A2%98/">
+<meta name="description" content="Anaconda`s problem of pip · Anaconda、Python、pip。Anaconda`s problem of pip ¶ Anaconda安装pip 步骤 在对应的环境中打开terminal 输入conda install setuptools，安装相关的包下载工具 然后输入 c">
+<meta property="og:title" content="Anaconda`s problem of pip · StriveZs 的研究手记">
+<meta property="og:description" content="Anaconda`s problem of pip · Anaconda、Python、pip。Anaconda`s problem of pip ¶ Anaconda安装pip 步骤 在对应的环境中打开terminal 输入conda install setuptools，安装相关的包下载工具 然后输入 c">
+<meta property="og:url" content="https://strivezs.com/2020/01/13/Anaconda%E5%9C%A8%E6%96%B0%E5%BB%BA%E4%B8%80%E4%B8%AA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E5%90%8E%E5%AE%89%E8%A3%85pip%E5%B9%B6%E8%A7%A3%E5%86%B3%E7%9B%B8%E5%85%B3%E9%97%AE%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Anaconda`s problem of pip · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anaconda`s problem of pip · StriveZs 的研究手记">
+<meta name="twitter:description" content="Anaconda`s problem of pip · Anaconda、Python、pip。Anaconda`s problem of pip ¶ Anaconda安装pip 步骤 在对应的环境中打开terminal 输入conda install setuptools，安装相关的包下载工具 然后输入 c">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/01/13/Anaconda%E5%9C%A8%E6%96%B0%E5%BB%BA%E4%B8%80%E4%B8%AA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E5%90%8E%E5%AE%89%E8%A3%85pip%E5%B9%B6%E8%A7%A3%E5%86%B3%E7%9B%B8%E5%85%B3%E9%97%AE%E9%A2%98/","name":"Anaconda`s problem of pip · StriveZs 的研究手记","description":"Anaconda`s problem of pip · Anaconda、Python、pip。Anaconda`s problem of pip ¶ Anaconda安装pip 步骤 在对应的环境中打开terminal 输入conda install setuptools，安装相关的包下载工具 然后输入 c","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Anaconda`s problem of pip","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/01/13/Anaconda%E5%9C%A8%E6%96%B0%E5%BB%BA%E4%B8%80%E4%B8%AA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E5%90%8E%E5%AE%89%E8%A3%85pip%E5%B9%B6%E8%A7%A3%E5%86%B3%E7%9B%B8%E5%85%B3%E9%97%AE%E9%A2%98/","datePublished":"2020-01-13"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.01.13　 /　 Anaconda · Python · pip</div><h1>Anaconda`s problem of pip</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Anaconda`s problem of pip"># Anaconda`s problem of pip
+## Anaconda安装pip
+**步骤**
+1. 在对应的环境中打开terminal
+2. 输入conda install setuptools，安装相关的包下载工具
+3. 然后输入 conda install pip 即可安装
+
+## 给pip更换国内源
+**步骤**
+1. 使用windows+R打开运行
+2. 输入%HOMEPATH%
+3. 在用户目录文件夹下创建pip.ini用txt打开（如果有则直接打开）
+4. 更换国内源
+```
+[global]
+timeout = 10 # 设置超时，单位s
+index-url =  http://mirrors.aliyun.com/pypi/simple/   # 指定优先下载源
+extra-index-url= http://pypi.douban.com/simple/   # 第二下载源
+[install]
+trusted-host=
+    mirrors.aliyun.com
+    pypi.douban.com
+```
+
+## 解决SSL问题
+在更换完国内源之后仍然出现SSL，连接失败问题的话，则给出下述办法。
+**步骤**
+1. 找到该地址**D:\Anaconda\pkgs\openssl-1.0.2p-hfa6e2cd_0\Library\bin**
+2. 然后将它添加到User的系统环境变量中即可。
+</textarea></div><article><h1>Anaconda`s problem of pip</h1>
+<h2><a>¶</a>Anaconda安装pip</h2>
+<p><strong>步骤</strong></p>
+<ol>
+<li>在对应的环境中打开terminal</li>
+<li>输入conda install setuptools，安装相关的包下载工具</li>
+<li>然后输入 conda install pip 即可安装</li>
+</ol>
+<h2><a>¶</a>给pip更换国内源</h2>
+<p><strong>步骤</strong></p>
+<ol>
+<li>使用windows+R打开运行</li>
+<li>输入%HOMEPATH%</li>
+<li>在用户目录文件夹下创建pip.ini用txt打开（如果有则直接打开）</li>
+<li>更换国内源</li>
+</ol>
+<figure><table><tr><td><pre>[global]<br>timeout = 10 # 设置超时，单位s<br>index-url =  http://mirrors.aliyun.com/pypi/simple/   # 指定优先下载源<br>extra-index-url= http://pypi.douban.com/simple/   # 第二下载源<br>[install]<br>trusted-host=<br>    mirrors.aliyun.com<br>    pypi.douban.com<br></pre></td></tr></table></figure>
+<h2><a>¶</a>解决SSL问题</h2>
+<p>在更换完国内源之后仍然出现SSL，连接失败问题的话，则给出下述办法。<br>
+<strong>步骤</strong></p>
+<ol>
+<li>找到该地址<strong>D:\Anaconda\pkgs\openssl-1.0.2p-hfa6e2cd_0\Library\bin</strong></li>
+<li>然后将它添加到User的系统环境变量中即可。</li>
+</ol>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7">开发工具</a><a href="../../../../archive.html?tag=Anaconda">Anaconda</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=pip">pip</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/02/07/MAC%2BAnaconda%2BScrapy%E5%AE%89%E8%A3%85.md/index.html">MAC+Anaconda+Scrapy安装以及简单使用 ↗</a><a href="../../../../2021/07/08/Anaconda%E9%85%8D%E7%BD%AE.yml%E6%9D%A5%E7%94%9F%E6%88%90%E4%B8%80%E4%B8%AA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83/index.html">Anaconda配置.yml来生成一个虚拟环境 ↗</a><a href="../../../../2020/09/02/Anaconda%20Clean%E5%91%BD%E4%BB%A4/index.html">Anaconda Clean命令 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

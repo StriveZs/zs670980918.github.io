@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Whitening 白化和归一化 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/07/26/Whitening%20%E7%99%BD%E5%8C%96%E5%92%8C%E5%BD%92%E4%B8%80%E5%8C%96/">
+<meta name="description" content="Whitening 白化和归一化 · 白化、归一化。白化和归一化 ¶ 白化 白话的目的就是去除输入数据的冗余信息。 例如：训练数据是图像，由于图像中相邻像素之间具有很强的相关性，因此输入是冗余的的。白话的目的就是降低输入的荣誉的性。 输入数据集，经过白化处理后，生成新数据集满足两个条件： 特征相关性较低 特征">
+<meta property="og:title" content="Whitening 白化和归一化 · StriveZs 的研究手记">
+<meta property="og:description" content="Whitening 白化和归一化 · 白化、归一化。白化和归一化 ¶ 白化 白话的目的就是去除输入数据的冗余信息。 例如：训练数据是图像，由于图像中相邻像素之间具有很强的相关性，因此输入是冗余的的。白话的目的就是降低输入的荣誉的性。 输入数据集，经过白化处理后，生成新数据集满足两个条件： 特征相关性较低 特征">
+<meta property="og:url" content="https://strivezs.com/2020/07/26/Whitening%20%E7%99%BD%E5%8C%96%E5%92%8C%E5%BD%92%E4%B8%80%E5%8C%96/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Whitening 白化和归一化 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Whitening 白化和归一化 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Whitening 白化和归一化 · 白化、归一化。白化和归一化 ¶ 白化 白话的目的就是去除输入数据的冗余信息。 例如：训练数据是图像，由于图像中相邻像素之间具有很强的相关性，因此输入是冗余的的。白话的目的就是降低输入的荣誉的性。 输入数据集，经过白化处理后，生成新数据集满足两个条件： 特征相关性较低 特征">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/07/26/Whitening%20%E7%99%BD%E5%8C%96%E5%92%8C%E5%BD%92%E4%B8%80%E5%8C%96/","name":"Whitening 白化和归一化 · StriveZs 的研究手记","description":"Whitening 白化和归一化 · 白化、归一化。白化和归一化 ¶ 白化 白话的目的就是去除输入数据的冗余信息。 例如：训练数据是图像，由于图像中相邻像素之间具有很强的相关性，因此输入是冗余的的。白话的目的就是降低输入的荣誉的性。 输入数据集，经过白化处理后，生成新数据集满足两个条件： 特征相关性较低 特征","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Whitening 白化和归一化","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/07/26/Whitening%20%E7%99%BD%E5%8C%96%E5%92%8C%E5%BD%92%E4%B8%80%E5%8C%96/","datePublished":"2020-07-26"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.07.26　 /　 白化 · 归一化</div><h1>Whitening 白化和归一化</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Whitening 白化和归一化"># Whitening 白化和归一化
+
+# 白化和归一化
+## 白化
+白话的目的就是去除输入数据的冗余信息。  
+
+例如：训练数据是图像，由于图像中相邻像素之间具有很强的相关性，因此输入是冗余的的。白话的目的就是降低输入的荣誉的性。  
+输入数据集，经过白化处理后，生成新数据集满足两个条件：
+- 特征相关性较低
+- 特征具有相同的方差
+
+白化算法实现的过程：
+- 第一步是进行PCA操作，将数据降维
+- 第二步是对新的坐标进行归一化操作
+
+
+## 归一化
+### 定义
+数据标准化(Normalization)，也称为归一化，归一化就是将你需要处理的数据再通过某种算法那处理后，将其限定在你需要的一定的范围内。  
+
+数据标准化处理是数据挖掘的一项基础工作，不同评价指往往具有不同的量纲和量纲单位，这样的情况会影响到数据分析的结果，为了消除指标之间的量纲影响，需要对数据进行归一化处理，解决数据指标之间的可比性问题。  
+
+### 优点
+如上面所说，数据归一化的目的就是为了把不同来源的数据统一到同一数量级(一个参考坐标系下)，这样使得比较起来更加有意义。  
+归一化使得后面数据的处理更为方便，它有两大有点：
+- 归一化提高梯度下降求最优解的速度
+- 归一化有可能提高精度
+
+#### 归一化提高梯度下降求最优解的速度
+如下图，我们对两个特征x1 x2的区间进行归一化，得到了下图，加快了梯度下降方法的求解过程：
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/6QKGCq.png)
+
+#### 归一化有可能提高精度
+一些分类器(如KNN)需要计算样本之间的距离(比如欧氏距离)。如果一个特征值域范围非常大，那么距离计算就要取决于这个特征，如果这时实际情况是至于范围小的特征更重要，那么归一化就要起作用了。
+
+### 归一化方法
+#### 线性归一化
+线性归一化，也称为min-max标准化、离差标准化；是对原始数据的线性变换，使得结果值映射到[0,1]之间。转换函数如下：
+
+`$ x&#x27;= \frac{x-min(x)}{max(x)-min(x)} $`
+
+这种归一化比较适合在数值较集中的情况。但是这种方法有一个缺陷，就是如果max和min不稳定的时候(添加新数值使得max/min改变)，容易使得归一化的结果不稳定，影响后续使用效果。其实在实际应用中，我们一般用经验常量来替代max和min。  
+
+#### 标准差归一化
+它也叫Z-score标准化，这种方法基于原始数据的均值和标准差进行数据的标准化。经过处理后的数据符合标准正态分布，即均值为0，标准差为1，转化函数为：
+
+`$ x^{*}=\frac{x-\mu}{\sigma} $`
+
+#### 非线性标准化
+这种方法一般使用在数据分析比较大的场景，有些数值很大，有些数值很小，通过一些数学函数，将原始值进行映射。一般使用的函数包括log、指数、正切等，需要根据数据分布的情况来决定非线性函数的曲线。
+</textarea></div><article><h1>白化和归一化</h1>
+<h2><a>¶</a>白化</h2>
+<p>白话的目的就是去除输入数据的冗余信息。</p>
+<p>例如：训练数据是图像，由于图像中相邻像素之间具有很强的相关性，因此输入是冗余的的。白话的目的就是降低输入的荣誉的性。<br>
+输入数据集，经过白化处理后，生成新数据集满足两个条件：</p>
+<ul>
+<li>特征相关性较低</li>
+<li>特征具有相同的方差</li>
+</ul>
+<p>白化算法实现的过程：</p>
+<ul>
+<li>第一步是进行PCA操作，将数据降维</li>
+<li>第二步是对新的坐标进行归一化操作</li>
+</ul>
+<h2><a>¶</a>归一化</h2>
+<h3><a>¶</a>定义</h3>
+<p>数据标准化(Normalization)，也称为归一化，归一化就是将你需要处理的数据再通过某种算法那处理后，将其限定在你需要的一定的范围内。</p>
+<p>数据标准化处理是数据挖掘的一项基础工作，不同评价指往往具有不同的量纲和量纲单位，这样的情况会影响到数据分析的结果，为了消除指标之间的量纲影响，需要对数据进行归一化处理，解决数据指标之间的可比性问题。</p>
+<h3><a>¶</a>优点</h3>
+<p>如上面所说，数据归一化的目的就是为了把不同来源的数据统一到同一数量级(一个参考坐标系下)，这样使得比较起来更加有意义。<br>
+归一化使得后面数据的处理更为方便，它有两大有点：</p>
+<ul>
+<li>归一化提高梯度下降求最优解的速度</li>
+<li>归一化有可能提高精度</li>
+</ul>
+<h4><a>¶</a>归一化提高梯度下降求最优解的速度</h4>
+<p>如下图，我们对两个特征x1 x2的区间进行归一化，得到了下图，加快了梯度下降方法的求解过程：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/6QKGCq.png" alt="figure.1"></p>
+<h4><a>¶</a>归一化有可能提高精度</h4>
+<p>一些分类器(如KNN)需要计算样本之间的距离(比如欧氏距离)。如果一个特征值域范围非常大，那么距离计算就要取决于这个特征，如果这时实际情况是至于范围小的特征更重要，那么归一化就要起作用了。</p>
+<h3><a>¶</a>归一化方法</h3>
+<h4><a>¶</a>线性归一化</h4>
+<p>线性归一化，也称为min-max标准化、离差标准化；是对原始数据的线性变换，使得结果值映射到[0,1]之间。转换函数如下：</p>
+<p><code>$ x'= \frac{x-min(x)}{max(x)-min(x)} $</code></p>
+<p>这种归一化比较适合在数值较集中的情况。但是这种方法有一个缺陷，就是如果max和min不稳定的时候(添加新数值使得max/min改变)，容易使得归一化的结果不稳定，影响后续使用效果。其实在实际应用中，我们一般用经验常量来替代max和min。</p>
+<h4><a>¶</a>标准差归一化</h4>
+<p>它也叫Z-score标准化，这种方法基于原始数据的均值和标准差进行数据的标准化。经过处理后的数据符合标准正态分布，即均值为0，标准差为1，转化函数为：</p>
+<p><code>$ x^{*}=\frac{x-\mu}{\sigma} $</code></p>
+<h4><a>¶</a>非线性标准化</h4>
+<p>这种方法一般使用在数据分析比较大的场景，有些数值很大，有些数值很小，通过一些数学函数，将原始值进行映射。一般使用的函数包括log、指数、正切等，需要根据数据分布的情况来决定非线性函数的曲线。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a href="../../../../archive.html?tag=%E7%99%BD%E5%8C%96">白化</a><a href="../../../../archive.html?tag=%E5%BD%92%E4%B8%80%E5%8C%96">归一化</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2020/06/21/PyTorch%E4%B8%ADnn.Linear%28%29%E7%90%86%E8%A7%A3/index.html">PyTorch中nn.Linear()理解 ↗</a><a href="../../../../2020/09/27/%E4%BD%BF%E7%94%A8Google%20Colaboratory%E8%B7%91%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/index.html">使用Google Colaboratory跑深度学习 ↗</a><a href="../../../../2020/05/22/%E7%99%BE%E5%BA%A6AI%20studio%2BEncoder_Decoder%2BAnaconda%2B%20V100%2B%20Linux%2BPyTorch%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/index.html">百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,194 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1035（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-yi-ji-1/">
+<meta name="description" content="Pat_1035（乙级） · PAT。1035 插入与归并 （25 分） 原文地址 关于归并排序的代码后面给出，思路主要是先进行归并排序的判断如果不是那么对于插入排序的判断就比较简单实现了，只需要比较和之前数列的差距即可。 根据维基百科的定义： 插入排序 是迭代算法，逐一获得输入数据，逐步产生有序的输出序列。">
+<meta property="og:title" content="Pat_1035（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1035（乙级） · PAT。1035 插入与归并 （25 分） 原文地址 关于归并排序的代码后面给出，思路主要是先进行归并排序的判断如果不是那么对于插入排序的判断就比较简单实现了，只需要比较和之前数列的差距即可。 根据维基百科的定义： 插入排序 是迭代算法，逐一获得输入数据，逐步产生有序的输出序列。">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1035（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1035（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1035（乙级） · PAT。1035 插入与归并 （25 分） 原文地址 关于归并排序的代码后面给出，思路主要是先进行归并排序的判断如果不是那么对于插入排序的判断就比较简单实现了，只需要比较和之前数列的差距即可。 根据维基百科的定义： 插入排序 是迭代算法，逐一获得输入数据，逐步产生有序的输出序列。">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-yi-ji-1/","name":"Pat_1035（乙级） · StriveZs 的研究手记","description":"Pat_1035（乙级） · PAT。1035 插入与归并 （25 分） 原文地址 关于归并排序的代码后面给出，思路主要是先进行归并排序的判断如果不是那么对于插入排序的判断就比较简单实现了，只需要比较和之前数列的差距即可。 根据维基百科的定义： 插入排序 是迭代算法，逐一获得输入数据，逐步产生有序的输出序列。","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1035（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1035（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1035（乙级）"># Pat_1035（乙级）
+
+1035 插入与归并 （25 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805286714327040)
+
+关于归并排序的代码后面给出，思路主要是先进行归并排序的判断如果不是那么对于插入排序的判断就比较简单实现了，只需要比较和之前数列的差距即可。 根据维基百科的定义： **插入排序**是迭代算法，逐一获得输入数据，逐步产生有序的输出序列。每步迭代中，算法从输入序列中取出一元素，将之插入有序序列中正确的位置。如此迭代直到全部元素有序。 **归并排序**进行如下迭代操作：首先将原始序列看成 N 个只包含 1 个元素的有序子序列，然后每次迭代归并两个相邻的有序子序列，直到最后只剩下 1 个有序的序列。 现给定原始序列和由某排序算法产生的中间序列，请你判断该算法究竟是哪种排序算法？
+
+### 输入格式：
+
+输入在第一行给出正整数 N (≤100)；随后一行给出原始序列的 N 个整数；最后一行给出由某排序算法产生的中间序列。这里假设排序的目标序列是升序。数字间以空格分隔。
+
+### 输出格式：
+
+首先在第 1 行中输出`Insertion Sort`表示插入排序、或`Merge Sort`表示归并排序；然后在第 2 行中输出用该排序算法再迭代一轮的结果序列。题目保证每组测试的结果是唯一的。数字间以空格分隔，且行首尾不得有多余空格。
+
+### 输入样例 1：
+
+    10
+    3 1 2 8 7 5 9 4 6 0
+    1 2 3 7 8 5 9 4 6 0
+    
+
+### 输出样例 1：
+
+    Insertion Sort
+    1 2 3 5 7 8 9 4 6 0
+    
+
+### 输入样例 2：
+
+    10
+    3 1 2 8 7 5 9 4 0 6
+    1 3 2 8 5 7 4 9 0 6
+    
+
+### 输出样例 2：
+
+    Merge Sort
+    1 2 3 8 4 5 7 9 0 6
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+
+//判断是否相等
+bool IsEque(int a\[\],int b\[\],int num){
+    bool flag = true;
+    for(int m=0;m&lt;num;m++){
+        if(a\[m\] != b\[m\]){
+            flag = false;
+            break;
+        }
+    }
+    return flag;
+}
+//归并排序
+bool merge_sort(int \*init,int \*target,int num){
+    bool flag = false;
+    int step = 2;
+    while(step&lt;num){
+        int index = 0;
+        while(true){
+            if(index + step &gt;= num){
+                sort(init+index,init+num,less&lt;int&gt;());
+                break;
+            }
+            else{
+                sort(init+index,init+index+step,less&lt;int&gt;());
+                index += step;
+            }
+        }
+        if(IsEque(init,target,num)){
+            flag = true;
+            index = 0;
+            step = step * 2;
+            cout&lt;&lt;&quot;Merge Sort&quot;&lt;&lt;endl;
+            while(true){
+                if(index + step &gt;= num){
+                    sort(init+index,init+num,less&lt;int&gt;());
+                    break;
+                }
+                else{
+                    sort(init+index,init+index+step,less&lt;int&gt;());
+                    index += step;
+                }
+            }
+            for(int i=0;i&lt;num;i++){
+                if(i == num-1){
+                    cout&lt;&lt;init\[i\];
+                }
+                else{
+                    cout&lt;&lt;init\[i\]&lt;&lt;&quot; &quot;;
+                }
+            }
+            break;
+        }
+        step = step * 2;
+    }
+    return flag;
+}
+//插入排序
+void insert_sort(int \*init,int \*target,int num){
+    int index=0;
+    for(int i=1;i&lt;num;i++){
+        if(target\[index\]&lt;=target\[i\]){
+            index++;
+        }
+        else{
+            index++;
+            break;
+        }
+    }
+    cout&lt;&lt;&quot;Insertion Sort&quot;&lt;&lt;endl;
+    sort(target,target+index+1,less&lt;int&gt;());
+    for(int i=0;i&lt;num;i++){
+        if(i == num-1){
+            cout&lt;&lt;target\[i\];
+        }
+        else{
+            cout&lt;&lt;target\[i\]&lt;&lt;&quot; &quot;;
+        }
+    }
+
+}
+
+int main(){
+    int num;
+    cin&gt;&gt;num;
+    int init\[num\],target\[num\],backup\[num\];
+    for(int i=0;i&lt;num;i++){
+        cin&gt;&gt;init\[i\];
+        backup\[i\] = init\[i\];
+    }
+    for(int i=0;i&lt;num;i++){
+        cin&gt;&gt;target\[i\];
+    }
+    bool flag = merge_sort(init,target,num);
+    if(!flag){
+        insert_sort(init,target,num);
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1035 插入与归并 （25 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805286714327040" rel="noreferrer">原文地址</a></p>
+<p>关于归并排序的代码后面给出，思路主要是先进行归并排序的判断如果不是那么对于插入排序的判断就比较简单实现了，只需要比较和之前数列的差距即可。 根据维基百科的定义： <strong>插入排序</strong>是迭代算法，逐一获得输入数据，逐步产生有序的输出序列。每步迭代中，算法从输入序列中取出一元素，将之插入有序序列中正确的位置。如此迭代直到全部元素有序。 <strong>归并排序</strong>进行如下迭代操作：首先将原始序列看成 N 个只包含 1 个元素的有序子序列，然后每次迭代归并两个相邻的有序子序列，直到最后只剩下 1 个有序的序列。 现给定原始序列和由某排序算法产生的中间序列，请你判断该算法究竟是哪种排序算法？</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在第一行给出正整数 N (≤100)；随后一行给出原始序列的 N 个整数；最后一行给出由某排序算法产生的中间序列。这里假设排序的目标序列是升序。数字间以空格分隔。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>首先在第 1 行中输出<code>Insertion Sort</code>表示插入排序、或<code>Merge Sort</code>表示归并排序；然后在第 2 行中输出用该排序算法再迭代一轮的结果序列。题目保证每组测试的结果是唯一的。数字间以空格分隔，且行首尾不得有多余空格。</p>
+<h3><a>¶</a>输入样例 1：</h3>
+<pre><code>10
+3 1 2 8 7 5 9 4 6 0
+1 2 3 7 8 5 9 4 6 0
+</code></pre>
+<h3><a>¶</a>输出样例 1：</h3>
+<pre><code>Insertion Sort
+1 2 3 5 7 8 9 4 6 0
+</code></pre>
+<h3><a>¶</a>输入样例 2：</h3>
+<pre><code>10
+3 1 2 8 7 5 9 4 0 6
+1 3 2 8 5 7 4 9 0 6
+</code></pre>
+<h3><a>¶</a>输出样例 2：</h3>
+<pre><code>Merge Sort
+1 2 3 8 4 5 7 9 0 6
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br><br>//判断是否相等<br>bool IsEque(int a\[\],int b\[\],int num){<br>    bool flag = true;<br>    for(int m=0;m&lt;num;m++){<br>        if(a\[m\] != b\[m\]){<br>            flag = false;<br>            break;<br>        }<br>    }<br>    return flag;<br>}<br>//归并排序<br>bool merge_sort(int \*init,int \*target,int num){<br>    bool flag = false;<br>    int step = 2;<br>    while(step&lt;num){<br>        int index = 0;<br>        while(true){<br>            if(index + step &gt;= num){<br>                sort(init+index,init+num,less&lt;int&gt;());<br>                break;<br>            }<br>            else{<br>                sort(init+index,init+index+step,less&lt;int&gt;());<br>                index += step;<br>            }<br>        }<br>        if(IsEque(init,target,num)){<br>            flag = true;<br>            index = 0;<br>            step = step * 2;<br>            cout&lt;&lt;"Merge Sort"&lt;&lt;endl;<br>            while(true){<br>                if(index + step &gt;= num){<br>                    sort(init+index,init+num,less&lt;int&gt;());<br>                    break;<br>                }<br>                else{<br>                    sort(init+index,init+index+step,less&lt;int&gt;());<br>                    index += step;<br>                }<br>            }<br>            for(int i=0;i&lt;num;i++){<br>                if(i == num-1){<br>                    cout&lt;&lt;init\[i\];<br>                }<br>                else{<br>                    cout&lt;&lt;init\[i\]&lt;&lt;" ";<br>                }<br>            }<br>            break;<br>        }<br>        step = step * 2;<br>    }<br>    return flag;<br>}<br>//插入排序<br>void insert_sort(int \*init,int \*target,int num){<br>    int index=0;<br>    for(int i=1;i&lt;num;i++){<br>        if(target\[index\]&lt;=target\[i\]){<br>            index++;<br>        }<br>        else{<br>            index++;<br>            break;<br>        }<br>    }<br>    cout&lt;&lt;"Insertion Sort"&lt;&lt;endl;<br>    sort(target,target+index+1,less&lt;int&gt;());<br>    for(int i=0;i&lt;num;i++){<br>        if(i == num-1){<br>            cout&lt;&lt;target\[i\];<br>        }<br>        else{<br>            cout&lt;&lt;target\[i\]&lt;&lt;" ";<br>        }<br>    }<br><br>}<br><br>int main(){<br>    int num;<br>    cin&gt;&gt;num;<br>    int init\[num\],target\[num\],backup\[num\];<br>    for(int i=0;i&lt;num;i++){<br>        cin&gt;&gt;init\[i\];<br>        backup\[i\] = init\[i\];<br>    }<br>    for(int i=0;i&lt;num;i++){<br>        cin&gt;&gt;target\[i\];<br>    }<br>    bool flag = merge_sort(init,target,num);<br>    if(!flag){<br>        insert_sort(init,target,num);<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1036-yi-ji-1/index.html">Pat_1036（乙级） ↗</a><a href="../../../../2019/03/12/pat-1034-yi-ji-1/index.html">Pat_1034（乙级） ↗</a><a href="../../../../2019/03/12/pat-1037-yi-ji-1/index.html">Pat_1037（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.130 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/06/10/LeetCode%E7%AC%AC130%E9%A2%98/">
+<meta name="description" content="LeetCode No.130 · 编程、LeetCode、OJ。LeetCode第130题—被围绕的区域 恢复正常！！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个 m x n 的矩阵 board ，由若干字符 ‘X’ 和 ‘O’ ，找到所有被 ‘X’ 围">
+<meta property="og:title" content="LeetCode No.130 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.130 · 编程、LeetCode、OJ。LeetCode第130题—被围绕的区域 恢复正常！！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个 m x n 的矩阵 board ，由若干字符 ‘X’ 和 ‘O’ ，找到所有被 ‘X’ 围">
+<meta property="og:url" content="https://strivezs.com/2021/06/10/LeetCode%E7%AC%AC130%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.130 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.130 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.130 · 编程、LeetCode、OJ。LeetCode第130题—被围绕的区域 恢复正常！！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个 m x n 的矩阵 board ，由若干字符 ‘X’ 和 ‘O’ ，找到所有被 ‘X’ 围">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/06/10/LeetCode%E7%AC%AC130%E9%A2%98/","name":"LeetCode No.130 · StriveZs 的研究手记","description":"LeetCode No.130 · 编程、LeetCode、OJ。LeetCode第130题—被围绕的区域 恢复正常！！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个 m x n 的矩阵 board ，由若干字符 ‘X’ 和 ‘O’ ，找到所有被 ‘X’ 围","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.130","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/06/10/LeetCode%E7%AC%AC130%E9%A2%98/","datePublished":"2021-06-10"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.06.10　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.130</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.130"># LeetCode No.130
+
+# LeetCode第130题—被围绕的区域
+
+恢复正常！！
+
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给你一个 m x n 的矩阵 board ，由若干字符 &#x27;X&#x27; 和 &#x27;O&#x27; ，找到所有被 &#x27;X&#x27; 围绕的区域，并将这些区域里所有的 &#x27;O&#x27; 用 &#x27;X&#x27; 填充。
+ 
+ 
+![figure.1](https://assets.leetcode.com/uploads/2021/02/19/xogrid.jpg)
+
+```
+示例 1：
+
+输入：board = [[&quot;X&quot;,&quot;X&quot;,&quot;X&quot;,&quot;X&quot;],[&quot;X&quot;,&quot;O&quot;,&quot;O&quot;,&quot;X&quot;],[&quot;X&quot;,&quot;X&quot;,&quot;O&quot;,&quot;X&quot;],[&quot;X&quot;,&quot;O&quot;,&quot;X&quot;,&quot;X&quot;]]
+输出：[[&quot;X&quot;,&quot;X&quot;,&quot;X&quot;,&quot;X&quot;],[&quot;X&quot;,&quot;X&quot;,&quot;X&quot;,&quot;X&quot;],[&quot;X&quot;,&quot;X&quot;,&quot;X&quot;,&quot;X&quot;],[&quot;X&quot;,&quot;O&quot;,&quot;X&quot;,&quot;X&quot;]]
+解释：被围绕的区间不会存在于边界上，换句话说，任何边界上的 &#x27;O&#x27; 都不会被填充为 &#x27;X&#x27;。 任何不在边界上，或不与边界上的 &#x27;O&#x27; 相连的 &#x27;O&#x27; 最终都会被填充为 &#x27;X&#x27;。如果两个元素在水平或垂直方向相邻，则称它们是“相连”的。
+示例 2：
+
+输入：board = [[&quot;X&quot;]]
+输出：[[&quot;X&quot;]]
+ 
+
+提示：
+
+m == board.length
+n == board[i].length
+1 &lt;= m, n &lt;= 200
+board[i][j] 为 &#x27;X&#x27; 或 &#x27;O&#x27;
+```
+## 代码
+```
+class Solution(object):
+    # fixme: BFS
+    def BFS(self,board, row, col):
+        &quot;&quot;&quot;
+        :param board: List[List]棋盘
+        :param row: Int 行
+        :param col: Int 列
+        :return: Boolean
+        &quot;&quot;&quot;
+        row_limit, col_limit = len(board), len(board[0])
+        # 检查越界情况
+        if row &lt; 0 or row &gt;= row_limit or col &lt; 0 or col &gt;= col_limit:
+            return
+        if board[row][col] == &#x27;O&#x27;:
+            board[row][col] = &#x27;#&#x27;
+            # 上下左右查找
+            self.BFS(board, row + 1, col)
+            self.BFS(board, row - 1, col)
+            self.BFS(board, row, col - 1)
+            self.BFS(board, row, col + 1)
+        return
+
+    def solve(self, board):
+        &quot;&quot;&quot;
+        考虑BFS，分析可得如果边界存在O的话，则可能会出现不能全部为X的情况，当然也存在边界为O，但是内部全为X的情况
+        如果边界全为X的话，则必然最终结果全为X
+        边界上O可到的的O均为不可以变为X的
+        边界O上不可达的O均为可以变为X的
+        :type board: List[List[str]]
+        :rtype: None Do not return anything, modify board in-place instead.
+        &quot;&quot;&quot;
+        if len(board) == 0:
+            return
+        dim1,dim2 = len(board),len(board[0])
+        # 从边界非X的开始查找  边界上O可到的的O均为不可以变为X的
+        ## 上下边界
+        for i in range(dim1):
+            self.BFS(board, i, 0)
+            self.BFS(board, i, dim2-1)
+        ## 左右边界
+        for j in range(dim2):
+            self.BFS(board, 0, j)
+            self.BFS(board, dim1-1, j)
+        # 处理所有的# # 表示不可以变为X的
+        for i in range(dim1):
+            for j in range(dim2):
+                if board[i][j] == &#x27;#&#x27;:
+                    board[i][j] = &#x27;O&#x27;
+                elif board[i][j] == &#x27;O&#x27;:
+                    board[i][j] = &#x27;X&#x27;
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print((s.solve(board = [[&quot;X&quot;,&quot;X&quot;,&quot;X&quot;,&quot;X&quot;],[&quot;X&quot;,&quot;O&quot;,&quot;O&quot;,&quot;X&quot;],[&quot;X&quot;,&quot;X&quot;,&quot;O&quot;,&quot;X&quot;],[&quot;X&quot;,&quot;O&quot;,&quot;X&quot;,&quot;X&quot;]])))
+```
+</textarea></div><article><h1>LeetCode第130题—被围绕的区域</h1>
+<p>恢复正常！！</p>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给你一个 m x n 的矩阵 board ，由若干字符 ‘X’ 和 ‘O’ ，找到所有被 ‘X’ 围绕的区域，并将这些区域里所有的 ‘O’ 用 ‘X’ 填充。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2021/02/19/xogrid.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：board = [["X","X","X","X"],["X","O","O","X"],["X","X","O","X"],["X","O","X","X"]]<br>输出：[["X","X","X","X"],["X","X","X","X"],["X","X","X","X"],["X","O","X","X"]]<br>解释：被围绕的区间不会存在于边界上，换句话说，任何边界上的 'O' 都不会被填充为 'X'。 任何不在边界上，或不与边界上的 'O' 相连的 'O' 最终都会被填充为 'X'。如果两个元素在水平或垂直方向相邻，则称它们是“相连”的。<br>示例 2：<br><br>输入：board = [["X"]]<br>输出：[["X"]]<br> <br><br>提示：<br><br>m == board.length<br>n == board[i].length<br>1 &lt;= m, n &lt;= 200<br>board[i][j] 为 'X' 或 'O'<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    # fixme: BFS<br>    def BFS(self,board, row, col):<br>        """<br>        :param board: List[List]棋盘<br>        :param row: Int 行<br>        :param col: Int 列<br>        :return: Boolean<br>        """<br>        row_limit, col_limit = len(board), len(board[0])<br>        # 检查越界情况<br>        if row &lt; 0 or row &gt;= row_limit or col &lt; 0 or col &gt;= col_limit:<br>            return<br>        if board[row][col] == 'O':<br>            board[row][col] = '#'<br>            # 上下左右查找<br>            self.BFS(board, row + 1, col)<br>            self.BFS(board, row - 1, col)<br>            self.BFS(board, row, col - 1)<br>            self.BFS(board, row, col + 1)<br>        return<br><br>    def solve(self, board):<br>        """<br>        考虑BFS，分析可得如果边界存在O的话，则可能会出现不能全部为X的情况，当然也存在边界为O，但是内部全为X的情况<br>        如果边界全为X的话，则必然最终结果全为X<br>        边界上O可到的的O均为不可以变为X的<br>        边界O上不可达的O均为可以变为X的<br>        :type board: List[List[str]]<br>        :rtype: None Do not return anything, modify board in-place instead.<br>        """<br>        if len(board) == 0:<br>            return<br>        dim1,dim2 = len(board),len(board[0])<br>        # 从边界非X的开始查找  边界上O可到的的O均为不可以变为X的<br>        ## 上下边界<br>        for i in range(dim1):<br>            self.BFS(board, i, 0)<br>            self.BFS(board, i, dim2-1)<br>        ## 左右边界<br>        for j in range(dim2):<br>            self.BFS(board, 0, j)<br>            self.BFS(board, dim1-1, j)<br>        # 处理所有的# # 表示不可以变为X的<br>        for i in range(dim1):<br>            for j in range(dim2):<br>                if board[i][j] == '#':<br>                    board[i][j] = 'O'<br>                elif board[i][j] == 'O':<br>                    board[i][j] = 'X'<br>if __name__ == '__main__':<br>    s = Solution()<br>    print((s.solve(board = [["X","X","X","X"],["X","O","O","X"],["X","X","O","X"],["X","O","X","X"]])))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/06/09/LeetCode%E7%AC%AC129%E9%A2%98/index.html">LeetCode No.129 ↗</a><a href="../../../../2021/06/13/LeetCode%E7%AC%AC131%E9%A2%98/index.html">LeetCode No.131 ↗</a><a href="../../../../2021/06/08/LeetCode%E7%AC%AC128%E9%A2%98/index.html">LeetCode No.128 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

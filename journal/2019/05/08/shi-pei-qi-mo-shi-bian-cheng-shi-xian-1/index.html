@@ -1,0 +1,144 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>适配器模式编程实现 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/05/08/shi-pei-qi-mo-shi-bian-cheng-shi-xian-1/">
+<meta name="description" content="适配器模式编程实现 · adaptor pattern。适配器模式 适配器模式的结构： 客户端使用的Target类需要使用一个已经存在的接口Adaptee类，可以用两种方法实现： 构造Adapter类继承Target类，并实现Adaptee接口（适配器模式的类版本） 将一个Adaptee实例作为Adapter">
+<meta property="og:title" content="适配器模式编程实现 · StriveZs 的研究手记">
+<meta property="og:description" content="适配器模式编程实现 · adaptor pattern。适配器模式 适配器模式的结构： 客户端使用的Target类需要使用一个已经存在的接口Adaptee类，可以用两种方法实现： 构造Adapter类继承Target类，并实现Adaptee接口（适配器模式的类版本） 将一个Adaptee实例作为Adapter">
+<meta property="og:url" content="https://strivezs.com/2019/05/08/shi-pei-qi-mo-shi-bian-cheng-shi-xian-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="适配器模式编程实现 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="适配器模式编程实现 · StriveZs 的研究手记">
+<meta name="twitter:description" content="适配器模式编程实现 · adaptor pattern。适配器模式 适配器模式的结构： 客户端使用的Target类需要使用一个已经存在的接口Adaptee类，可以用两种方法实现： 构造Adapter类继承Target类，并实现Adaptee接口（适配器模式的类版本） 将一个Adaptee实例作为Adapter">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/05/08/shi-pei-qi-mo-shi-bian-cheng-shi-xian-1/","name":"适配器模式编程实现 · StriveZs 的研究手记","description":"适配器模式编程实现 · adaptor pattern。适配器模式 适配器模式的结构： 客户端使用的Target类需要使用一个已经存在的接口Adaptee类，可以用两种方法实现： 构造Adapter类继承Target类，并实现Adaptee接口（适配器模式的类版本） 将一个Adaptee实例作为Adapter","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"适配器模式编程实现","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/05/08/shi-pei-qi-mo-shi-bian-cheng-shi-xian-1/","datePublished":"2019-05-08"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.05.08　 /　 adaptor pattern</div><h1>适配器模式编程实现</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="适配器模式编程实现"># 适配器模式编程实现
+
+适配器模式
+
+**适配器模式的结构：**
+
+*   客户端使用的Target类需要使用一个已经存在的接口Adaptee类，可以用两种方法实现：
+*   构造Adapter类继承Target类，并实现Adaptee接口（适配器模式的类版本）
+*   将一个Adaptee实例作为Adapter的组成部分（适配器模式的对象版本）
+
+**类版本结构：** （旧站配图链接已移除） **对象版本:** （旧站配图链接已移除） **适配器模式的参与者：**
+
+*   Target
+
+定义Client使用的与特定领域相关的接口
+
+*   Client
+
+与符合Target接口的对象协同
+
+*   Adaptee
+
+定义一个已经存在的接口，这个接口需要适配
+
+*   Adapter
+
+对Adaptee的接口与Target接口进行适配 **使用例题：** 分别利用类版本和对象版本的适配器模式模拟实现ps2接口和usb接口的转换。 我们手中有个ps2插头的设备，但是主机上只有usb插头的接口，实现一个适配器将ps2接口转换为usb接口。其中，ps2接口表示为： class Ps2{ virtual void isPs2(); } Usb接口表示为： class Usb{ Virtual void isusb(); }。 **对象版本的代码：**
+```
+#include&lt;iostream&gt;
+
+using namespace std;
+//类版本
+//Adaptee
+//定义一个已经存在的接口，这个接口需要适配
+class Ps2{
+public:
+    void isPs2(){
+        cout&lt;&lt;&quot;Ps2&quot;&lt;&lt;endl;
+    };
+};
+//Target
+class Usb{
+public:
+    virtual void isUsb()=0;
+};
+//对Adaptee的接口与Target接口进行适配
+class Adapter:public Usb{
+public:
+    void isUsb(){
+        ps2-&gt;isPs2();
+    }
+private:
+    Ps2* ps2 = new Ps2();
+};
+
+int main(){
+    Usb* usb = new Adapter();
+    usb-&gt;isUsb();
+    return 0;
+}
+
+**对应的UML类图：** （旧站配图链接已移除） **类版本的代码：**
+
+#include&lt;iostream&gt;
+
+using namespace std;
+//类版本
+//Adaptee
+//定义一个已经存在的接口，这个接口需要适配
+class Ps2{
+public:
+    void isPs2(){
+        cout&lt;&lt;&quot;Ps2&quot;&lt;&lt;endl;
+    };
+};
+//Target
+class Usb{
+public:
+    virtual void isUsb()=0;
+};
+//对Adaptee的接口与Target接口进行适配
+class Adapter:public Usb,private Ps2{
+    void isUsb(){
+        isPs2();
+    }
+};
+
+int main(){
+    Usb* usb = new Adapter();
+    usb-&gt;isUsb();
+    return 0;
+}
+```
+**对应的UML类图：** （旧站配图链接已移除）
+</textarea></div><article><p>适配器模式</p>
+<p><strong>适配器模式的结构：</strong></p>
+<ul>
+<li>客户端使用的Target类需要使用一个已经存在的接口Adaptee类，可以用两种方法实现：</li>
+<li>构造Adapter类继承Target类，并实现Adaptee接口（适配器模式的类版本）</li>
+<li>将一个Adaptee实例作为Adapter的组成部分（适配器模式的对象版本）</li>
+</ul>
+<p><strong>类版本结构：</strong> <span class="oldimage">（旧站配图链接已移除）</span> <strong>对象版本:</strong> <span class="oldimage">（旧站配图链接已移除）</span> <strong>适配器模式的参与者：</strong></p>
+<ul>
+<li>Target</li>
+</ul>
+<p>定义Client使用的与特定领域相关的接口</p>
+<ul>
+<li>Client</li>
+</ul>
+<p>与符合Target接口的对象协同</p>
+<ul>
+<li>Adaptee</li>
+</ul>
+<p>定义一个已经存在的接口，这个接口需要适配</p>
+<ul>
+<li>Adapter</li>
+</ul>
+<p>对Adaptee的接口与Target接口进行适配 <strong>使用例题：</strong> 分别利用类版本和对象版本的适配器模式模拟实现ps2接口和usb接口的转换。 我们手中有个ps2插头的设备，但是主机上只有usb插头的接口，实现一个适配器将ps2接口转换为usb接口。其中，ps2接口表示为： class Ps2{ virtual void isPs2(); } Usb接口表示为： class Usb{ Virtual void isusb(); }。 <strong>对象版本的代码：</strong></p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br><br>using namespace std;<br>//类版本<br>//Adaptee<br>//定义一个已经存在的接口，这个接口需要适配<br>class Ps2{<br>public:<br>    void isPs2(){<br>        cout&lt;&lt;"Ps2"&lt;&lt;endl;<br>    };<br>};<br>//Target<br>class Usb{<br>public:<br>    virtual void isUsb()=0;<br>};<br>//对Adaptee的接口与Target接口进行适配<br>class Adapter:public Usb{<br>public:<br>    void isUsb(){<br>        ps2-&gt;isPs2();<br>    }<br>private:<br>    Ps2* ps2 = new Ps2();<br>};<br><br>int main(){<br>    Usb* usb = new Adapter();<br>    usb-&gt;isUsb();<br>    return 0;<br>}<br><br>**对应的UML类图：** （旧站配图链接已移除） **类版本的代码：**<br><br>#include&lt;iostream&gt;<br><br>using namespace std;<br>//类版本<br>//Adaptee<br>//定义一个已经存在的接口，这个接口需要适配<br>class Ps2{<br>public:<br>    void isPs2(){<br>        cout&lt;&lt;"Ps2"&lt;&lt;endl;<br>    };<br>};<br>//Target<br>class Usb{<br>public:<br>    virtual void isUsb()=0;<br>};<br>//对Adaptee的接口与Target接口进行适配<br>class Adapter:public Usb,private Ps2{<br>    void isUsb(){<br>        isPs2();<br>    }<br>};<br><br>int main(){<br>    Usb* usb = new Adapter();<br>    usb-&gt;isUsb();<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p><strong>对应的UML类图：</strong> <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=adaptor%20pattern">adaptor pattern</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/05/13/zhuang-shi-mo-shi-bian-cheng-shi-xian-1/index.html">装饰模式编程实现 ↗</a><a href="../../../../2019/05/06/sheng-cheng-qi-mo-shi-he-yuan-xing-mo-shi-bian-cheng-shi-xian-1/index.html">生成器模式和原型模式编程实现 ↗</a><a href="../../../../2019/04/14/chou-xiang-gong-chang-mo-shi-yu-dan-jian-mo-shi-bian-cheng-shi-xian-1/index.html">抽象工厂模式与单件模式编程实现 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

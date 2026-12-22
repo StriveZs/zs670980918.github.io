@@ -1,0 +1,393 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++实现大数自减和判断为零 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/01/26/c-shi-xian-da-shu-zi-jian-he-pan-duan-wei-ling-1/">
+<meta name="description" content="C++实现大数自减和判断为零 · 大数自减。这里我采用了一个比较简单的思想，主要是先用字符串存储大数，然后将其转换存储到一个数组中。 这里面实现自减比较简单，也是为了满足一个对于输入数据个数没有上限的问题的需求，自减是为了实现数据的输入，然后判断零来结束输入。其他的一些操作也在上面的改进，对于加法进位的话可以">
+<meta property="og:title" content="C++实现大数自减和判断为零 · StriveZs 的研究手记">
+<meta property="og:description" content="C++实现大数自减和判断为零 · 大数自减。这里我采用了一个比较简单的思想，主要是先用字符串存储大数，然后将其转换存储到一个数组中。 这里面实现自减比较简单，也是为了满足一个对于输入数据个数没有上限的问题的需求，自减是为了实现数据的输入，然后判断零来结束输入。其他的一些操作也在上面的改进，对于加法进位的话可以">
+<meta property="og:url" content="https://strivezs.com/2019/01/26/c-shi-xian-da-shu-zi-jian-he-pan-duan-wei-ling-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++实现大数自减和判断为零 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++实现大数自减和判断为零 · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++实现大数自减和判断为零 · 大数自减。这里我采用了一个比较简单的思想，主要是先用字符串存储大数，然后将其转换存储到一个数组中。 这里面实现自减比较简单，也是为了满足一个对于输入数据个数没有上限的问题的需求，自减是为了实现数据的输入，然后判断零来结束输入。其他的一些操作也在上面的改进，对于加法进位的话可以">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/01/26/c-shi-xian-da-shu-zi-jian-he-pan-duan-wei-ling-1/","name":"C++实现大数自减和判断为零 · StriveZs 的研究手记","description":"C++实现大数自减和判断为零 · 大数自减。这里我采用了一个比较简单的思想，主要是先用字符串存储大数，然后将其转换存储到一个数组中。 这里面实现自减比较简单，也是为了满足一个对于输入数据个数没有上限的问题的需求，自减是为了实现数据的输入，然后判断零来结束输入。其他的一些操作也在上面的改进，对于加法进位的话可以","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++实现大数自减和判断为零","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/01/26/c-shi-xian-da-shu-zi-jian-he-pan-duan-wei-ling-1/","datePublished":"2019-01-26"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.01.26　 /　 大数自减</div><h1>C++实现大数自减和判断为零</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++实现大数自减和判断为零"># C++实现大数自减和判断为零
+
+这里我采用了一个比较简单的思想，主要是先用字符串存储大数，然后将其转换存储到一个数组中。 这里面实现自减比较简单，也是为了满足一个对于输入数据个数没有上限的问题的需求，自减是为了实现数据的输入，然后判断零来结束输入。其他的一些操作也在上面的改进，对于加法进位的话可以考虑采用队列来存储数据。
+```
+#include&lt;iostream&gt;
+#include&lt;string&gt;
+
+using namespace std;
+//自减
+void zijian(int n\[\],int len){
+    int t = len;
+    bool flag = false;
+    do{
+        if((n\[t\]-1)&gt;=0){
+            n\[t\]--;
+            flag = true;
+        }
+        else{
+            n\[t\] = 9;
+            t--;
+        }
+    }while(flag!=true);
+}
+//判断是否为零
+bool equalZero(int n\[\],int len){
+    bool flag = true;
+    for(int i=0;i&lt;len;i++){
+        if(n\[i\]!=0){
+            flag = false;
+            break;
+        }
+    }
+    return flag;
+}
+
+int main(){
+    string number;
+    cin&gt;&gt;number;
+    int BigNum\[number.length()\];
+    for(int i=number.length()-1;i&gt;=0;i--){
+        BigNum\[i\] = number\[i\] - &#x27;0&#x27;;
+    }
+    zijian(BigNum,number.length()-1);
+    for(int i=0;i&lt;number.length();i++){
+        cout&lt;&lt;BigNum\[i\];
+    }
+    cout&lt;&lt;endl;
+    cout&lt;&lt;&quot;Is 0?:&quot;;
+    if(equalZero(BigNum,number.length())==1){
+       cout&lt;&lt;&quot;Yes&quot;&lt;&lt;endl;
+    }
+    else{
+        cout&lt;&lt;&quot;No&quot;&lt;&lt;endl;
+    }
+
+    cout&lt;&lt;endl;
+    return 0;
+}
+
+使用： （旧站配图链接已移除） 下面给出一个实现大数各种操作的C++类：
+
+#include&lt;iostream&gt;
+#include&lt;cstring&gt;
+#include&lt;iomanip&gt;
+#include&lt;algorithm&gt;
+#include&lt;cstdlib&gt;
+#include&lt;cstdio&gt;
+using namespace std;
+
+#define MAXN 9999
+#define MAXSIZE 1000
+#define DLEN 4
+
+class BigNum
+{
+private:
+    int a\[MAXSIZE\];    //可以控制大数的位数
+    int len;       //大数长度
+public:
+    BigNum(){ len = 1;memset(a,0,sizeof(a)); }   //构造函数
+    BigNum(const int);       //将一个int类型的变量转化为大数
+    BigNum(const char*);     //将一个字符串类型的变量转化为大数
+    BigNum(const BigNum &amp;);  //拷贝构造函数
+    BigNum &amp;operator=(const BigNum &amp;);   //重载赋值运算符，大数之间进行赋值运算
+
+    friend istream&amp; operator&gt;&gt;(istream&amp;,  BigNum&amp;);   //重载输入运算符
+    friend ostream&amp; operator&lt;&lt;(ostream&amp;,  BigNum&amp;);   //重载输出运算符
+
+    BigNum operator+(const BigNum &amp;) const;   //重载加法运算符，两个大数之间的相加运算
+    BigNum operator-(const BigNum &amp;) const;   //重载减法运算符，两个大数之间的相减运算
+    BigNum operator*(const BigNum &amp;) const;   //重载乘法运算符，两个大数之间的相乘运算
+    BigNum operator/(const int   &amp;) const;    //重载除法运算符，大数对一个整数进行相除运算
+
+    BigNum operator^(const int  &amp;) const;    //大数的n次方运算
+    int    operator%(const int  &amp;) const;    //大数对一个int类型的变量进行取模运算
+    bool   operator&gt;(const BigNum &amp; T)const;   //大数和另一个大数的大小比较
+    bool   operator&gt;(const int &amp; t)const;      //大数和一个int类型的变量的大小比较
+
+    void print();       //输出大数
+};
+
+BigNum::BigNum(const int b)     //将一个int类型的变量转化为大数
+{
+    int c,d = b;
+    len = 0;
+    memset(a,0,sizeof(a));
+    while(d &gt; MAXN)
+    {
+        c = d - (d / (MAXN + 1)) * (MAXN + 1);
+        d = d / (MAXN + 1);
+        a\[len++\] = c;
+    }
+    a\[len++\] = d;
+}
+BigNum::BigNum(const char*s)     //将一个字符串类型的变量转化为大数
+{
+    int t,k,index,l,i;
+    memset(a,0,sizeof(a));
+    l=strlen(s);
+    len=l/DLEN;
+    if(l%DLEN)
+        len++;
+    index=0;
+    for(i=l-1;i&gt;=0;i-=DLEN)
+    {
+        t=0;
+        k=i-DLEN+1;
+        if(k&lt;0)
+            k=0;
+        for(int j=k;j&lt;=i;j++)
+            t=t*10+s\[j\]-&#x27;0&#x27;;
+        a\[index++\]=t;
+    }
+}
+BigNum::BigNum(const BigNum &amp; T) : len(T.len)  //拷贝构造函数
+{
+    int i;
+    memset(a,0,sizeof(a));
+    for(i = 0 ; i &lt; len ; i++)
+        a\[i\] = T.a\[i\];
+}
+BigNum &amp; BigNum::operator=(const BigNum &amp; n)   //重载赋值运算符，大数之间进行赋值运算
+{
+    int i;
+    len = n.len;
+    memset(a,0,sizeof(a));
+    for(i = 0 ; i &lt; len ; i++)
+        a\[i\] = n.a\[i\];
+    return *this;
+}
+istream&amp; operator&gt;&gt;(istream &amp; in,  BigNum &amp; b)   //重载输入运算符
+{
+    char ch\[MAXSIZE*4\];
+    int i = -1;
+    in&gt;&gt;ch;
+    int l=strlen(ch);
+    int count=0,sum=0;
+    for(i=l-1;i&gt;=0;)
+    {
+        sum = 0;
+        int t=1;
+        for(int j=0;j&lt;4&amp;&amp;i&gt;=0;j++,i--,t*=10)
+        {
+            sum+=(ch\[i\]-&#x27;0&#x27;)*t;
+        }
+        b.a\[count\]=sum;
+        count++;
+    }
+    b.len =count++;
+    return in;
+
+}
+/*ostream&amp; operator&lt;&lt;(ostream&amp; out,  BigNum&amp; b)   //重载输出运算符
+{
+    int i;
+    cout &lt;&lt; b.a\[b.len - 1\];
+    for(i = b.len - 2 ; i &gt;= 0 ; i--)
+    {
+        cout.width(DLEN);
+        cout.fill(&#x27;0&#x27;);
+        cout &lt;&lt; b.a\[i\];
+    }
+    return out;
+}*/
+
+BigNum BigNum::operator+(const BigNum &amp; T) const   //两个大数之间的相加运算
+{
+    BigNum t(*this);
+    int i,big;      //位数
+    big = T.len &gt; len ? T.len : len;
+    for(i = 0 ; i &lt; big ; i++)
+    {
+        t.a\[i\] +=T.a\[i\];
+        if(t.a\[i\] &gt; MAXN)
+        {
+            t.a\[i + 1\]++;
+            t.a\[i\] -=MAXN+1;
+        }
+    }
+    if(t.a\[big\] != 0)
+        t.len = big + 1;
+    else
+        t.len = big;
+    return t;
+}
+BigNum BigNum::operator-(const BigNum &amp; T) const   //两个大数之间的相减运算
+{
+    int i,j,big;
+    bool flag;
+    BigNum t1,t2;
+    if(*this&gt;T)
+    {
+        t1=*this;
+        t2=T;
+        flag=0;
+    }
+    else
+    {
+        t1=T;
+        t2=*this;
+        flag=1;
+    }
+    big=t1.len;
+    for(i = 0 ; i &lt; big ; i++)
+    {
+        if(t1.a\[i\] &lt; t2.a\[i\])
+        {
+            j = i + 1;
+            while(t1.a\[j\] == 0)
+                j++;
+            t1.a\[j--\]--;
+            while(j &gt; i)
+                t1.a\[j--\] += MAXN;
+            t1.a\[i\] += MAXN + 1 - t2.a\[i\];
+        }
+        else
+            t1.a\[i\] -= t2.a\[i\];
+    }
+    t1.len = big;
+    while(t1.a\[len - 1\] == 0 &amp;&amp; t1.len &gt; 1)
+    {
+        t1.len--;
+        big--;
+    }
+    if(flag)
+        t1.a\[big-1\]=0-t1.a\[big-1\];
+    return t1;
+}
+
+BigNum BigNum::operator*(const BigNum &amp; T) const   //两个大数之间的相乘运算
+{
+    BigNum ret;
+    int i,j,up;
+    int temp,temp1;
+    for(i = 0 ; i &lt; len ; i++)
+    {
+        up = 0;
+        for(j = 0 ; j &lt; T.len ; j++)
+        {
+            temp = a\[i\] * T.a\[j\] + ret.a\[i + j\] + up;
+            if(temp &gt; MAXN)
+            {
+                temp1 = temp - temp / (MAXN + 1) * (MAXN + 1);
+                up = temp / (MAXN + 1);
+                ret.a\[i + j\] = temp1;
+            }
+            else
+            {
+                up = 0;
+                ret.a\[i + j\] = temp;
+            }
+        }
+        if(up != 0)
+            ret.a\[i + j\] = up;
+    }
+    ret.len = i + j;
+    while(ret.a\[ret.len - 1\] == 0 &amp;&amp; ret.len &gt; 1)
+        ret.len--;
+    return ret;
+}
+BigNum BigNum::operator/(const int &amp; b) const   //大数对一个整数进行相除运算
+{
+    BigNum ret;
+    int i,down = 0;
+    for(i = len - 1 ; i &gt;= 0 ; i--)
+    {
+        ret.a\[i\] = (a\[i\] + down * (MAXN + 1)) / b;
+        down = a\[i\] + down * (MAXN + 1) - ret.a\[i\] * b;
+    }
+    ret.len = len;
+    while(ret.a\[ret.len - 1\] == 0 &amp;&amp; ret.len &gt; 1)
+        ret.len--;
+    return ret;
+}
+int BigNum::operator %(const int &amp; b) const    //大数对一个int类型的变量进行取模运算
+{
+    int i,d=0;
+    for (i = len-1; i&gt;=0; i--)
+    {
+        d = ((d * (MAXN+1))% b + a\[i\])% b;
+    }
+    return d;
+}
+BigNum BigNum::operator^(const int &amp; n) const    //大数的n次方运算
+{
+    BigNum t,ret(1);
+    int i;
+    if(n&lt;0)
+        exit(-1);
+    if(n==0)
+        return 1;
+    if(n==1)
+        return *this;
+    int m=n;
+    while(m&gt;1)
+    {
+        t=*this;
+        for( i=1;i&lt;&lt;1&lt;=m;i&lt;&lt;=1)
+        {
+            t=t*t;
+        }
+        m-=i;
+        ret=ret*t;
+        if(m==1)
+            ret=ret*(*this);
+    }
+    return ret;
+}
+bool BigNum::operator&gt;(const BigNum &amp; T) const   //大数和另一个大数的大小比较
+{
+    int ln;
+    if(len &gt; T.len)
+        return true;
+    else if(len == T.len)
+    {
+        ln = len - 1;
+        while(a\[ln\] == T.a\[ln\] &amp;&amp; ln &gt;= 0)
+            ln--;
+        if(ln &gt;= 0 &amp;&amp; a\[ln\] &gt; T.a\[ln\])
+            return true;
+        else
+            return false;
+    }
+    else
+        return false;
+}
+bool BigNum::operator &gt;(const int &amp; t) const    //大数和一个int类型的变量的大小比较
+{
+    BigNum b(t);
+    return *this&gt;b;
+}
+
+void BigNum::print()    //输出大数
+{
+    int i;
+    //cout &lt;&lt; a\[len - 1\];
+    printf(&quot;%d&quot;,a\[len-1\]);
+    for(i = len - 2 ; i &gt;= 0 ; i--)
+    {
+        /*cout.width(DLEN);
+        cout.fill(&#x27;0&#x27;);
+        cout &lt;&lt; a\[i\];*/
+        printf(&quot;%04d&quot;,a\[i\]);
+    }
+    //cout &lt;&lt; endl;
+    printf(&quot;\\n&quot;);
+}
+```
+</textarea></div><article><p>这里我采用了一个比较简单的思想，主要是先用字符串存储大数，然后将其转换存储到一个数组中。 这里面实现自减比较简单，也是为了满足一个对于输入数据个数没有上限的问题的需求，自减是为了实现数据的输入，然后判断零来结束输入。其他的一些操作也在上面的改进，对于加法进位的话可以考虑采用队列来存储数据。</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string&gt;<br><br>using namespace std;<br>//自减<br>void zijian(int n\[\],int len){<br>    int t = len;<br>    bool flag = false;<br>    do{<br>        if((n\[t\]-1)&gt;=0){<br>            n\[t\]--;<br>            flag = true;<br>        }<br>        else{<br>            n\[t\] = 9;<br>            t--;<br>        }<br>    }while(flag!=true);<br>}<br>//判断是否为零<br>bool equalZero(int n\[\],int len){<br>    bool flag = true;<br>    for(int i=0;i&lt;len;i++){<br>        if(n\[i\]!=0){<br>            flag = false;<br>            break;<br>        }<br>    }<br>    return flag;<br>}<br><br>int main(){<br>    string number;<br>    cin&gt;&gt;number;<br>    int BigNum\[number.length()\];<br>    for(int i=number.length()-1;i&gt;=0;i--){<br>        BigNum\[i\] = number\[i\] - '0';<br>    }<br>    zijian(BigNum,number.length()-1);<br>    for(int i=0;i&lt;number.length();i++){<br>        cout&lt;&lt;BigNum\[i\];<br>    }<br>    cout&lt;&lt;endl;<br>    cout&lt;&lt;"Is 0?:";<br>    if(equalZero(BigNum,number.length())==1){<br>       cout&lt;&lt;"Yes"&lt;&lt;endl;<br>    }<br>    else{<br>        cout&lt;&lt;"No"&lt;&lt;endl;<br>    }<br><br>    cout&lt;&lt;endl;<br>    return 0;<br>}<br><br>使用： （旧站配图链接已移除） 下面给出一个实现大数各种操作的C++类：<br><br>#include&lt;iostream&gt;<br>#include&lt;cstring&gt;<br>#include&lt;iomanip&gt;<br>#include&lt;algorithm&gt;<br>#include&lt;cstdlib&gt;<br>#include&lt;cstdio&gt;<br>using namespace std;<br><br>#define MAXN 9999<br>#define MAXSIZE 1000<br>#define DLEN 4<br><br>class BigNum<br>{<br>private:<br>    int a\[MAXSIZE\];    //可以控制大数的位数<br>    int len;       //大数长度<br>public:<br>    BigNum(){ len = 1;memset(a,0,sizeof(a)); }   //构造函数<br>    BigNum(const int);       //将一个int类型的变量转化为大数<br>    BigNum(const char*);     //将一个字符串类型的变量转化为大数<br>    BigNum(const BigNum &amp;);  //拷贝构造函数<br>    BigNum &amp;operator=(const BigNum &amp;);   //重载赋值运算符，大数之间进行赋值运算<br><br>    friend istream&amp; operator&gt;&gt;(istream&amp;,  BigNum&amp;);   //重载输入运算符<br>    friend ostream&amp; operator&lt;&lt;(ostream&amp;,  BigNum&amp;);   //重载输出运算符<br><br>    BigNum operator+(const BigNum &amp;) const;   //重载加法运算符，两个大数之间的相加运算<br>    BigNum operator-(const BigNum &amp;) const;   //重载减法运算符，两个大数之间的相减运算<br>    BigNum operator*(const BigNum &amp;) const;   //重载乘法运算符，两个大数之间的相乘运算<br>    BigNum operator/(const int   &amp;) const;    //重载除法运算符，大数对一个整数进行相除运算<br><br>    BigNum operator^(const int  &amp;) const;    //大数的n次方运算<br>    int    operator%(const int  &amp;) const;    //大数对一个int类型的变量进行取模运算<br>    bool   operator&gt;(const BigNum &amp; T)const;   //大数和另一个大数的大小比较<br>    bool   operator&gt;(const int &amp; t)const;      //大数和一个int类型的变量的大小比较<br><br>    void print();       //输出大数<br>};<br><br>BigNum::BigNum(const int b)     //将一个int类型的变量转化为大数<br>{<br>    int c,d = b;<br>    len = 0;<br>    memset(a,0,sizeof(a));<br>    while(d &gt; MAXN)<br>    {<br>        c = d - (d / (MAXN + 1)) * (MAXN + 1);<br>        d = d / (MAXN + 1);<br>        a\[len++\] = c;<br>    }<br>    a\[len++\] = d;<br>}<br>BigNum::BigNum(const char*s)     //将一个字符串类型的变量转化为大数<br>{<br>    int t,k,index,l,i;<br>    memset(a,0,sizeof(a));<br>    l=strlen(s);<br>    len=l/DLEN;<br>    if(l%DLEN)<br>        len++;<br>    index=0;<br>    for(i=l-1;i&gt;=0;i-=DLEN)<br>    {<br>        t=0;<br>        k=i-DLEN+1;<br>        if(k&lt;0)<br>            k=0;<br>        for(int j=k;j&lt;=i;j++)<br>            t=t*10+s\[j\]-'0';<br>        a\[index++\]=t;<br>    }<br>}<br>BigNum::BigNum(const BigNum &amp; T) : len(T.len)  //拷贝构造函数<br>{<br>    int i;<br>    memset(a,0,sizeof(a));<br>    for(i = 0 ; i &lt; len ; i++)<br>        a\[i\] = T.a\[i\];<br>}<br>BigNum &amp; BigNum::operator=(const BigNum &amp; n)   //重载赋值运算符，大数之间进行赋值运算<br>{<br>    int i;<br>    len = n.len;<br>    memset(a,0,sizeof(a));<br>    for(i = 0 ; i &lt; len ; i++)<br>        a\[i\] = n.a\[i\];<br>    return *this;<br>}<br>istream&amp; operator&gt;&gt;(istream &amp; in,  BigNum &amp; b)   //重载输入运算符<br>{<br>    char ch\[MAXSIZE*4\];<br>    int i = -1;<br>    in&gt;&gt;ch;<br>    int l=strlen(ch);<br>    int count=0,sum=0;<br>    for(i=l-1;i&gt;=0;)<br>    {<br>        sum = 0;<br>        int t=1;<br>        for(int j=0;j&lt;4&amp;&amp;i&gt;=0;j++,i--,t*=10)<br>        {<br>            sum+=(ch\[i\]-'0')*t;<br>        }<br>        b.a\[count\]=sum;<br>        count++;<br>    }<br>    b.len =count++;<br>    return in;<br><br>}<br>/*ostream&amp; operator&lt;&lt;(ostream&amp; out,  BigNum&amp; b)   //重载输出运算符<br>{<br>    int i;<br>    cout &lt;&lt; b.a\[b.len - 1\];<br>    for(i = b.len - 2 ; i &gt;= 0 ; i--)<br>    {<br>        cout.width(DLEN);<br>        cout.fill('0');<br>        cout &lt;&lt; b.a\[i\];<br>    }<br>    return out;<br>}*/<br><br>BigNum BigNum::operator+(const BigNum &amp; T) const   //两个大数之间的相加运算<br>{<br>    BigNum t(*this);<br>    int i,big;      //位数<br>    big = T.len &gt; len ? T.len : len;<br>    for(i = 0 ; i &lt; big ; i++)<br>    {<br>        t.a\[i\] +=T.a\[i\];<br>        if(t.a\[i\] &gt; MAXN)<br>        {<br>            t.a\[i + 1\]++;<br>            t.a\[i\] -=MAXN+1;<br>        }<br>    }<br>    if(t.a\[big\] != 0)<br>        t.len = big + 1;<br>    else<br>        t.len = big;<br>    return t;<br>}<br>BigNum BigNum::operator-(const BigNum &amp; T) const   //两个大数之间的相减运算<br>{<br>    int i,j,big;<br>    bool flag;<br>    BigNum t1,t2;<br>    if(*this&gt;T)<br>    {<br>        t1=*this;<br>        t2=T;<br>        flag=0;<br>    }<br>    else<br>    {<br>        t1=T;<br>        t2=*this;<br>        flag=1;<br>    }<br>    big=t1.len;<br>    for(i = 0 ; i &lt; big ; i++)<br>    {<br>        if(t1.a\[i\] &lt; t2.a\[i\])<br>        {<br>            j = i + 1;<br>            while(t1.a\[j\] == 0)<br>                j++;<br>            t1.a\[j--\]--;<br>            while(j &gt; i)<br>                t1.a\[j--\] += MAXN;<br>            t1.a\[i\] += MAXN + 1 - t2.a\[i\];<br>        }<br>        else<br>            t1.a\[i\] -= t2.a\[i\];<br>    }<br>    t1.len = big;<br>    while(t1.a\[len - 1\] == 0 &amp;&amp; t1.len &gt; 1)<br>    {<br>        t1.len--;<br>        big--;<br>    }<br>    if(flag)<br>        t1.a\[big-1\]=0-t1.a\[big-1\];<br>    return t1;<br>}<br><br>BigNum BigNum::operator*(const BigNum &amp; T) const   //两个大数之间的相乘运算<br>{<br>    BigNum ret;<br>    int i,j,up;<br>    int temp,temp1;<br>    for(i = 0 ; i &lt; len ; i++)<br>    {<br>        up = 0;<br>        for(j = 0 ; j &lt; T.len ; j++)<br>        {<br>            temp = a\[i\] * T.a\[j\] + ret.a\[i + j\] + up;<br>            if(temp &gt; MAXN)<br>            {<br>                temp1 = temp - temp / (MAXN + 1) * (MAXN + 1);<br>                up = temp / (MAXN + 1);<br>                ret.a\[i + j\] = temp1;<br>            }<br>            else<br>            {<br>                up = 0;<br>                ret.a\[i + j\] = temp;<br>            }<br>        }<br>        if(up != 0)<br>            ret.a\[i + j\] = up;<br>    }<br>    ret.len = i + j;<br>    while(ret.a\[ret.len - 1\] == 0 &amp;&amp; ret.len &gt; 1)<br>        ret.len--;<br>    return ret;<br>}<br>BigNum BigNum::operator/(const int &amp; b) const   //大数对一个整数进行相除运算<br>{<br>    BigNum ret;<br>    int i,down = 0;<br>    for(i = len - 1 ; i &gt;= 0 ; i--)<br>    {<br>        ret.a\[i\] = (a\[i\] + down * (MAXN + 1)) / b;<br>        down = a\[i\] + down * (MAXN + 1) - ret.a\[i\] * b;<br>    }<br>    ret.len = len;<br>    while(ret.a\[ret.len - 1\] == 0 &amp;&amp; ret.len &gt; 1)<br>        ret.len--;<br>    return ret;<br>}<br>int BigNum::operator %(const int &amp; b) const    //大数对一个int类型的变量进行取模运算<br>{<br>    int i,d=0;<br>    for (i = len-1; i&gt;=0; i--)<br>    {<br>        d = ((d * (MAXN+1))% b + a\[i\])% b;<br>    }<br>    return d;<br>}<br>BigNum BigNum::operator^(const int &amp; n) const    //大数的n次方运算<br>{<br>    BigNum t,ret(1);<br>    int i;<br>    if(n&lt;0)<br>        exit(-1);<br>    if(n==0)<br>        return 1;<br>    if(n==1)<br>        return *this;<br>    int m=n;<br>    while(m&gt;1)<br>    {<br>        t=*this;<br>        for( i=1;i&lt;&lt;1&lt;=m;i&lt;&lt;=1)<br>        {<br>            t=t*t;<br>        }<br>        m-=i;<br>        ret=ret*t;<br>        if(m==1)<br>            ret=ret*(*this);<br>    }<br>    return ret;<br>}<br>bool BigNum::operator&gt;(const BigNum &amp; T) const   //大数和另一个大数的大小比较<br>{<br>    int ln;<br>    if(len &gt; T.len)<br>        return true;<br>    else if(len == T.len)<br>    {<br>        ln = len - 1;<br>        while(a\[ln\] == T.a\[ln\] &amp;&amp; ln &gt;= 0)<br>            ln--;<br>        if(ln &gt;= 0 &amp;&amp; a\[ln\] &gt; T.a\[ln\])<br>            return true;<br>        else<br>            return false;<br>    }<br>    else<br>        return false;<br>}<br>bool BigNum::operator &gt;(const int &amp; t) const    //大数和一个int类型的变量的大小比较<br>{<br>    BigNum b(t);<br>    return *this&gt;b;<br>}<br><br>void BigNum::print()    //输出大数<br>{<br>    int i;<br>    //cout &lt;&lt; a\[len - 1\];<br>    printf("%d",a\[len-1\]);<br>    for(i = len - 2 ; i &gt;= 0 ; i--)<br>    {<br>        /*cout.width(DLEN);<br>        cout.fill('0');<br>        cout &lt;&lt; a\[i\];*/<br>        printf("%04d",a\[i\]);<br>    }<br>    //cout &lt;&lt; endl;<br>    printf("\\n");<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E4%B8%8E%E7%BB%93%E6%9E%84">算法与结构</a><a href="../../../../archive.html?tag=%E5%A4%A7%E6%95%B0%E8%87%AA%E5%87%8F">大数自减</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/01/19/python-shi-xian-kuai-su-pai-xu-bing-qie-dui-sort-jin-xing-jie-shao-1/index.html">Python实现快速排序并且对sort进行介绍 ↗</a><a href="../../../../2019/02/07/c-shi-xian-da-shu-de-jia-jian-cheng-chu-1/index.html">C++ 实现大数的加减乘除 ↗</a><a href="../../../../2018/08/19/ji-yu-ga-de-tsp-suan-fa-1/index.html">基于GA的TSP算法 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

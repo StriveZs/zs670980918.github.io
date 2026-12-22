@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1093（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1093-yi-ji-1/">
+<meta name="description" content="Pat_1093（乙级） · PAT。1093 字符串A+B （20 分) 原文地址 给定两个字符串 A 和 B，本题要求你输出 A+B，即两个字符串的并集。要求先输出 A，再输出 B，但 重复的字符必须被剔除 。 ¶ 输入格式： 输入在两行中分别给出 A 和 B，均为长度不超过 10​6​​的、由可见 AS">
+<meta property="og:title" content="Pat_1093（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1093（乙级） · PAT。1093 字符串A+B （20 分) 原文地址 给定两个字符串 A 和 B，本题要求你输出 A+B，即两个字符串的并集。要求先输出 A，再输出 B，但 重复的字符必须被剔除 。 ¶ 输入格式： 输入在两行中分别给出 A 和 B，均为长度不超过 10​6​​的、由可见 AS">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1093-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1093（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1093（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1093（乙级） · PAT。1093 字符串A+B （20 分) 原文地址 给定两个字符串 A 和 B，本题要求你输出 A+B，即两个字符串的并集。要求先输出 A，再输出 B，但 重复的字符必须被剔除 。 ¶ 输入格式： 输入在两行中分别给出 A 和 B，均为长度不超过 10​6​​的、由可见 AS">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1093-yi-ji-1/","name":"Pat_1093（乙级） · StriveZs 的研究手记","description":"Pat_1093（乙级） · PAT。1093 字符串A+B （20 分) 原文地址 给定两个字符串 A 和 B，本题要求你输出 A+B，即两个字符串的并集。要求先输出 A，再输出 B，但 重复的字符必须被剔除 。 ¶ 输入格式： 输入在两行中分别给出 A 和 B，均为长度不超过 10​6​​的、由可见 AS","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1093（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1093-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1093（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1093（乙级）"># Pat_1093（乙级）
+
+1093 字符串A+B （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/1071785884776722432)
+
+给定两个字符串 A 和 B，本题要求你输出 A+B，即两个字符串的并集。要求先输出 A，再输出 B，但**重复的字符必须被剔除**。
+
+### 输入格式：
+
+输入在两行中分别给出 A 和 B，均为长度不超过 10​6​​的、由可见 ASCII 字符 (即码值为32~126)和空格组成的、由回车标识结束的非空字符串。
+
+### 输出格式：
+
+在一行中输出题面要求的 A 和 B 的和。
+
+### 输入样例：
+```
+    This is a sample test
+    to show you_How it works
+```
+
+### 输出样例：
+```
+    This ampletowyu_Hrk
+```
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+#include&lt;vector&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+
+int main(){
+    string s1,s2;
+    getline(cin,s1);
+    getline(cin,s2);
+    vector&lt;char&gt; dir;
+    for(int i=0;i&lt;s1.length();i++){
+        if(find(dir.begin(),dir.end(),s1\[i\]) == dir.end()){
+            cout&lt;&lt;s1\[i\];
+            dir.push_back(s1\[i\]);
+        }
+    }
+    for(int i=0;i&lt;s2.length();i++){
+        if(find(dir.begin(),dir.end(),s2\[i\]) == dir.end()){
+            cout&lt;&lt;s2\[i\];
+            dir.push_back(s2\[i\]);
+        }
+    }
+    cout&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1093 字符串A+B （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/1071785884776722432" rel="noreferrer">原文地址</a></p>
+<p>给定两个字符串 A 和 B，本题要求你输出 A+B，即两个字符串的并集。要求先输出 A，再输出 B，但<strong>重复的字符必须被剔除</strong>。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在两行中分别给出 A 和 B，均为长度不超过 10​6​​的、由可见 ASCII 字符 (即码值为32~126)和空格组成的、由回车标识结束的非空字符串。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出题面要求的 A 和 B 的和。</p>
+<h3><a>¶</a>输入样例：</h3>
+<figure><table><tr><td><pre>This is a sample test<br>to show you_How it works<br></pre></td></tr></table></figure>
+<h3><a>¶</a>输出样例：</h3>
+<figure><table><tr><td><pre>This ampletowyu_Hrk<br></pre></td></tr></table></figure>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br>#include&lt;vector&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br><br>int main(){<br>    string s1,s2;<br>    getline(cin,s1);<br>    getline(cin,s2);<br>    vector&lt;char&gt; dir;<br>    for(int i=0;i&lt;s1.length();i++){<br>        if(find(dir.begin(),dir.end(),s1\[i\]) == dir.end()){<br>            cout&lt;&lt;s1\[i\];<br>            dir.push_back(s1\[i\]);<br>        }<br>    }<br>    for(int i=0;i&lt;s2.length();i++){<br>        if(find(dir.begin(),dir.end(),s2\[i\]) == dir.end()){<br>            cout&lt;&lt;s2\[i\];<br>            dir.push_back(s2\[i\]);<br>        }<br>    }<br>    cout&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1094-yi-ji-1/index.html">Pat_1094（乙级） ↗</a><a href="../../../../2019/03/18/pat-1092-yi-ji-1/index.html">Pat_1092（乙级） ↗</a><a href="../../../../2019/03/18/pat-1095-yi-ji-1/index.html">Pat_1095（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.14 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/01/20/LeetCode%E7%AC%AC%E5%8D%81%E5%9B%9B%E9%A2%98/">
+<meta name="description" content="LeetCode No.14 · 编程、LeetCode、OJ。LeetCode第十四题 ¶ 题目描述 编写一个函数来查找字符串数组中的最长公共前缀。 如果不存在公共前缀，返回空字符串 “”。 示例 1： 输入：strs = [&quot;flower&quot;,&quot;flow&quot;,&quot;flight&quot;] 输出：&quot;fl&quot; 示例 2： 输">
+<meta property="og:title" content="LeetCode No.14 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.14 · 编程、LeetCode、OJ。LeetCode第十四题 ¶ 题目描述 编写一个函数来查找字符串数组中的最长公共前缀。 如果不存在公共前缀，返回空字符串 “”。 示例 1： 输入：strs = [&quot;flower&quot;,&quot;flow&quot;,&quot;flight&quot;] 输出：&quot;fl&quot; 示例 2： 输">
+<meta property="og:url" content="https://strivezs.com/2021/01/20/LeetCode%E7%AC%AC%E5%8D%81%E5%9B%9B%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.14 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.14 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.14 · 编程、LeetCode、OJ。LeetCode第十四题 ¶ 题目描述 编写一个函数来查找字符串数组中的最长公共前缀。 如果不存在公共前缀，返回空字符串 “”。 示例 1： 输入：strs = [&quot;flower&quot;,&quot;flow&quot;,&quot;flight&quot;] 输出：&quot;fl&quot; 示例 2： 输">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/01/20/LeetCode%E7%AC%AC%E5%8D%81%E5%9B%9B%E9%A2%98/","name":"LeetCode No.14 · StriveZs 的研究手记","description":"LeetCode No.14 · 编程、LeetCode、OJ。LeetCode第十四题 ¶ 题目描述 编写一个函数来查找字符串数组中的最长公共前缀。 如果不存在公共前缀，返回空字符串 “”。 示例 1： 输入：strs = [\"flower\",\"flow\",\"flight\"] 输出：\"fl\" 示例 2： 输","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.14","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/01/20/LeetCode%E7%AC%AC%E5%8D%81%E5%9B%9B%E9%A2%98/","datePublished":"2021-01-20"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.01.20　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.14</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.14"># LeetCode No.14
+
+# LeetCode第十四题
+## 题目描述
+编写一个函数来查找字符串数组中的最长公共前缀。
+
+如果不存在公共前缀，返回空字符串 &quot;&quot;。
+
+ 
+```
+示例 1：
+
+输入：strs = [&quot;flower&quot;,&quot;flow&quot;,&quot;flight&quot;]
+输出：&quot;fl&quot;
+示例 2：
+
+输入：strs = [&quot;dog&quot;,&quot;racecar&quot;,&quot;car&quot;]
+输出：&quot;&quot;
+解释：输入不存在公共前缀。
+ 
+
+提示：
+
+0 &lt;= strs.length &lt;= 200
+0 &lt;= strs[i].length &lt;= 200
+strs[i] 仅由小写英文字母组成
+```
+## 代码
+```
+import re
+
+class Solution(object):
+    def longestCommonPrefix(self, strs):
+        &quot;&quot;&quot;
+        :type strs: List[str]
+        :rtype: str
+        &quot;&quot;&quot;
+        if len(strs) == 0:
+            return &quot;&quot;
+        if len(strs) == 1:
+            return strs[0]
+        if strs[0] == &#x27;&#x27;:
+            return &quot;&quot;
+        commanForward = &#x27;&#x27;
+        flag = False
+        index = -1
+        for i in range(len(strs[0])):
+            commanForward += strs[0][i]
+            j = 1
+            while j &lt; len(strs):
+                if commanForward != strs[j][0:i+1]:
+                    index = i
+                    flag = True
+                    break
+                j += 1
+            if flag:
+                break
+            if ~flag:
+                index = i+1
+        if index == -1:
+            return &quot;&quot;
+        else:
+            return strs[0][0:index]
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.longestCommonPrefix([&quot;a&quot;,&quot;a&quot;,&quot;b&quot;]))
+
+```
+</textarea></div><article><h1>LeetCode第十四题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>编写一个函数来查找字符串数组中的最长公共前缀。</p>
+<p>如果不存在公共前缀，返回空字符串 “”。</p>
+<p></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：strs = ["flower","flow","flight"]<br>输出："fl"<br>示例 2：<br><br>输入：strs = ["dog","racecar","car"]<br>输出：""<br>解释：输入不存在公共前缀。<br> <br><br>提示：<br><br>0 &lt;= strs.length &lt;= 200<br>0 &lt;= strs[i].length &lt;= 200<br>strs[i] 仅由小写英文字母组成<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>import re<br><br>class Solution(object):<br>    def longestCommonPrefix(self, strs):<br>        """<br>        :type strs: List[str]<br>        :rtype: str<br>        """<br>        if len(strs) == 0:<br>            return ""<br>        if len(strs) == 1:<br>            return strs[0]<br>        if strs[0] == '':<br>            return ""<br>        commanForward = ''<br>        flag = False<br>        index = -1<br>        for i in range(len(strs[0])):<br>            commanForward += strs[0][i]<br>            j = 1<br>            while j &lt; len(strs):<br>                if commanForward != strs[j][0:i+1]:<br>                    index = i<br>                    flag = True<br>                    break<br>                j += 1<br>            if flag:<br>                break<br>            if ~flag:<br>                index = i+1<br>        if index == -1:<br>            return ""<br>        else:<br>            return strs[0][0:index]<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.longestCommonPrefix(["a","a","b"]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/01/21/LeetCode%E7%AC%AC%E5%8D%81%E4%BA%94%E9%A2%98/index.html">LeetCode No.14 ↗</a><a href="../../../../2021/01/20/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%89%E9%A2%98/index.html">LeetCode No.13 ↗</a><a href="../../../../2021/01/22/LeetCode%E7%AC%AC%E5%8D%81%E5%85%AD%E9%A2%98/index.html">LeetCode No.16 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

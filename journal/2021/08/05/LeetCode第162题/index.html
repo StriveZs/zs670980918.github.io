@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.162 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/08/05/LeetCode%E7%AC%AC162%E9%A2%98/">
+<meta name="description" content="LeetCode No.162 · 编程、LeetCode、OJ。LeetCode第162题—寻找峰值 前几天老忘了更新，我错了。QAQ 最新研究一下VSCode刷LeetCode好方便好舒服。 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 峰值元素是指其值大于左右相">
+<meta property="og:title" content="LeetCode No.162 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.162 · 编程、LeetCode、OJ。LeetCode第162题—寻找峰值 前几天老忘了更新，我错了。QAQ 最新研究一下VSCode刷LeetCode好方便好舒服。 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 峰值元素是指其值大于左右相">
+<meta property="og:url" content="https://strivezs.com/2021/08/05/LeetCode%E7%AC%AC162%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.162 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.162 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.162 · 编程、LeetCode、OJ。LeetCode第162题—寻找峰值 前几天老忘了更新，我错了。QAQ 最新研究一下VSCode刷LeetCode好方便好舒服。 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 峰值元素是指其值大于左右相">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/08/05/LeetCode%E7%AC%AC162%E9%A2%98/","name":"LeetCode No.162 · StriveZs 的研究手记","description":"LeetCode No.162 · 编程、LeetCode、OJ。LeetCode第162题—寻找峰值 前几天老忘了更新，我错了。QAQ 最新研究一下VSCode刷LeetCode好方便好舒服。 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 峰值元素是指其值大于左右相","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.162","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/08/05/LeetCode%E7%AC%AC162%E9%A2%98/","datePublished":"2021-08-05"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.08.05　 /　 编程 · LeetCode · OJ · 二分查找</div><h1>LeetCode No.162</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.162"># LeetCode No.162
+
+# LeetCode第162题—寻找峰值
+
+前几天老忘了更新，我错了。QAQ  
+最新研究一下VSCode刷LeetCode好方便好舒服。
+
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+峰值元素是指其值大于左右相邻值的元素。
+
+给你一个输入数组 nums，找到峰值元素并返回其索引。数组可能包含多个峰值，在这种情况下，返回 任何一个峰值 所在位置即可。
+
+你可以假设 nums[-1] = nums[n] = -∞ 。
+
+``` 
+
+示例 1：
+
+输入：nums = [1,2,3,1]
+输出：2
+解释：3 是峰值元素，你的函数应该返回其索引 2。
+示例 2：
+
+输入：nums = [1,2,1,3,5,6,4]
+输出：1 或 5 
+解释：你的函数可以返回索引 1，其峰值元素为 2；
+     或者返回索引 5， 其峰值元素为 6。
+ 
+
+提示：
+
+1 &lt;= nums.length &lt;= 1000
+-231 &lt;= nums[i] &lt;= 231 - 1
+对于所有有效的 i 都有 nums[i] != nums[i + 1]
+```
+## 代码
+```
+#
+# @lc app=leetcode.cn id=162 lang=python
+#
+# [162] 寻找峰值
+#
+
+# @lc code=start
+class Solution(object):
+    def findPeakElement(self, nums):
+        &quot;&quot;&quot;
+        峰值元素是指其值大于左右相邻值的元素，nums[-1] = nums[n] = -∞ 
+        那么就表示只要第一个元素大于它右边的元素，就是峰值，最后一个元素大于它左边的元素，就是峰值
+        其他的遍历就好了
+        :type nums: List[int]
+        :rtype: int
+        &quot;&quot;&quot;
+        if len(nums) == 0:
+            return None
+        if len(nums) == 1:
+            return 0
+        res = [] # 结果存储
+        for i in range(len(nums)):
+            if i == 0:
+                if nums[i] &gt; nums[i+1]:
+                    return i
+                    
+            elif i == len(nums)-1:
+                if nums[i] &gt; nums[i-1]:
+                    return i
+            else:
+                if nums[i] &gt; nums[i-1] and nums[i] &gt; nums[i+1]:
+                    return i
+        return None
+# @lc code=end
+
+
+```
+</textarea></div><article><h1>LeetCode第162题—寻找峰值</h1>
+<p>前几天老忘了更新，我错了。QAQ<br>
+最新研究一下VSCode刷LeetCode好方便好舒服。</p>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>峰值元素是指其值大于左右相邻值的元素。</p>
+<p>给你一个输入数组 nums，找到峰值元素并返回其索引。数组可能包含多个峰值，在这种情况下，返回 任何一个峰值 所在位置即可。</p>
+<p>你可以假设 nums[-1] = nums[n] = -∞ 。</p>
+<figure><table><tr><td><pre><br>示例 1：<br><br>输入：nums = [1,2,3,1]<br>输出：2<br>解释：3 是峰值元素，你的函数应该返回其索引 2。<br>示例 2：<br><br>输入：nums = [1,2,1,3,5,6,4]<br>输出：1 或 5 <br>解释：你的函数可以返回索引 1，其峰值元素为 2；<br>     或者返回索引 5， 其峰值元素为 6。<br> <br><br>提示：<br><br>1 &lt;= nums.length &lt;= 1000<br>-231 &lt;= nums[i] &lt;= 231 - 1<br>对于所有有效的 i 都有 nums[i] != nums[i + 1]<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>#<br># @lc app=leetcode.cn id=162 lang=python<br>#<br># [162] 寻找峰值<br>#<br><br># @lc code=start<br>class Solution(object):<br>    def findPeakElement(self, nums):<br>        """<br>        峰值元素是指其值大于左右相邻值的元素，nums[-1] = nums[n] = -∞ <br>        那么就表示只要第一个元素大于它右边的元素，就是峰值，最后一个元素大于它左边的元素，就是峰值<br>        其他的遍历就好了<br>        :type nums: List[int]<br>        :rtype: int<br>        """<br>        if len(nums) == 0:<br>            return None<br>        if len(nums) == 1:<br>            return 0<br>        res = [] # 结果存储<br>        for i in range(len(nums)):<br>            if i == 0:<br>                if nums[i] &gt; nums[i+1]:<br>                    return i<br>                    <br>            elif i == len(nums)-1:<br>                if nums[i] &gt; nums[i-1]:<br>                    return i<br>            else:<br>                if nums[i] &gt; nums[i-1] and nums[i] &gt; nums[i+1]:<br>                    return i<br>        return None<br># @lc code=end<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E4%BA%8C%E5%88%86%E6%9F%A5%E6%89%BE">二分查找</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/07/31/LeetCode%E7%AC%AC154%E9%A2%98/index.html">LeetCode No.154 ↗</a><a href="../../../../2021/07/28/LeetCode%E7%AC%AC153%E9%A2%98/index.html">LeetCode No.153 ↗</a><a href="../../../../2021/04/11/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%B8%80%E9%A2%98/index.html">LeetCode No.81 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

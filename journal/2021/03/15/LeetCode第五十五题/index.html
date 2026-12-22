@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.55 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/03/15/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E4%BA%94%E9%A2%98/">
+<meta name="description" content="LeetCode No.55 · 编程、LeetCode、OJ。LeetCode第五十五题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个非负整数数组 nums ，你最初位于数组的 第一个下标 。 数组中的每个元素代表你在该位置可以跳跃的最大长度。 判断你是否">
+<meta property="og:title" content="LeetCode No.55 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.55 · 编程、LeetCode、OJ。LeetCode第五十五题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个非负整数数组 nums ，你最初位于数组的 第一个下标 。 数组中的每个元素代表你在该位置可以跳跃的最大长度。 判断你是否">
+<meta property="og:url" content="https://strivezs.com/2021/03/15/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E4%BA%94%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.55 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.55 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.55 · 编程、LeetCode、OJ。LeetCode第五十五题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个非负整数数组 nums ，你最初位于数组的 第一个下标 。 数组中的每个元素代表你在该位置可以跳跃的最大长度。 判断你是否">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/03/15/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E4%BA%94%E9%A2%98/","name":"LeetCode No.55 · StriveZs 的研究手记","description":"LeetCode No.55 · 编程、LeetCode、OJ。LeetCode第五十五题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个非负整数数组 nums ，你最初位于数组的 第一个下标 。 数组中的每个元素代表你在该位置可以跳跃的最大长度。 判断你是否","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.55","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/03/15/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E4%BA%94%E9%A2%98/","datePublished":"2021-03-15"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.03.15　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.55</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.55"># LeetCode No.55
+
+# LeetCode第五十五题
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+## 题目描述
+给定一个非负整数数组 nums ，你最初位于数组的 第一个下标 。
+
+数组中的每个元素代表你在该位置可以跳跃的最大长度。
+
+判断你是否能够到达最后一个下标。
+
+ 
+```
+示例 1：
+
+输入：nums = [2,3,1,1,4]
+输出：true
+解释：可以先跳 1 步，从下标 0 到达下标 1, 然后再从下标 1 跳 3 步到达最后一个下标。
+示例 2：
+
+输入：nums = [3,2,1,0,4]
+输出：false
+解释：无论怎样，总会到达下标为 3 的位置。但该下标的最大跳跃长度是 0 ， 所以永远不可能到达最后一个下标。
+ 
+
+提示：
+
+1 &lt;= nums.length &lt;= 3 * 104
+0 &lt;= nums[i] &lt;= 105
+```
+## 代码
+```
+class Solution(object):
+    # 动态规划——超时版本
+    def timeout_canJump(self, nums):
+        &quot;&quot;&quot;
+        :type nums: List[int]
+        :rtype: bool
+
+        核心思想：
+                类似之前做过的那道题《跳跃游戏II》，同样可以用动态规划来进行代码的编写
+        &quot;&quot;&quot;
+        dp = [len(nums)+1 for i in range(len(nums))]  # 每个dp的值表示的是到当前位置的最小步数
+        dp[0] = 0 # 表示到达第一个位置的最小步数为0
+
+        for i in range(1,len(nums)): # 不算初始位置，选择从i之前位置到i的最短距离
+            for j in range(0,i):
+                if nums[j] &gt;= i-j: # 表示可以一步从j到i
+                    dp[i] = min(dp[i],dp[j]+1)
+
+        if dp[-1] != len(nums)+1:
+            return True
+        else:
+            return False
+    # AC版本
+    def canJump(self, nums):
+        &quot;&quot;&quot;
+        :type nums: List[int]
+        :rtype: bool
+
+        核心思想:
+                上个动态规划版本成功超时了，下面考虑用其他的办法
+                其他的办法, 分为以下几点:
+                    1) 从右往左考虑
+                    2) 找到为0的位置，判断0之前是否有元素能够跨过0，如果没有则返回False
+                    3) 除0之外的位置，由于不需要像跳跃游戏II中考虑最短步数，因此均可以到达
+        &quot;&quot;&quot;
+        if 0 not in nums:
+            return True
+        if len(nums) == 1 and nums[0] == 0:
+            return True
+        i = len(nums)-2 # 从最后一个元素考虑
+        while i &gt;= 0:
+            if nums[i] == 0:
+                flag = True
+                for j in range(0,i):
+                    if nums[j] &gt; i-j:
+                        flag = False
+                        break
+                if flag:
+                    return False
+            i -= 1
+        return True
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.canJump(nums = [3,2,1,0,4]))
+
+```
+</textarea></div><article><h1>LeetCode第五十五题</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个非负整数数组 nums ，你最初位于数组的 第一个下标 。</p>
+<p>数组中的每个元素代表你在该位置可以跳跃的最大长度。</p>
+<p>判断你是否能够到达最后一个下标。</p>
+<p></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：nums = [2,3,1,1,4]<br>输出：true<br>解释：可以先跳 1 步，从下标 0 到达下标 1, 然后再从下标 1 跳 3 步到达最后一个下标。<br>示例 2：<br><br>输入：nums = [3,2,1,0,4]<br>输出：false<br>解释：无论怎样，总会到达下标为 3 的位置。但该下标的最大跳跃长度是 0 ， 所以永远不可能到达最后一个下标。<br> <br><br>提示：<br><br>1 &lt;= nums.length &lt;= 3 * 104<br>0 &lt;= nums[i] &lt;= 105<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    # 动态规划——超时版本<br>    def timeout_canJump(self, nums):<br>        """<br>        :type nums: List[int]<br>        :rtype: bool<br><br>        核心思想：<br>                类似之前做过的那道题《跳跃游戏II》，同样可以用动态规划来进行代码的编写<br>        """<br>        dp = [len(nums)+1 for i in range(len(nums))]  # 每个dp的值表示的是到当前位置的最小步数<br>        dp[0] = 0 # 表示到达第一个位置的最小步数为0<br><br>        for i in range(1,len(nums)): # 不算初始位置，选择从i之前位置到i的最短距离<br>            for j in range(0,i):<br>                if nums[j] &gt;= i-j: # 表示可以一步从j到i<br>                    dp[i] = min(dp[i],dp[j]+1)<br><br>        if dp[-1] != len(nums)+1:<br>            return True<br>        else:<br>            return False<br>    # AC版本<br>    def canJump(self, nums):<br>        """<br>        :type nums: List[int]<br>        :rtype: bool<br><br>        核心思想:<br>                上个动态规划版本成功超时了，下面考虑用其他的办法<br>                其他的办法, 分为以下几点:<br>                    1) 从右往左考虑<br>                    2) 找到为0的位置，判断0之前是否有元素能够跨过0，如果没有则返回False<br>                    3) 除0之外的位置，由于不需要像跳跃游戏II中考虑最短步数，因此均可以到达<br>        """<br>        if 0 not in nums:<br>            return True<br>        if len(nums) == 1 and nums[0] == 0:<br>            return True<br>        i = len(nums)-2 # 从最后一个元素考虑<br>        while i &gt;= 0:<br>            if nums[i] == 0:<br>                flag = True<br>                for j in range(0,i):<br>                    if nums[j] &gt; i-j:<br>                        flag = False<br>                        break<br>                if flag:<br>                    return False<br>            i -= 1<br>        return True<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.canJump(nums = [3,2,1,0,4]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/03/16/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E5%85%AD%E9%A2%98/index.html">LeetCode No.56 ↗</a><a href="../../../../2021/03/14/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E5%9B%9B%E9%A2%98/index.html">LeetCode No.54 ↗</a><a href="../../../../2021/03/18/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E5%85%AB%E9%A2%98/index.html">LeetCode No.58 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

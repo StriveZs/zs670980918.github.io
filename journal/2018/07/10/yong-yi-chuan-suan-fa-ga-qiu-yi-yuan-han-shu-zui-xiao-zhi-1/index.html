@@ -1,0 +1,344 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>用遗传算法（GA）求一元函数最小值 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/07/10/yong-yi-chuan-suan-fa-ga-qiu-yi-yuan-han-shu-zui-xiao-zhi-1/">
+<meta name="description" content="用遗传算法（GA）求一元函数最小值 · MATLAB、遗传算法、优化算法。查看原文配图（旧图床）↗ 遗传算法简介： 该算法是一种进化算法，其基本原理是效仿生物界中的“物竞天择，适者生存”的演化原则，遗传算法是把问题参数编码为染色体，然后利用迭代的方式进行选择、交叉以及变异等运算来交换群中染色体的信息最终生成符">
+<meta property="og:title" content="用遗传算法（GA）求一元函数最小值 · StriveZs 的研究手记">
+<meta property="og:description" content="用遗传算法（GA）求一元函数最小值 · MATLAB、遗传算法、优化算法。查看原文配图（旧图床）↗ 遗传算法简介： 该算法是一种进化算法，其基本原理是效仿生物界中的“物竞天择，适者生存”的演化原则，遗传算法是把问题参数编码为染色体，然后利用迭代的方式进行选择、交叉以及变异等运算来交换群中染色体的信息最终生成符">
+<meta property="og:url" content="https://strivezs.com/2018/07/10/yong-yi-chuan-suan-fa-ga-qiu-yi-yuan-han-shu-zui-xiao-zhi-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="用遗传算法（GA）求一元函数最小值 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="用遗传算法（GA）求一元函数最小值 · StriveZs 的研究手记">
+<meta name="twitter:description" content="用遗传算法（GA）求一元函数最小值 · MATLAB、遗传算法、优化算法。查看原文配图（旧图床）↗ 遗传算法简介： 该算法是一种进化算法，其基本原理是效仿生物界中的“物竞天择，适者生存”的演化原则，遗传算法是把问题参数编码为染色体，然后利用迭代的方式进行选择、交叉以及变异等运算来交换群中染色体的信息最终生成符">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/07/10/yong-yi-chuan-suan-fa-ga-qiu-yi-yuan-han-shu-zui-xiao-zhi-1/","name":"用遗传算法（GA）求一元函数最小值 · StriveZs 的研究手记","description":"用遗传算法（GA）求一元函数最小值 · MATLAB、遗传算法、优化算法。查看原文配图（旧图床）↗ 遗传算法简介： 该算法是一种进化算法，其基本原理是效仿生物界中的“物竞天择，适者生存”的演化原则，遗传算法是把问题参数编码为染色体，然后利用迭代的方式进行选择、交叉以及变异等运算来交换群中染色体的信息最终生成符","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"用遗传算法（GA）求一元函数最小值","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/07/10/yong-yi-chuan-suan-fa-ga-qiu-yi-yuan-han-shu-zui-xiao-zhi-1/","datePublished":"2018-07-10"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.07.10　 /　 MATLAB · 遗传算法 · 优化算法</div><h1>用遗传算法（GA）求一元函数最小值</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="用遗传算法（GA）求一元函数最小值"># 用遗传算法（GA）求一元函数最小值
+
+（旧站配图链接已移除） **遗传算法简介：** 该算法是一种进化算法，其基本原理是效仿生物界中的“物竞天择，适者生存”的演化原则，遗传算法是把问题参数编码为染色体，然后利用迭代的方式进行选择、交叉以及变异等运算来交换群中染色体的信息最终生成符合优化目标的染色体。   在遗传算法中，染色体对应的是数据或数组，通常是由一维的串结构数据来表示，串各个位置对应的基因的取值。基因组成的串就是染色体、或者称为基因型个体。一定数量的个体组成了群体。群体中个体的数目称为群体大小，也成为群体规模，而各个个体对应的适应程度叫做适应度。 **  遗传算法的步骤：**
+
+*   编码：将解空间的解数据表示成遗传算法的基因型串数据，串数据的组合便构成了解
+*   初始种群产生：随机产生N个基因型串数据，这N个染色体构成一个群体
+*   适应度评估：评价染色体个体的优劣性
+*   选择：从群体中选择出好的染色体，让它们生存下去，这样有机会把优良的基因遗传给子代。
+*   交叉：使用基因型的交叉可以得到新一代的个体
+*   变异：：变异首先在群体种随机选择一个个体，对于选中的个体以一定的概率随机地改变串结构数据中的某个值。
+
+**在Matlab中可以使用遗传算法工具箱（gatbx），关于工具箱安装我会出一个具体的博文。** 介绍一下遗传算法工具箱的主要函数列表：
+
+函数分类
+
+函数
+
+功能  
+
+  选择函数
+
+reins
+
+一致随机和基于适应度的重插入
+
+rws
+
+轮盘选择
+
+select
+
+高级选择例程
+
+sus
+
+随机便利采样
+
+            交叉算子
+
+recdis
+
+离散重组
+
+recint
+
+中间重组
+
+recline
+
+线性重组
+
+recmut
+
+具有变异特征的线性重组
+
+recombin
+
+高级重组算子
+
+xovdp
+
+两点交叉算子
+
+xovdprs
+
+减少代理的两点交叉
+
+xovmp
+
+通常多点交叉
+
+xovsh
+
+洗牌交叉
+
+xovshrs
+
+减少代理的洗牌交叉
+
+xovsp
+
+单点交叉
+
+xovsprs
+
+减少代理的单点交叉
+
+  变异算子
+
+mut
+
+离散变异
+
+mutate
+
+高级变异函数
+
+mutbga
+
+减少代理的单点交叉
+
+子种群的支持
+
+migrate
+
+在子种群间交换个体
+
+实用函数
+
+bs2rv
+
+二进制串到实值的转换
+
+rep
+
+矩阵的复制
+
+  创建种群
+
+crtbase
+
+创建基向量
+
+crtbp
+
+创建任意离散随机种群
+
+crtrp
+
+创建实值初始种群
+
+硬度计算
+
+ranking
+
+基于排序的适用度分配
+
+scaling
+
+比率适应度计算
+
+  先用遗传算法解决简单的一元函数求最小值的问题：（旧站配图链接已移除） 参数设置
+
+种群大小
+
+最大遗传代数
+
+个体长度
+
+代沟
+
+交叉概率
+
+变异概率
+
+40
+
+20
+
+20
+
+0.95
+
+0.7
+
+0.01
+
+代沟：上一代总数为100，通过选择之后剩下80（舍弃20），代沟 = 80/100 = 0.8 **这里给出代码和注解：**
+```
+clc
+clear all
+close all
+%画出函数图
+figure(1);  %设置控制窗口的名
+hold on ; %保存axes内图像用的，确保之前的图像不会被新图像覆盖
+lb = 1;
+ub = 2;  %设置变量范围\[1,2\]
+ezplot(&#x27;sin(10\*pi\*x)/x&#x27;,\[lb,ub\]);  %根据变量范围画图
+xlabel(&#x27;自变量/x&#x27;)  %设置xy轴名称
+ylabel(&#x27;函数值/y&#x27;)
+
+%定义遗传算法参数
+Nind = 40;  %种群大小
+Lind = 20; %个体基因长度
+MaxGen = 30; %遗传代数（迭代次数）
+GGAP = 0.95 %代沟
+px = 0.7; %交叉概率
+pm = 0.01; %bianyigailv
+FieldD = \[Lind;lb;ub;1;0;1;1\] %设置矩阵转换器配置
+trace = zeros(2,MaxGen);  %用于记录每一代的最优解以及对应的x的值
+
+%初始化
+Chrom = crtbp(Nind,Lind)  %创建任意离散随机种群
+gen = 0; %迭代计数器
+x = bs2rv(Chrom,FieldD); %将初始化中群转换为十进制
+ObjV = sin(10\*pi\*x)./x;  %计算初始种群的对应的函数值
+%进行迭代优化
+while gen&lt;MaxGen
+    FitnV = ranking(ObjV);  %计算适应度
+    SelCh = select(&#x27;sus&#x27;,Chrom,FitnV,GGAP);  %根据代沟选择遗传下来的个体数=（种群总书*代沟）
+    SelCh = recombin(&#x27;xovsp&#x27;,SelCh,px);  %进行交叉重组
+    SelCh = mut(SelCh,pm);  %进行变异，只是有一定几率变异
+    x = bs2rv(SelCh,FieldD); %重新计算新生成的子代的十进制群
+    ObjVSel = sin(10\*pi\*x)./x;  %计算子代的函数值
+    \[Chrom,ObjV\] = reins(Chrom,SelCh,1,1,ObjV,ObjVSel); %重新将子代插入到父代中，得到新的种群
+    x = bs2rv(Chrom,FieldD); %求出新的种群对应的函数值
+    gen = gen+1; %迭代次数+1
+    %获得没代最优解以及序号 
+    \[Y,I\] = min(ObjV);  %Y为最优解  I为个体的序号
+    trace(1,gen) = x(I); %记录最优解对应x的值
+    trace(2,gen) = Y;  %记录下最优解的值
+end
+
+plot(trace(1,:),trace(2,:),&#x27;bo&#x27;);   %根据每代的最优点画出图形
+grid on;
+plot(x,ObjV,&#x27;b*&#x27;);  %画出最后一代的种群
+hold off;
+
+%画出进化图
+figure(2);
+plot(1:MaxGen,trace(2,:));
+grid on;
+xlabel(&#x27;遗传代数&#x27;);
+ylabel(&#x27;解的变化&#x27;);
+title(&#x27;进化过程&#x27;);
+bestY = trace(2,end);
+bestX = trace(1,end);
+fprintf(\[&#x27;最优解：\\nx=&#x27;,num2str(bestX),&#x27;\\ny=&#x27;,num2str(bestY),&#x27;\\n&#x27;\]);
+```
+**结果：（这里是进行30次的结果）** （旧站配图链接已移除） （旧站配图链接已移除） 有上面的结果可以看出随着迭代次数的增加，结果趋于稳定，我自己也试了迭代100次的结果到后面几乎就是一条平的线。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> <strong>遗传算法简介：</strong> 该算法是一种进化算法，其基本原理是效仿生物界中的“物竞天择，适者生存”的演化原则，遗传算法是把问题参数编码为染色体，然后利用迭代的方式进行选择、交叉以及变异等运算来交换群中染色体的信息最终生成符合优化目标的染色体。   在遗传算法中，染色体对应的是数据或数组，通常是由一维的串结构数据来表示，串各个位置对应的基因的取值。基因组成的串就是染色体、或者称为基因型个体。一定数量的个体组成了群体。群体中个体的数目称为群体大小，也成为群体规模，而各个个体对应的适应程度叫做适应度。 **  遗传算法的步骤：**</p>
+<ul>
+<li>编码：将解空间的解数据表示成遗传算法的基因型串数据，串数据的组合便构成了解</li>
+<li>初始种群产生：随机产生N个基因型串数据，这N个染色体构成一个群体</li>
+<li>适应度评估：评价染色体个体的优劣性</li>
+<li>选择：从群体中选择出好的染色体，让它们生存下去，这样有机会把优良的基因遗传给子代。</li>
+<li>交叉：使用基因型的交叉可以得到新一代的个体</li>
+<li>变异：：变异首先在群体种随机选择一个个体，对于选中的个体以一定的概率随机地改变串结构数据中的某个值。</li>
+</ul>
+<p><strong>在Matlab中可以使用遗传算法工具箱（gatbx），关于工具箱安装我会出一个具体的博文。</strong> 介绍一下遗传算法工具箱的主要函数列表：</p>
+<p>函数分类</p>
+<p>函数</p>
+<p>功能</p>
+<p>选择函数</p>
+<p>reins</p>
+<p>一致随机和基于适应度的重插入</p>
+<p>rws</p>
+<p>轮盘选择</p>
+<p>select</p>
+<p>高级选择例程</p>
+<p>sus</p>
+<p>随机便利采样</p>
+<p>交叉算子</p>
+<p>recdis</p>
+<p>离散重组</p>
+<p>recint</p>
+<p>中间重组</p>
+<p>recline</p>
+<p>线性重组</p>
+<p>recmut</p>
+<p>具有变异特征的线性重组</p>
+<p>recombin</p>
+<p>高级重组算子</p>
+<p>xovdp</p>
+<p>两点交叉算子</p>
+<p>xovdprs</p>
+<p>减少代理的两点交叉</p>
+<p>xovmp</p>
+<p>通常多点交叉</p>
+<p>xovsh</p>
+<p>洗牌交叉</p>
+<p>xovshrs</p>
+<p>减少代理的洗牌交叉</p>
+<p>xovsp</p>
+<p>单点交叉</p>
+<p>xovsprs</p>
+<p>减少代理的单点交叉</p>
+<p>变异算子</p>
+<p>mut</p>
+<p>离散变异</p>
+<p>mutate</p>
+<p>高级变异函数</p>
+<p>mutbga</p>
+<p>减少代理的单点交叉</p>
+<p>子种群的支持</p>
+<p>migrate</p>
+<p>在子种群间交换个体</p>
+<p>实用函数</p>
+<p>bs2rv</p>
+<p>二进制串到实值的转换</p>
+<p>rep</p>
+<p>矩阵的复制</p>
+<p>创建种群</p>
+<p>crtbase</p>
+<p>创建基向量</p>
+<p>crtbp</p>
+<p>创建任意离散随机种群</p>
+<p>crtrp</p>
+<p>创建实值初始种群</p>
+<p>硬度计算</p>
+<p>ranking</p>
+<p>基于排序的适用度分配</p>
+<p>scaling</p>
+<p>比率适应度计算</p>
+<p>先用遗传算法解决简单的一元函数求最小值的问题：<span class="oldimage">（旧站配图链接已移除）</span> 参数设置</p>
+<p>种群大小</p>
+<p>最大遗传代数</p>
+<p>个体长度</p>
+<p>代沟</p>
+<p>交叉概率</p>
+<p>变异概率</p>
+<p>40</p>
+<p>20</p>
+<p>20</p>
+<p>0.95</p>
+<p>0.7</p>
+<p>0.01</p>
+<p>代沟：上一代总数为100，通过选择之后剩下80（舍弃20），代沟 = 80/100 = 0.8 <strong>这里给出代码和注解：</strong></p>
+<figure><table><tr><td><pre>clc<br>clear all<br>close all<br>%画出函数图<br>figure(1);  %设置控制窗口的名<br>hold on ; %保存axes内图像用的，确保之前的图像不会被新图像覆盖<br>lb = 1;<br>ub = 2;  %设置变量范围\[1,2\]<br>ezplot('sin(10\*pi\*x)/x',\[lb,ub\]);  %根据变量范围画图<br>xlabel('自变量/x')  %设置xy轴名称<br>ylabel('函数值/y')<br><br>%定义遗传算法参数<br>Nind = 40;  %种群大小<br>Lind = 20; %个体基因长度<br>MaxGen = 30; %遗传代数（迭代次数）<br>GGAP = 0.95 %代沟<br>px = 0.7; %交叉概率<br>pm = 0.01; %bianyigailv<br>FieldD = \[Lind;lb;ub;1;0;1;1\] %设置矩阵转换器配置<br>trace = zeros(2,MaxGen);  %用于记录每一代的最优解以及对应的x的值<br><br>%初始化<br>Chrom = crtbp(Nind,Lind)  %创建任意离散随机种群<br>gen = 0; %迭代计数器<br>x = bs2rv(Chrom,FieldD); %将初始化中群转换为十进制<br>ObjV = sin(10\*pi\*x)./x;  %计算初始种群的对应的函数值<br>%进行迭代优化<br>while gen&lt;MaxGen<br>    FitnV = ranking(ObjV);  %计算适应度<br>    SelCh = select('sus',Chrom,FitnV,GGAP);  %根据代沟选择遗传下来的个体数=（种群总书*代沟）<br>    SelCh = recombin('xovsp',SelCh,px);  %进行交叉重组<br>    SelCh = mut(SelCh,pm);  %进行变异，只是有一定几率变异<br>    x = bs2rv(SelCh,FieldD); %重新计算新生成的子代的十进制群<br>    ObjVSel = sin(10\*pi\*x)./x;  %计算子代的函数值<br>    \[Chrom,ObjV\] = reins(Chrom,SelCh,1,1,ObjV,ObjVSel); %重新将子代插入到父代中，得到新的种群<br>    x = bs2rv(Chrom,FieldD); %求出新的种群对应的函数值<br>    gen = gen+1; %迭代次数+1<br>    %获得没代最优解以及序号 <br>    \[Y,I\] = min(ObjV);  %Y为最优解  I为个体的序号<br>    trace(1,gen) = x(I); %记录最优解对应x的值<br>    trace(2,gen) = Y;  %记录下最优解的值<br>end<br><br>plot(trace(1,:),trace(2,:),'bo');   %根据每代的最优点画出图形<br>grid on;<br>plot(x,ObjV,'b*');  %画出最后一代的种群<br>hold off;<br><br>%画出进化图<br>figure(2);<br>plot(1:MaxGen,trace(2,:));<br>grid on;<br>xlabel('遗传代数');<br>ylabel('解的变化');<br>title('进化过程');<br>bestY = trace(2,end);<br>bestX = trace(1,end);<br>fprintf(\['最优解：\\nx=',num2str(bestX),'\\ny=',num2str(bestY),'\\n'\]);<br></pre></td></tr></table></figure>
+<p><strong>结果：（这里是进行30次的结果）</strong> <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span> 有上面的结果可以看出随着迭代次数的增加，结果趋于稳定，我自己也试了迭代100次的结果到后面几乎就是一条平的线。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%95%B0%E5%AD%A6%E4%B8%8E%E4%BC%98%E5%8C%96">数学与优化</a><a href="../../../../archive.html?tag=MATLAB">MATLAB</a><a href="../../../../archive.html?tag=%E9%81%97%E4%BC%A0%E7%AE%97%E6%B3%95">遗传算法</a><a href="../../../../archive.html?tag=%E4%BC%98%E5%8C%96%E7%AE%97%E6%B3%95">优化算法</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/07/13/shi-yong-yi-chuan-suan-fa-gong-ju-xiang-jie-jue-er-yuan-han-shu-qiu-ji-zhi-wen-ti-1/index.html">使用遗传算法工具箱解决二元函数求极值问题 ↗</a><a href="../../../../2018/07/15/ji-yu-yi-chuan-suan-fa-he-fei-xian-xing-gui-hua-de-han-shu-xun-you-suan-fa-1/index.html">基于遗传算法和非线性规划的函数寻优算法 ↗</a><a href="../../../../2018/07/11/gei-matlab-an-zhuang-yi-chuan-suan-fa-gong-ju-xiang-1/index.html">给MatLab安装遗传算法工具箱 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode 波兰式和逆波兰式 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/07/23/%E6%B3%A2%E5%85%B0%E5%BC%8F%E5%92%8C%E9%80%86%E6%B3%A2%E5%85%B0%E5%BC%8F/">
+<meta name="description" content="LeetCode 波兰式和逆波兰式 · 知识点、Math。波兰式和逆波兰式 首先介绍一下中缀表达式，中缀表达式是人类最熟悉的表达式，比如1+2, (1+2)*3等。 如下图: 中缀表达式就是对上述二叉树进行中序遍历得到的结果。 波兰式又称为前缀表达式，它是对上述语法二叉树进行前序遍历得到的结果。上图的前缀表达">
+<meta property="og:title" content="LeetCode 波兰式和逆波兰式 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode 波兰式和逆波兰式 · 知识点、Math。波兰式和逆波兰式 首先介绍一下中缀表达式，中缀表达式是人类最熟悉的表达式，比如1+2, (1+2)*3等。 如下图: 中缀表达式就是对上述二叉树进行中序遍历得到的结果。 波兰式又称为前缀表达式，它是对上述语法二叉树进行前序遍历得到的结果。上图的前缀表达">
+<meta property="og:url" content="https://strivezs.com/2021/07/23/%E6%B3%A2%E5%85%B0%E5%BC%8F%E5%92%8C%E9%80%86%E6%B3%A2%E5%85%B0%E5%BC%8F/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode 波兰式和逆波兰式 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode 波兰式和逆波兰式 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode 波兰式和逆波兰式 · 知识点、Math。波兰式和逆波兰式 首先介绍一下中缀表达式，中缀表达式是人类最熟悉的表达式，比如1+2, (1+2)*3等。 如下图: 中缀表达式就是对上述二叉树进行中序遍历得到的结果。 波兰式又称为前缀表达式，它是对上述语法二叉树进行前序遍历得到的结果。上图的前缀表达">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/07/23/%E6%B3%A2%E5%85%B0%E5%BC%8F%E5%92%8C%E9%80%86%E6%B3%A2%E5%85%B0%E5%BC%8F/","name":"LeetCode 波兰式和逆波兰式 · StriveZs 的研究手记","description":"LeetCode 波兰式和逆波兰式 · 知识点、Math。波兰式和逆波兰式 首先介绍一下中缀表达式，中缀表达式是人类最熟悉的表达式，比如1+2, (1+2)*3等。 如下图: 中缀表达式就是对上述二叉树进行中序遍历得到的结果。 波兰式又称为前缀表达式，它是对上述语法二叉树进行前序遍历得到的结果。上图的前缀表达","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode 波兰式和逆波兰式","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/07/23/%E6%B3%A2%E5%85%B0%E5%BC%8F%E5%92%8C%E9%80%86%E6%B3%A2%E5%85%B0%E5%BC%8F/","datePublished":"2021-07-23"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.07.23　 /　 知识点 · Math</div><h1>LeetCode 波兰式和逆波兰式</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode 波兰式和逆波兰式"># LeetCode 波兰式和逆波兰式
+
+# 波兰式和逆波兰式
+首先介绍一下中缀表达式，中缀表达式是人类最熟悉的表达式，比如1+2, (1+2)*3等。  
+如下图:
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/NdzPgE.jpg)
+
+中缀表达式就是对上述二叉树进行中序遍历得到的结果。
+
+波兰式又称为前缀表达式，它是对上述语法二叉树进行前序遍历得到的结果。上图的前缀表达式为:
+```-+A*B-CD*EF```
+
+逆波兰式又称为后缀表达式，是上述语法二叉树的后序遍历得到的结果。
+</textarea></div><article><h1>波兰式和逆波兰式</h1>
+<p>首先介绍一下中缀表达式，中缀表达式是人类最熟悉的表达式，比如1+2, (1+2)*3等。<br>
+如下图:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/NdzPgE.jpg" alt="figure.1"></p>
+<p>中缀表达式就是对上述二叉树进行中序遍历得到的结果。</p>
+<p>波兰式又称为前缀表达式，它是对上述语法二叉树进行前序遍历得到的结果。上图的前缀表达式为:<br>
+<code>-+A*B-CD*EF</code></p>
+<p>逆波兰式又称为后缀表达式，是上述语法二叉树的后序遍历得到的结果。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%9F%A5%E8%AF%86%E7%82%B9">知识点</a><a href="../../../../archive.html?tag=Math">Math</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/05/29/%E5%90%91%E9%87%8F%E7%82%B9%E4%B9%98%E5%92%8C%E5%8F%89%E4%B9%98/index.html">向量点乘和叉乘 ↗</a><a href="../../../../2021/02/06/JAVA%E5%AD%A6%E5%89%8D%E7%9F%A5%E8%AF%86%E5%82%A8%E5%A4%87/index.html">JAVA学前知识储备 ↗</a><a href="../../../../2021/07/24/LeetCode%E7%AC%AC151%E9%A2%98/index.html">LeetCode No.151 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

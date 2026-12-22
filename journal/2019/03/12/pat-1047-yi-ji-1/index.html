@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1047（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1047-yi-ji-1/">
+<meta name="description" content="Pat_1047（乙级） · PAT。1047 编程团体赛 （20 分） 原文地址 编程团体赛的规则为：每个参赛队由若干队员组成；所有队员独立比赛；参赛队的成绩为所有队员的成绩和；成绩最高的队获胜。 现给定所有队员的比赛成绩，请你编写程序找出冠军队。 ¶ 输入格式： 输入第一行给出一个正整数 N（≤10​4​">
+<meta property="og:title" content="Pat_1047（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1047（乙级） · PAT。1047 编程团体赛 （20 分） 原文地址 编程团体赛的规则为：每个参赛队由若干队员组成；所有队员独立比赛；参赛队的成绩为所有队员的成绩和；成绩最高的队获胜。 现给定所有队员的比赛成绩，请你编写程序找出冠军队。 ¶ 输入格式： 输入第一行给出一个正整数 N（≤10​4​">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1047-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1047（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1047（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1047（乙级） · PAT。1047 编程团体赛 （20 分） 原文地址 编程团体赛的规则为：每个参赛队由若干队员组成；所有队员独立比赛；参赛队的成绩为所有队员的成绩和；成绩最高的队获胜。 现给定所有队员的比赛成绩，请你编写程序找出冠军队。 ¶ 输入格式： 输入第一行给出一个正整数 N（≤10​4​">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1047-yi-ji-1/","name":"Pat_1047（乙级） · StriveZs 的研究手记","description":"Pat_1047（乙级） · PAT。1047 编程团体赛 （20 分） 原文地址 编程团体赛的规则为：每个参赛队由若干队员组成；所有队员独立比赛；参赛队的成绩为所有队员的成绩和；成绩最高的队获胜。 现给定所有队员的比赛成绩，请你编写程序找出冠军队。 ¶ 输入格式： 输入第一行给出一个正整数 N（≤10​4​","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1047（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1047-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1047（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1047（乙级）"># Pat_1047（乙级）
+
+1047 编程团体赛 （20 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805277163896832)
+
+编程团体赛的规则为：每个参赛队由若干队员组成；所有队员独立比赛；参赛队的成绩为所有队员的成绩和；成绩最高的队获胜。 现给定所有队员的比赛成绩，请你编写程序找出冠军队。
+
+### 输入格式：
+
+输入第一行给出一个正整数 N（≤10​4​​），即所有参赛队员总数。随后 N 行，每行给出一位队员的成绩，格式为：`队伍编号-队员编号 成绩`，其中`队伍编号`为 1 到 1000 的正整数，`队员编号`为 1 到 10 的正整数，`成绩`为 0 到 100 的整数。
+
+### 输出格式：
+
+在一行中输出冠军队的编号和总成绩，其间以一个空格分隔。注意：题目保证冠军队是唯一的。
+
+### 输入样例：
+
+    6
+    3-10 99
+    11-5 87
+    102-1 0
+    102-3 100
+    11-9 89
+    3-2 61
+    
+
+### 输出样例：
+
+    11 176
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;cstdio&gt;
+#include&lt;map&gt;
+
+using namespace std;
+
+int main(){
+    map&lt;int,int&gt; dir;
+    int num,t1,t2,t3,index=0;
+    cin&gt;&gt;num;
+    for(int i=0;i&lt;num;i++){
+        scanf(&quot;%d-%d %d&quot;,&amp;t1,&amp;t2,&amp;t3);
+        if(dir.count(t1) == 0){
+            dir\[t1\] = t3;
+        }
+        else{
+            dir\[t1\] += t3;
+        }
+        if(dir\[t1\] &gt; dir\[index\]){
+            index = t1;
+        }
+    }
+    cout&lt;&lt;index&lt;&lt;&quot; &quot;&lt;&lt;dir\[index\]&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1047 编程团体赛 （20 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805277163896832" rel="noreferrer">原文地址</a></p>
+<p>编程团体赛的规则为：每个参赛队由若干队员组成；所有队员独立比赛；参赛队的成绩为所有队员的成绩和；成绩最高的队获胜。 现给定所有队员的比赛成绩，请你编写程序找出冠军队。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出一个正整数 N（≤10​4​​），即所有参赛队员总数。随后 N 行，每行给出一位队员的成绩，格式为：<code>队伍编号-队员编号 成绩</code>，其中<code>队伍编号</code>为 1 到 1000 的正整数，<code>队员编号</code>为 1 到 10 的正整数，<code>成绩</code>为 0 到 100 的整数。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出冠军队的编号和总成绩，其间以一个空格分隔。注意：题目保证冠军队是唯一的。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>6
+3-10 99
+11-5 87
+102-1 0
+102-3 100
+11-9 89
+3-2 61
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>11 176
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;cstdio&gt;<br>#include&lt;map&gt;<br><br>using namespace std;<br><br>int main(){<br>    map&lt;int,int&gt; dir;<br>    int num,t1,t2,t3,index=0;<br>    cin&gt;&gt;num;<br>    for(int i=0;i&lt;num;i++){<br>        scanf("%d-%d %d",&amp;t1,&amp;t2,&amp;t3);<br>        if(dir.count(t1) == 0){<br>            dir\[t1\] = t3;<br>        }<br>        else{<br>            dir\[t1\] += t3;<br>        }<br>        if(dir\[t1\] &gt; dir\[index\]){<br>            index = t1;<br>        }<br>    }<br>    cout&lt;&lt;index&lt;&lt;" "&lt;&lt;dir\[index\]&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1048-yi-ji-1/index.html">Pat_1048（乙级） ↗</a><a href="../../../../2019/03/12/pat-1046-yi-ji-1/index.html">Pat_1046（乙级） ↗</a><a href="../../../../2019/03/12/pat-1049-yi-ji-1/index.html">Pat_1049（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,148 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.5 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/01/11/LeetCode%E7%AC%AC%E4%BA%94%E9%A2%98/">
+<meta name="description" content="LeetCode No.5 · 编程、LeetCode、OJ。LeetCode第五题 ¶ 题目描述 给你一个字符串 s，找到 s 中最长的回文子串。 示例 1： 输入：s = &quot;babad&quot; 输出：&quot;bab&quot; 解释：&quot;aba&quot; 同样是符合题意的答案。 示例 2： 输入：s = &quot;cbbd&quot; 输出：&quot;bb&quot; 示">
+<meta property="og:title" content="LeetCode No.5 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.5 · 编程、LeetCode、OJ。LeetCode第五题 ¶ 题目描述 给你一个字符串 s，找到 s 中最长的回文子串。 示例 1： 输入：s = &quot;babad&quot; 输出：&quot;bab&quot; 解释：&quot;aba&quot; 同样是符合题意的答案。 示例 2： 输入：s = &quot;cbbd&quot; 输出：&quot;bb&quot; 示">
+<meta property="og:url" content="https://strivezs.com/2021/01/11/LeetCode%E7%AC%AC%E4%BA%94%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.5 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.5 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.5 · 编程、LeetCode、OJ。LeetCode第五题 ¶ 题目描述 给你一个字符串 s，找到 s 中最长的回文子串。 示例 1： 输入：s = &quot;babad&quot; 输出：&quot;bab&quot; 解释：&quot;aba&quot; 同样是符合题意的答案。 示例 2： 输入：s = &quot;cbbd&quot; 输出：&quot;bb&quot; 示">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/01/11/LeetCode%E7%AC%AC%E4%BA%94%E9%A2%98/","name":"LeetCode No.5 · StriveZs 的研究手记","description":"LeetCode No.5 · 编程、LeetCode、OJ。LeetCode第五题 ¶ 题目描述 给你一个字符串 s，找到 s 中最长的回文子串。 示例 1： 输入：s = \"babad\" 输出：\"bab\" 解释：\"aba\" 同样是符合题意的答案。 示例 2： 输入：s = \"cbbd\" 输出：\"bb\" 示","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.5","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/01/11/LeetCode%E7%AC%AC%E4%BA%94%E9%A2%98/","datePublished":"2021-01-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.01.11　 /　 编程 · LeetCode · OJ · 动态规划</div><h1>LeetCode No.5</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.5"># LeetCode No.5
+
+# LeetCode第五题
+## 题目描述
+给你一个字符串 s，找到 s 中最长的回文子串。
+
+ 
+```
+示例 1：
+
+输入：s = &quot;babad&quot;
+输出：&quot;bab&quot;
+解释：&quot;aba&quot; 同样是符合题意的答案。
+示例 2：
+
+输入：s = &quot;cbbd&quot;
+输出：&quot;bb&quot;
+示例 3：
+
+输入：s = &quot;a&quot;
+输出：&quot;a&quot;
+示例 4：
+
+输入：s = &quot;ac&quot;
+输出：&quot;a&quot;
+ 
+
+提示：
+
+1 &lt;= s.length &lt;= 1000
+s 仅由数字和英文字母（大写和/或小写）组成
+```
+
+## 代码
+### Python
+这个版本超时了，原因分析的话：应该是划分子串操作timeout了。  
+
+```
+    def cut(self, str1):
+        &quot;&quot;&quot;
+        得到字符串的所有子串
+        :type str1: str
+        :return: list
+        &quot;&quot;&quot;
+        results = []
+        # x + 1 表示子字符串长度
+        for x in range(len(str1)):
+            # i 表示偏移量
+            for i in range(len(str1) - x):
+                tempStr = str1[i:i + x + 1]
+                results.append(tempStr)
+        return results
+
+
+    def longestPalindrome(self, s):
+        &quot;&quot;&quot;
+        :type s: str
+        :rtype: str
+        &quot;&quot;&quot;
+        split_res = self.cut(s)
+        length = len(split_res)
+        maxlen = 0
+        result = &#x27;&#x27;
+        for i in range(length):
+            temp = split_res[length - i - 1][::-1] # 字符串翻转
+            if temp == split_res[length - i - 1]:
+                if len(temp) &gt; maxlen:
+                    maxlen = len(temp)
+                    result = split_res[length - i - 1]
+
+        return result
+```
+
+### C++
+AC的C++版本
+
+```
+#include &lt;string.h&gt;
+#include &lt;vector&gt;
+class Solution {
+public:
+    string longestPalindrome(string s) {
+        int len = s.length();
+        if(len == 0 || len == 1){
+            return s;
+        }
+        int start=0;
+        int maxLen = 1;
+        vector&lt;vector&lt;int&gt; &gt; ls(len,vector&lt;int&gt;(len)); //定义一个二维数组
+        //初始化找一个长度为2的字符串的回文  s[i] = s[i+1]
+        for(int i=0;i&lt;len;i++){
+            ls[i][i] = 1;
+            if(i &lt; len-1 &amp;&amp; s[i] == s[i+1]){
+                ls[i][i+1] = 1;
+                maxLen = 2;
+                start = i;
+            }
+        }
+        //接下来处理长度大于2 小于最大长度的回文
+        for(int i = 3;i&lt;=len;i++){
+            for(int j=0;j+i-1&lt;len;j++){
+                int ends = j+i-1; //终止字符位置  长度为i的字符串
+                if(s[j] == s[ends] &amp;&amp; ls[j+1][ends-1] == 1){ //满足首位字符相同，且长度为i-1的字符串也是回文串
+                    ls[j][ends] = 1;
+                    start = j;
+                    maxLen = i;
+                }
+            }
+        }
+        return s.substr(start,maxLen);
+    }
+};
+```
+</textarea></div><article><h1>LeetCode第五题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给你一个字符串 s，找到 s 中最长的回文子串。</p>
+<p></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：s = "babad"<br>输出："bab"<br>解释："aba" 同样是符合题意的答案。<br>示例 2：<br><br>输入：s = "cbbd"<br>输出："bb"<br>示例 3：<br><br>输入：s = "a"<br>输出："a"<br>示例 4：<br><br>输入：s = "ac"<br>输出："a"<br> <br><br>提示：<br><br>1 &lt;= s.length &lt;= 1000<br>s 仅由数字和英文字母（大写和/或小写）组成<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<h3><a>¶</a>Python</h3>
+<p>这个版本超时了，原因分析的话：应该是划分子串操作timeout了。</p>
+<figure><table><tr><td><pre>def cut(self, str1):<br>    """<br>    得到字符串的所有子串<br>    :type str1: str<br>    :return: list<br>    """<br>    results = []<br>    # x + 1 表示子字符串长度<br>    for x in range(len(str1)):<br>        # i 表示偏移量<br>        for i in range(len(str1) - x):<br>            tempStr = str1[i:i + x + 1]<br>            results.append(tempStr)<br>    return results<br><br><br>def longestPalindrome(self, s):<br>    """<br>    :type s: str<br>    :rtype: str<br>    """<br>    split_res = self.cut(s)<br>    length = len(split_res)<br>    maxlen = 0<br>    result = ''<br>    for i in range(length):<br>        temp = split_res[length - i - 1][::-1] # 字符串翻转<br>        if temp == split_res[length - i - 1]:<br>            if len(temp) &gt; maxlen:<br>                maxlen = len(temp)<br>                result = split_res[length - i - 1]<br><br>    return result<br></pre></td></tr></table></figure>
+<h3><a>¶</a>C++</h3>
+<p>AC的C++版本</p>
+<figure><table><tr><td><pre>#include &lt;string.h&gt;<br>#include &lt;vector&gt;<br>class Solution {<br>public:<br>    string longestPalindrome(string s) {<br>        int len = s.length();<br>        if(len == 0 || len == 1){<br>            return s;<br>        }<br>        int start=0;<br>        int maxLen = 1;<br>        vector&lt;vector&lt;int&gt; &gt; ls(len,vector&lt;int&gt;(len)); //定义一个二维数组<br>        //初始化找一个长度为2的字符串的回文  s[i] = s[i+1]<br>        for(int i=0;i&lt;len;i++){<br>            ls[i][i] = 1;<br>            if(i &lt; len-1 &amp;&amp; s[i] == s[i+1]){<br>                ls[i][i+1] = 1;<br>                maxLen = 2;<br>                start = i;<br>            }<br>        }<br>        //接下来处理长度大于2 小于最大长度的回文<br>        for(int i = 3;i&lt;=len;i++){<br>            for(int j=0;j+i-1&lt;len;j++){<br>                int ends = j+i-1; //终止字符位置  长度为i的字符串<br>                if(s[j] == s[ends] &amp;&amp; ls[j+1][ends-1] == 1){ //满足首位字符相同，且长度为i-1的字符串也是回文串<br>                    ls[j][ends] = 1;<br>                    start = j;<br>                    maxLen = i;<br>                }<br>            }<br>        }<br>        return s.substr(start,maxLen);<br>    }<br>};<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92">动态规划</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/01/17/LeetCode%E7%AC%AC%E5%8D%81%E9%A2%98/index.html">LeetCode No.10 ↗</a><a href="../../../../2021/02/04/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.32 ↗</a><a href="../../../../2021/03/01/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%9B%9B%E9%A2%98/index.html">LeetCode No.44 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

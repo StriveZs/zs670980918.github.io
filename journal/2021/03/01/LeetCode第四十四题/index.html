@@ -1,0 +1,200 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.44 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/03/01/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%9B%9B%E9%A2%98/">
+<meta name="description" content="LeetCode No.44 · 编程、LeetCode、OJ。LeetCode第四十四题 鸽了好几天我胡汉三又回来了。接着坚持，前段时间基金给我搞炸了裂开。 ¶ 题目描述 定一个字符串 (s) 和一个字符模式 § ，实现一个支持 ‘?’ 和 ‘*’ 的通配符匹配。 ‘?’ 可以匹配任何单个字符。 ‘*’ 可">
+<meta property="og:title" content="LeetCode No.44 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.44 · 编程、LeetCode、OJ。LeetCode第四十四题 鸽了好几天我胡汉三又回来了。接着坚持，前段时间基金给我搞炸了裂开。 ¶ 题目描述 定一个字符串 (s) 和一个字符模式 § ，实现一个支持 ‘?’ 和 ‘*’ 的通配符匹配。 ‘?’ 可以匹配任何单个字符。 ‘*’ 可">
+<meta property="og:url" content="https://strivezs.com/2021/03/01/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%9B%9B%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.44 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.44 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.44 · 编程、LeetCode、OJ。LeetCode第四十四题 鸽了好几天我胡汉三又回来了。接着坚持，前段时间基金给我搞炸了裂开。 ¶ 题目描述 定一个字符串 (s) 和一个字符模式 § ，实现一个支持 ‘?’ 和 ‘*’ 的通配符匹配。 ‘?’ 可以匹配任何单个字符。 ‘*’ 可">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/03/01/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%9B%9B%E9%A2%98/","name":"LeetCode No.44 · StriveZs 的研究手记","description":"LeetCode No.44 · 编程、LeetCode、OJ。LeetCode第四十四题 鸽了好几天我胡汉三又回来了。接着坚持，前段时间基金给我搞炸了裂开。 ¶ 题目描述 定一个字符串 (s) 和一个字符模式 § ，实现一个支持 ‘?’ 和 ‘*’ 的通配符匹配。 ‘?’ 可以匹配任何单个字符。 ‘*’ 可","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.44","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/03/01/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%9B%9B%E9%A2%98/","datePublished":"2021-03-01"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.03.01　 /　 编程 · LeetCode · OJ · 动态规划</div><h1>LeetCode No.44</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.44"># LeetCode No.44
+
+# LeetCode第四十四题
+鸽了好几天我胡汉三又回来了。接着坚持，前段时间基金给我搞炸了裂开。  
+
+## 题目描述
+定一个字符串 (s) 和一个字符模式 (p) ，实现一个支持 &#x27;?&#x27; 和 &#x27;*&#x27; 的通配符匹配。
+
+&#x27;?&#x27; 可以匹配任何单个字符。
+&#x27;*&#x27; 可以匹配任意字符串（包括空字符串）。
+两个字符串完全匹配才算匹配成功。
+
+说明:
+
+s 可能为空，且只包含从 a-z 的小写字母。
+p 可能为空，且只包含从 a-z 的小写字母，以及字符 ? 和 *。
+示例 1:
+
+输入:
+s = &quot;aa&quot;
+p = &quot;a&quot;
+输出: false
+解释: &quot;a&quot; 无法匹配 &quot;aa&quot; 整个字符串。
+示例 2:
+
+输入:
+s = &quot;aa&quot;
+p = &quot;*&quot;
+输出: true
+解释: &#x27;*&#x27; 可以匹配任意字符串。
+示例 3:
+
+输入:
+s = &quot;cb&quot;
+p = &quot;?a&quot;
+输出: false
+解释: &#x27;?&#x27; 可以匹配 &#x27;c&#x27;, 但第二个 &#x27;a&#x27; 无法匹配 &#x27;b&#x27;。
+示例 4:
+
+输入:
+s = &quot;adceb&quot;
+p = &quot;*a*b&quot;
+输出: true
+解释: 第一个 &#x27;*&#x27; 可以匹配空字符串, 第二个 &#x27;*&#x27; 可以匹配字符串 &quot;dce&quot;.
+示例 5:
+
+输入:
+s = &quot;acdcb&quot;
+p = &quot;a*c?b&quot;
+输出: false
+
+## 核心思想
+这是经典的动态规划算法。  
+
+首先是创建一个s和p对应的棋盘(dp)：
+
+![figure.1](https://pic.leetcode-cn.com/a319e64f7824ab0590ef1dbaa016d6e47f22c631424b124cb1ecea842ba002c8-gaitubao_%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202020-07-05%20%E4%B8%8B%E5%8D%882.09.44.png)
+
+然后对于*的情况，它理论上可以占据一行的True，但实际上是从它顶上的True开始占据后半行:
+
+![figure.2](https://pic.leetcode-cn.com/c97b033d8e3f45686f87a3264404177411ac8095201c07c3e1af0b25953067b0-gaitubao_%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202020-07-05%20%E4%B8%8B%E5%8D%882.20.13.png)
+
+然后对于？的情况，它则是从dp[i-1][j-1]变到dp[i][j]
+
+![figure.3](https://pic.leetcode-cn.com/abee7c42685e277f93c1693447d403044e30a33d1a90f763a96d3373ed66ce2f-gaitubao_%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202020-07-05%20%E4%B8%8B%E5%8D%882.44.25.png)
+
+下面是我参考大佬的代码。
+
+## 代码
+```
+class Solution(object):
+    def isMatch(self, s, p):
+        &quot;&quot;&quot;
+        :type s: str
+        :type p: str
+        :rtype: bool
+
+        核心思想：使用动态规划
+                构建一个 len(s)+1 * len(p)+1 的dp动态矩阵
+                加1是因为：考虑s或p为空的情况下的初始状态
+        &quot;&quot;&quot;
+        line = len(p) + 1 # 行
+        row = len(s) + 1 # 列
+        # 创建dp数组
+        dp = [[False]*row for _ in range(line)]
+        dp[0][0] = True
+
+        # 单独处理s为空的情况
+        if s == &quot;&quot;:
+            for i in range(len(p)):
+                if p[i] != &#x27;*&#x27;:
+                    return False
+            return True
+
+        # 单独处理p以*开头的情况
+        if p.startswith(&#x27;*&#x27;):
+            dp[1] = [True]*row
+
+        # 开始处理
+        for i in range(1,line):
+            isAsterisk = False # 是否为 *
+            for j in range(1,row):
+                # 处理相等的情况
+                if s[j-1] == p[i-1]:
+                    dp[i][j] = dp[i-1][j-1]
+                # 处理 ? 的情况
+                elif p[i-1] == &#x27;?&#x27;:
+                    dp[i][j] = dp[i-1][j-1]
+                # 处理 * 的情况
+                elif p[i-1] == &#x27;*&#x27;:
+                    # 处理前面已经出现*的情况或者pattern以*开头的情况
+                    if dp[i-1][0] == True:
+                        dp[i] = [True] * row
+                    # 处理顶上为True下一个出现*的情况
+                    if dp[i-1][j]:
+                        isAsterisk = True
+                    # 从该True位置开始后面该行均为True
+                    if isAsterisk:
+                        dp[i][j] = True
+
+        # 返回结果
+        return dp[-1][-1]
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.isMatch(s = &quot;&quot;,p = &quot;**a**&quot;))
+```
+</textarea></div><article><h1>LeetCode第四十四题</h1>
+<p>鸽了好几天我胡汉三又回来了。接着坚持，前段时间基金给我搞炸了裂开。</p>
+<h2><a>¶</a>题目描述</h2>
+<p>定一个字符串 (s) 和一个字符模式 § ，实现一个支持 ‘?’ 和 ‘*’ 的通配符匹配。</p>
+<p>‘?’ 可以匹配任何单个字符。<br>
+‘*’ 可以匹配任意字符串（包括空字符串）。<br>
+两个字符串完全匹配才算匹配成功。</p>
+<p>说明:</p>
+<p>s 可能为空，且只包含从 a-z 的小写字母。<br>
+p 可能为空，且只包含从 a-z 的小写字母，以及字符 ? 和 *。<br>
+示例 1:</p>
+<p>输入:<br>
+s = “aa”<br>
+p = “a”<br>
+输出: false<br>
+解释: “a” 无法匹配 “aa” 整个字符串。<br>
+示例 2:</p>
+<p>输入:<br>
+s = “aa”<br>
+p = "<em>"<br>
+输出: true<br>
+解释: '</em>’ 可以匹配任意字符串。<br>
+示例 3:</p>
+<p>输入:<br>
+s = “cb”<br>
+p = “?a”<br>
+输出: false<br>
+解释: ‘?’ 可以匹配 ‘c’, 但第二个 ‘a’ 无法匹配 ‘b’。<br>
+示例 4:</p>
+<p>输入:<br>
+s = “adceb”<br>
+p = “<em>a</em>b”<br>
+输出: true<br>
+解释: 第一个 ‘<em>’ 可以匹配空字符串, 第二个 '</em>’ 可以匹配字符串 “dce”.<br>
+示例 5:</p>
+<p>输入:<br>
+s = “acdcb”<br>
+p = “a*c?b”<br>
+输出: false</p>
+<h2><a>¶</a>核心思想</h2>
+<p>这是经典的动态规划算法。</p>
+<p>首先是创建一个s和p对应的棋盘(dp)：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pic.leetcode-cn.com/a319e64f7824ab0590ef1dbaa016d6e47f22c631424b124cb1ecea842ba002c8-gaitubao_%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202020-07-05%20%E4%B8%8B%E5%8D%882.09.44.png" alt="figure.1"></p>
+<p>然后对于*的情况，它理论上可以占据一行的True，但实际上是从它顶上的True开始占据后半行:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pic.leetcode-cn.com/c97b033d8e3f45686f87a3264404177411ac8095201c07c3e1af0b25953067b0-gaitubao_%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202020-07-05%20%E4%B8%8B%E5%8D%882.20.13.png" alt="figure.2"></p>
+<p>然后对于？的情况，它则是从dp[i-1][j-1]变到dp[i][j]</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://pic.leetcode-cn.com/abee7c42685e277f93c1693447d403044e30a33d1a90f763a96d3373ed66ce2f-gaitubao_%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202020-07-05%20%E4%B8%8B%E5%8D%882.44.25.png" alt="figure.3"></p>
+<p>下面是我参考大佬的代码。</p>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def isMatch(self, s, p):<br>        """<br>        :type s: str<br>        :type p: str<br>        :rtype: bool<br><br>        核心思想：使用动态规划<br>                构建一个 len(s)+1 * len(p)+1 的dp动态矩阵<br>                加1是因为：考虑s或p为空的情况下的初始状态<br>        """<br>        line = len(p) + 1 # 行<br>        row = len(s) + 1 # 列<br>        # 创建dp数组<br>        dp = [[False]*row for _ in range(line)]<br>        dp[0][0] = True<br><br>        # 单独处理s为空的情况<br>        if s == "":<br>            for i in range(len(p)):<br>                if p[i] != '*':<br>                    return False<br>            return True<br><br>        # 单独处理p以*开头的情况<br>        if p.startswith('*'):<br>            dp[1] = [True]*row<br><br>        # 开始处理<br>        for i in range(1,line):<br>            isAsterisk = False # 是否为 *<br>            for j in range(1,row):<br>                # 处理相等的情况<br>                if s[j-1] == p[i-1]:<br>                    dp[i][j] = dp[i-1][j-1]<br>                # 处理 ? 的情况<br>                elif p[i-1] == '?':<br>                    dp[i][j] = dp[i-1][j-1]<br>                # 处理 * 的情况<br>                elif p[i-1] == '*':<br>                    # 处理前面已经出现*的情况或者pattern以*开头的情况<br>                    if dp[i-1][0] == True:<br>                        dp[i] = [True] * row<br>                    # 处理顶上为True下一个出现*的情况<br>                    if dp[i-1][j]:<br>                        isAsterisk = True<br>                    # 从该True位置开始后面该行均为True<br>                    if isAsterisk:<br>                        dp[i][j] = True<br><br>        # 返回结果<br>        return dp[-1][-1]<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.isMatch(s = "",p = "**a**"))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92">动态规划</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/03/13/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E4%B8%89%E9%A2%98/index.html">LeetCode No.53 ↗</a><a href="../../../../2021/02/04/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.32 ↗</a><a href="../../../../2021/03/22/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.62 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

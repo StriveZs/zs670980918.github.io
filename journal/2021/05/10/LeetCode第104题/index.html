@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.104 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/05/10/LeetCode%E7%AC%AC104%E9%A2%98/">
+<meta name="description" content="LeetCode No.104 · 编程、LeetCode、OJ。LeetCode第104题—二叉树的最大深度 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个二叉树，找出其最大深度。 二叉树的深度为根节点到最远叶子节点的最长路径上的节点数。 说明: 叶子节点是">
+<meta property="og:title" content="LeetCode No.104 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.104 · 编程、LeetCode、OJ。LeetCode第104题—二叉树的最大深度 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个二叉树，找出其最大深度。 二叉树的深度为根节点到最远叶子节点的最长路径上的节点数。 说明: 叶子节点是">
+<meta property="og:url" content="https://strivezs.com/2021/05/10/LeetCode%E7%AC%AC104%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.104 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.104 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.104 · 编程、LeetCode、OJ。LeetCode第104题—二叉树的最大深度 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个二叉树，找出其最大深度。 二叉树的深度为根节点到最远叶子节点的最长路径上的节点数。 说明: 叶子节点是">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/05/10/LeetCode%E7%AC%AC104%E9%A2%98/","name":"LeetCode No.104 · StriveZs 的研究手记","description":"LeetCode No.104 · 编程、LeetCode、OJ。LeetCode第104题—二叉树的最大深度 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个二叉树，找出其最大深度。 二叉树的深度为根节点到最远叶子节点的最长路径上的节点数。 说明: 叶子节点是","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.104","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/05/10/LeetCode%E7%AC%AC104%E9%A2%98/","datePublished":"2021-05-10"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.05.10　 /　 编程 · LeetCode · OJ · 二叉树</div><h1>LeetCode No.104</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.104"># LeetCode No.104
+
+# LeetCode第104题—二叉树的最大深度
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给定一个二叉树，找出其最大深度。
+
+二叉树的深度为根节点到最远叶子节点的最长路径上的节点数。
+
+说明: 叶子节点是指没有子节点的节点。
+```
+示例：
+给定二叉树 [3,9,20,null,null,15,7]，
+
+    3
+   / \
+  9  20
+    /  \
+   15   7
+返回它的最大深度 3 
+```
+
+## 代码
+执行用时：24 ms, 在所有 Python 提交中击败了92.24%的用户内存消耗：15.5 MB, 在所有 Python 提交中击败了85.16%的用户 深度遍历DFS，求深度
+
+```
+class TreeNode(object):
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+class Solution(object):
+    maxdepth = 0
+    def dfs_depth(self,node,depth):
+        if node != None:
+            self.dfs_depth(node.left,depth+1)
+            if depth &gt; self.maxdepth:
+                self.maxdepth = depth
+            self.dfs_depth(node.right,depth+1)
+
+    def maxDepth(self, root):
+        &quot;&quot;&quot;
+        :type root: TreeNode
+        :rtype: int
+        核心思想：
+            dfs遍历最大深度，效果最差
+        &quot;&quot;&quot;
+        self.dfs_depth(root,1)
+        return self.maxdepth
+
+```
+</textarea></div><article><h1>LeetCode第104题—二叉树的最大深度</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个二叉树，找出其最大深度。</p>
+<p>二叉树的深度为根节点到最远叶子节点的最长路径上的节点数。</p>
+<p>说明: 叶子节点是指没有子节点的节点。</p>
+<figure><table><tr><td><pre>示例：<br>给定二叉树 [3,9,20,null,null,15,7]，<br><br>    3<br>   / \<br>  9  20<br>    /  \<br>   15   7<br>返回它的最大深度 3<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>执行用时：24 ms, 在所有 Python 提交中击败了92.24%的用户内存消耗：15.5 MB, 在所有 Python 提交中击败了85.16%的用户 深度遍历DFS，求深度</p>
+<figure><table><tr><td><pre>class TreeNode(object):<br>    def __init__(self, val=0, left=None, right=None):<br>        self.val = val<br>        self.left = left<br>        self.right = right<br><br>class Solution(object):<br>    maxdepth = 0<br>    def dfs_depth(self,node,depth):<br>        if node != None:<br>            self.dfs_depth(node.left,depth+1)<br>            if depth &gt; self.maxdepth:<br>                self.maxdepth = depth<br>            self.dfs_depth(node.right,depth+1)<br><br>    def maxDepth(self, root):<br>        """<br>        :type root: TreeNode<br>        :rtype: int<br>        核心思想：<br>            dfs遍历最大深度，效果最差<br>        """<br>        self.dfs_depth(root,1)<br>        return self.maxdepth<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E4%BA%8C%E5%8F%89%E6%A0%91">二叉树</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/05/11/LeetCode%E7%AC%AC105%E9%A2%98/index.html">LeetCode No.105 ↗</a><a href="../../../../2021/05/09/LeetCode%E7%AC%AC103%E9%A2%98/index.html">LeetCode No.103 ↗</a><a href="../../../../2021/05/12/LeetCode%E7%AC%AC106%E9%A2%98/index.html">LeetCode No.106 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

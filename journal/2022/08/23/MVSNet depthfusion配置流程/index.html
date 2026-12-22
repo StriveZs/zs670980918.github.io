@@ -1,0 +1,449 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>MVSNet depthfusion配置流程 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2022/08/23/MVSNet%20depthfusion%E9%85%8D%E7%BD%AE%E6%B5%81%E7%A8%8B/">
+<meta name="description" content="MVSNet depthfusion配置流程 · 三维重建、MVSNet。MVSNet depthfusion配置流程 ¶ 原文内容 R/MVSNet itself only produces per-view depth maps. To generate the 3D point cloud, we ne">
+<meta property="og:title" content="MVSNet depthfusion配置流程 · StriveZs 的研究手记">
+<meta property="og:description" content="MVSNet depthfusion配置流程 · 三维重建、MVSNet。MVSNet depthfusion配置流程 ¶ 原文内容 R/MVSNet itself only produces per-view depth maps. To generate the 3D point cloud, we ne">
+<meta property="og:url" content="https://strivezs.com/2022/08/23/MVSNet%20depthfusion%E9%85%8D%E7%BD%AE%E6%B5%81%E7%A8%8B/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="MVSNet depthfusion配置流程 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MVSNet depthfusion配置流程 · StriveZs 的研究手记">
+<meta name="twitter:description" content="MVSNet depthfusion配置流程 · 三维重建、MVSNet。MVSNet depthfusion配置流程 ¶ 原文内容 R/MVSNet itself only produces per-view depth maps. To generate the 3D point cloud, we ne">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2022/08/23/MVSNet%20depthfusion%E9%85%8D%E7%BD%AE%E6%B5%81%E7%A8%8B/","name":"MVSNet depthfusion配置流程 · StriveZs 的研究手记","description":"MVSNet depthfusion配置流程 · 三维重建、MVSNet。MVSNet depthfusion配置流程 ¶ 原文内容 R/MVSNet itself only produces per-view depth maps. To generate the 3D point cloud, we ne","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"MVSNet depthfusion配置流程","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2022/08/23/MVSNet%20depthfusion%E9%85%8D%E7%BD%AE%E6%B5%81%E7%A8%8B/","datePublished":"2022-08-23"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2022.08.23　 /　 三维重建 · MVSNet</div><h1>MVSNet depthfusion配置流程</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="MVSNet depthfusion配置流程"># MVSNet depthfusion配置流程
+## 原文内容
+R/MVSNet itself only produces per-view depth maps. To generate the 3D point cloud, we need to apply depth map filter/fusion for post-processing. As our implementation of this part is depended on the Altizure internal library, currently we could not provide the corresponding code.  
+Fortunately, depth map filter/fusion is a general step in MVS reconstruction, and there are similar implementations in other open-source MVS algorithms. We provide the script depthfusion.py to utilize fusibile for post-processing (thank Silvano Galliani for the excellent code!).
+
+To run the post-processing:
+
+- Check out the modified version fusibile git clone https://github.com/YoYo000/fusibile
+- Install fusibile by cmake . and make, which will generate the executable at FUSIBILE_EXE_PATH
+- Run post-processing (--prob_threshold 0.8 if using 3DCNNs): python depthfusion.py --dense_folder TEST_DATA_FOLDER --fusibile_exe_path FUSIBILE_EXE_PATH --prob_threshold 0.3
+- The final point cloud is stored in TEST_DATA_FOLDER/points_mvsnet/consistencyCheck-TIME/final3d_model.ply.
+
+
+使用Origin Fusible代码融合出来的点云颜色是没有的，这里YaoYao通过修改了代码使得Gipuma融合出来的点云是由颜色的, 下面是YaoYao给出的代码: [click here](https://github.com/YoYo000/fusibile)
+## CMakeList配置需求
+```
+cmake_minimum_required (VERSION 3.9)
+project (fusibile)
+
+# Enable C++11 globally
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Support IDEs: https://cliutils.gitlab.io/modern-cmake/chapters/features/ides.html
+set_property(GLOBAL PROPERTY USE_FOLDERS ON)
+set_property(GLOBAL PROPERTY PREDEFINED_TARGETS_FOLDER &quot;cmake-default-targets&quot;)
+
+find_package(OpenCV REQUIRED )
+find_package(CUDA 6.0 REQUIRED ) # For Cuda Managed Memory and c++11
+
+if(NOT DEFINED CMAKE_CUDA_STANDARD)
+    set(CMAKE_CUDA_STANDARD 11)
+    set(CMAKE_CUDA_STANDARD_REQUIRED ON)
+endif()
+
+include_directories(${OpenCV_INCLUDE_DIRS})
+include_directories(.)
+
+# from https://en.wikipedia.org/wiki/CUDA#GPUs_supported
+set(CUDA_NVCC_FLAGS ${CUDA_NVCC_FLAGS};-O3 --use_fast_math --ptxas-options=-v --compiler-options -Wall -gencode arch=compute_30,code=sm_30 -gencode arch=compute_32,code=sm_32 -gencode arch=compute_35,code=sm_35 -gencode arch=compute_37,code=sm_37 -gencode arch=compute_50,code=sm_50 -gencode arch=compute_52,code=sm_52 -gencode arch=compute_53,code=sm_53 -gencode arch=compute_60,code=sm_60 -gencode arch=compute_61,code=sm_61 -gencode arch=compute_62,code=sm_62 -gencode arch=compute_70,code=sm_70 -gencode arch=compute_72,code=sm_72 -gencode arch=compute_75,code=sm_75)
+#set(CUDA_NVCC_FLAGS ${CUDA_NVCC_FLAGS};-O3 --use_fast_math --ptxas-options=-v -std=c++11 --compiler-options -Wall -gencode arch=compute_52,code=sm_52)
+
+if(CMAKE_COMPILER_IS_GNUCXX)
+    add_definitions(-std=c++11)
+    add_definitions(-Wall)
+    add_definitions(-Wextra)
+    add_definitions(-pedantic)
+    add_definitions(-Wno-unused-function)
+    set(CMAKE_C_FLAGS_RELEASE &quot;${CMAKE_C_FLAGS_RELEASE} -O3 -ffast-math -march=native&quot;) # extend release-profile with fast-math
+    #add_definitions(-march=native)
+endif()
+
+
+# for YouCompleteMe
+set( CMAKE_EXPORT_COMPILE_COMMANDS 1 )
+
+# For compilation ...
+# Specify target &amp; source files to compile it from
+cuda_add_executable(
+    fusibile
+    cameraGeometryUtils.h
+    vector_operations.h
+    camera.h
+    globalstate.h
+    algorithmparameters.h
+    cameraparameters.h
+    linestate.h
+    displayUtils.h
+    mathUtils.h
+    fileIoUtils.h
+    fusibile.cu
+    main.cpp
+    )
+# https://cliutils.gitlab.io/modern-cmake/chapters/packages/OpenMP.html
+find_package(OpenMP)
+
+# For linking ...
+# Specify target &amp; libraries to link it with
+target_link_libraries(fusibile
+	${OpenCV_LIBS}
+	OpenMP::OpenMP_CXX
+	)
+
+
+include(FeatureSummary)
+feature_summary(WHAT ALL)
+
+```
+
+### 针对CMakeList.txt文件修改
+官方文件由于是14年的文件，那时候还不支持2080ti等算力的显卡。我通过``` cmake . ```和``` make ```编译得到的fusibile程序，运行报```no kernel image is available for execution on the device```的错误，因此为了兼容我的显卡以及多种其他算力不同cuda版本的显卡，我修改了CMAKELIST.txt文件。
+
+将下面内容注释掉:
+```
+set(CUDA_NVCC_FLAGS ${CUDA_NVCC_FLAGS};-O3 --use_fast_math --ptxas-options=-v -std=c++11 --compiler-options -Wall -gencode arch=compute_52,code=sm_52)
+```
+替换为了如下内容:
+```
+set(CUDA_NVCC_FLAGS ${CUDA_NVCC_FLAGS};-O3 --use_fast_math --ptxas-options=-v --compiler-options -Wall -gencode arch=compute_30,code=sm_30 -gencode arch=compute_32,code=sm_32 -gencode arch=compute_35,code=sm_35 -gencode arch=compute_37,code=sm_37 -gencode arch=compute_50,code=sm_50 -gencode arch=compute_52,code=sm_52 -gencode arch=compute_53,code=sm_53 -gencode arch=compute_60,code=sm_60 -gencode arch=compute_61,code=sm_61 -gencode arch=compute_62,code=sm_62 -gencode arch=compute_70,code=sm_70 -gencode arch=compute_72,code=sm_72 -gencode arch=compute_75,code=sm_75)
+```
+
+目前好像还不支持3090等30系显卡，但是20系显卡都支持了，后续的需要进行修改就好了.
+
+## 具体配置
+- 将https://github.com/YoYo000/fusibile的代码clone下来
+- 前提是配置好下面所需要的配置：CMAKE、OPenCV和CUDA
+- 通过cmake.和make来安装fusible
+  - 进入fusible文件夹
+  - 输入``` cmake .```, 得到如下数据
+```
+-- The following OPTIONAL packages have been found:
+
+ * OpenMP
+
+-- The following REQUIRED packages have been found:
+
+ * OpenCV
+ * Threads
+ * CUDA (required version &gt;= 6.0)
+
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /file/sync_files/FasterMVSNet/fusible
+```
+  - 输入make, 编译完成之后文件夹会出现一个fusible文件没有后缀，表示成功了。
+  - 如果需要的话，需要使用如下命令来清除缓存
+```
+rm -rf CMakeCache.txt
+```
+
+## Linux安装CMAKE
+1. 通过如下命令查看Linux位数
+```
+getconf LONG_BIT
+```
+2. 获取cmake源码包，先创了一个文件夹来存储cmake, 根据官方配置需求文件，得到我们需要一个CMAKE版本大于3.9
+```
+mkdir app
+
+cd app
+```
+然后要去CMAKE[官网](https://cmake.org/download/)去获取对应的CMAKE链接, 使用如下命令下载:
+```
+wget install https://github.com/Kitware/CMake/releases/download/v3.21.2/cmake-3.21.2.tar.gz
+```
+这里我下载的是3.21版本的CMAKE.
+
+3. 解压源码
+```
+tar xzvf cmake-3.21.2.tar.gz
+```
+
+4. 安装gcc(Ubuntu使用apt-get安装，Linux使用yum安装)
+```
+# Ubuntu
+apt-get install gcc
+
+# Linux
+yum install gcc-c++
+```
+
+5. 安装cmake，先进入解压后的cmake的目录
+```
+cd cmake-3.21.2
+
+./bootstrap
+```
+如果编译出现如下信息:
+```
+ Could NOT find OpenSSL
+```
+Ubuntu系统可以执行如下命令安装相关依赖:
+```
+apt-get update
+apt-get install libssl-dev
+```
+安装完成之后再重新编译就好了。
+
+6. 在当前目录执行如下命令安装make
+```
+make install
+```
+7. 完成之后使用如下命令查看cmake版本
+```
+cmake --version
+```
+
+## Linux安装OpenCV
+1. 按照之前的步骤安装完cmake
+2. 安装依赖环境
+```
+apt-get install build-essential libgtk2.0-dev libavcodec-dev libavformat-dev libjpeg-dev libswscale-dev libtiff5-dev
+
+apt-get install libgtk2.0-dev
+
+apt-get install pkg-config
+```
+3. 去OpenCV[官网](https://opencv.org/releases/)下载源码，这里我是将源码下载下来，然后在上传到服务器上的，可以使用wget来进行源码的下载，命令如下:
+```
+wget install https://github.com/opencv/opencv/archive/4.5.3.zip
+```
+
+4. 解压完文件
+```
+unzip -n opencv-4.5.3.zip
+```
+
+5. 解压完文件之后，进入目录，创建build目录
+```
+cd opencv-4.5.3
+
+mkdir build
+```
+6. 使用如下命令清除CMakeCache缓存
+```
+rm -rf CMakeCache.txt
+```
+这个方法是进入到build文件夹之后，使用cmake出现如下错误时使用:
+```
+CMake Error: The source directory &quot;/file/app/opencv-4.5.3/build&quot; does not appear to contain CMakeLists.txt.
+```
+
+7. 进入build文件夹，使用cmake命令
+```
+cmake -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr/local ..
+```
+如果安装了Anaconda建议使用如下命令:
+```
+cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local -D WITH_TBB=ON -D BUILD_SHARED_LIBS=OFF -D WITH_OPENMP=ON -D ENABLE_PRECOMPILED_HEADERS=OFF ..
+
+```
+切记不能在cmake配置下面的环境变量，否则会报错！！！
+类似下面这种
+```
+  Some of these libraries may not be found correctly. Call Stack (most recent call first):   cmake/OpenCVModule.cmake:1273 (ocv_add_executable)   modules/highgui/CMakeLists.txt:272 (ocv_add_accuracy_tests)
+```
+8. 执行结束之后，在使用make进行编译
+```
+make -j8
+```
+
+9. 使用如下命令进行安装
+```
+make install
+```
+10. 配置环境，使用vim打开/etc/ld.so.conf，在最后一行加上/usr/local/lib
+```
+vim /etc/ld.so.conf
+
+include /usr/local/lib
+```
+
+然后运行如下命令生效:
+```
+ldconfig
+```
+
+11. 修改bash.bashrc文件
+```
+vim /etc/bash.bashrc
+```
+在文件末尾添加上如下内容:
+```
+PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig
+export PKG_CONFIG_PATH
+```
+然后在命令输入如下命令生效:
+```
+source /etc/bash.bashrc
+```
+
+12. 检查是否生效
+```
+cd /usr/local/lib
+ls
+```
+
+![figure.1](http://image-storage-zs.test.upcdn.net/stu0IU.png)
+
+## 问题
+### 报错GL/gl.h: No such file or directory
+使用如下命令安装:
+```
+sudo apt-get install mesa-common-dev
+sudo apt-get install libgl1-mesa-dev libglu1-mesa-dev
+```
+</textarea></div><article><h1>MVSNet depthfusion配置流程</h1>
+<h2><a>¶</a>原文内容</h2>
+<p>R/MVSNet itself only produces per-view depth maps. To generate the 3D point cloud, we need to apply depth map filter/fusion for post-processing. As our implementation of this part is depended on the Altizure internal library, currently we could not provide the corresponding code.<br>
+Fortunately, depth map filter/fusion is a general step in MVS reconstruction, and there are similar implementations in other open-source MVS algorithms. We provide the script <a href="http://depthfusion.py" rel="noreferrer">depthfusion.py</a> to utilize fusibile for post-processing (thank Silvano Galliani for the excellent code!).</p>
+<p>To run the post-processing:</p>
+<ul>
+<li>Check out the modified version fusibile git clone <a href="https://github.com/YoYo000/fusibile" rel="noreferrer">https://github.com/YoYo000/fusibile</a></li>
+<li>Install fusibile by cmake . and make, which will generate the executable at FUSIBILE_EXE_PATH</li>
+<li>Run post-processing (–prob_threshold 0.8 if using 3DCNNs): python <a href="http://depthfusion.py" rel="noreferrer">depthfusion.py</a> --dense_folder TEST_DATA_FOLDER --fusibile_exe_path FUSIBILE_EXE_PATH --prob_threshold 0.3</li>
+<li>The final point cloud is stored in TEST_DATA_FOLDER/points_mvsnet/consistencyCheck-TIME/final3d_model.ply.</li>
+</ul>
+<p>使用Origin Fusible代码融合出来的点云颜色是没有的，这里YaoYao通过修改了代码使得Gipuma融合出来的点云是由颜色的, 下面是YaoYao给出的代码: <a href="https://github.com/YoYo000/fusibile" rel="noreferrer">click here</a></p>
+<h2><a>¶</a>CMakeList配置需求</h2>
+<figure><table><tr><td><pre>cmake_minimum_required (VERSION 3.9)<br>project (fusibile)<br><br># Enable C++11 globally<br>set(CMAKE_CXX_STANDARD 11)<br>set(CMAKE_CXX_STANDARD_REQUIRED ON)<br>set(CMAKE_CXX_EXTENSIONS OFF)<br><br># Support IDEs: https://cliutils.gitlab.io/modern-cmake/chapters/features/ides.html<br>set_property(GLOBAL PROPERTY USE_FOLDERS ON)<br>set_property(GLOBAL PROPERTY PREDEFINED_TARGETS_FOLDER "cmake-default-targets")<br><br>find_package(OpenCV REQUIRED )<br>find_package(CUDA 6.0 REQUIRED ) # For Cuda Managed Memory and c++11<br><br>if(NOT DEFINED CMAKE_CUDA_STANDARD)<br>    set(CMAKE_CUDA_STANDARD 11)<br>    set(CMAKE_CUDA_STANDARD_REQUIRED ON)<br>endif()<br><br>include_directories(${OpenCV_INCLUDE_DIRS})<br>include_directories(.)<br><br># from https://en.wikipedia.org/wiki/CUDA#GPUs_supported<br>set(CUDA_NVCC_FLAGS ${CUDA_NVCC_FLAGS};-O3 --use_fast_math --ptxas-options=-v --compiler-options -Wall -gencode arch=compute_30,code=sm_30 -gencode arch=compute_32,code=sm_32 -gencode arch=compute_35,code=sm_35 -gencode arch=compute_37,code=sm_37 -gencode arch=compute_50,code=sm_50 -gencode arch=compute_52,code=sm_52 -gencode arch=compute_53,code=sm_53 -gencode arch=compute_60,code=sm_60 -gencode arch=compute_61,code=sm_61 -gencode arch=compute_62,code=sm_62 -gencode arch=compute_70,code=sm_70 -gencode arch=compute_72,code=sm_72 -gencode arch=compute_75,code=sm_75)<br>#set(CUDA_NVCC_FLAGS ${CUDA_NVCC_FLAGS};-O3 --use_fast_math --ptxas-options=-v -std=c++11 --compiler-options -Wall -gencode arch=compute_52,code=sm_52)<br><br>if(CMAKE_COMPILER_IS_GNUCXX)<br>    add_definitions(-std=c++11)<br>    add_definitions(-Wall)<br>    add_definitions(-Wextra)<br>    add_definitions(-pedantic)<br>    add_definitions(-Wno-unused-function)<br>    set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -O3 -ffast-math -march=native") # extend release-profile with fast-math<br>    #add_definitions(-march=native)<br>endif()<br><br><br># for YouCompleteMe<br>set( CMAKE_EXPORT_COMPILE_COMMANDS 1 )<br><br># For compilation ...<br># Specify target &amp; source files to compile it from<br>cuda_add_executable(<br>    fusibile<br>    cameraGeometryUtils.h<br>    vector_operations.h<br>    camera.h<br>    globalstate.h<br>    algorithmparameters.h<br>    cameraparameters.h<br>    linestate.h<br>    displayUtils.h<br>    mathUtils.h<br>    fileIoUtils.h<br>    fusibile.cu<br>    main.cpp<br>    )<br># https://cliutils.gitlab.io/modern-cmake/chapters/packages/OpenMP.html<br>find_package(OpenMP)<br><br># For linking ...<br># Specify target &amp; libraries to link it with<br>target_link_libraries(fusibile<br>	${OpenCV_LIBS}<br>	OpenMP::OpenMP_CXX<br>	)<br><br><br>include(FeatureSummary)<br>feature_summary(WHAT ALL)<br></pre></td></tr></table></figure>
+<h3><a>¶</a>针对CMakeList.txt文件修改</h3>
+<p>官方文件由于是14年的文件，那时候还不支持2080ti等算力的显卡。我通过<code>cmake .</code>和<code>make</code>编译得到的fusibile程序，运行报<code>no kernel image is available for execution on the device</code>的错误，因此为了兼容我的显卡以及多种其他算力不同cuda版本的显卡，我修改了CMAKELIST.txt文件。</p>
+<p>将下面内容注释掉:</p>
+<figure><table><tr><td><pre>set(CUDA_NVCC_FLAGS ${CUDA_NVCC_FLAGS};-O3 --use_fast_math --ptxas-options=-v -std=c++11 --compiler-options -Wall -gencode arch=compute_52,code=sm_52)<br></pre></td></tr></table></figure>
+<p>替换为了如下内容:</p>
+<figure><table><tr><td><pre>set(CUDA_NVCC_FLAGS ${CUDA_NVCC_FLAGS};-O3 --use_fast_math --ptxas-options=-v --compiler-options -Wall -gencode arch=compute_30,code=sm_30 -gencode arch=compute_32,code=sm_32 -gencode arch=compute_35,code=sm_35 -gencode arch=compute_37,code=sm_37 -gencode arch=compute_50,code=sm_50 -gencode arch=compute_52,code=sm_52 -gencode arch=compute_53,code=sm_53 -gencode arch=compute_60,code=sm_60 -gencode arch=compute_61,code=sm_61 -gencode arch=compute_62,code=sm_62 -gencode arch=compute_70,code=sm_70 -gencode arch=compute_72,code=sm_72 -gencode arch=compute_75,code=sm_75)<br></pre></td></tr></table></figure>
+<p>目前好像还不支持3090等30系显卡，但是20系显卡都支持了，后续的需要进行修改就好了.</p>
+<h2><a>¶</a>具体配置</h2>
+<ul>
+<li>将https://github.com/YoYo000/fusibile的代码clone下来</li>
+<li>前提是配置好下面所需要的配置：CMAKE、OPenCV和CUDA</li>
+<li>通过cmake.和make来安装fusible
+<ul>
+<li>进入fusible文件夹</li>
+<li>输入<code> cmake .</code>, 得到如下数据</li>
+</ul>
+</li>
+</ul>
+<figure><table><tr><td><pre>-- The following OPTIONAL packages have been found:<br><br> * OpenMP<br><br>-- The following REQUIRED packages have been found:<br><br> * OpenCV<br> * Threads<br> * CUDA (required version &gt;= 6.0)<br><br>-- Configuring done<br>-- Generating done<br>-- Build files have been written to: /file/sync_files/FasterMVSNet/fusible<br></pre></td></tr></table></figure>
+<ul>
+<li>输入make, 编译完成之后文件夹会出现一个fusible文件没有后缀，表示成功了。</li>
+<li>如果需要的话，需要使用如下命令来清除缓存</li>
+</ul>
+<figure><table><tr><td><pre>rm -rf CMakeCache.txt<br></pre></td></tr></table></figure>
+<h2><a>¶</a>Linux安装CMAKE</h2>
+<ol>
+<li>通过如下命令查看Linux位数</li>
+</ol>
+<figure><table><tr><td><pre>getconf LONG_BIT<br></pre></td></tr></table></figure>
+<ol>
+<li>获取cmake源码包，先创了一个文件夹来存储cmake, 根据官方配置需求文件，得到我们需要一个CMAKE版本大于3.9</li>
+</ol>
+<figure><table><tr><td><pre>mkdir app<br><br>cd app<br></pre></td></tr></table></figure>
+<p>然后要去CMAKE<a href="https://cmake.org/download/" rel="noreferrer">官网</a>去获取对应的CMAKE链接, 使用如下命令下载:</p>
+<figure><table><tr><td><pre>wget install https://github.com/Kitware/CMake/releases/download/v3.21.2/cmake-3.21.2.tar.gz<br></pre></td></tr></table></figure>
+<p>这里我下载的是3.21版本的CMAKE.</p>
+<ol>
+<li>解压源码</li>
+</ol>
+<figure><table><tr><td><pre>tar xzvf cmake-3.21.2.tar.gz<br></pre></td></tr></table></figure>
+<ol>
+<li>安装gcc(Ubuntu使用apt-get安装，Linux使用yum安装)</li>
+</ol>
+<figure><table><tr><td><pre># Ubuntu<br>apt-get install gcc<br><br># Linux<br>yum install gcc-c++<br></pre></td></tr></table></figure>
+<ol>
+<li>安装cmake，先进入解压后的cmake的目录</li>
+</ol>
+<figure><table><tr><td><pre>cd cmake-3.21.2<br><br>./bootstrap<br></pre></td></tr></table></figure>
+<p>如果编译出现如下信息:</p>
+<figure><table><tr><td><pre>Could NOT find OpenSSL<br></pre></td></tr></table></figure>
+<p>Ubuntu系统可以执行如下命令安装相关依赖:</p>
+<figure><table><tr><td><pre>apt-get update<br>apt-get install libssl-dev<br></pre></td></tr></table></figure>
+<p>安装完成之后再重新编译就好了。</p>
+<ol>
+<li>在当前目录执行如下命令安装make</li>
+</ol>
+<figure><table><tr><td><pre>make install<br></pre></td></tr></table></figure>
+<ol>
+<li>完成之后使用如下命令查看cmake版本</li>
+</ol>
+<figure><table><tr><td><pre>cmake --version<br></pre></td></tr></table></figure>
+<h2><a>¶</a>Linux安装OpenCV</h2>
+<ol>
+<li>按照之前的步骤安装完cmake</li>
+<li>安装依赖环境</li>
+</ol>
+<figure><table><tr><td><pre>apt-get install build-essential libgtk2.0-dev libavcodec-dev libavformat-dev libjpeg-dev libswscale-dev libtiff5-dev<br><br>apt-get install libgtk2.0-dev<br><br>apt-get install pkg-config<br></pre></td></tr></table></figure>
+<ol>
+<li>去OpenCV<a href="https://opencv.org/releases/" rel="noreferrer">官网</a>下载源码，这里我是将源码下载下来，然后在上传到服务器上的，可以使用wget来进行源码的下载，命令如下:</li>
+</ol>
+<figure><table><tr><td><pre>wget install https://github.com/opencv/opencv/archive/4.5.3.zip<br></pre></td></tr></table></figure>
+<ol>
+<li>解压完文件</li>
+</ol>
+<figure><table><tr><td><pre>unzip -n opencv-4.5.3.zip<br></pre></td></tr></table></figure>
+<ol>
+<li>解压完文件之后，进入目录，创建build目录</li>
+</ol>
+<figure><table><tr><td><pre>cd opencv-4.5.3<br><br>mkdir build<br></pre></td></tr></table></figure>
+<ol>
+<li>使用如下命令清除CMakeCache缓存</li>
+</ol>
+<figure><table><tr><td><pre>rm -rf CMakeCache.txt<br></pre></td></tr></table></figure>
+<p>这个方法是进入到build文件夹之后，使用cmake出现如下错误时使用:</p>
+<figure><table><tr><td><pre>CMake Error: The source directory "/file/app/opencv-4.5.3/build" does not appear to contain CMakeLists.txt.<br></pre></td></tr></table></figure>
+<ol>
+<li>进入build文件夹，使用cmake命令</li>
+</ol>
+<figure><table><tr><td><pre>cmake -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=/usr/local ..<br></pre></td></tr></table></figure>
+<p>如果安装了Anaconda建议使用如下命令:</p>
+<figure><table><tr><td><pre>cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local -D WITH_TBB=ON -D BUILD_SHARED_LIBS=OFF -D WITH_OPENMP=ON -D ENABLE_PRECOMPILED_HEADERS=OFF ..<br></pre></td></tr></table></figure>
+<p>切记不能在cmake配置下面的环境变量，否则会报错！！！<br>
+类似下面这种</p>
+<figure><table><tr><td><pre>Some of these libraries may not be found correctly. Call Stack (most recent call first):   cmake/OpenCVModule.cmake:1273 (ocv_add_executable)   modules/highgui/CMakeLists.txt:272 (ocv_add_accuracy_tests)<br></pre></td></tr></table></figure>
+<ol>
+<li>执行结束之后，在使用make进行编译</li>
+</ol>
+<figure><table><tr><td><pre>make -j8<br></pre></td></tr></table></figure>
+<ol>
+<li>使用如下命令进行安装</li>
+</ol>
+<figure><table><tr><td><pre>make install<br></pre></td></tr></table></figure>
+<ol>
+<li>配置环境，使用vim打开/etc/ld.so.conf，在最后一行加上/usr/local/lib</li>
+</ol>
+<figure><table><tr><td><pre>vim /etc/ld.so.conf<br><br>include /usr/local/lib<br></pre></td></tr></table></figure>
+<p>然后运行如下命令生效:</p>
+<figure><table><tr><td><pre>ldconfig<br></pre></td></tr></table></figure>
+<ol>
+<li>修改bash.bashrc文件</li>
+</ol>
+<figure><table><tr><td><pre>vim /etc/bash.bashrc<br></pre></td></tr></table></figure>
+<p>在文件末尾添加上如下内容:</p>
+<figure><table><tr><td><pre>PKG_CONFIG_PATH=$PKG_CONFIG_PATH:/usr/local/lib/pkgconfig<br>export PKG_CONFIG_PATH<br></pre></td></tr></table></figure>
+<p>然后在命令输入如下命令生效:</p>
+<figure><table><tr><td><pre>source /etc/bash.bashrc<br></pre></td></tr></table></figure>
+<ol>
+<li>检查是否生效</li>
+</ol>
+<figure><table><tr><td><pre>cd /usr/local/lib<br>ls<br></pre></td></tr></table></figure>
+<p><a class="oldimage" rel="noreferrer" href="http://image-storage-zs.test.upcdn.net/stu0IU.png">查看figure.1（旧图床）↗</a></p>
+<h2><a>¶</a>问题</h2>
+<h3><a>¶</a>报错GL/gl.h: No such file or directory</h3>
+<p>使用如下命令安装:</p>
+<figure><table><tr><td><pre>sudo apt-get install mesa-common-dev<br>sudo apt-get install libgl1-mesa-dev libglu1-mesa-dev<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89">计算机视觉</a><a href="../../../../archive.html?tag=%E4%B8%89%E7%BB%B4%E9%87%8D%E5%BB%BA">三维重建</a><a href="../../../../archive.html?tag=MVSNet">MVSNet</a></div><section class="related"><h2>关联论文 · 多视图深度估计与融合</h2><a href="../../../../research.html#p-IjCSPb-OGe4C">Edge-aware MVS · 将建筑边缘引入航拍影像的深度估计，让模型更好地区分屋顶与周围地面。 ↗</a><a href="../../../../research.html#p-2osOgNQ5qMEC">ARAI-MVSNet · 让模型根据场景调整深度搜索范围和采样间隔，兼顾大范围搜索和局部细节。 ↗</a><a href="../../../../research.html#p-Se3iqnhoufwC">TS-SatMVSNet · 利用地表坡度信息，从多视角卫星影像估计大范围地形高度。 ↗</a><a href="../../../../research.html#p-W7OEmFMy1HYC">SA-SatMVS · 结合坡度特征与多尺度信息，从多视角遥感影像中重建地形。 ↗</a><a href="../../../../research.html#p-d1gkVwhDpl0C">DSC-MVSNet · 结合注意力机制与深度可分离卷积，处理不同视角之间的匹配代价。 ↗</a><h2>相关文章</h2><a href="../../../../2020/10/19/Focal%20Loss/index.html">Focal Loss ↗</a><a href="../../../../2020/08/04/%E7%9B%B8%E4%BC%BC%E5%9B%BE%E7%89%87%E6%90%9C%E7%B4%A2%E7%9A%84%E5%8E%9F%E7%90%86/index.html">相似图片搜索的原理 ↗</a><a href="../../../../2020/07/30/%E9%AB%98%E6%96%AF%E6%A8%A1%E7%B3%8A%28%E9%AB%98%E6%96%AF%E6%BB%A4%E6%B3%A2%29/index.html">高斯模糊(高斯滤波) ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.2 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/01/08/LeetCode%E7%AC%AC%E4%BA%8C%E9%A2%98/">
+<meta name="description" content="LeetCode No.2 · 编程、LeetCode、OJ。LeetCode第2题 ¶ 题目描述 给你两个 非空 的链表，表示两个非负的整数。它们每位数字都是按照 逆序 的方式存储的，并且每个节点只能存储 一位 数字。 请你将两个数相加，并以相同形式返回一个表示和的链表。 你可以假设除了数字 0 之外，这两">
+<meta property="og:title" content="LeetCode No.2 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.2 · 编程、LeetCode、OJ。LeetCode第2题 ¶ 题目描述 给你两个 非空 的链表，表示两个非负的整数。它们每位数字都是按照 逆序 的方式存储的，并且每个节点只能存储 一位 数字。 请你将两个数相加，并以相同形式返回一个表示和的链表。 你可以假设除了数字 0 之外，这两">
+<meta property="og:url" content="https://strivezs.com/2021/01/08/LeetCode%E7%AC%AC%E4%BA%8C%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.2 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.2 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.2 · 编程、LeetCode、OJ。LeetCode第2题 ¶ 题目描述 给你两个 非空 的链表，表示两个非负的整数。它们每位数字都是按照 逆序 的方式存储的，并且每个节点只能存储 一位 数字。 请你将两个数相加，并以相同形式返回一个表示和的链表。 你可以假设除了数字 0 之外，这两">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/01/08/LeetCode%E7%AC%AC%E4%BA%8C%E9%A2%98/","name":"LeetCode No.2 · StriveZs 的研究手记","description":"LeetCode No.2 · 编程、LeetCode、OJ。LeetCode第2题 ¶ 题目描述 给你两个 非空 的链表，表示两个非负的整数。它们每位数字都是按照 逆序 的方式存储的，并且每个节点只能存储 一位 数字。 请你将两个数相加，并以相同形式返回一个表示和的链表。 你可以假设除了数字 0 之外，这两","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.2","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/01/08/LeetCode%E7%AC%AC%E4%BA%8C%E9%A2%98/","datePublished":"2021-01-08"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.01.08　 /　 编程 · LeetCode · OJ · 链表</div><h1>LeetCode No.2</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.2"># LeetCode No.2
+
+# LeetCode第2题
+## 题目描述
+给你两个 非空 的链表，表示两个非负的整数。它们每位数字都是按照 逆序 的方式存储的，并且每个节点只能存储 一位 数字。
+
+请你将两个数相加，并以相同形式返回一个表示和的链表。
+
+你可以假设除了数字 0 之外，这两个数都不会以 0 开头。
+
+示例1：
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/ba4SnQ.jpg)
+
+```
+输入：l1 = [2,4,3], l2 = [5,6,4]
+输出：[7,0,8]
+解释：342 + 465 = 807.
+
+示例 2：
+
+输入：l1 = [0], l2 = [0]
+输出：[0]
+示例 3：
+
+输入：l1 = [9,9,9,9,9,9,9], l2 = [9,9,9,9]
+输出：[8,9,9,9,0,0,0,1]
+
+```
+
+## 代码
+代码这里使用的list格式，对于题目要求的格式只需要进行二者的格式转换就可以了
+```
+class Solution(object):
+    def addTwoNumbers(self, l1, l2):
+        &quot;&quot;&quot;
+        :type l1: List
+        :type l2: List
+        :rtype: List
+        &quot;&quot;&quot;
+        
+        l1 = [l1[len(l1)-i-1] for i in range(len(l1))]
+        str1 = &quot;&quot;
+        for i in range(len(l1)):
+            str1 = str1 + str(l1[i])
+        # print(int(str1))
+        l2 = [l2[len(l2) - i - 1] for i in range(len(l2))]
+        str2 = &quot;&quot;
+        for i in range(len(l2)):
+            str2 = str2 + str(l2[i])
+        # print(int(str1))
+        result = list(str(int(str1) + int(str2)))
+        result_list = []
+        #print(result)
+        for i in range(len(result)):
+            result_list.append(int(result[len(result) - i - 1]))
+        #print(result_list)
+        return result_list
+
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    s.addTwoNumbers([9,9,9,9,9,9,9],[9,9,9,9])
+```
+</textarea></div><article><h1>LeetCode第2题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给你两个 非空 的链表，表示两个非负的整数。它们每位数字都是按照 逆序 的方式存储的，并且每个节点只能存储 一位 数字。</p>
+<p>请你将两个数相加，并以相同形式返回一个表示和的链表。</p>
+<p>你可以假设除了数字 0 之外，这两个数都不会以 0 开头。</p>
+<p>示例1：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/ba4SnQ.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>输入：l1 = [2,4,3], l2 = [5,6,4]<br>输出：[7,0,8]<br>解释：342 + 465 = 807.<br><br>示例 2：<br><br>输入：l1 = [0], l2 = [0]<br>输出：[0]<br>示例 3：<br><br>输入：l1 = [9,9,9,9,9,9,9], l2 = [9,9,9,9]<br>输出：[8,9,9,9,0,0,0,1]<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>代码这里使用的list格式，对于题目要求的格式只需要进行二者的格式转换就可以了</p>
+<figure><table><tr><td><pre>class Solution(object):<br>    def addTwoNumbers(self, l1, l2):<br>        """<br>        :type l1: List<br>        :type l2: List<br>        :rtype: List<br>        """<br>        <br>        l1 = [l1[len(l1)-i-1] for i in range(len(l1))]<br>        str1 = ""<br>        for i in range(len(l1)):<br>            str1 = str1 + str(l1[i])<br>        # print(int(str1))<br>        l2 = [l2[len(l2) - i - 1] for i in range(len(l2))]<br>        str2 = ""<br>        for i in range(len(l2)):<br>            str2 = str2 + str(l2[i])<br>        # print(int(str1))<br>        result = list(str(int(str1) + int(str2)))<br>        result_list = []<br>        #print(result)<br>        for i in range(len(result)):<br>            result_list.append(int(result[len(result) - i - 1]))<br>        #print(result_list)<br>        return result_list<br><br><br>if __name__ == '__main__':<br>    s = Solution()<br>    s.addTwoNumbers([9,9,9,9,9,9,9],[9,9,9,9])<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E9%93%BE%E8%A1%A8">链表</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/01/25/LeetCode%E7%AC%AC%E5%8D%81%E4%B9%9D%E9%A2%98/index.html">LeetCode No.19 ↗</a><a href="../../../../2021/01/25/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%80%E9%A2%98/index.html">LeetCode No.21 ↗</a><a href="../../../../2021/01/28/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%89%E9%A2%98/index.html">LeetCode No.23 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

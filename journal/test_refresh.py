@@ -1,0 +1,440 @@
+import json
+import unittest
+from datetime import date
+from unittest.mock import patch
+from front import popular
+import intelligence,radar,os
+from refresh import trending, canonical, merge, refresh, parse_news, bilibili, japan, iso, BASE
+from publishing import daily, week_dates
+from reports import bounds, edition_day, snapshot, issues, publish
+from xml.etree import ElementTree as ET
+
+SOURCE='本次发布披露了测试条件、计算资源与评价方式，所有结果都来自厂商的内部测试。'
+NOTE='评估同一项任务时，模型可调用的工具会改变完成任务的方式。若允许查阅文档，模型可以检索到缺少的知识。若没有外部工具，模型只能使用输入提供的线索。两种测试的分数直接比较，可能把工具的作用算到模型本身。'
+WATCH='后续可对照相同任务、相同工具权限和推理预算下的结果，查看优势在条件一致时是否仍然存在。'
+INTRO='厂商披露的评测结果给出了理解模型能力的起点。判断它们是否适合实际工作，先检查任务内容和可用工具，再比较消耗的资源。还要注意测试由谁执行，内部结果仍需要独立的评测验证。'
+def example():
+    return dict(overview=INTRO,items=[dict(id=0,explanation=NOTE,watch=WATCH)])
+
+class Updates(unittest.TestCase):
+    def setUp(self):
+        self.now=iso('2026-12-18 17:00')
+        self.mon=date(2026,12,14)
+        self.state=json.loads((BASE/'feeds.json').read_text(encoding='utf8'))
+
+    def test_boards(self):
+        html=b'<article><h2><a href="/org/repo">repo</a></h2><p>Data &amp; AI</p>1,203 stars today</article>'
+        self.assertEqual(radar.parse('day',html),[['org/repo','Data & AI','',1203]])
+        with self.assertRaises(ValueError):radar.parse('day',b'<article>none</article>')
+        state={'boards':{'day':dict(rows=[1],at='2026-12-17 11:00',ok=True)}}
+        def fail(*args):raise OSError()
+        with patch('builtins.print'):radar.refresh_boards(state,self.now,fail,'',True)
+        self.assertFalse(state['boards']['day']['ok'])
+        self.assertEqual(state['boards']['day']['rows'],[1])
+
+    @patch.dict(os.environ,{'OPENROUTER_API_KEY':'fixture','GEMINI_API_KEY':''})
+    @patch('intelligence.time.sleep',lambda x:None)
+    @patch('providers.request.build_opener')
+    def test_generation(self,opener):
+        row=['模型','Example','News','2026-05-31 18:00',SOURCE,'https://example.org']
+        state=dict(checked='2026-05-31 20:00',news=[[],[],[row],[]])
+        snapshot(state)
+        intelligence.enrich(state)
+        opener.assert_not_called()
+        state['checked']='2026-05-31 21:10'
+        snapshot(state)
+        answer=example()
+        response=opener.return_value.open.return_value.__enter__.return_value
+        response.read.return_value=json.dumps(dict(choices=[dict(message=dict(content=json.dumps(answer)))]))
+        intelligence.enrich(state)
+        intelligence.enrich(state)
+        self.assertEqual(opener.call_count,3)
+        book=issues(state,2)
+        import brief_store,reports
+        self.assertEqual(book['monthly'][0]['overview'],'AI 导读 · '+INTRO)
+        e=book['weekly'][0]
+        self.assertIn('News',e['lead'])
+        self.assertEqual(e['texts'][row[5]],[row[2],SOURCE+'\nAI 解读 · '+NOTE+'\n继续观察 · '+WATCH])
+        frozen=brief_store.freeze(e)
+        self.assertEqual(brief_store.freeze(brief_store.thaw(frozen,{})),frozen)
+        html=reports.render(2,book,'weekly',0,state['checked'])
+        self.assertIn('class="editor-note"',html)
+        self.assertIn(WATCH,html)
+        self.assertNotIn('AI 摘要',html)
+        with self.assertRaises(ValueError):intelligence.providers.check(answer,[0,1])
+        answer['items'][0]['explanation']='<script>不可信</script>'+NOTE
+        with self.assertRaises(ValueError):intelligence.providers.compose(e,answer)
+        state['writing']={}
+        response.read.return_value=b'not valid JSON'
+        with patch('builtins.print'):intelligence.enrich(state)
+        self.assertFalse(issues(state,2)['daily'][0]['generated'])
+
+    @patch.dict(os.environ,{'GEMINI_API_KEY':'fake','OPENROUTER_API_KEY':'fake'})
+    @patch('intelligence.time.sleep',lambda x:None)
+    @patch('providers.call')
+    def test_provider_switch_and_archive_lock(self,call):
+        from providers import PRIMARY,BACKUPS,LIMIT
+        from urllib.error import HTTPError
+        import time
+        row=['模型','来源','新模型','2026-05-31 18:00',SOURCE,'https://example.org/a']
+        state=dict(checked='2026-05-31 21:01',news=[[],[],[row],[]])
+        snapshot(state)
+        locked={'ai-monthly-2026-05-31.html'}
+        draft=dict(overview=INTRO,notes={'0':[NOTE,WATCH]})
+        call.side_effect=[HTTPError('',503,'unavailable',{},None),draft,draft]
+        intelligence.enrich(state,locked)
+        self.assertEqual([x.args[1] for x in call.call_args_list],[PRIMARY,BACKUPS[0],BACKUPS[0]])
+        self.assertTrue(locked.isdisjoint(state['writing']))
+        state['writing']={}
+        state['writer_calls']={k:[int(time.time())]*n for k,n in LIMIT.items()}
+        intelligence.enrich(state,locked)
+        self.assertEqual(call.call_count,3)
+        self.assertFalse(state['writing'])
+
+    @patch('providers.request.build_opener')
+    def test_gemini_shape_and_claims(self,opener):
+        import providers
+        response=opener.return_value.open.return_value.__enter__.return_value
+        issue=dict(path='finance-weekly-2026-12-20.html',title='金融周报',
+          rows=[['中国','来源','沪指微涨','2026-12-18 15:06','12月18日沪指收涨0.10%','https://example.org']],
+          texts={'https://example.org':['沪指微涨','12月18日沪指收涨0.10%']})
+        issue['texts']['https://example.org'][1]+='，其他主要指数出现分化，多个板块表现不同。'
+        data=example()
+        data['items'][0]['explanation']='12月18日沪指上涨0.1%。指数权重会影响涨跌方向，跨市场对照时还要核对成分股范围。只看涨跌家数，无法得知每只股票在指数中占多大权重，也看不出权重较大的品种对当日指数的具体贡献。'
+        response.read.return_value=json.dumps(dict(status='completed',steps=[
+            dict(type='model_output',content=[dict(type='text',text=json.dumps(data))])]))
+        result=providers.call(issue,providers.PRIMARY,'fixture')
+        self.assertEqual(result['overview'],data['overview'])
+        for text in ['12月18日上涨5%','本周A股虽指数微涨','18月12日沪指微涨']:
+            with self.assertRaises(ValueError):providers.check_claims(text,issue['texts']['https://example.org'][1])
+        with self.assertRaises(ValueError):providers.call(issue,'paid-model','fixture')
+        self.assertEqual(opener.call_count,1)
+
+    def test_editorial_quality(self):
+        import providers
+        from copy import deepcopy
+        issue=dict(path='ai-daily-2026-12-18.html',title='测试日报',
+            rows=[['应用','来源','标题','2026-12-18 12:00','',str(i)] for i in range(9)],
+            texts={str(i):['标题',SOURCE if i else ''] for i in range(9)})
+        for period,count in [('monthly',8),('weekly',6),('daily',4)]:
+            issue['path']='ai-'+period+'-2026-12-18.html'
+            self.assertEqual(len(providers.sources(issue)),count)
+        draft=dict(overview='短导读',items=[dict(id=i,explanation=NOTE,watch=WATCH) for i in range(1,5)])
+        draft['items'][0]['explanation']='太短'
+        draft['items'][1]['explanation']=SOURCE*4
+        result=providers.compose(issue,draft)
+        self.assertEqual(result,dict(overview='',notes={'3':[NOTE,WATCH]}))
+        bad=deepcopy(draft)
+        bad['items'].reverse()
+        with self.assertRaises(ValueError):providers.compose(issue,bad)
+        for item in draft['items']:item['watch']=WATCH+'增长了956%。'
+        with self.assertRaises(ValueError):providers.compose(issue,draft)
+        original=intelligence.signature(issue)
+        issue['context']={'1':'原始材料附加解释'}
+        self.assertNotEqual(original,intelligence.signature(issue))
+
+    def test_daily_market_data(self):
+        import markets
+        body=b'observation_date,DGS10\n2026-12-14,4.6\n2026-12-15,.\n2026-12-16,4.65\n2026-12-20,4.8'
+        points=markets.parse('DGS10',body,self.now)
+        self.assertEqual(len(points),2)
+        self.assertEqual(markets.delta('DGS10',4.6,4.65),'+5 bp')
+        state=dict(markets=dict(DGS10=dict(ok=True,points=points)),checked='2026-12-22 15:00')
+        self.assertIn('延迟',markets.board(state))
+        self.assertIn('暂不可用',markets.board({}))
+        with patch('builtins.print'):markets.refresh(state,self.now,lambda *a:(b'',None),force=True)
+        self.assertFalse(state['markets']['DGS10']['ok'])
+        self.assertEqual(state['markets']['DGS10']['points'],points)
+
+    def test_leaderboard_history(self):
+        entry=dict(ok=True,at='2026-12-18 12:00',rows=[['org/repo','AI assistant','Python',7],['org/pkg','other','C',90]])
+        state=dict(boards={'day':entry},checked=entry['at'],status={},rank_history={'2026-12-17':{'day':['org/old','org/repo']}})
+        radar.track(state,self.now)
+        self.assertEqual(state['rank_history']['2026-12-18']['day'],['org/repo'])
+        self.assertIn('↑1',radar.leaderboard(state,[]))
+        entry['at']='2026-12-17 21:00'
+        self.assertNotIn('↑1',radar.leaderboard(state,[]))
+
+    def test_rss(self):
+        sample=b'<rss><item><title>&lt;b&gt;hello&lt;/b&gt;</title><link>http://test.org/x?utm_medium=a&amp;k=v#ref</link><pubDate>Thu, 17 Dec 2026 20:00:00 GMT</pubDate></item></rss>'
+        self.assertEqual(list(parse_news('OpenAI',sample))[0][2:],['hello','2026-12-18 04:00','','https://test.org/x?k=v'])
+        with self.assertRaises(ValueError): list(parse_news('OpenAI',b'<!DOCTYPE doc><foo/>'))
+        with self.assertRaises(ValueError):canonical('javascript:alert(1)')
+
+    def test_retention(self):
+        rows=[['模型','Test',str(i),'2026-12-18 12:00','',f'https://example.com/{i}'] for i in range(50)]
+        rows.append(['模型','Test2','expired','2025-01-01','','https://example.com/old'])
+        rows.append(['模型','Test3','future','2027-01-01','','https://example.com/new'])
+        keep=merge([],rows,self.now)
+        self.assertEqual(len(keep),15)
+        self.assertEqual(merge(keep,rows,self.now),keep)
+        self.assertEqual(len(daily([[],[],keep,[],[]])['2026-12-18'][2]),1)
+
+    def test_paper_selection(self):
+        def paper(pid,votes,stamp='2026-12-17T04:00:00Z'):
+            return dict(paper=dict(id=pid,title='Paper '+pid,upvotes=votes,publishedAt=stamp))
+        entries=[paper('2612.12222',12),paper('2612.12223',15),paper('2612.12224',0),
+                 paper('invalid',200),paper('2612.12225',100,'2025-01-01'),paper('2612.12226',90,'2027-01-01')]
+        rows=trending(json.dumps(entries),self.now)
+        self.assertEqual([r['votes'] for r in rows],[15,12])
+        state=dict(checked='2026-12-18 17:00',status={'HF Papers':{'trending':rows}})
+        picks=popular(state,[dict(title='Other version',arxiv='2612.12223')])
+        self.assertEqual([p[0]['votes'] for p in picks],[12])
+        state['checked']='2026-12-26 12:00'
+        self.assertEqual(popular(state,[]),[])
+        self.assertEqual(popular(dict(checked='2026-12-18 14:00',status={}),[]),[])
+
+    def test_extra_formats(self):
+        atom=b'<feed><entry><title>v1</title><link rel="alternate" href="https://example.org/item"/><link rel="replies" href="https://example.org/comments"/><updated>2026-12-18T04:00:00Z</updated><content>Example</content></entry></feed>'
+        self.assertEqual(next(parse_news('vLLM',atom))[2:],['vLLM · v1','2026-12-18 12:00','Example','https://example.org/item'])
+        paper=dict(id='2612.10001',title='Test',publishedAt='2026-12-18T06:00:00Z')
+        self.assertEqual(next(parse_news('HF Papers',json.dumps([dict(paper=paper)])))[5],'https://huggingface.co/papers/2612.10001')
+        paper['id']='../fake'
+        self.assertFalse(list(parse_news('HF Papers',json.dumps([dict(paper=paper)]))))
+        hn=dict(hits=[dict(title='AI',created_at='2026-12-18T01:00:00Z',objectID=42)])
+        self.assertEqual(next(parse_news('Hacker News',json.dumps(hn)))[5],'https://news.ycombinator.com/item?id=42')
+
+    def test_boundaries(self):
+        self.assertEqual(bounds(date(2028,2,1),'monthly')[1],date(2028,2,29))
+        self.assertEqual(bounds(date(2027,1,1),'weekly'),(date(2026,12,28),date(2027,1,3)))
+        self.assertEqual(edition_day('2026-12-31 21:00'),date(2027,1,1))
+
+    @patch('reports.rss')
+    def test_sunday_month_end(self,_):
+        row=['模型','test','one','2026-05-31 19:00','','https://example.org/1']
+        state=dict(checked='2026-05-31 20:59',news=[[],[],[row],[]])
+        snapshot(state)
+        before=[]
+        publish(2,issues(state,2),before,[])
+        self.assertEqual(before,[])
+        state['checked']='2026-05-31 21:08'
+        snapshot(state)
+        after=[]
+        publish(2,issues(state,2),after,[])
+        self.assertEqual(len({r[5] for r in after}),3)
+        state['news'][2]=[]
+        state['checked']='2026-06-01 08:00'
+        snapshot(state)
+        again=[]
+        publish(2,issues(state,2),again,[])
+        self.assertEqual(after,again)
+        state['checked']='2026-11-01 08:00'
+        snapshot(state)
+        self.assertFalse(state['editions']['2'])
+
+    def test_issue_feeds(self):
+        paths=json.loads((BASE/'issue-files.json').read_text())
+        for filename in ['reports.xml']+[f'{slug}-{k}.xml' for slug in ['ai','finance'] for k in ['daily','weekly','monthly']]:
+            items=ET.parse(BASE/filename).findall('./channel/item')
+            guids=[r.findtext('guid') for r in items]
+            self.assertEqual(len(guids),len(set(guids)))
+            for guid in guids:
+                path=guid.split('/')[-1]
+                self.assertIn(path,paths)
+                self.assertLessEqual(path[-15:-5]+' 21:00',self.state['checked'])
+
+    def test_bili(self):
+        week=[dict(date_ts=int(iso(d).timestamp()),episodes=[]) for d in week_dates(self.mon.isoformat())]
+        week[0]['episodes']=[dict(season_id=2,episode_id=1,published=1,pub_time='23:00',title='demo',delay=1)]
+        payload=json.dumps(dict(code=0,result=week))
+        self.assertEqual(len(bilibili(payload,self.mon)[0][0][3]),1)
+        with self.assertRaises(ValueError): bilibili(payload,date(2026,12,21))
+
+    def test_week_boundary(self):
+        self.assertEqual(week_dates('2026-12-28')[-1],'2027-01-03')
+        data=dict(items=[dict(type='tv',lang='ja',title='test',broadcast='R/2026-12-13T16:45:00Z/P7D',sites=[dict(site='bangumi',id='1')])])
+        self.assertEqual(japan(json.dumps(data),self.mon)[0][0][:2],['00:45','test'])
+
+    @patch('builtins.print')
+    @patch('refresh.download')
+    def test_recent_cache_and_failed_retries(self,download,_):
+        download.side_effect=OSError()
+        self.state['status']={'OpenAI':dict(time='2026-12-18 16:59',ok=True)}
+        s=refresh(self.state,self.now)
+        self.assertTrue(s['status']['OpenAI']['ok'])
+        self.assertFalse(s['status']['arXiv AI']['ok'])
+        self.assertEqual(s['checked'],'2026-12-18 17:00')
+        with self.assertRaises(RuntimeError):
+            refresh(s,iso('2026-12-18 18:00'))
+
+    @patch('builtins.print')
+    @patch('refresh.download')
+    def test_outage(self,download,_):
+        download.side_effect=OSError()
+        with self.assertRaises(RuntimeError):refresh(self.state,self.now,force=True)
+
+    @patch('builtins.print')
+    @patch('refresh.download')
+    def test_partial(self,download,_):
+        def result(url,*ignored):
+            if 'openai.com' in url:return b'<rss><item><title>new</title><link>https://example.com</link><pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate></item></rss>',None
+            raise OSError()
+        download.side_effect=result
+        self.state['week']='2026-12-14'
+        self.state['news'][3]=[['美国','美联储','old','2026-12-17','','https://test.org/']]
+        s=refresh(self.state,self.now,force=True)
+        self.assertFalse(s['status']['美联储']['ok'])
+        self.assertEqual(s['news'][3][0][2],'old')
+        s=refresh(s,iso('2026-12-21 03:00'),force=True)
+        self.assertEqual(s['week'],'2026-12-21')
+        self.assertFalse(any(s['schedule'][0]))
+        self.assertNotIn('etag',s['status']['bangumi-data'])
+
+class Reading(unittest.TestCase):
+    url='https://www.ithome.com/1/044/691.htm'
+    para='本月调查中的观察对象为符合条件的当地居民家庭，主要询问日常消费情况。'
+    def test_extraction(self):
+        from reading import extract,clean_text,public_path
+        html=f'<nav><p>推广</p></nav><div class="post_content"><p>{self.para}</p><p>据统计，今年的受访家庭中有 6.1% 报告至少有一笔支出。</p><aside><p>推荐你关注</p></aside></div>'
+        text=extract(self.url,html,'标题')
+        self.assertIn('6.1%',text)
+        self.assertIn(self.para,text)
+        self.assertNotIn('推荐',text)
+        self.assertEqual(clean_text(self.para+' #欢迎关注爱范儿官方微信公众号'),self.para)
+        self.assertEqual(clean_text('Signed-off-by: test@example.org'),'')
+        self.assertEqual(clean_text('https://example.org'),'')
+        self.assertFalse(public_path('https://www.ithome.com.evil.test/1/044/691.htm'))
+        self.assertFalse(public_path('https://www.ithome.com/1/044/691.htm?redirect=x'))
+        self.assertFalse(extract(self.url,'<meta name="robots" content="nosnippet">'+html,'标题'))
+    def test_extract_cache(self):
+        from reading import collect
+        def fetch(url,proxy):
+            if url.endswith('robots.txt'):return 'User-agent: *\nAllow: /'
+            return '<div class="post_content"><p>'+self.para+'</p></div>'
+        row=['模型','test','news','2026-05-31 19:00','',self.url]
+        state=dict(checked='2026-05-31 21:05',news=[[],[],[row],[]])
+        snapshot(state)
+        with patch('builtins.print'):
+            collect(state,request=lambda *_:'User-agent: *\nDisallow: /')
+            self.assertFalse(state['extracts'])
+            collect(state,request=fetch)
+            self.assertEqual(state['extracts'][self.url],self.para)
+            self.assertEqual(state['editor_context'][self.url],self.para)
+            collect(state,request=lambda *_:self.fail('unexpected re-fetch'))
+    def test_market_chart(self):
+        from editorial import market_chart
+        sample='截至收盘，沪指涨0.10%，深证成指跌0.84%，创业板指跌1.19%。'
+        self.assertEqual(market_chart(sample)[2][-1],('创业板指',-1.19))
+        self.assertIsNone(market_chart(sample.replace('收盘','午间')))
+        self.assertIsNone(market_chart('收盘时沪指上涨0.10%。'))
+    def test_edition_layout(self):
+        for name in json.loads((BASE/'issue-files.json').read_text()):
+            page=(BASE/name).read_text()
+            for text in ('class="focus-story"','class="read-progress"','本期目录','分钟','查看原文'):
+                self.assertIn(text,page,name)
+            for text in ('欢迎关注爱范儿','样本分布 ·','Signed-off-by:'):
+                self.assertNotIn(text,page,name)
+
+class SourcePictures(unittest.TestCase):
+    article='https://www.ifanr.com/1702691'
+    host='https://s3.ifanr.com/wp-content/uploads/2026/12/'
+
+    def test_select_body_image(self):
+        from article_photos import candidates
+        base=self.host
+        html=f"""<img src="{base}outside.jpg"><div class="c-article-content">
+          <aside><img src="{base}aside.jpg"></aside>
+          <div class="related-items"><img src="{base}related.png"></div>
+          <img src="{base}download.jpg" alt="扫描二维码">
+          <img src="https://other.example/tracker.jpg">
+          <img src="{base}cover.jpg">
+          <p>模型测试对比</p><img src="blank.png" data-original="{base}figure.png">
+          <img src="{base}figure.png">
+          <img srcset="{base}ifanr-1797641207191-3.jpg!720 720w">
+          </div>"""
+        picks=candidates(self.article,html)
+        self.assertEqual([o["url"][len(base):] for o in picks],
+                         ['ifanr-1797641207191-3.jpg!720','figure.png','cover.jpg'])
+        self.assertIn('任务成本',picks[0]['alt'])
+        self.assertEqual(candidates(self.article,'<meta name="robots" content="noimageindex">'+html),[])
+        self.assertEqual(candidates('https://www.ithome.com/1/2/3.htm',html),[])
+
+    def test_same_page_fetch(self):
+        from reading import collect
+        row=['模型','爱范儿','发布会','2026-12-19 11:00','',self.article]
+        state=dict(checked='2026-12-19 12:00',editions={'2':{'2026-12-19':dict(rows=[row])},'3':{}})
+        html=f'<div class="c-article-content"><p>这段文字用于验证从同一篇公开文章中读取正文和文章配图，且只需要一次请求。</p><img data-src="{self.host}model.png"></div>'
+        calls=[]
+        def fetch(url,proxy):
+            if url.endswith('/robots.txt'):return 'User-agent: *\nAllow: /'
+            calls.append(url)
+            return html
+        with patch('builtins.print'):
+            collect(state,request=fetch)
+            collect(state,request=fetch)
+        self.assertEqual(calls,[self.article])
+        self.assertIn('文章配图',state['extracts'][self.article])
+        self.assertEqual(state['picture_options'][self.article][0]['url'],self.host+'model.png')
+
+    def test_asset_and_origin(self):
+        from article_photos import asset,allowed,candidates,LIMIT
+        self.assertIsNone(asset(b'<html>no image</html>'*200))
+        self.assertIsNone(asset(b'x'*(LIMIT+1)))
+        self.assertFalse(allowed(self.article,self.host+'photo.png?tracking=1'))
+        self.assertFalse(allowed(self.article,self.host+'../logo.png'))
+        article='https://news.mit.edu/2026/example'
+        src='/sites/default/files/styles/news_article__image_gallery/public/images/202612/MIT-test.jpg'
+        html=f'<div class="news-article--images-gallery"><img data-src="{src}"></div>'
+        item=candidates(article,html)[0]
+        self.assertEqual(item['url'],'https://news.mit.edu'+src)
+    def test_auto_photo_publish_and_cache(self):
+        import article_photos as photos
+        import tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        image=(BASE/'media/ai-900.jpg').read_bytes()
+        self.assertTrue(photos.asset(image))
+        options=[dict(url=self.host+name,alt='图片示例',credit='') for name in ('broken.jpg','example.jpg')]
+        state=dict(checked='2026-12-20 13:00',picture_options={self.article:options})
+        with tempfile.TemporaryDirectory() as tmp, patch.object(photos,'ROOT',Path(tmp).resolve()), \
+             patch.object(photos,'FOLDER',Path(tmp).resolve()/'article-images'),patch('time.sleep'), \
+             patch('article_photos.policy') as policy,patch('subprocess.run') as run:
+            policy.return_value.can_fetch.return_value=True
+            run.side_effect=[OSError('offline'),SimpleNamespace(stdout=image+b'\n200')]
+            photos.download(state)
+            self.assertEqual(run.call_count,2)
+            photos.save_index(state)
+            self.assertEqual(photos.published_images()[self.article]['url'],options[1]['url'])
+            state.update(photos.load_index())
+            photos.download(state)
+            self.assertEqual(run.call_count,2)
+            file=photos.ROOT/state['pictures'][self.article]['path']
+            file.write_bytes(b'broken')
+            self.assertFalse(photos.published_images())
+            run.side_effect=OSError('offline')
+            photos.download(state)
+            photos.download(state)
+            self.assertEqual(run.call_count,3)
+            self.assertFalse(state['pictures'])
+
+    def test_reading_thumbnails(self):
+        from article_photos import allowed,candidates
+        from front import featured_story
+        url='https://www.tvline.com/1234567/actor-profile/'
+        photo='https://www.tvline.com/img/gallery/actor-profile/l-intro-1234567.jpg'
+        html=f'<meta property="og:image" content="{photo}">'
+        self.assertEqual(candidates(url,html)[0]['url'],photo)
+        self.assertFalse(candidates(url,'<meta name="robots" content="noimageindex">'+html))
+        self.assertFalse(candidates(url,html.replace('www.tvline.com','other.example')))
+        paper='https://huggingface.co/papers/2612.23279'
+        thumb='https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.23279.png'
+        self.assertTrue(allowed(paper,thumb))
+        self.assertFalse(allowed(paper,thumb.replace('23279','23280')))
+        e=dict(rows=[['']*5+[key] for key in ('a','b','c')],
+               texts={'a':('新闻','正文'),'b':('早报｜多条消息','汇总'),'c':('演员访谈','访谈正文')},
+               pictures={'b':{'path':'other.jpg'},'c':{'path':'interview.jpg'}})
+        self.assertEqual(featured_story(e),(2,{'path':'interview.jpg'}))
+        del e['pictures']['c']
+        self.assertEqual(featured_story(e),(0,None))
+
+    def test_photo_denied_or_expired(self):
+        import article_photos as photos
+        state=dict(checked='2026-12-20 13:00',picture_options={self.article:[dict(url=self.host+'model.png')]},
+                   pictures={'https://www.ifanr.com/999':dict(url=self.host+'old.png')})
+        with patch('article_photos.policy') as policy,patch('subprocess.run') as run:
+            policy.return_value.can_fetch.return_value=False
+            photos.download(state)
+            run.assert_not_called()
+            self.assertFalse(state['pictures'])
+
+if __name__=='__main__':unittest.main()

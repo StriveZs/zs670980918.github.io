@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.49 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/03/09/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B9%9D%E9%A2%98/">
+<meta name="description" content="LeetCode No.49 · 编程、LeetCode、OJ。LeetCode第四十九题 ¶ 题目描述 给定一个字符串数组，将字母异位词组合在一起。字母异位词指字母相同，但排列不同的字符串。 示例: 输入: [&quot;eat&quot;, &quot;tea&quot;, &quot;tan&quot;, &quot;ate&quot;, &quot;nat&quot;, &quot;bat&quot;] 输出: [ [">
+<meta property="og:title" content="LeetCode No.49 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.49 · 编程、LeetCode、OJ。LeetCode第四十九题 ¶ 题目描述 给定一个字符串数组，将字母异位词组合在一起。字母异位词指字母相同，但排列不同的字符串。 示例: 输入: [&quot;eat&quot;, &quot;tea&quot;, &quot;tan&quot;, &quot;ate&quot;, &quot;nat&quot;, &quot;bat&quot;] 输出: [ [">
+<meta property="og:url" content="https://strivezs.com/2021/03/09/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B9%9D%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.49 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.49 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.49 · 编程、LeetCode、OJ。LeetCode第四十九题 ¶ 题目描述 给定一个字符串数组，将字母异位词组合在一起。字母异位词指字母相同，但排列不同的字符串。 示例: 输入: [&quot;eat&quot;, &quot;tea&quot;, &quot;tan&quot;, &quot;ate&quot;, &quot;nat&quot;, &quot;bat&quot;] 输出: [ [">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/03/09/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B9%9D%E9%A2%98/","name":"LeetCode No.49 · StriveZs 的研究手记","description":"LeetCode No.49 · 编程、LeetCode、OJ。LeetCode第四十九题 ¶ 题目描述 给定一个字符串数组，将字母异位词组合在一起。字母异位词指字母相同，但排列不同的字符串。 示例: 输入: [\"eat\", \"tea\", \"tan\", \"ate\", \"nat\", \"bat\"] 输出: [ [","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.49","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/03/09/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B9%9D%E9%A2%98/","datePublished":"2021-03-09"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.03.09　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.49</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.49"># LeetCode No.49
+
+# LeetCode第四十九题
+## 题目描述
+给定一个字符串数组，将字母异位词组合在一起。字母异位词指字母相同，但排列不同的字符串。
+
+示例:
+```
+输入: [&quot;eat&quot;, &quot;tea&quot;, &quot;tan&quot;, &quot;ate&quot;, &quot;nat&quot;, &quot;bat&quot;]
+输出:
+[
+  [&quot;ate&quot;,&quot;eat&quot;,&quot;tea&quot;],
+  [&quot;nat&quot;,&quot;tan&quot;],
+  [&quot;bat&quot;]
+]
+说明：
+
+所有输入均为小写字母。
+不考虑答案输出的顺序。
+```
+
+## 代码
+```
+class Solution(object):
+    def groupAnagrams(self, strs):
+        &quot;&quot;&quot;
+        :type strs: List[str]
+        :rtype: List[List[str]]
+
+        核心思想:
+                第一种思路: 个人理解，首先对列表内容排序
+                然后遍历列表中所有的字符串，将字母相同但是异位分别放在不同的列表中
+                可以考虑使用字典统计
+
+                第二种思路：首先我想到的是对每个字母赋值，然后计算每个字符串的总和，但是发现这样可能不同的字符串组合也会有相同的值
+                因此考虑对每个字符串进行单独排序，然后判断他是否在里面，如果在则添加进去，如果不在则接着判断知道没有再创建一个新的
+        &quot;&quot;&quot;
+        strs = sorted(strs)
+        result = []
+        judge_list = []
+        # tt = strs[0]
+        # tt = sorted(tt)
+        # print(&#x27;&#x27;.join(tt))
+        # print(strs[0])
+        for i in range(len(strs)):
+            tt = strs[i]
+            tt = &#x27;&#x27;.join(sorted(tt))
+            if len(result) == 0:
+                judge_list.append(tt)
+                temp = []
+                temp.append(strs[i])
+                result.append(temp)
+            else:
+                if tt not in judge_list:
+                    judge_list.append(tt)
+                    temp = []
+                    temp.append(strs[i])
+                    result.append(temp)
+                else:
+                    index = judge_list.index(tt)
+                    result[index].append(strs[i])
+        return result
+
+
+
+
+
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    s.groupAnagrams([&quot;eat&quot;, &quot;tea&quot;, &quot;tan&quot;, &quot;ate&quot;, &quot;nat&quot;, &quot;bat&quot;])
+```
+</textarea></div><article><h1>LeetCode第四十九题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个字符串数组，将字母异位词组合在一起。字母异位词指字母相同，但排列不同的字符串。</p>
+<p>示例:</p>
+<figure><table><tr><td><pre>输入: ["eat", "tea", "tan", "ate", "nat", "bat"]<br>输出:<br>[<br>  ["ate","eat","tea"],<br>  ["nat","tan"],<br>  ["bat"]<br>]<br>说明：<br><br>所有输入均为小写字母。<br>不考虑答案输出的顺序。<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def groupAnagrams(self, strs):<br>        """<br>        :type strs: List[str]<br>        :rtype: List[List[str]]<br><br>        核心思想:<br>                第一种思路: 个人理解，首先对列表内容排序<br>                然后遍历列表中所有的字符串，将字母相同但是异位分别放在不同的列表中<br>                可以考虑使用字典统计<br><br>                第二种思路：首先我想到的是对每个字母赋值，然后计算每个字符串的总和，但是发现这样可能不同的字符串组合也会有相同的值<br>                因此考虑对每个字符串进行单独排序，然后判断他是否在里面，如果在则添加进去，如果不在则接着判断知道没有再创建一个新的<br>        """<br>        strs = sorted(strs)<br>        result = []<br>        judge_list = []<br>        # tt = strs[0]<br>        # tt = sorted(tt)<br>        # print(''.join(tt))<br>        # print(strs[0])<br>        for i in range(len(strs)):<br>            tt = strs[i]<br>            tt = ''.join(sorted(tt))<br>            if len(result) == 0:<br>                judge_list.append(tt)<br>                temp = []<br>                temp.append(strs[i])<br>                result.append(temp)<br>            else:<br>                if tt not in judge_list:<br>                    judge_list.append(tt)<br>                    temp = []<br>                    temp.append(strs[i])<br>                    result.append(temp)<br>                else:<br>                    index = judge_list.index(tt)<br>                    result[index].append(strs[i])<br>        return result<br><br><br><br><br><br><br>if __name__ == '__main__':<br>    s = Solution()<br>    s.groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"])<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/03/10/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E9%A2%98/index.html">LeetCode No.50 ↗</a><a href="../../../../2021/03/08/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%85%AB%E9%A2%98/index.html">LeetCode No.48 ↗</a><a href="../../../../2021/03/11/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E4%B8%80%E9%A2%98/index.html">LeetCode No.51 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

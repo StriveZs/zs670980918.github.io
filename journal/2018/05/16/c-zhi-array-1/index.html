@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++之array · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/16/c-zhi-array-1/">
+<meta name="description" content="C++之array · C/C++、array。查看原文配图（旧图床）↗ array是序列容器的一种，它类似一般数组，是在连续的内存上来存储数据，并且array的长度是固定的不可改变的。 这里需要的注意的是：array中元素可以被修改，但是不能在array上进行数据插入和删除。 那么问题来了为什么要使用arr">
+<meta property="og:title" content="C++之array · StriveZs 的研究手记">
+<meta property="og:description" content="C++之array · C/C++、array。查看原文配图（旧图床）↗ array是序列容器的一种，它类似一般数组，是在连续的内存上来存储数据，并且array的长度是固定的不可改变的。 这里需要的注意的是：array中元素可以被修改，但是不能在array上进行数据插入和删除。 那么问题来了为什么要使用arr">
+<meta property="og:url" content="https://strivezs.com/2018/05/16/c-zhi-array-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++之array · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++之array · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++之array · C/C++、array。查看原文配图（旧图床）↗ array是序列容器的一种，它类似一般数组，是在连续的内存上来存储数据，并且array的长度是固定的不可改变的。 这里需要的注意的是：array中元素可以被修改，但是不能在array上进行数据插入和删除。 那么问题来了为什么要使用arr">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/16/c-zhi-array-1/","name":"C++之array · StriveZs 的研究手记","description":"C++之array · C/C++、array。查看原文配图（旧图床）↗ array是序列容器的一种，它类似一般数组，是在连续的内存上来存储数据，并且array的长度是固定的不可改变的。 这里需要的注意的是：array中元素可以被修改，但是不能在array上进行数据插入和删除。 那么问题来了为什么要使用arr","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++之array","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/16/c-zhi-array-1/","datePublished":"2018-05-16"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.16　 /　 C/C++ · array</div><h1>C++之array</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++之array"># C++之array
+
+（旧站配图链接已移除） array是序列容器的一种，它类似一般数组，是在连续的内存上来存储数据，并且array的长度是固定的不可改变的。 这里需要的注意的是：array中元素可以被修改，但是不能在array上进行数据插入和删除。 那么问题来了为什么要使用array呢？ array相比较于一般数组，它提供了更好、更安全的接口，它除了具有一般数组的灵活性，还具有和一般数组相近的性能优势。   相比较于vector来说新创建的vector数组不会包含元素，而新创建的array就会包含固定数目的元素，并且这些元素都会被初始化。 因此在创建array数组时就要声明数组的大小，且后面不能再改变。   构造语句为： array&lt;类型，元素个数&gt;数组名称（={初值}）； 如果没有初值则默认为0，注意：能够用一个array数组来初始化另一个array数组，但是需要保证两个array数组的大小相同。 同样可以使用swap（）语句来对两个array数组进行交换。   array的成员函数fill（）可以用来将array中的所有元素赋值为一个相同的值。 array&lt;int,3&gt;arr1; arr1.fill(2);  这样就将arr1中所有的数据都改为了1.   array的成员函数有size（）可以获得当前数组的元素个数，方便对数组的遍历。   array的成员还有begin（）和end（）分别获得头尾成员。   简答使用：
+```
+#include&lt;iostream&gt;
+#include&lt;array&gt;
+
+
+using namespace std;
+
+int main()
+{
+    array&lt;int,5&gt; test1={1,2,3,4,5};
+    array&lt;int,5&gt; test2=test1;
+    array&lt;int,5&gt; test3(test1);
+    cout&lt;&lt;&quot;输出array数组test:&quot;&lt;&lt;endl;
+    for(int i=0;i&lt;test1.size();i++)
+        cout&lt;&lt;test1\[i\]&lt;&lt;&quot; &quot;;
+    cout&lt;&lt;endl;
+    cout&lt;&lt;test1.begin()&lt;&lt;&quot; &quot;&lt;&lt;test1.end()&lt;&lt;endl;
+    return 0;
+}
+```
+  具体的使用结果请自行尝试，因为我的凉了。。 大体上是对的。我编译会出错，度娘上面讲的也不是很清楚，所以这次是在抱歉了。 感觉这次有点少，其实我是想和valarray一起发的，但是还没弄完。所以就先发这个了。下次发valarray
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> array是序列容器的一种，它类似一般数组，是在连续的内存上来存储数据，并且array的长度是固定的不可改变的。 这里需要的注意的是：array中元素可以被修改，但是不能在array上进行数据插入和删除。 那么问题来了为什么要使用array呢？ array相比较于一般数组，它提供了更好、更安全的接口，它除了具有一般数组的灵活性，还具有和一般数组相近的性能优势。   相比较于vector来说新创建的vector数组不会包含元素，而新创建的array就会包含固定数目的元素，并且这些元素都会被初始化。 因此在创建array数组时就要声明数组的大小，且后面不能再改变。   构造语句为： array&lt;类型，元素个数&gt;数组名称（={初值}）； 如果没有初值则默认为0，注意：能够用一个array数组来初始化另一个array数组，但是需要保证两个array数组的大小相同。 同样可以使用swap（）语句来对两个array数组进行交换。   array的成员函数fill（）可以用来将array中的所有元素赋值为一个相同的值。 array&lt;int,3&gt;arr1; arr1.fill(2);  这样就将arr1中所有的数据都改为了1.   array的成员函数有size（）可以获得当前数组的元素个数，方便对数组的遍历。   array的成员还有begin（）和end（）分别获得头尾成员。   简答使用：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;array&gt;<br><br><br>using namespace std;<br><br>int main()<br>{<br>    array&lt;int,5&gt; test1={1,2,3,4,5};<br>    array&lt;int,5&gt; test2=test1;<br>    array&lt;int,5&gt; test3(test1);<br>    cout&lt;&lt;"输出array数组test:"&lt;&lt;endl;<br>    for(int i=0;i&lt;test1.size();i++)<br>        cout&lt;&lt;test1\[i\]&lt;&lt;" ";<br>    cout&lt;&lt;endl;<br>    cout&lt;&lt;test1.begin()&lt;&lt;" "&lt;&lt;test1.end()&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>具体的使用结果请自行尝试，因为我的凉了。。 大体上是对的。我编译会出错，度娘上面讲的也不是很清楚，所以这次是在抱歉了。 感觉这次有点少，其实我是想和valarray一起发的，但是还没弄完。所以就先发这个了。下次发valarray</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=array">array</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/17/c-zhi-duo-tai-xing-1/index.html">C++之多态性 ↗</a><a href="../../../../2018/05/18/c-zhi-valarray-1/index.html">C++之valarray ↗</a><a href="../../../../2018/05/14/stl-zhi-priority-queue-1/index.html">STL之priority_queue ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

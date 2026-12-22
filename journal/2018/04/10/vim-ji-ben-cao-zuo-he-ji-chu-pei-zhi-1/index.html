@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Vim基本操作和基础配置 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/04/10/vim-ji-ben-cao-zuo-he-ji-chu-pei-zhi-1/">
+<meta name="description" content="Vim基本操作和基础配置 · Linux、Vim。查看原文配图（旧图床）↗ ¶ Vim介绍： ¶ vim是从 vi 发展出来的一个文本编辑器。功能丰富，在程序员中被广泛使用，而且可以根据自己需要对其进行配置。 Vim编辑程序有三种操作模式，分别称为 编辑模式 、 插入模式 和 **命令模式，**当运行Vim时">
+<meta property="og:title" content="Vim基本操作和基础配置 · StriveZs 的研究手记">
+<meta property="og:description" content="Vim基本操作和基础配置 · Linux、Vim。查看原文配图（旧图床）↗ ¶ Vim介绍： ¶ vim是从 vi 发展出来的一个文本编辑器。功能丰富，在程序员中被广泛使用，而且可以根据自己需要对其进行配置。 Vim编辑程序有三种操作模式，分别称为 编辑模式 、 插入模式 和 **命令模式，**当运行Vim时">
+<meta property="og:url" content="https://strivezs.com/2018/04/10/vim-ji-ben-cao-zuo-he-ji-chu-pei-zhi-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Vim基本操作和基础配置 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vim基本操作和基础配置 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Vim基本操作和基础配置 · Linux、Vim。查看原文配图（旧图床）↗ ¶ Vim介绍： ¶ vim是从 vi 发展出来的一个文本编辑器。功能丰富，在程序员中被广泛使用，而且可以根据自己需要对其进行配置。 Vim编辑程序有三种操作模式，分别称为 编辑模式 、 插入模式 和 **命令模式，**当运行Vim时">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/04/10/vim-ji-ben-cao-zuo-he-ji-chu-pei-zhi-1/","name":"Vim基本操作和基础配置 · StriveZs 的研究手记","description":"Vim基本操作和基础配置 · Linux、Vim。查看原文配图（旧图床）↗ ¶ Vim介绍： ¶ vim是从 vi 发展出来的一个文本编辑器。功能丰富，在程序员中被广泛使用，而且可以根据自己需要对其进行配置。 Vim编辑程序有三种操作模式，分别称为 编辑模式 、 插入模式 和 **命令模式，**当运行Vim时","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Vim基本操作和基础配置","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/04/10/vim-ji-ben-cao-zuo-he-ji-chu-pei-zhi-1/","datePublished":"2018-04-10"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.04.10　 /　 Linux · Vim</div><h1>Vim基本操作和基础配置</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Vim基本操作和基础配置"># Vim基本操作和基础配置
+
+（旧站配图链接已移除）
+
+### Vim介绍：
+
+### vim是从 vi 发展出来的一个文本编辑器。功能丰富，在程序员中被广泛使用，而且可以根据自己需要对其进行配置。
+
+  Vim编辑程序有三种操作模式，分别称为 **编辑模式**、**插入模式** 和 **命令模式，**当运行Vim时，首先进入编辑模式。 编辑模式： Vim编辑方式的主要用途是在被编辑的文件中移动光标的位置。一旦光标移到到所要的位置，就可以进行剪切和粘贴正文块，删除正文和插入新的正文。当完成所有的编辑工作后，需要保存编辑器结果，退出编辑程序回到终端，可以发出`ZZ`命令，连续按两次大写的`Z`键。 插入操作： a 是进行光标后插入 i 是进行光标前插入 移动操作： 在命令模式下可以进行进行上下左右的移动。然后在编辑模式下，按上下左右只会增加字母。（来自作者的亲身经历~） 因此你要是想进行光标的移动只能按ESC键，回到命令模式，然后通过↑↓←→来进行移动光标。 删除操作： 常用得到删除命令是d（行删除）x（列删除），一定不要傻傻的按退格键（同样是来自作者的亲身经历。） 同样删除操作也是在命令模式下进行的。 下面给出以下简单的删除命令： （旧站配图链接已移除） 替换操作： 常用的替换命令有c和s（替换光标的字符），在执行c和s命令后通常会进入插入模式：（其实你可以考虑用insert来实现） 退出插入模式也是按ESC。 同样给出一些常用的替换命令： （旧站配图链接已移除） 退出命令： 在命令模式下输入： ：q 在未作出修改的情况退出vim。 ：q！ 这是放弃所有修改，然后退出编辑模式。 退出保存命令： ：wq  退出并保存 ：w filename  退出并将另存为另一个文件 打开命令： ：e 文件地址+文件名  即可打开一个文件。 撤销命令： u 是撤销前一条命令的结果 复制命令： yy  将当前行复制到缓冲区 粘贴命令： p  将缓冲区的内容粘贴到光标的后面   以上是一些基础命令 下面是一些vim的基础配置： （该内容转自https://blog.csdn.net/lhy2932226314/article/details/69668891） 首先将你的Linux切换到超级用户，输入命令 su，输入密码再回车切换到root用户，cd进入当前用户主工作目录，输入vim .vimrc进行vim配置. （旧站配图链接已移除） 推荐的配置： （旧站配图链接已移除） 值得说明的一点是最后一个设置set filetype=c是设置默认语言为C语言，在没加这个设置之前我使用vim修改文件发现vim的的设置并没有启用，看了一些解决方案后发现原来是没加程序后缀名，vim无法识别是什么类型文件，当做普通文档格式处理，加上这个设置后即使文件后无.c也自动当成C语言文件格式处理。 更加多的配置请见：https://blog.csdn.net/lhy2932226314/article/details/69668891   End！
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span></p>
+<h3><a>¶</a>Vim介绍：</h3>
+<h3><a>¶</a>vim是从 vi 发展出来的一个文本编辑器。功能丰富，在程序员中被广泛使用，而且可以根据自己需要对其进行配置。</h3>
+<p>Vim编辑程序有三种操作模式，分别称为 <strong>编辑模式</strong>、<strong>插入模式</strong> 和 **命令模式，**当运行Vim时，首先进入编辑模式。 编辑模式： Vim编辑方式的主要用途是在被编辑的文件中移动光标的位置。一旦光标移到到所要的位置，就可以进行剪切和粘贴正文块，删除正文和插入新的正文。当完成所有的编辑工作后，需要保存编辑器结果，退出编辑程序回到终端，可以发出<code>ZZ</code>命令，连续按两次大写的<code>Z</code>键。 插入操作： a 是进行光标后插入 i 是进行光标前插入 移动操作： 在命令模式下可以进行进行上下左右的移动。然后在编辑模式下，按上下左右只会增加字母。（来自作者的亲身经历~） 因此你要是想进行光标的移动只能按ESC键，回到命令模式，然后通过↑↓←→来进行移动光标。 删除操作： 常用得到删除命令是d（行删除）x（列删除），一定不要傻傻的按退格键（同样是来自作者的亲身经历。） 同样删除操作也是在命令模式下进行的。 下面给出以下简单的删除命令： <span class="oldimage">（旧站配图链接已移除）</span> 替换操作： 常用的替换命令有c和s（替换光标的字符），在执行c和s命令后通常会进入插入模式：（其实你可以考虑用insert来实现） 退出插入模式也是按ESC。 同样给出一些常用的替换命令： <span class="oldimage">（旧站配图链接已移除）</span> 退出命令： 在命令模式下输入： ：q 在未作出修改的情况退出vim。 ：q！ 这是放弃所有修改，然后退出编辑模式。 退出保存命令： ：wq  退出并保存 ：w filename  退出并将另存为另一个文件 打开命令： ：e 文件地址+文件名  即可打开一个文件。 撤销命令： u 是撤销前一条命令的结果 复制命令： yy  将当前行复制到缓冲区 粘贴命令： p  将缓冲区的内容粘贴到光标的后面   以上是一些基础命令 下面是一些vim的基础配置： （该内容转自https://blog.csdn.net/lhy2932226314/article/details/69668891） 首先将你的Linux切换到超级用户，输入命令 su，输入密码再回车切换到root用户，cd进入当前用户主工作目录，输入vim .vimrc进行vim配置. <span class="oldimage">（旧站配图链接已移除）</span> 推荐的配置： <span class="oldimage">（旧站配图链接已移除）</span> 值得说明的一点是最后一个设置set filetype=c是设置默认语言为C语言，在没加这个设置之前我使用vim修改文件发现vim的的设置并没有启用，看了一些解决方案后发现原来是没加程序后缀名，vim无法识别是什么类型文件，当做普通文档格式处理，加上这个设置后即使文件后无.c也自动当成C语言文件格式处理。 更加多的配置请见：<a href="https://blog.csdn.net/lhy2932226314/article/details/69668891" rel="noreferrer">https://blog.csdn.net/lhy2932226314/article/details/69668891</a>   End！</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7">开发工具</a><a href="../../../../archive.html?tag=Linux">Linux</a><a href="../../../../archive.html?tag=Vim">Vim</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/03/07/ru-he-zai-linux-huan-jing-xia-yun-xing-c-cheng-xu-1/index.html">如何在Linux环境下运行C程序 Σ( ° △ °|||) ↗</a><a href="../../../../2019/12/30/%E4%BD%BF%E7%94%A8FileZilla%E8%AE%BF%E9%97%AE%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8ESC%EF%BC%88Centos%EF%BC%89/index.html">使用FileZilla通过sftp连接以Linux为内核的云服务器 ↗</a><a href="../../../../2020/05/22/%E7%99%BE%E5%BA%A6AI%20studio%2BEncoder_Decoder%2BAnaconda%2B%20V100%2B%20Linux%2BPyTorch%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/index.html">百度AI studio+Encoder_Decoder+Anaconda+ V100+ Linux+PyTorch环境配置 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

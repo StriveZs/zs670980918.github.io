@@ -1,0 +1,140 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {DatabaseSync} from 'node:sqlite'
+import {handler} from './worker.mjs'
+import {authenticate,authorized} from './auth.mjs'
+const origin='https://admin.strivezs.com'
+const env={AUTH_KEY:'a'.repeat(64),ADMIN_EMAIL:'owner@example.org',LOGIN_LIMIT:{limit:async()=>({success:true})}}
+function database(){
+ const db=new DatabaseSync(':memory:')
+ db.exec(readFileSync(new URL('../schema.sql',import.meta.url),'utf8'))
+ db.exec(readFileSync(new URL('../briefs/schema.sql',import.meta.url),'utf8'))
+ db.exec(readFileSync(new URL('auth.sql',import.meta.url),'utf8'))
+ function prepare(sql,params=[]){
+  const stmt=db.prepare(sql)
+  return {bind:(...args)=>prepare(sql,args),all:()=>({results:stmt.all(...params),meta:{size_after:114688}}),first:()=>stmt.get(...params),run:()=>stmt.run(...params)}
+ }
+ return {prepare,batch:ops=>ops.map(op=>op.all())}
+}
+function request(path,body,token='',site=origin){
+ const raw=JSON.stringify(body)
+ return new Request(origin+path,{method:'POST',body:raw,headers:{Origin:site,Cookie:token,
+  'Content-Type':'application/json','Content-Length':String(new TextEncoder().encode(raw).length),
+  'CF-Connecting-IP':'192.0.2.1','X-Admin-Operation':'1'}})
+}
+function cookie(res,name='challenge'){
+ const v=res.headers.getSetCookie().find(c=>c.startsWith('__Host-sz-'+name+'=')&&!c.includes('Max-Age=0;')&&!c.endsWith('Max-Age=0'))
+ assert.ok(v,'expected '+name+' cookie')
+ for(const flag of ['Secure','Path=/','HttpOnly','SameSite=Strict'])assert.ok(v.includes(flag))
+ assert.ok(!v.includes('Domain='))
+ return v.split(';')[0]
+}
+function fixture(context={...env,DB:database()}){
+ const mail=[]
+ const transport=async(e,from,raw)=>{mail.push({to:e.ADMIN_EMAIL,from,raw})}
+ const fn=handler(transport)
+ const send=async(email=env.ADMIN_EMAIL)=>fn(request('/auth/request',{email}),context)
+ const code=()=>mail.at(-1).raw.match(/is (\d{8})\./)[1]
+ const verify=(res,number=code())=>fn(request('/auth/verify',{code:number},cookie(res)),context)
+ return {context,fn,mail,send,verify,transport,code}
+}
+test('anonymous root goes to login, no private files or APIs, no trust in proxy headers',async()=>{
+ const {fn,context}=fixture()
+ for(const path of ['/','/index.html','/admin.css','/admin.js','/api/overview','/api/action']){
+  const res=await fn(new Request(origin+path,{headers:{'CF-Access-Authenticated-User-Email':env.ADMIN_EMAIL}}),context)
+  assert.equal(res.status,path==='/'?302:403)
+  if(path==='/')assert.equal(res.headers.get('location'),'/login')
+  assert.match(res.headers.get('cache-control'),/no-store/)
+ }
+ assert.equal((await fn(new Request('https://strivezs.com/login'),context)).status,403)
+})
+test('mail is owner only, cross-site and malformed requests denied, throttles work',async()=>{
+ const {send,mail,context,fn}=fixture()
+ for(const path of ['/auth/request','/auth/logout','/auth/verify']){
+  const req=request(path,{email:env.ADMIN_EMAIL},'','https://strivezs.com')
+  assert.equal((await fn(req,context)).status,403)
+  const noHeader=request(path,{email:env.ADMIN_EMAIL})
+  noHeader.headers.delete('x-admin-operation')
+  assert.equal((await fn(noHeader,context)).status,403)
+ }
+ assert.equal((await send('other@example.org')).status,202)
+ assert.equal(mail.length,0)
+ const a=await send()
+ assert.equal(a.status,202)
+ assert.deepEqual(await a.json(),{ok:true})
+ assert.equal((await send()).status,202)
+ assert.equal(mail.length,1)
+ assert.equal(mail[0].to,env.ADMIN_EMAIL)
+ context.LOGIN_LIMIT={limit:async()=>({success:false})}
+ assert.equal((await send()).status,429)
+ delete context.AUTH_KEY
+ assert.equal((await send()).status,403)
+})
+test('OTP is bound to one browser and consumed once under concurrent verification',async()=>{
+ const {send,verify,code,context,fn}=fixture()
+ const issued=await send()
+ assert.equal((await fn(request('/auth/verify',{code:code()}),context)).status,403)
+ const results=await Promise.all([verify(issued),verify(issued)])
+ assert.deepEqual(results.map(x=>x.status).sort(),[200,403])
+ const session=cookie(results.find(r=>r.ok),'session')
+ const req=new Request(origin+'/',{headers:{cookie:session}})
+ assert.ok(await authorized(req,context))
+ assert.ok(!await authorized(req,{...context,AUTH_KEY:'b'.repeat(64)}))
+ assert.ok(!await authorized(req,{...context,ADMIN_EMAIL:'other@example.org'}))
+ assert.ok(!await authorized(req,context,Date.now()+8*3600000))
+ assert.equal((await fn(request('/auth/logout',{},session),context)).status,200)
+ assert.ok(!await authorized(req,context))
+})
+test('five wrong codes, expiry and failed delivery all deny access',async()=>{
+ const {send,verify,code,context,transport}=fixture()
+ const issued=await send(),wrong=code()==='11111111'?'22222222':'11111111'
+ for(let n=0;n<5;n++)assert.equal((await verify(issued,wrong)).status,403)
+ assert.equal((await verify(issued)).status,403)
+ const next=fixture(),first=await next.send()
+ const req=request('/auth/verify',{code:next.code()},cookie(first))
+ assert.equal((await authenticate(req,next.context,'/auth/verify',transport,Date.now()+300000)).status,403)
+ const result=await handler(async()=>{throw Error('mail failed')})(request('/auth/request',{email:env.ADMIN_EMAIL}),{...context,DB:database()})
+ assert.equal(result.status,503)
+ assert.equal(result.headers.get('set-cookie'),null)
+})
+test('global rolling send limits apply across nodes, reserve atomically and clean up',async()=>{
+ const {transport,context,mail}=fixture(),now=Date.now()
+ const attempt=t=>authenticate(request('/auth/request',{email:env.ADMIN_EMAIL}),context,'/auth/request',transport,now+t)
+ await Promise.all([attempt(0),attempt(0)])
+ assert.equal(mail.length,1)
+ for(let n=1;n<=6;n++)await attempt(n*60000)
+ assert.equal(mail.length,6)
+ for(let n=1;n<=12;n++)await attempt(n*3600000)
+ assert.equal(mail.length,15)
+ await attempt(25*3600000)
+ assert.equal(mail.length,16)
+ assert.equal(context.DB.prepare('SELECT COUNT(*) AS n FROM admin_challenges WHERE issued<=?').bind(now+3600000).first().n,0)
+})
+test('authenticated administration, request verification, review and de-list',async()=>{
+ const db=database(),context={...env,DB:db,BRIEFS:db}
+ const {fn,send,verify}=fixture(context)
+ const res=await send()
+ const session=cookie(await verify(res),'session')
+ const get=async()=>await (await fn(new Request(origin+'/api/overview',{headers:{cookie:session}}),context)).json()
+ const post=async(payload,site=origin)=>(await fn(request('/api/action',payload,session,site),context)).status
+ const item={name:'Example',url:'https://example.org/',bio:'Hello'}
+ db.prepare("INSERT INTO applications VALUES('demo','example.org','anonymous',0,?,'sent',1,0)").bind(JSON.stringify(item)).run()
+ const snapshot=await get()
+ assert.equal(snapshot.inbox.length,1)
+ assert.equal(snapshot.dbBytes,114688)
+ assert.equal(snapshot.archiveBytes,114688)
+ assert.equal(snapshot.total,0)
+ assert.equal(snapshot.usage,0)
+ const input={action:'approve',id:'demo',...item}
+ assert.equal(await post(input,'https://strivezs.com'),403)
+ assert.equal(await post({...input,url:'javascript:bad'}),400)
+ assert.equal(await post(input),200)
+ assert.equal(await post(input),409)
+ const current=await get();assert.equal(current.inbox.length,0);assert.equal(current.links.length,2)
+ const id=current.links[0].id
+ assert.equal(await post({...item,id,action:'save',name:'Renamed'}),200)
+ assert.equal((await get()).links[0].name,'Renamed')
+ assert.equal(await post({id,action:'remove'}),200)
+ assert.equal((await get()).links.length,1)
+})

@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>装饰模式编程实现 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/05/13/zhuang-shi-mo-shi-bian-cheng-shi-xian-1/">
+<meta name="description" content="装饰模式编程实现 · decorate pattern。装饰模式 实验原理： 动态地给一个对象添加一些额外的职责。 就增加功能来说，装饰模式比生成子类更为灵活。 装饰模式的适用性： 在不影响其他对象的情况下，以动态、透明的方式给单个对象添加职责。 处理那些可以撤销的职责。 当不能采用生成子类的方法进行扩充时。">
+<meta property="og:title" content="装饰模式编程实现 · StriveZs 的研究手记">
+<meta property="og:description" content="装饰模式编程实现 · decorate pattern。装饰模式 实验原理： 动态地给一个对象添加一些额外的职责。 就增加功能来说，装饰模式比生成子类更为灵活。 装饰模式的适用性： 在不影响其他对象的情况下，以动态、透明的方式给单个对象添加职责。 处理那些可以撤销的职责。 当不能采用生成子类的方法进行扩充时。">
+<meta property="og:url" content="https://strivezs.com/2019/05/13/zhuang-shi-mo-shi-bian-cheng-shi-xian-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="装饰模式编程实现 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="装饰模式编程实现 · StriveZs 的研究手记">
+<meta name="twitter:description" content="装饰模式编程实现 · decorate pattern。装饰模式 实验原理： 动态地给一个对象添加一些额外的职责。 就增加功能来说，装饰模式比生成子类更为灵活。 装饰模式的适用性： 在不影响其他对象的情况下，以动态、透明的方式给单个对象添加职责。 处理那些可以撤销的职责。 当不能采用生成子类的方法进行扩充时。">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/05/13/zhuang-shi-mo-shi-bian-cheng-shi-xian-1/","name":"装饰模式编程实现 · StriveZs 的研究手记","description":"装饰模式编程实现 · decorate pattern。装饰模式 实验原理： 动态地给一个对象添加一些额外的职责。 就增加功能来说，装饰模式比生成子类更为灵活。 装饰模式的适用性： 在不影响其他对象的情况下，以动态、透明的方式给单个对象添加职责。 处理那些可以撤销的职责。 当不能采用生成子类的方法进行扩充时。","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"装饰模式编程实现","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/05/13/zhuang-shi-mo-shi-bian-cheng-shi-xian-1/","datePublished":"2019-05-13"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.05.13　 /　 decorate pattern</div><h1>装饰模式编程实现</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="装饰模式编程实现"># 装饰模式编程实现
+
+**装饰模式**
+
+**实验原理：**
+
+*   动态地给一个对象添加一些额外的职责。
+*   就增加功能来说，装饰模式比生成子类更为灵活。
+
+**装饰模式的适用性：**
+
+*   在不影响其他对象的情况下，以动态、透明的方式给单个对象添加职责。
+*   处理那些可以撤销的职责。
+*   当不能采用生成子类的方法进行扩充时。
+*   可能有大量独立的扩展，为支持每一种组合将产生大量的子类，使得子类数目呈爆炸性增长。
+*   类定义被隐藏，或类定义不能用于生成子类。
+
+**装饰模式的结构：** （旧站配图链接已移除） **例题：** 给定两种初始的汽车类，例如丰田和沃尔沃，利用装饰模式分别给它们添加新的功能，其中丰田可以导航和自动驾驶，沃尔沃可以导航和语音控制。 **代码：**
+```
+#include&lt;iostream&gt;
+using namespace std;
+class Car{
+public:
+    virtual void Operation()=0;
+};
+//Decorator
+class Decorator:public Car{
+protected:
+    Car* car;
+public:
+    void SetCar(Car* car){
+        this-&gt;car = car;
+    }
+    void Operation(){
+        if(car != NULL){
+            car-&gt;Operation();
+        }
+    }
+};
+//导航
+class ConcreteFunction1:public Decorator{
+public:
+    void Operation(){
+        Decorator::Operation();
+        cout&lt;&lt;&quot;Navigation&quot;&lt;&lt;endl;
+    }
+};
+//自动驾驶
+class ConcreteFunction2:public Decorator{
+public:
+    void Operation(){
+        Decorator::Operation();
+        cout&lt;&lt;&quot;Autopilot&quot;&lt;&lt;endl;
+    }
+};
+//语音控制
+class ConcreteFunction3:public Decorator{
+public:
+    void Operation(){
+        Decorator::Operation();
+        cout&lt;&lt;&quot;Voice control&quot;&lt;&lt;endl;
+    }
+};
+//丰田
+class Toyota:public Car{
+public:
+    void Operation(){
+        cout&lt;&lt;&quot;Toyota:&quot;&lt;&lt;endl;
+    }
+};
+//沃尔沃
+class Volvo:public Car{
+public:
+    void Operation(){
+        cout&lt;&lt;&quot;Volvo:&quot;&lt;&lt;endl;
+    }
+};
+int main(){
+    Toyota* toyota = new Toyota();
+    ConcreteFunction1* concreteFunction1 = new ConcreteFunction1();
+    ConcreteFunction2* concreteFunction2 = new ConcreteFunction2();
+    concreteFunction1-&gt;SetCar(toyota);
+    concreteFunction2-&gt;SetCar(concreteFunction1);
+    concreteFunction2-&gt;Operation();
+    Volvo* volvo = new Volvo();
+    ConcreteFunction1* concreteFunction3 = new ConcreteFunction1();
+    ConcreteFunction3* concreteFunction4 = new ConcreteFunction3();
+    concreteFunction3-&gt;SetCar(volvo);
+    concreteFunction4-&gt;SetCar(concreteFunction3);
+    concreteFunction4-&gt;Operation();
+    return 0;
+}
+```
+**UML类图：** （旧站配图链接已移除） **结果：** （旧站配图链接已移除）
+</textarea></div><article><p><strong>装饰模式</strong></p>
+<p><strong>实验原理：</strong></p>
+<ul>
+<li>动态地给一个对象添加一些额外的职责。</li>
+<li>就增加功能来说，装饰模式比生成子类更为灵活。</li>
+</ul>
+<p><strong>装饰模式的适用性：</strong></p>
+<ul>
+<li>在不影响其他对象的情况下，以动态、透明的方式给单个对象添加职责。</li>
+<li>处理那些可以撤销的职责。</li>
+<li>当不能采用生成子类的方法进行扩充时。</li>
+<li>可能有大量独立的扩展，为支持每一种组合将产生大量的子类，使得子类数目呈爆炸性增长。</li>
+<li>类定义被隐藏，或类定义不能用于生成子类。</li>
+</ul>
+<p><strong>装饰模式的结构：</strong> <span class="oldimage">（旧站配图链接已移除）</span> <strong>例题：</strong> 给定两种初始的汽车类，例如丰田和沃尔沃，利用装饰模式分别给它们添加新的功能，其中丰田可以导航和自动驾驶，沃尔沃可以导航和语音控制。 <strong>代码：</strong></p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>using namespace std;<br>class Car{<br>public:<br>    virtual void Operation()=0;<br>};<br>//Decorator<br>class Decorator:public Car{<br>protected:<br>    Car* car;<br>public:<br>    void SetCar(Car* car){<br>        this-&gt;car = car;<br>    }<br>    void Operation(){<br>        if(car != NULL){<br>            car-&gt;Operation();<br>        }<br>    }<br>};<br>//导航<br>class ConcreteFunction1:public Decorator{<br>public:<br>    void Operation(){<br>        Decorator::Operation();<br>        cout&lt;&lt;"Navigation"&lt;&lt;endl;<br>    }<br>};<br>//自动驾驶<br>class ConcreteFunction2:public Decorator{<br>public:<br>    void Operation(){<br>        Decorator::Operation();<br>        cout&lt;&lt;"Autopilot"&lt;&lt;endl;<br>    }<br>};<br>//语音控制<br>class ConcreteFunction3:public Decorator{<br>public:<br>    void Operation(){<br>        Decorator::Operation();<br>        cout&lt;&lt;"Voice control"&lt;&lt;endl;<br>    }<br>};<br>//丰田<br>class Toyota:public Car{<br>public:<br>    void Operation(){<br>        cout&lt;&lt;"Toyota:"&lt;&lt;endl;<br>    }<br>};<br>//沃尔沃<br>class Volvo:public Car{<br>public:<br>    void Operation(){<br>        cout&lt;&lt;"Volvo:"&lt;&lt;endl;<br>    }<br>};<br>int main(){<br>    Toyota* toyota = new Toyota();<br>    ConcreteFunction1* concreteFunction1 = new ConcreteFunction1();<br>    ConcreteFunction2* concreteFunction2 = new ConcreteFunction2();<br>    concreteFunction1-&gt;SetCar(toyota);<br>    concreteFunction2-&gt;SetCar(concreteFunction1);<br>    concreteFunction2-&gt;Operation();<br>    Volvo* volvo = new Volvo();<br>    ConcreteFunction1* concreteFunction3 = new ConcreteFunction1();<br>    ConcreteFunction3* concreteFunction4 = new ConcreteFunction3();<br>    concreteFunction3-&gt;SetCar(volvo);<br>    concreteFunction4-&gt;SetCar(concreteFunction3);<br>    concreteFunction4-&gt;Operation();<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p><strong>UML类图：</strong> <span class="oldimage">（旧站配图链接已移除）</span> <strong>结果：</strong> <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=decorate%20pattern">decorate pattern</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/05/08/shi-pei-qi-mo-shi-bian-cheng-shi-xian-1/index.html">适配器模式编程实现 ↗</a><a href="../../../../2019/05/06/sheng-cheng-qi-mo-shi-he-yuan-xing-mo-shi-bian-cheng-shi-xian-1/index.html">生成器模式和原型模式编程实现 ↗</a><a href="../../../../2019/04/14/chou-xiang-gong-chang-mo-shi-yu-dan-jian-mo-shi-bian-cheng-shi-xian-1/index.html">抽象工厂模式与单件模式编程实现 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

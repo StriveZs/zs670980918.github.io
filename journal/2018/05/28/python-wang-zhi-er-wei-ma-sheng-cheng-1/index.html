@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>python网址二维码生成 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/28/python-wang-zhi-er-wei-ma-sheng-cheng-1/">
+<meta name="description" content="python网址二维码生成 · Python。查看原文配图（旧图床）↗ 先上效果图，这是我网站的二维码，其中中间的图片要求是ico格式，（这里可以结合我之前的提供的ico转换器使用） 接下来给出具体代码：（暂时还没有做GUI图形界面以后会发的。） 所以这里先上代码了 需要注意的是需要自己安装qrcode库 i">
+<meta property="og:title" content="python网址二维码生成 · StriveZs 的研究手记">
+<meta property="og:description" content="python网址二维码生成 · Python。查看原文配图（旧图床）↗ 先上效果图，这是我网站的二维码，其中中间的图片要求是ico格式，（这里可以结合我之前的提供的ico转换器使用） 接下来给出具体代码：（暂时还没有做GUI图形界面以后会发的。） 所以这里先上代码了 需要注意的是需要自己安装qrcode库 i">
+<meta property="og:url" content="https://strivezs.com/2018/05/28/python-wang-zhi-er-wei-ma-sheng-cheng-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="python网址二维码生成 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="python网址二维码生成 · StriveZs 的研究手记">
+<meta name="twitter:description" content="python网址二维码生成 · Python。查看原文配图（旧图床）↗ 先上效果图，这是我网站的二维码，其中中间的图片要求是ico格式，（这里可以结合我之前的提供的ico转换器使用） 接下来给出具体代码：（暂时还没有做GUI图形界面以后会发的。） 所以这里先上代码了 需要注意的是需要自己安装qrcode库 i">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/28/python-wang-zhi-er-wei-ma-sheng-cheng-1/","name":"python网址二维码生成 · StriveZs 的研究手记","description":"python网址二维码生成 · Python。查看原文配图（旧图床）↗ 先上效果图，这是我网站的二维码，其中中间的图片要求是ico格式，（这里可以结合我之前的提供的ico转换器使用） 接下来给出具体代码：（暂时还没有做GUI图形界面以后会发的。） 所以这里先上代码了 需要注意的是需要自己安装qrcode库 i","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"python网址二维码生成","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/28/python-wang-zhi-er-wei-ma-sheng-cheng-1/","datePublished":"2018-05-28"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.28　 /　 Python</div><h1>python网址二维码生成</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="python网址二维码生成"># python网址二维码生成
+
+（旧站配图链接已移除） 先上效果图，这是我网站的二维码，其中中间的图片要求是ico格式，（这里可以结合我之前的提供的ico转换器使用） 接下来给出具体代码：（暂时还没有做GUI图形界面以后会发的。） 所以这里先上代码了 需要注意的是需要自己安装qrcode库
+```
+import qrcode
+from PIL import Image
+import os
+
+
+def gen_qrcode(string, path, logo=&quot;&quot;):
+    qr = qrcode.QRCode(
+        version=2,
+        error\_correction=qrcode.constants.ERROR\_CORRECT_H,
+        box_size=8,
+        border=1
+    )
+    qr.add_data(string)
+    qr.make(fit=True)
+
+    img = qr.make_image()
+    img = img.convert(&quot;RGBA&quot;)
+
+    if logo and os.path.exists(logo):
+        icon = Image.open(logo)
+        img\_w, img\_h = img.size
+        factor = 4
+        size\_w = int(img\_w / factor)
+        size\_h = int(img\_h / factor)
+
+        icon\_w, icon\_h = icon.size
+        if icon\_w &gt; size\_w:
+            icon\_w = size\_w
+        if icon\_h &gt; size\_h:
+            icon\_h = size\_h
+        icon = icon.resize((icon\_w, icon\_h), Image.ANTIALIAS)
+
+        w = int((img\_w - icon\_w) / 2)
+        h = int((img\_h - icon\_h) / 2)
+        icon = icon.convert(&quot;RGBA&quot;)
+        img.paste(icon, (w, h), icon)
+    img.save(path)
+
+if \_\_name\_\_ == &quot;\_\_main\_\_&quot;:
+   gen_qrcode(&#x27;http://strivezs.com&#x27;,&quot;F:/qr.png&quot;, &quot;F:/a.ico&quot;)
+```
+这里需要在代码里面手动设置地址。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 先上效果图，这是我网站的二维码，其中中间的图片要求是ico格式，（这里可以结合我之前的提供的ico转换器使用） 接下来给出具体代码：（暂时还没有做GUI图形界面以后会发的。） 所以这里先上代码了 需要注意的是需要自己安装qrcode库</p>
+<figure><table><tr><td><pre>import qrcode<br>from PIL import Image<br>import os<br><br><br>def gen_qrcode(string, path, logo=""):<br>    qr = qrcode.QRCode(<br>        version=2,<br>        error\_correction=qrcode.constants.ERROR\_CORRECT_H,<br>        box_size=8,<br>        border=1<br>    )<br>    qr.add_data(string)<br>    qr.make(fit=True)<br><br>    img = qr.make_image()<br>    img = img.convert("RGBA")<br><br>    if logo and os.path.exists(logo):<br>        icon = Image.open(logo)<br>        img\_w, img\_h = img.size<br>        factor = 4<br>        size\_w = int(img\_w / factor)<br>        size\_h = int(img\_h / factor)<br><br>        icon\_w, icon\_h = icon.size<br>        if icon\_w &gt; size\_w:<br>            icon\_w = size\_w<br>        if icon\_h &gt; size\_h:<br>            icon\_h = size\_h<br>        icon = icon.resize((icon\_w, icon\_h), Image.ANTIALIAS)<br><br>        w = int((img\_w - icon\_w) / 2)<br>        h = int((img\_h - icon\_h) / 2)<br>        icon = icon.convert("RGBA")<br>        img.paste(icon, (w, h), icon)<br>    img.save(path)<br><br>if \_\_name\_\_ == "\_\_main\_\_":<br>   gen_qrcode('http://strivezs.com',"F:/qr.png", "F:/a.ico")<br></pre></td></tr></table></figure>
+<p>这里需要在代码里面手动设置地址。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Python">Python</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/27/python-isinstance-han-shu-1/index.html">Python isinstance() 函数 ↗</a><a href="../../../../2018/05/31/wxpython-shi-xian-er-wei-ma-sheng-cheng-qi-1/index.html">wxpython实现二维码生成器 ↗</a><a href="../../../../2018/06/06/shi-yong-tkinter-shi-xian-dan-qiu-xiao-you-xi-1/index.html">使用tkinter实现弹球小游戏 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

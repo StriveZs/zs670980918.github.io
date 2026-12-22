@@ -1,0 +1,149 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.13 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/01/20/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%89%E9%A2%98/">
+<meta name="description" content="LeetCode No.13 · 编程、LeetCode、OJ。LeetCode第十三题 ¶ 题目描述 罗马数字包含以下七种字符: I， V， X， L，C，D 和 M。 字符 数值 I 1 V 5 X 10 L 50 C 100 D 500 M 1000 例如， 罗马数字 2 写做 II ，即为两个并列的 ">
+<meta property="og:title" content="LeetCode No.13 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.13 · 编程、LeetCode、OJ。LeetCode第十三题 ¶ 题目描述 罗马数字包含以下七种字符: I， V， X， L，C，D 和 M。 字符 数值 I 1 V 5 X 10 L 50 C 100 D 500 M 1000 例如， 罗马数字 2 写做 II ，即为两个并列的 ">
+<meta property="og:url" content="https://strivezs.com/2021/01/20/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%89%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.13 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.13 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.13 · 编程、LeetCode、OJ。LeetCode第十三题 ¶ 题目描述 罗马数字包含以下七种字符: I， V， X， L，C，D 和 M。 字符 数值 I 1 V 5 X 10 L 50 C 100 D 500 M 1000 例如， 罗马数字 2 写做 II ，即为两个并列的 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/01/20/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%89%E9%A2%98/","name":"LeetCode No.13 · StriveZs 的研究手记","description":"LeetCode No.13 · 编程、LeetCode、OJ。LeetCode第十三题 ¶ 题目描述 罗马数字包含以下七种字符: I， V， X， L，C，D 和 M。 字符 数值 I 1 V 5 X 10 L 50 C 100 D 500 M 1000 例如， 罗马数字 2 写做 II ，即为两个并列的 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.13","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/01/20/LeetCode%E7%AC%AC%E5%8D%81%E4%B8%89%E9%A2%98/","datePublished":"2021-01-20"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.01.20　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.13</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.13"># LeetCode No.13
+
+# LeetCode第十三题
+## 题目描述
+罗马数字包含以下七种字符: I， V， X， L，C，D 和 M。
+```
+字符          数值
+I             1
+V             5
+X             10
+L             50
+C             100
+D             500
+M             1000
+```
+例如， 罗马数字 2 写做 II ，即为两个并列的 1。12 写做 XII ，即为 X + II 。 27 写做  XXVII, 即为 XX + V + II 。
+
+通常情况下，罗马数字中小的数字在大的数字的右边。但也存在特例，例如 4 不写做 IIII，而是 IV。数字 1 在数字 5 的左边，所表示的数等于大数 5 减小数 1 得到的数值 4 。同样地，数字 9 表示为 IX。这个特殊的规则只适用于以下六种情况：
+
+I 可以放在 V (5) 和 X (10) 的左边，来表示 4 和 9。
+X 可以放在 L (50) 和 C (100) 的左边，来表示 40 和 90。 
+C 可以放在 D (500) 和 M (1000) 的左边，来表示 400 和 900。
+给定一个罗马数字，将其转换成整数。输入确保在 1 到 3999 的范围内。
+
+```
+示例 1:
+
+输入: &quot;III&quot;
+输出: 3
+示例 2:
+
+输入: &quot;IV&quot;
+输出: 4
+示例 3:
+
+输入: &quot;IX&quot;
+输出: 9
+示例 4:
+
+输入: &quot;LVIII&quot;
+输出: 58
+解释: L = 50, V= 5, III = 3.
+示例 5:
+
+输入: &quot;MCMXCIV&quot;
+输出: 1994
+解释: M = 1000, CM = 900, XC = 90, IV = 4.
+ 
+```
+提示：
+
+题目所给测试用例皆符合罗马数字书写规则，不会出现跨位等情况。
+IC 和 IM 这样的例子并不符合题目要求，49 应该写作 XLIX，999 应该写作 CMXCIX 。
+关于罗马数字的详尽书写规则，可以参考 罗马数字 - Mathematics 。
+
+## 代码
+```
+class Solution(object):
+    def romanToInt(self, s):
+        &quot;&quot;&quot;
+        :type s: str
+        :rtype: int
+        &quot;&quot;&quot;
+        dictList = [&#x27;I&#x27;, &#x27;IV&#x27;, &#x27;V&#x27;, &#x27;IX&#x27;, &#x27;X&#x27;, &#x27;XL&#x27;, &#x27;L&#x27;, &#x27;XC&#x27;, &#x27;C&#x27;, &#x27;CD&#x27;, &#x27;D&#x27;, &#x27;CM&#x27;, &#x27;M&#x27;]  # 特殊规则字符
+        numList = [1, 4, 5, 9, 10, 40, 50, 90, 100, 400, 500, 900, 1000]  # 特殊规则数字
+
+        dicts = zip(dictList,numList)
+        dicts = dict(dicts)
+        dictSet = set(dictList)
+        result = 0
+        i = len(s) - 1
+        while i &gt;= 0:
+            if i == 0:
+                result += dicts[s[i]]
+                i -= 1
+            else:
+                if s[i] == &#x27;V&#x27; or s[i] == &#x27;X&#x27;:
+                    if s[i - 1] == &#x27;I&#x27;:
+                        temp = s[i - 1] + s[i]
+                        result += dicts[temp]
+                        i -= 2
+                    else:
+                        result += dicts[s[i]]
+                        i -= 1
+                elif s[i] == &#x27;L&#x27; or s[i] == &#x27;C&#x27;:
+                    if s[i - 1] == &#x27;X&#x27;:
+                        temp = s[i - 1] + s[i]
+                        result += dicts[temp]
+                        i -= 2
+                    else:
+                        result += dicts[s[i]]
+                        i -= 1
+                elif s[i] == &#x27;D&#x27; or s[i] == &#x27;M&#x27;:
+                    if s[i - 1] == &#x27;C&#x27;:
+                        temp = s[i - 1] + s[i]
+                        result += dicts[temp]
+                        i -= 2
+                    else:
+                        result += dicts[s[i]]
+                        i -= 1
+                else:
+                    result += dicts[s[i]]
+                    i -= 1
+        return result
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.romanToInt(&#x27;CX&#x27;))
+```
+</textarea></div><article><h1>LeetCode第十三题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>罗马数字包含以下七种字符: I， V， X， L，C，D 和 M。</p>
+<figure><table><tr><td><pre>字符          数值<br>I             1<br>V             5<br>X             10<br>L             50<br>C             100<br>D             500<br>M             1000<br></pre></td></tr></table></figure>
+<p>例如， 罗马数字 2 写做 II ，即为两个并列的 1。12 写做 XII ，即为 X + II 。 27 写做  XXVII, 即为 XX + V + II 。</p>
+<p>通常情况下，罗马数字中小的数字在大的数字的右边。但也存在特例，例如 4 不写做 IIII，而是 IV。数字 1 在数字 5 的左边，所表示的数等于大数 5 减小数 1 得到的数值 4 。同样地，数字 9 表示为 IX。这个特殊的规则只适用于以下六种情况：</p>
+<p>I 可以放在 V (5) 和 X (10) 的左边，来表示 4 和 9。<br>
+X 可以放在 L (50) 和 C (100) 的左边，来表示 40 和 90。 <br>
+C 可以放在 D (500) 和 M (1000) 的左边，来表示 400 和 900。<br>
+给定一个罗马数字，将其转换成整数。输入确保在 1 到 3999 的范围内。</p>
+<figure><table><tr><td><pre>示例 1:<br><br>输入: "III"<br>输出: 3<br>示例 2:<br><br>输入: "IV"<br>输出: 4<br>示例 3:<br><br>输入: "IX"<br>输出: 9<br>示例 4:<br><br>输入: "LVIII"<br>输出: 58<br>解释: L = 50, V= 5, III = 3.<br>示例 5:<br><br>输入: "MCMXCIV"<br>输出: 1994<br>解释: M = 1000, CM = 900, XC = 90, IV = 4.<br></pre></td></tr></table></figure>
+<p>提示：</p>
+<p>题目所给测试用例皆符合罗马数字书写规则，不会出现跨位等情况。<br>
+IC 和 IM 这样的例子并不符合题目要求，49 应该写作 XLIX，999 应该写作 CMXCIX 。<br>
+关于罗马数字的详尽书写规则，可以参考 罗马数字 - Mathematics 。</p>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def romanToInt(self, s):<br>        """<br>        :type s: str<br>        :rtype: int<br>        """<br>        dictList = ['I', 'IV', 'V', 'IX', 'X', 'XL', 'L', 'XC', 'C', 'CD', 'D', 'CM', 'M']  # 特殊规则字符<br>        numList = [1, 4, 5, 9, 10, 40, 50, 90, 100, 400, 500, 900, 1000]  # 特殊规则数字<br><br>        dicts = zip(dictList,numList)<br>        dicts = dict(dicts)<br>        dictSet = set(dictList)<br>        result = 0<br>        i = len(s) - 1<br>        while i &gt;= 0:<br>            if i == 0:<br>                result += dicts[s[i]]<br>                i -= 1<br>            else:<br>                if s[i] == 'V' or s[i] == 'X':<br>                    if s[i - 1] == 'I':<br>                        temp = s[i - 1] + s[i]<br>                        result += dicts[temp]<br>                        i -= 2<br>                    else:<br>                        result += dicts[s[i]]<br>                        i -= 1<br>                elif s[i] == 'L' or s[i] == 'C':<br>                    if s[i - 1] == 'X':<br>                        temp = s[i - 1] + s[i]<br>                        result += dicts[temp]<br>                        i -= 2<br>                    else:<br>                        result += dicts[s[i]]<br>                        i -= 1<br>                elif s[i] == 'D' or s[i] == 'M':<br>                    if s[i - 1] == 'C':<br>                        temp = s[i - 1] + s[i]<br>                        result += dicts[temp]<br>                        i -= 2<br>                    else:<br>                        result += dicts[s[i]]<br>                        i -= 1<br>                else:<br>                    result += dicts[s[i]]<br>                    i -= 1<br>        return result<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.romanToInt('CX'))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/01/20/LeetCode%E7%AC%AC%E5%8D%81%E5%9B%9B%E9%A2%98/index.html">LeetCode No.14 ↗</a><a href="../../../../2021/01/19/LeetCode%E7%AC%AC%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.12 ↗</a><a href="../../../../2021/01/21/LeetCode%E7%AC%AC%E5%8D%81%E4%BA%94%E9%A2%98/index.html">LeetCode No.14 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

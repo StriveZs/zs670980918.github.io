@@ -1,0 +1,311 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.65 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/03/26/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E4%BA%94%E9%A2%98/">
+<meta name="description" content="LeetCode No.65 · 编程、LeetCode、OJ。LeetCode第六十五题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 有效数字（按顺序）可以分成以下几个部分： 一个 小数 或者 整数 （可选）一个 ‘e’ 或 ‘E’ ，后面跟着一个 整数 小数（按">
+<meta property="og:title" content="LeetCode No.65 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.65 · 编程、LeetCode、OJ。LeetCode第六十五题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 有效数字（按顺序）可以分成以下几个部分： 一个 小数 或者 整数 （可选）一个 ‘e’ 或 ‘E’ ，后面跟着一个 整数 小数（按">
+<meta property="og:url" content="https://strivezs.com/2021/03/26/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E4%BA%94%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.65 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.65 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.65 · 编程、LeetCode、OJ。LeetCode第六十五题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 有效数字（按顺序）可以分成以下几个部分： 一个 小数 或者 整数 （可选）一个 ‘e’ 或 ‘E’ ，后面跟着一个 整数 小数（按">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/03/26/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E4%BA%94%E9%A2%98/","name":"LeetCode No.65 · StriveZs 的研究手记","description":"LeetCode No.65 · 编程、LeetCode、OJ。LeetCode第六十五题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 有效数字（按顺序）可以分成以下几个部分： 一个 小数 或者 整数 （可选）一个 ‘e’ 或 ‘E’ ，后面跟着一个 整数 小数（按","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.65","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/03/26/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E4%BA%94%E9%A2%98/","datePublished":"2021-03-26"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.03.26　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.65</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.65"># LeetCode No.65
+
+# LeetCode第六十五题
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+有效数字（按顺序）可以分成以下几个部分：
+
+一个 小数 或者 整数
+（可选）一个 &#x27;e&#x27; 或 &#x27;E&#x27; ，后面跟着一个 整数
+小数（按顺序）可以分成以下几个部分：
+
+（可选）一个符号字符（&#x27;+&#x27; 或 &#x27;-&#x27;）
+下述格式之一：
+至少一位数字，后面跟着一个点 &#x27;.&#x27;
+至少一位数字，后面跟着一个点 &#x27;.&#x27; ，后面再跟着至少一位数字
+一个点 &#x27;.&#x27; ，后面跟着至少一位数字
+整数（按顺序）可以分成以下几个部分：
+
+（可选）一个符号字符（&#x27;+&#x27; 或 &#x27;-&#x27;）
+至少一位数字  
+
+部分有效数字列举如下：  
+[&quot;2&quot;, &quot;0089&quot;, &quot;-0.1&quot;, &quot;+3.14&quot;, &quot;4.&quot;, &quot;-.9&quot;, &quot;2e10&quot;, &quot;-90E3&quot;, &quot;3e+7&quot;, &quot;+6e-1&quot;, &quot;53.5e93&quot;, &quot;-123.456e789&quot;]  
+
+部分无效数字列举如下：  
+[&quot;abc&quot;, &quot;1a&quot;, &quot;1e&quot;, &quot;e3&quot;, &quot;99e2.5&quot;, &quot;--6&quot;, &quot;-+3&quot;, &quot;95a54e53&quot;]    
+
+给你一个字符串 s ，如果 s 是一个 有效数字 ，请返回 true 。
+
+```
+
+示例 1：
+
+输入：s = &quot;0&quot;
+输出：true
+示例 2：
+
+输入：s = &quot;e&quot;
+输出：false
+示例 3：
+
+输入：s = &quot;.&quot;
+输出：false
+示例 4：
+
+输入：s = &quot;.1&quot;
+输出：true
+ 
+
+提示：
+
+1 &lt;= s.length &lt;= 20
+s 仅含英文字母（大写和小写），数字（0-9），加号 &#x27;+&#x27; ，减号 &#x27;-&#x27; ，或者点 &#x27;.&#x27; 。
+```
+## 解法
+遍历原理已经忘记多时了。这里参考了一下大佬的题解，写成的。   
+
+首先看到题目是可以想到使用自动机的，因此需要画出状态转移图，然后再根据状态转移图来写出状态转移表，最后通过一个个字符串对应的状态进行查表来得到最终状态。  
+
+所有的状态为：
+所有状态：
+    0. 初始状态
+    1.符号位
+    2.整数部分
+    3.左侧有整数的小数点
+    4.左侧无整数的小数点(根据前面的第二条额外规则，需要对左侧有无整数的两种小数点做区分)
+    5.小数部分
+    6.字符 e/E
+    7.指数部分的符号位
+    8.指数部分的整数部分
+其中2、3、5、8为终止状态(可以接受)，还定义一个-1作为不可接收状态，直接结束。  
+
+状态转移图：
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/bsXOCq.jpg)
+
+状态转移表：
+
+
+sate | blank | +/- | 0-9 | . | e | other
+---|---|---|---|---|---|---
+0 |	0 |	1 |	6 |	2 |	-1 | -1
+1 | -1 | -1 | 6 | 2 | -1 |-1
+2 | -1 | -1 | 3 | -1 | -1 | -1
+3 | 8 | -1 | 3 | -1 | 4 |	-1
+4 | -1 | 7 | 5 | -1 | -1 | -1
+5 | 8 | -1 | 5 | -1 | -1 | -1
+6 | 8 | -1 | 6 | 3 | 4 |	-1
+7 | -1 | -1 | 5	| -1 | -1 | -1
+8 | 8 | -1 | -1 | -1 | -1 |-1
+
+
+## 代码
+```
+class Solution(object):
+    # 确定下一个状态
+    def make(self,c):
+        if c == &#x27; &#x27;:
+            return 0
+        elif c == &#x27;+&#x27;:
+            return 1
+        elif c == &#x27;-&#x27;:
+            return 1
+        elif c == &#x27;.&#x27;:
+            return 3
+        elif c == &#x27;e&#x27; or c == &#x27;E&#x27;:
+            return 4
+        else:
+            # 数字情况
+            if c &gt;= &#x27;0&#x27; and c &lt;= &#x27;9&#x27;:
+                return 2
+            # 其他情况
+            else:
+                return 5
+    def isNumber(self, s):
+        &quot;&quot;&quot;
+        :type s: str
+        :rtype: bool
+
+        核心思想：
+                使用DFA求解
+                分析题意、画出状态转移图(可以不是最简的)
+                根据状态转移图写出状态转移表
+                状态共8个状态，下标为0、1、2、3、4、5、6、7、8
+        &quot;&quot;&quot;
+        state = 0 # 状态
+        finals = [0,0,0,1,0,1,1,0,1]  # 最终可接受的状态 1表示可以介绍 0表示不可以接收
+        # 状态转移表
+        transfer = [[ 0, 1, 6, 2,-1,-1],
+                    [-1,-1, 6, 2,-1,-1],
+                    [-1,-1, 3,-1,-1,-1],
+                    [ 8,-1, 3,-1, 4,-1],
+                    [-1, 7, 5,-1,-1,-1],
+                    [ 8,-1, 5,-1,-1,-1],
+                    [ 8,-1, 6, 3, 4,-1],
+                    [-1,-1, 5,-1,-1,-1],
+                    [ 8,-1,-1,-1,-1,-1]]
+
+        for i in range(len(s)):
+            state = transfer[state][self.make(s[i])] # 访问状态转移表转移到下一个状态
+            if state &lt; 0: # 状态达到不可接受状态
+                return False
+
+        return bool(finals[state])
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.isNumber(&#x27;95a54e53&#x27;))
+
+```
+</textarea></div><article><h1>LeetCode第六十五题</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>有效数字（按顺序）可以分成以下几个部分：</p>
+<p>一个 小数 或者 整数<br>
+（可选）一个 ‘e’ 或 ‘E’ ，后面跟着一个 整数<br>
+小数（按顺序）可以分成以下几个部分：</p>
+<p>（可选）一个符号字符（’+’ 或 ‘-’）<br>
+下述格式之一：<br>
+至少一位数字，后面跟着一个点 ‘.’<br>
+至少一位数字，后面跟着一个点 ‘.’ ，后面再跟着至少一位数字<br>
+一个点 ‘.’ ，后面跟着至少一位数字<br>
+整数（按顺序）可以分成以下几个部分：</p>
+<p>（可选）一个符号字符（’+’ 或 ‘-’）<br>
+至少一位数字</p>
+<p>部分有效数字列举如下：<br>
+[“2”, “0089”, “-0.1”, “+3.14”, “4.”, “-.9”, “2e10”, “-90E3”, “3e+7”, “+6e-1”, “53.5e93”, “-123.456e789”]</p>
+<p>部分无效数字列举如下：<br>
+[“abc”, “1a”, “1e”, “e3”, “99e2.5”, “–6”, “-+3”, “95a54e53”]</p>
+<p>给你一个字符串 s ，如果 s 是一个 有效数字 ，请返回 true 。</p>
+<figure><table><tr><td><pre><br>示例 1：<br><br>输入：s = "0"<br>输出：true<br>示例 2：<br><br>输入：s = "e"<br>输出：false<br>示例 3：<br><br>输入：s = "."<br>输出：false<br>示例 4：<br><br>输入：s = ".1"<br>输出：true<br> <br><br>提示：<br><br>1 &lt;= s.length &lt;= 20<br>s 仅含英文字母（大写和小写），数字（0-9），加号 '+' ，减号 '-' ，或者点 '.' 。<br></pre></td></tr></table></figure>
+<h2><a>¶</a>解法</h2>
+<p>遍历原理已经忘记多时了。这里参考了一下大佬的题解，写成的。</p>
+<p>首先看到题目是可以想到使用自动机的，因此需要画出状态转移图，然后再根据状态转移图来写出状态转移表，最后通过一个个字符串对应的状态进行查表来得到最终状态。</p>
+<p>所有的状态为：<br>
+所有状态：<br>
+0. 初始状态<br>
+1.符号位<br>
+2.整数部分<br>
+3.左侧有整数的小数点<br>
+4.左侧无整数的小数点(根据前面的第二条额外规则，需要对左侧有无整数的两种小数点做区分)<br>
+5.小数部分<br>
+6.字符 e/E<br>
+7.指数部分的符号位<br>
+8.指数部分的整数部分<br>
+其中2、3、5、8为终止状态(可以接受)，还定义一个-1作为不可接收状态，直接结束。</p>
+<p>状态转移图：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/bsXOCq.jpg" alt="figure.1"></p>
+<p>状态转移表：</p>
+<table>
+<thead>
+<tr>
+<th>sate</th>
+<th>blank</th>
+<th>+/-</th>
+<th>0-9</th>
+<th>.</th>
+<th>e</th>
+<th>other</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>6</td>
+<td>2</td>
+<td>-1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>-1</td>
+<td>-1</td>
+<td>6</td>
+<td>2</td>
+<td>-1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>-1</td>
+<td>-1</td>
+<td>3</td>
+<td>-1</td>
+<td>-1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8</td>
+<td>-1</td>
+<td>3</td>
+<td>-1</td>
+<td>4</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>-1</td>
+<td>7</td>
+<td>5</td>
+<td>-1</td>
+<td>-1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>8</td>
+<td>-1</td>
+<td>5</td>
+<td>-1</td>
+<td>-1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>8</td>
+<td>-1</td>
+<td>6</td>
+<td>3</td>
+<td>4</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>-1</td>
+<td>-1</td>
+<td>5</td>
+<td>-1</td>
+<td>-1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>8</td>
+<td>-1</td>
+<td>-1</td>
+<td>-1</td>
+<td>-1</td>
+<td>-1</td>
+</tr>
+</tbody>
+</table>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    # 确定下一个状态<br>    def make(self,c):<br>        if c == ' ':<br>            return 0<br>        elif c == '+':<br>            return 1<br>        elif c == '-':<br>            return 1<br>        elif c == '.':<br>            return 3<br>        elif c == 'e' or c == 'E':<br>            return 4<br>        else:<br>            # 数字情况<br>            if c &gt;= '0' and c &lt;= '9':<br>                return 2<br>            # 其他情况<br>            else:<br>                return 5<br>    def isNumber(self, s):<br>        """<br>        :type s: str<br>        :rtype: bool<br><br>        核心思想：<br>                使用DFA求解<br>                分析题意、画出状态转移图(可以不是最简的)<br>                根据状态转移图写出状态转移表<br>                状态共8个状态，下标为0、1、2、3、4、5、6、7、8<br>        """<br>        state = 0 # 状态<br>        finals = [0,0,0,1,0,1,1,0,1]  # 最终可接受的状态 1表示可以介绍 0表示不可以接收<br>        # 状态转移表<br>        transfer = [[ 0, 1, 6, 2,-1,-1],<br>                    [-1,-1, 6, 2,-1,-1],<br>                    [-1,-1, 3,-1,-1,-1],<br>                    [ 8,-1, 3,-1, 4,-1],<br>                    [-1, 7, 5,-1,-1,-1],<br>                    [ 8,-1, 5,-1,-1,-1],<br>                    [ 8,-1, 6, 3, 4,-1],<br>                    [-1,-1, 5,-1,-1,-1],<br>                    [ 8,-1,-1,-1,-1,-1]]<br><br>        for i in range(len(s)):<br>            state = transfer[state][self.make(s[i])] # 访问状态转移表转移到下一个状态<br>            if state &lt; 0: # 状态达到不可接受状态<br>                return False<br><br>        return bool(finals[state])<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.isNumber('95a54e53'))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/03/27/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E5%85%AD%E9%A2%98/index.html">LeetCode No.66 ↗</a><a href="../../../../2021/03/25/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E5%9B%9B%E9%A2%98/index.html">LeetCode No.64 ↗</a><a href="../../../../2021/03/28/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E4%B8%83%E9%A2%98%E2%80%94%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%B1%82%E5%92%8C/index.html">LeetCode No.67 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

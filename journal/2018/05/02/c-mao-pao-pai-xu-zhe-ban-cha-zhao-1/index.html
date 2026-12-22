@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++ 冒泡排序&amp;折半查找 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/02/c-mao-pao-pai-xu-zhe-ban-cha-zhao-1/">
+<meta name="description" content="C++ 冒泡排序&amp;折半查找 · C/C++、折半查找、冒泡排序。查看原文配图（旧图床）↗ 冒泡策略：在一次循环中把最大元素移到序列最右端。 算法代码： 这里我以整型数组为例 数组类型大家可自行定义 //冒泡排序 //一次冒泡 void bubble(int a\[\],int n) { for(int i;i">
+<meta property="og:title" content="C++ 冒泡排序&amp;折半查找 · StriveZs 的研究手记">
+<meta property="og:description" content="C++ 冒泡排序&amp;折半查找 · C/C++、折半查找、冒泡排序。查看原文配图（旧图床）↗ 冒泡策略：在一次循环中把最大元素移到序列最右端。 算法代码： 这里我以整型数组为例 数组类型大家可自行定义 //冒泡排序 //一次冒泡 void bubble(int a\[\],int n) { for(int i;i">
+<meta property="og:url" content="https://strivezs.com/2018/05/02/c-mao-pao-pai-xu-zhe-ban-cha-zhao-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++ 冒泡排序&amp;折半查找 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++ 冒泡排序&amp;折半查找 · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++ 冒泡排序&amp;折半查找 · C/C++、折半查找、冒泡排序。查看原文配图（旧图床）↗ 冒泡策略：在一次循环中把最大元素移到序列最右端。 算法代码： 这里我以整型数组为例 数组类型大家可自行定义 //冒泡排序 //一次冒泡 void bubble(int a\[\],int n) { for(int i;i">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/02/c-mao-pao-pai-xu-zhe-ban-cha-zhao-1/","name":"C++ 冒泡排序&折半查找 · StriveZs 的研究手记","description":"C++ 冒泡排序&折半查找 · C/C++、折半查找、冒泡排序。查看原文配图（旧图床）↗ 冒泡策略：在一次循环中把最大元素移到序列最右端。 算法代码： 这里我以整型数组为例 数组类型大家可自行定义 //冒泡排序 //一次冒泡 void bubble(int a\\[\\],int n) { for(int i;i","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++ 冒泡排序&折半查找","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/02/c-mao-pao-pai-xu-zhe-ban-cha-zhao-1/","datePublished":"2018-05-02"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.02　 /　 C/C++ · 折半查找 · 冒泡排序</div><h1>C++ 冒泡排序&amp;折半查找</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++ 冒泡排序&amp;折半查找"># C++ 冒泡排序&amp;折半查找
+
+（旧站配图链接已移除） 冒泡策略：在一次循环中把最大元素移到序列最右端。 算法代码： 这里我以整型数组为例  数组类型大家可自行定义
+```
+//冒泡排序
+//一次冒泡
+void bubble(int a\[\],int n)
+{
+    for(int i;i&lt;n-1;i++)
+        if(a\[i\]&gt;a\[i+1\])
+           swap(a\[i\],a\[i+1\]);  //进行值交换的库函数
+}
+//冒泡排序
+void bubbleSort(int a\[\],int n)
+{
+    for(int i=n;i&gt;1;i--)
+        bubble(a,i);
+}
+```
+注意：这里数组的传递要使用指针，否则传递数组值只会最为形参使用，在原值里面不会改变   （旧站配图链接已移除） 折半查找是在一个有序数组中查找元素x。  一定要是有序的序列 算法思想：设置两个端点一个为左端点一个为有端点，先求出当前端点的中值然后和需要求得的值进行比较如何相等则返回它的序号，如果大于则重置左端点为中值+1 然后继续上面的步骤，如果小于则重置右端点为中值—1然后继续上面的步骤 代码：
+```
+#include &lt;iostream&gt;
+using namespace std;
+int binarySearch(int a\[\],int n ,int x)   //折半查找的重要前提是需要的一个已经排序好的序列
+{
+    int left = 0;  //数据段最左段
+    int right = n-1;  //数据段最右端
+    while(left &lt;= right)
+    {
+        int middle = (left + right) / 2;  //计算出当前中值
+        if (x == a\[middle\])
+            return middle;
+        else if(x &gt; a\[middle\])
+            left = middle + 1;
+        else
+            right = middle - 1;
+    }
+    return -1;
+}
+int main()
+{
+    int a\[5\]={1,2,3,4,5};
+    int t=-2;
+    t = binarySearch(a,5,5);
+    if(t == -1)
+        cout&lt;&lt;&quot;没有在序列中找到对应的值！&quot;&lt;&lt;endl;
+    else
+        cout&lt;&lt;&quot;要查找的值在序列中的序号为:&quot;&lt;&lt;t+1&lt;&lt;endl;
+    return 0;
+}
+```
+  结果： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 冒泡策略：在一次循环中把最大元素移到序列最右端。 算法代码： 这里我以整型数组为例  数组类型大家可自行定义</p>
+<figure><table><tr><td><pre>//冒泡排序<br>//一次冒泡<br>void bubble(int a\[\],int n)<br>{<br>    for(int i;i&lt;n-1;i++)<br>        if(a\[i\]&gt;a\[i+1\])<br>           swap(a\[i\],a\[i+1\]);  //进行值交换的库函数<br>}<br>//冒泡排序<br>void bubbleSort(int a\[\],int n)<br>{<br>    for(int i=n;i&gt;1;i--)<br>        bubble(a,i);<br>}<br></pre></td></tr></table></figure>
+<p>注意：这里数组的传递要使用指针，否则传递数组值只会最为形参使用，在原值里面不会改变   <span class="oldimage">（旧站配图链接已移除）</span> 折半查找是在一个有序数组中查找元素x。  一定要是有序的序列 算法思想：设置两个端点一个为左端点一个为有端点，先求出当前端点的中值然后和需要求得的值进行比较如何相等则返回它的序号，如果大于则重置左端点为中值+1 然后继续上面的步骤，如果小于则重置右端点为中值—1然后继续上面的步骤 代码：</p>
+<figure><table><tr><td><pre>#include &lt;iostream&gt;<br>using namespace std;<br>int binarySearch(int a\[\],int n ,int x)   //折半查找的重要前提是需要的一个已经排序好的序列<br>{<br>    int left = 0;  //数据段最左段<br>    int right = n-1;  //数据段最右端<br>    while(left &lt;= right)<br>    {<br>        int middle = (left + right) / 2;  //计算出当前中值<br>        if (x == a\[middle\])<br>            return middle;<br>        else if(x &gt; a\[middle\])<br>            left = middle + 1;<br>        else<br>            right = middle - 1;<br>    }<br>    return -1;<br>}<br>int main()<br>{<br>    int a\[5\]={1,2,3,4,5};<br>    int t=-2;<br>    t = binarySearch(a,5,5);<br>    if(t == -1)<br>        cout&lt;&lt;"没有在序列中找到对应的值！"&lt;&lt;endl;<br>    else<br>        cout&lt;&lt;"要查找的值在序列中的序号为:"&lt;&lt;t+1&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E4%B8%8E%E7%BB%93%E6%9E%84">算法与结构</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=%E6%8A%98%E5%8D%8A%E6%9F%A5%E6%89%BE">折半查找</a><a href="../../../../archive.html?tag=%E5%86%92%E6%B3%A1%E6%8E%92%E5%BA%8F">冒泡排序</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/26/c-xing-neng-fen-xi-she-ji-de-suan-fa-1/index.html">C++性能分析涉及的算法 ↗</a><a href="../../../../2018/04/22/tan-lan-suan-fa-c-1/index.html">贪婪算法C++实现 ↗</a><a href="../../../../2018/05/15/c-shi-xian-zi-mu-biao-quan-pai-xu-1/index.html">C++实现字母表全排序 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

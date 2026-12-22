@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.61 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/03/21/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E4%B8%80%E9%A2%98/">
+<meta name="description" content="LeetCode No.61 · 编程、LeetCode、OJ。LeetCode第六十一题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个链表，旋转链表，将链表每个节点向右移动 k 个位置，其中 k 是非负数。 示例 1: 输入: 1-&gt;2-&gt;3-&gt;4-&gt;5-">
+<meta property="og:title" content="LeetCode No.61 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.61 · 编程、LeetCode、OJ。LeetCode第六十一题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个链表，旋转链表，将链表每个节点向右移动 k 个位置，其中 k 是非负数。 示例 1: 输入: 1-&gt;2-&gt;3-&gt;4-&gt;5-">
+<meta property="og:url" content="https://strivezs.com/2021/03/21/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E4%B8%80%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.61 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.61 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.61 · 编程、LeetCode、OJ。LeetCode第六十一题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个链表，旋转链表，将链表每个节点向右移动 k 个位置，其中 k 是非负数。 示例 1: 输入: 1-&gt;2-&gt;3-&gt;4-&gt;5-">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/03/21/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E4%B8%80%E9%A2%98/","name":"LeetCode No.61 · StriveZs 的研究手记","description":"LeetCode No.61 · 编程、LeetCode、OJ。LeetCode第六十一题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个链表，旋转链表，将链表每个节点向右移动 k 个位置，其中 k 是非负数。 示例 1: 输入: 1->2->3->4->5-","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.61","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/03/21/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E4%B8%80%E9%A2%98/","datePublished":"2021-03-21"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.03.21　 /　 编程 · LeetCode · OJ · 链表</div><h1>LeetCode No.61</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.61"># LeetCode No.61
+
+# LeetCode第六十一题
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给定一个链表，旋转链表，将链表每个节点向右移动 k 个位置，其中 k 是非负数。
+```
+示例 1:
+
+输入: 1-&gt;2-&gt;3-&gt;4-&gt;5-&gt;NULL, k = 2
+输出: 4-&gt;5-&gt;1-&gt;2-&gt;3-&gt;NULL
+解释:
+向右旋转 1 步: 5-&gt;1-&gt;2-&gt;3-&gt;4-&gt;NULL
+向右旋转 2 步: 4-&gt;5-&gt;1-&gt;2-&gt;3-&gt;NULL
+示例 2:
+
+输入: 0-&gt;1-&gt;2-&gt;NULL, k = 4
+输出: 2-&gt;0-&gt;1-&gt;NULL
+解释:
+向右旋转 1 步: 2-&gt;0-&gt;1-&gt;NULL
+向右旋转 2 步: 1-&gt;2-&gt;0-&gt;NULL
+向右旋转 3 步: 0-&gt;1-&gt;2-&gt;NULL
+向右旋转 4 步: 2-&gt;0-&gt;1-&gt;NULL
+```
+
+## 代码
+```
+# Definition for singly-linked list.
+class ListNode(object):
+    def __init__(self, val=0, next=None):
+         self.val = val
+         self.next = next
+import copy
+class Solution(object):
+    def once_rotate(self,head):
+        res = copy.copy(head) # 保存表头
+        temp1 = head.val
+        while head.next != None:
+            temp = head.next.val
+            head.next.val = temp1
+            temp1 = temp
+            head = head.next
+        # 单独处理表尾
+        res.val = temp1
+        #print(res.val)
+        return res
+
+    def getLen(self,head):
+        num = 1
+        while head.next != None:
+            head = head.next
+            num += 1
+        return num
+
+    def rotateRight(self, head, k):
+        &quot;&quot;&quot;
+        :type head: ListNode
+        :type k: int
+        :rtype: ListNode
+
+        核心思想：
+                实现一次链表移动，注意考虑尾部移动变成开头，注意考虑[]的情况
+                然后调用上述操作k次
+
+                上述操作超时，超时用例如下：
+                    [1,2,3]
+                    2000000000
+                改进算法如下：
+                1. 首先先遍历一遍列表得到列表的长度length
+                2. 然后使用列表长度来对k进行取余，因为如果对于一个长度为3的序列，旋转3次等于没旋转
+                3. 重复之前提到的链表 k%length 次
+        &quot;&quot;&quot;
+        if head == None:
+            return head
+        length = self.getLen(head)
+        #print(length)
+        finlK = k % length
+        for i in range(finlK):
+            head = self.once_rotate(head)
+            #print(head.val)
+        return head
+
+if __name__ == &#x27;__main__&#x27;:
+    head = ListNode(1)
+    t1 = ListNode(2)
+    t2 = ListNode(3)
+    t3 = ListNode(4)
+    t4 = ListNode(5)
+    head.next=t1
+    t1.next=t2
+    t2.next = t3
+    t3.next = t4
+    t4.next = None
+    s = Solution()
+    res = s.rotateRight(head,2)
+```
+</textarea></div><article><h1>LeetCode第六十一题</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个链表，旋转链表，将链表每个节点向右移动 k 个位置，其中 k 是非负数。</p>
+<figure><table><tr><td><pre>示例 1:<br><br>输入: 1-&gt;2-&gt;3-&gt;4-&gt;5-&gt;NULL, k = 2<br>输出: 4-&gt;5-&gt;1-&gt;2-&gt;3-&gt;NULL<br>解释:<br>向右旋转 1 步: 5-&gt;1-&gt;2-&gt;3-&gt;4-&gt;NULL<br>向右旋转 2 步: 4-&gt;5-&gt;1-&gt;2-&gt;3-&gt;NULL<br>示例 2:<br><br>输入: 0-&gt;1-&gt;2-&gt;NULL, k = 4<br>输出: 2-&gt;0-&gt;1-&gt;NULL<br>解释:<br>向右旋转 1 步: 2-&gt;0-&gt;1-&gt;NULL<br>向右旋转 2 步: 1-&gt;2-&gt;0-&gt;NULL<br>向右旋转 3 步: 0-&gt;1-&gt;2-&gt;NULL<br>向右旋转 4 步: 2-&gt;0-&gt;1-&gt;NULL<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre># Definition for singly-linked list.<br>class ListNode(object):<br>    def __init__(self, val=0, next=None):<br>         self.val = val<br>         self.next = next<br>import copy<br>class Solution(object):<br>    def once_rotate(self,head):<br>        res = copy.copy(head) # 保存表头<br>        temp1 = head.val<br>        while head.next != None:<br>            temp = head.next.val<br>            head.next.val = temp1<br>            temp1 = temp<br>            head = head.next<br>        # 单独处理表尾<br>        res.val = temp1<br>        #print(res.val)<br>        return res<br><br>    def getLen(self,head):<br>        num = 1<br>        while head.next != None:<br>            head = head.next<br>            num += 1<br>        return num<br><br>    def rotateRight(self, head, k):<br>        """<br>        :type head: ListNode<br>        :type k: int<br>        :rtype: ListNode<br><br>        核心思想：<br>                实现一次链表移动，注意考虑尾部移动变成开头，注意考虑[]的情况<br>                然后调用上述操作k次<br><br>                上述操作超时，超时用例如下：<br>                    [1,2,3]<br>                    2000000000<br>                改进算法如下：<br>                1. 首先先遍历一遍列表得到列表的长度length<br>                2. 然后使用列表长度来对k进行取余，因为如果对于一个长度为3的序列，旋转3次等于没旋转<br>                3. 重复之前提到的链表 k%length 次<br>        """<br>        if head == None:<br>            return head<br>        length = self.getLen(head)<br>        #print(length)<br>        finlK = k % length<br>        for i in range(finlK):<br>            head = self.once_rotate(head)<br>            #print(head.val)<br>        return head<br><br>if __name__ == '__main__':<br>    head = ListNode(1)<br>    t1 = ListNode(2)<br>    t2 = ListNode(3)<br>    t3 = ListNode(4)<br>    t4 = ListNode(5)<br>    head.next=t1<br>    t1.next=t2<br>    t2.next = t3<br>    t3.next = t4<br>    t4.next = None<br>    s = Solution()<br>    res = s.rotateRight(head,2)<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E9%93%BE%E8%A1%A8">链表</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/04/12/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.82 ↗</a><a href="../../../../2021/04/13/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%B8%89%E9%A2%98/index.html">LeetCode No.83 ↗</a><a href="../../../../2021/04/17/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AD%E9%A2%98/index.html">LeetCode No.86 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

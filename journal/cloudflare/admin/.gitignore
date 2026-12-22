@@ -1,0 +1,10 @@
+node_modules/
+dist/
+!public/
+!public/mark.svg
+!public/index.html
+!public/admin.css
+!public/admin.js
+!public/login.html
+!public/login.css
+!public/login.js

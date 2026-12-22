@@ -1,0 +1,176 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.25 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/01/29/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%94%E9%A2%98/">
+<meta name="description" content="LeetCode No.25 · 编程、LeetCode、OJ。LeetCode第二十五题 ¶ 题目描述 给你一个链表，每 k 个节点一组进行翻转，请你返回翻转后的链表。 k 是一个正整数，它的值小于或等于链表的长度。 如果节点总数不是 k 的整数倍，那么请将最后剩余的节点保持原有顺序。 示例： 给你这个链表">
+<meta property="og:title" content="LeetCode No.25 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.25 · 编程、LeetCode、OJ。LeetCode第二十五题 ¶ 题目描述 给你一个链表，每 k 个节点一组进行翻转，请你返回翻转后的链表。 k 是一个正整数，它的值小于或等于链表的长度。 如果节点总数不是 k 的整数倍，那么请将最后剩余的节点保持原有顺序。 示例： 给你这个链表">
+<meta property="og:url" content="https://strivezs.com/2021/01/29/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%94%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.25 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.25 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.25 · 编程、LeetCode、OJ。LeetCode第二十五题 ¶ 题目描述 给你一个链表，每 k 个节点一组进行翻转，请你返回翻转后的链表。 k 是一个正整数，它的值小于或等于链表的长度。 如果节点总数不是 k 的整数倍，那么请将最后剩余的节点保持原有顺序。 示例： 给你这个链表">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/01/29/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%94%E9%A2%98/","name":"LeetCode No.25 · StriveZs 的研究手记","description":"LeetCode No.25 · 编程、LeetCode、OJ。LeetCode第二十五题 ¶ 题目描述 给你一个链表，每 k 个节点一组进行翻转，请你返回翻转后的链表。 k 是一个正整数，它的值小于或等于链表的长度。 如果节点总数不是 k 的整数倍，那么请将最后剩余的节点保持原有顺序。 示例： 给你这个链表","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.25","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/01/29/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%BA%94%E9%A2%98/","datePublished":"2021-01-29"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.01.29　 /　 编程 · LeetCode · OJ · 链表</div><h1>LeetCode No.25</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.25"># LeetCode No.25
+
+# LeetCode第二十五题
+## 题目描述
+给你一个链表，每 k 个节点一组进行翻转，请你返回翻转后的链表。
+
+k 是一个正整数，它的值小于或等于链表的长度。
+
+如果节点总数不是 k 的整数倍，那么请将最后剩余的节点保持原有顺序。
+
+ 
+```
+示例：
+
+给你这个链表：1-&gt;2-&gt;3-&gt;4-&gt;5
+
+当 k = 2 时，应当返回: 2-&gt;1-&gt;4-&gt;3-&gt;5
+
+当 k = 3 时，应当返回: 3-&gt;2-&gt;1-&gt;4-&gt;5
+
+ 
+
+说明：
+
+你的算法只能使用常数的额外空间。
+你不能只是单纯的改变节点内部的值，而是需要实际进行节点交换。
+```
+
+## 代码
+## 超时的版本
+分析愿原因为引入了统计长度的代码和两个多次循环重复
+```
+# Definition for singly-linked list.
+class ListNode(object):
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+class Solution(object):
+    def reverseKGroup(self, head, k):
+        &quot;&quot;&quot;
+        :type head: ListNode
+        :type k: int
+        :rtype: ListNode
+        &quot;&quot;&quot;
+        res = head
+        length = 0
+        # 计算长度
+        while head != None:
+            length += 1
+            head = head.next
+        if length &lt; k:
+            return head
+        head = res
+        part = int(length / k)  # 共有多少个整数组
+        yushu = length % k # 余数
+        num = 0
+        NodeList = []
+        # 使用栈
+        while True:
+            for i in range(k):
+                NodeList.append(head)
+                head = head.next
+            for i in range(k):
+                if i == 0 and num == 0:
+                    res = NodeList.pop()
+                    result = res
+                else:
+                    res.next = NodeList.pop()
+                    res = res.next
+            num += 1
+            if num == part:
+                if yushu != 0:
+                    res.next = head
+                break
+        return result
+
+if __name__ == &#x27;__main__&#x27;:
+    ln1 = ListNode(val=1)
+    ln2 = ListNode(val=2)
+
+    ln1.next = ln2
+
+    s = Solution()
+    print(s.reverseKGroup(ln1,2).val)
+```
+
+### 改正版本
+去掉了一重循环，变成交换次序的操作了。  
+
+```
+# Definition for singly-linked list.
+class ListNode(object):
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+class Solution(object):
+    def reverseKGroup(self, head, k):
+        &quot;&quot;&quot;
+        :type head: ListNode
+        :type k: int
+        :rtype: ListNode
+        &quot;&quot;&quot;
+        dummy = ListNode(val=0)
+        current = head
+        prev = dummy
+        next = ListNode(val=0)
+        dummy.next = head
+        length = 0
+        # 计算长度
+        while head != None:
+            length += 1
+            head = head.next
+        head = dummy.next  # 恢复head
+        if length &lt; k:
+            return head
+        part = int(length / k)  # 共有多少个整数组
+        yushu = length % k # 余数
+        for i in range(part):
+            for j in range(k-1):
+                next = current.next
+                current.next = next.next
+                next.next = prev.next
+                prev.next = next
+            prev = current
+            current = prev.next
+
+        return dummy.next
+
+if __name__ == &#x27;__main__&#x27;:
+    ln1 = ListNode(val=1)
+    ln2 = ListNode(val=2)
+
+    ln1.next = ln2
+
+    s = Solution()
+    print(s.reverseKGroup(ln1,2).val)
+```
+</textarea></div><article><h1>LeetCode第二十五题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给你一个链表，每 k 个节点一组进行翻转，请你返回翻转后的链表。</p>
+<p>k 是一个正整数，它的值小于或等于链表的长度。</p>
+<p>如果节点总数不是 k 的整数倍，那么请将最后剩余的节点保持原有顺序。</p>
+<p></p>
+<figure><table><tr><td><pre>示例：<br><br>给你这个链表：1-&gt;2-&gt;3-&gt;4-&gt;5<br><br>当 k = 2 时，应当返回: 2-&gt;1-&gt;4-&gt;3-&gt;5<br><br>当 k = 3 时，应当返回: 3-&gt;2-&gt;1-&gt;4-&gt;5<br><br> <br><br>说明：<br><br>你的算法只能使用常数的额外空间。<br>你不能只是单纯的改变节点内部的值，而是需要实际进行节点交换。<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<h2><a>¶</a>超时的版本</h2>
+<p>分析愿原因为引入了统计长度的代码和两个多次循环重复</p>
+<figure><table><tr><td><pre># Definition for singly-linked list.<br>class ListNode(object):<br>    def __init__(self, val=0, next=None):<br>        self.val = val<br>        self.next = next<br><br>class Solution(object):<br>    def reverseKGroup(self, head, k):<br>        """<br>        :type head: ListNode<br>        :type k: int<br>        :rtype: ListNode<br>        """<br>        res = head<br>        length = 0<br>        # 计算长度<br>        while head != None:<br>            length += 1<br>            head = head.next<br>        if length &lt; k:<br>            return head<br>        head = res<br>        part = int(length / k)  # 共有多少个整数组<br>        yushu = length % k # 余数<br>        num = 0<br>        NodeList = []<br>        # 使用栈<br>        while True:<br>            for i in range(k):<br>                NodeList.append(head)<br>                head = head.next<br>            for i in range(k):<br>                if i == 0 and num == 0:<br>                    res = NodeList.pop()<br>                    result = res<br>                else:<br>                    res.next = NodeList.pop()<br>                    res = res.next<br>            num += 1<br>            if num == part:<br>                if yushu != 0:<br>                    res.next = head<br>                break<br>        return result<br><br>if __name__ == '__main__':<br>    ln1 = ListNode(val=1)<br>    ln2 = ListNode(val=2)<br><br>    ln1.next = ln2<br><br>    s = Solution()<br>    print(s.reverseKGroup(ln1,2).val)<br></pre></td></tr></table></figure>
+<h3><a>¶</a>改正版本</h3>
+<p>去掉了一重循环，变成交换次序的操作了。</p>
+<figure><table><tr><td><pre># Definition for singly-linked list.<br>class ListNode(object):<br>    def __init__(self, val=0, next=None):<br>        self.val = val<br>        self.next = next<br><br>class Solution(object):<br>    def reverseKGroup(self, head, k):<br>        """<br>        :type head: ListNode<br>        :type k: int<br>        :rtype: ListNode<br>        """<br>        dummy = ListNode(val=0)<br>        current = head<br>        prev = dummy<br>        next = ListNode(val=0)<br>        dummy.next = head<br>        length = 0<br>        # 计算长度<br>        while head != None:<br>            length += 1<br>            head = head.next<br>        head = dummy.next  # 恢复head<br>        if length &lt; k:<br>            return head<br>        part = int(length / k)  # 共有多少个整数组<br>        yushu = length % k # 余数<br>        for i in range(part):<br>            for j in range(k-1):<br>                next = current.next<br>                current.next = next.next<br>                next.next = prev.next<br>                prev.next = next<br>            prev = current<br>            current = prev.next<br><br>        return dummy.next<br><br>if __name__ == '__main__':<br>    ln1 = ListNode(val=1)<br>    ln2 = ListNode(val=2)<br><br>    ln1.next = ln2<br><br>    s = Solution()<br>    print(s.reverseKGroup(ln1,2).val)<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E9%93%BE%E8%A1%A8">链表</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/01/28/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%9B%9B%E9%A2%98/index.html">LeetCode No.24 ↗</a><a href="../../../../2021/01/28/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%89%E9%A2%98/index.html">LeetCode No.23 ↗</a><a href="../../../../2021/01/25/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%80%E9%A2%98/index.html">LeetCode No.21 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

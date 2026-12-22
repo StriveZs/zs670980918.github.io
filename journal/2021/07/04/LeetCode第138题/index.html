@@ -1,0 +1,174 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.138 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/07/04/LeetCode%E7%AC%AC138%E9%A2%98/">
+<meta name="description" content="LeetCode No.138 · 编程、LeetCode、OJ。LeetCode第138题—复制带随机指针的链表 今天获得了习近平七年知青岁月这本书，很开心！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个长度为 n 的链表，每个节点包含一个额外增加的随机指">
+<meta property="og:title" content="LeetCode No.138 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.138 · 编程、LeetCode、OJ。LeetCode第138题—复制带随机指针的链表 今天获得了习近平七年知青岁月这本书，很开心！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个长度为 n 的链表，每个节点包含一个额外增加的随机指">
+<meta property="og:url" content="https://strivezs.com/2021/07/04/LeetCode%E7%AC%AC138%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.138 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.138 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.138 · 编程、LeetCode、OJ。LeetCode第138题—复制带随机指针的链表 今天获得了习近平七年知青岁月这本书，很开心！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个长度为 n 的链表，每个节点包含一个额外增加的随机指">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/07/04/LeetCode%E7%AC%AC138%E9%A2%98/","name":"LeetCode No.138 · StriveZs 的研究手记","description":"LeetCode No.138 · 编程、LeetCode、OJ。LeetCode第138题—复制带随机指针的链表 今天获得了习近平七年知青岁月这本书，很开心！ 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个长度为 n 的链表，每个节点包含一个额外增加的随机指","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.138","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/07/04/LeetCode%E7%AC%AC138%E9%A2%98/","datePublished":"2021-07-04"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.07.04　 /　 编程 · LeetCode · OJ · 链表</div><h1>LeetCode No.138</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.138"># LeetCode No.138
+
+# LeetCode第138题—复制带随机指针的链表
+今天获得了习近平七年知青岁月这本书，很开心！
+
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给你一个长度为 n 的链表，每个节点包含一个额外增加的随机指针 random ，该指针可以指向链表中的任何节点或空节点。
+
+构造这个链表的 深拷贝。 深拷贝应该正好由 n 个 全新 节点组成，其中每个新节点的值都设为其对应的原节点的值。新节点的 next 指针和 random 指针也都应指向复制链表中的新节点，并使原链表和复制链表中的这些指针能够表示相同的链表状态。复制链表中的指针都不应指向原链表中的节点 。
+
+例如，如果原链表中有 X 和 Y 两个节点，其中 X.random --&gt; Y 。那么在复制链表中对应的两个节点 x 和 y ，同样有 x.random --&gt; y 。
+
+返回复制链表的头节点。
+
+用一个由 n 个节点组成的链表来表示输入/输出中的链表。每个节点用一个 [val, random_index] 表示：
+
+val：一个表示 Node.val 的整数。
+random_index：随机指针指向的节点索引（范围从 0 到 n-1）；如果不指向任何节点，则为  null 。
+你的代码 只 接受原链表的头节点 head 作为传入参数。
+
+![figure.1](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/01/09/e1.png)
+
+```
+示例 1：
+
+输入：head = [[7,null],[13,0],[11,4],[10,2],[1,0]]
+输出：[[7,null],[13,0],[11,4],[10,2],[1,0]]
+```
+
+![figure.2](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/01/09/e2.png)
+
+```
+示例 2：
+
+输入：head = [[1,1],[2,1]]
+输出：[[1,1],[2,1]]
+```
+![figure.3](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/01/09/e3.png)
+```
+示例 3：
+
+输入：head = [[3,null],[3,0],[3,null]]
+输出：[[3,null],[3,0],[3,null]]
+示例 4：
+
+输入：head = []
+输出：[]
+解释：给定的链表为空（空指针），因此返回 null。
+ 
+
+提示：
+
+0 &lt;= n &lt;= 1000
+-10000 &lt;= Node.val &lt;= 10000
+Node.random 为空（null）或指向链表中的节点。
+```
+
+## 代码
+### Python取巧方法（不建议！！！）
+如果是生活中可以用库，真正OJ不建议使用。
+```
+return copy.deepcopy(head)
+```
+### 实打实的哈希方法
+```
+class Node:
+    def __init__(self, x, next=None, random=None):
+        self.val = int(x)
+        self.next = next
+        self.random = random
+
+
+class Solution(object):
+    def copyRandomList(self, head):
+        &quot;&quot;&quot;
+        题目分析：
+            实质上就是链表的深度copy，同时要保留链表之间的random连接关系
+
+            比较困难的一点就是: 如何找到random对应的节点关系
+
+            想法：
+                因为random_index是对应的节点索引，因此考虑先不设置random关系来构建一个完全相同的链表，并将节点对应的索引构建一个MAP和索引对应的节点构建一个MAP
+                然后根据原来链表的random_index来构建索引关系
+            构建：
+                1. 旧链表：节点到index的映射
+                2. 新链表：index到节点的映射
+            第一遍遍历先构建一个全新的链表
+            第二遍遍历在根据哈希关系构建random关系
+        :type head: Node
+        :rtype: Node
+        &quot;&quot;&quot;
+        if head is None:
+            return None
+        index_node_dict = dict() # 新链表的index和节点对应关系
+        node_index_dict = dict() # 旧链表的节点和index对应关系
+        start = head
+        new_head = Node(head.val)
+        new_start = new_head
+        index_node_dict[0] = new_head
+        node_index_dict[head] = 0
+        # 构建一个新的链表
+        num = 1
+        while start.next != None:
+            start = start.next
+            node = Node(start.val)
+            new_start.next = node
+            new_start = node
+            index_node_dict[num] = node
+            node_index_dict[start] = num
+            num += 1
+        # 构建random关系
+        start = head
+        new_start = new_head
+        while start != None:
+            # 单独处理为NULL情况
+            if start.random is None:
+                new_start.random = None
+            else:
+                new_start.random = index_node_dict[node_index_dict[start.random]] # random是按照index索引的
+            start = start.next
+            new_start = new_start.next
+
+        return new_head
+
+```
+</textarea></div><article><h1>LeetCode第138题—复制带随机指针的链表</h1>
+<p>今天获得了习近平七年知青岁月这本书，很开心！</p>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给你一个长度为 n 的链表，每个节点包含一个额外增加的随机指针 random ，该指针可以指向链表中的任何节点或空节点。</p>
+<p>构造这个链表的 深拷贝。 深拷贝应该正好由 n 个 全新 节点组成，其中每个新节点的值都设为其对应的原节点的值。新节点的 next 指针和 random 指针也都应指向复制链表中的新节点，并使原链表和复制链表中的这些指针能够表示相同的链表状态。复制链表中的指针都不应指向原链表中的节点 。</p>
+<p>例如，如果原链表中有 X 和 Y 两个节点，其中 X.random --&gt; Y 。那么在复制链表中对应的两个节点 x 和 y ，同样有 x.random --&gt; y 。</p>
+<p>返回复制链表的头节点。</p>
+<p>用一个由 n 个节点组成的链表来表示输入/输出中的链表。每个节点用一个 [val, random_index] 表示：</p>
+<p>val：一个表示 Node.val 的整数。<br>
+random_index：随机指针指向的节点索引（范围从 0 到 n-1）；如果不指向任何节点，则为  null 。<br>
+你的代码 只 接受原链表的头节点 head 作为传入参数。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/01/09/e1.png" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：head = [[7,null],[13,0],[11,4],[10,2],[1,0]]<br>输出：[[7,null],[13,0],[11,4],[10,2],[1,0]]<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/01/09/e2.png" alt="figure.2"></p>
+<figure><table><tr><td><pre>示例 2：<br><br>输入：head = [[1,1],[2,1]]<br>输出：[[1,1],[2,1]]<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2020/01/09/e3.png" alt="figure.3"></p>
+<figure><table><tr><td><pre>示例 3：<br><br>输入：head = [[3,null],[3,0],[3,null]]<br>输出：[[3,null],[3,0],[3,null]]<br>示例 4：<br><br>输入：head = []<br>输出：[]<br>解释：给定的链表为空（空指针），因此返回 null。<br> <br><br>提示：<br><br>0 &lt;= n &lt;= 1000<br>-10000 &lt;= Node.val &lt;= 10000<br>Node.random 为空（null）或指向链表中的节点。<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<h3><a>¶</a>Python取巧方法（不建议！！！）</h3>
+<p>如果是生活中可以用库，真正OJ不建议使用。</p>
+<figure><table><tr><td><pre>return copy.deepcopy(head)<br></pre></td></tr></table></figure>
+<h3><a>¶</a>实打实的哈希方法</h3>
+<figure><table><tr><td><pre>class Node:<br>    def __init__(self, x, next=None, random=None):<br>        self.val = int(x)<br>        self.next = next<br>        self.random = random<br><br><br>class Solution(object):<br>    def copyRandomList(self, head):<br>        """<br>        题目分析：<br>            实质上就是链表的深度copy，同时要保留链表之间的random连接关系<br><br>            比较困难的一点就是: 如何找到random对应的节点关系<br><br>            想法：<br>                因为random_index是对应的节点索引，因此考虑先不设置random关系来构建一个完全相同的链表，并将节点对应的索引构建一个MAP和索引对应的节点构建一个MAP<br>                然后根据原来链表的random_index来构建索引关系<br>            构建：<br>                1. 旧链表：节点到index的映射<br>                2. 新链表：index到节点的映射<br>            第一遍遍历先构建一个全新的链表<br>            第二遍遍历在根据哈希关系构建random关系<br>        :type head: Node<br>        :rtype: Node<br>        """<br>        if head is None:<br>            return None<br>        index_node_dict = dict() # 新链表的index和节点对应关系<br>        node_index_dict = dict() # 旧链表的节点和index对应关系<br>        start = head<br>        new_head = Node(head.val)<br>        new_start = new_head<br>        index_node_dict[0] = new_head<br>        node_index_dict[head] = 0<br>        # 构建一个新的链表<br>        num = 1<br>        while start.next != None:<br>            start = start.next<br>            node = Node(start.val)<br>            new_start.next = node<br>            new_start = node<br>            index_node_dict[num] = node<br>            node_index_dict[start] = num<br>            num += 1<br>        # 构建random关系<br>        start = head<br>        new_start = new_head<br>        while start != None:<br>            # 单独处理为NULL情况<br>            if start.random is None:<br>                new_start.random = None<br>            else:<br>                new_start.random = index_node_dict[node_index_dict[start.random]] # random是按照index索引的<br>            start = start.next<br>            new_start = new_start.next<br><br>        return new_head<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E9%93%BE%E8%A1%A8">链表</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/07/08/LeetCode%E7%AC%AC141%E9%A2%98/index.html">LeetCode No.141 ↗</a><a href="../../../../2021/07/09/LeetCode%E7%AC%AC142%E9%A2%98/index.html">LeetCode No.142 ↗</a><a href="../../../../2021/07/12/LeetCode%E7%AC%AC143%E9%A2%98/index.html">LeetCode No.143 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.129 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/06/09/LeetCode%E7%AC%AC129%E9%A2%98/">
+<meta name="description" content="LeetCode No.129 · 编程、LeetCode、OJ。LeetCode第129题—求根节点到叶节点数字之和 好久没更新了，最近事情太多了，天天忙的要死，英语也没来得及背，后面会慢慢恢复的，同时也会更新一大堆学习到的东西，敬请期待。 自己代码的开源仓库: click here 欢迎Star和Fork">
+<meta property="og:title" content="LeetCode No.129 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.129 · 编程、LeetCode、OJ。LeetCode第129题—求根节点到叶节点数字之和 好久没更新了，最近事情太多了，天天忙的要死，英语也没来得及背，后面会慢慢恢复的，同时也会更新一大堆学习到的东西，敬请期待。 自己代码的开源仓库: click here 欢迎Star和Fork">
+<meta property="og:url" content="https://strivezs.com/2021/06/09/LeetCode%E7%AC%AC129%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.129 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.129 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.129 · 编程、LeetCode、OJ。LeetCode第129题—求根节点到叶节点数字之和 好久没更新了，最近事情太多了，天天忙的要死，英语也没来得及背，后面会慢慢恢复的，同时也会更新一大堆学习到的东西，敬请期待。 自己代码的开源仓库: click here 欢迎Star和Fork">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/06/09/LeetCode%E7%AC%AC129%E9%A2%98/","name":"LeetCode No.129 · StriveZs 的研究手记","description":"LeetCode No.129 · 编程、LeetCode、OJ。LeetCode第129题—求根节点到叶节点数字之和 好久没更新了，最近事情太多了，天天忙的要死，英语也没来得及背，后面会慢慢恢复的，同时也会更新一大堆学习到的东西，敬请期待。 自己代码的开源仓库: click here 欢迎Star和Fork","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.129","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/06/09/LeetCode%E7%AC%AC129%E9%A2%98/","datePublished":"2021-06-09"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.06.09　 /　 编程 · LeetCode · OJ · 二叉树</div><h1>LeetCode No.129</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.129"># LeetCode No.129
+
+# LeetCode第129题—求根节点到叶节点数字之和
+好久没更新了，最近事情太多了，天天忙的要死，英语也没来得及背，后面会慢慢恢复的，同时也会更新一大堆学习到的东西，敬请期待。  
+
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给你一个二叉树的根节点 root ，树中每个节点都存放有一个 0 到 9 之间的数字。
+每条从根节点到叶节点的路径都代表一个数字：
+
+例如，从根节点到叶节点的路径 1 -&gt; 2 -&gt; 3 表示数字 123 。
+计算从根节点到叶节点生成的 所有数字之和 。
+
+叶节点 是指没有子节点的节点。
+
+![figure.1](https://assets.leetcode.com/uploads/2021/02/19/num1tree.jpg)
+
+```
+示例 1：
+
+输入：root = [1,2,3]
+输出：25
+解释：
+从根到叶子节点路径 1-&gt;2 代表数字 12
+从根到叶子节点路径 1-&gt;3 代表数字 13
+因此，数字总和 = 12 + 13 = 25
+```
+
+![figure.2](https://assets.leetcode.com/uploads/2021/02/19/num2tree.jpg)
+
+```
+示例 2：
+输入：root = [4,9,0,5,1]
+输出：1026
+解释：
+从根到叶子节点路径 4-&gt;9-&gt;5 代表数字 495
+从根到叶子节点路径 4-&gt;9-&gt;1 代表数字 491
+从根到叶子节点路径 4-&gt;0 代表数字 40
+因此，数字总和 = 495 + 491 + 40 = 1026
+ 
+提示：
+
+树中节点的数目在范围 [1, 1000] 内
+0 &lt;= Node.val &lt;= 9
+树的深度不超过 10
+```
+
+## 代码
+```
+# Definition for a binary tree node.
+class TreeNode(object):
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+class Solution(object):
+    sum = 0
+    def dfs(self, node, curStr):
+        if node != None:
+            curStr += str(node.val)
+            if node.right == None and node.left == None:
+                self.sum += int(curStr)
+            self.dfs(node.left, curStr)
+            self.dfs(node.right, curStr)
+
+    def sumNumbers(self, root):
+        &quot;&quot;&quot;
+        :type root: TreeNode
+        :rtype: int
+
+        D FS 强制类型转换并且记录就好了
+        &quot;&quot;&quot;
+        self.sum =0
+        self.dfs(root, &#x27;&#x27;)
+        return self.sum
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    root = TreeNode(1)
+    node1 = TreeNode(2)
+    node2 = TreeNode(3)
+    root.left = node1
+    root.right = node2
+    print(s.sumNumbers(root))
+```
+</textarea></div><article><h1>LeetCode第129题—求根节点到叶节点数字之和</h1>
+<p>好久没更新了，最近事情太多了，天天忙的要死，英语也没来得及背，后面会慢慢恢复的，同时也会更新一大堆学习到的东西，敬请期待。</p>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给你一个二叉树的根节点 root ，树中每个节点都存放有一个 0 到 9 之间的数字。<br>
+每条从根节点到叶节点的路径都代表一个数字：</p>
+<p>例如，从根节点到叶节点的路径 1 -&gt; 2 -&gt; 3 表示数字 123 。<br>
+计算从根节点到叶节点生成的 所有数字之和 。</p>
+<p>叶节点 是指没有子节点的节点。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2021/02/19/num1tree.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：root = [1,2,3]<br>输出：25<br>解释：<br>从根到叶子节点路径 1-&gt;2 代表数字 12<br>从根到叶子节点路径 1-&gt;3 代表数字 13<br>因此，数字总和 = 12 + 13 = 25<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2021/02/19/num2tree.jpg" alt="figure.2"></p>
+<figure><table><tr><td><pre>示例 2：<br>输入：root = [4,9,0,5,1]<br>输出：1026<br>解释：<br>从根到叶子节点路径 4-&gt;9-&gt;5 代表数字 495<br>从根到叶子节点路径 4-&gt;9-&gt;1 代表数字 491<br>从根到叶子节点路径 4-&gt;0 代表数字 40<br>因此，数字总和 = 495 + 491 + 40 = 1026<br> <br>提示：<br><br>树中节点的数目在范围 [1, 1000] 内<br>0 &lt;= Node.val &lt;= 9<br>树的深度不超过 10<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre># Definition for a binary tree node.<br>class TreeNode(object):<br>    def __init__(self, val=0, left=None, right=None):<br>        self.val = val<br>        self.left = left<br>        self.right = right<br><br>class Solution(object):<br>    sum = 0<br>    def dfs(self, node, curStr):<br>        if node != None:<br>            curStr += str(node.val)<br>            if node.right == None and node.left == None:<br>                self.sum += int(curStr)<br>            self.dfs(node.left, curStr)<br>            self.dfs(node.right, curStr)<br><br>    def sumNumbers(self, root):<br>        """<br>        :type root: TreeNode<br>        :rtype: int<br><br>        D FS 强制类型转换并且记录就好了<br>        """<br>        self.sum =0<br>        self.dfs(root, '')<br>        return self.sum<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    root = TreeNode(1)<br>    node1 = TreeNode(2)<br>    node2 = TreeNode(3)<br>    root.left = node1<br>    root.right = node2<br>    print(s.sumNumbers(root))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E4%BA%8C%E5%8F%89%E6%A0%91">二叉树</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/05/24/LeetCode%E7%AC%AC117%E9%A2%98/index.html">LeetCode No.117 ↗</a><a href="../../../../2021/05/23/LeetCode%E7%AC%AC116%E9%A2%98/index.html">LeetCode No.116 ↗</a><a href="../../../../2021/05/21/LeetCode%E7%AC%AC114%E9%A2%98/index.html">LeetCode No.114 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

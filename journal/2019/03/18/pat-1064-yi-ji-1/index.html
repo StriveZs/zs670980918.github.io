@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1064（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1064-yi-ji-1/">
+<meta name="description" content="Pat_1064（乙级） · PAT。1064 朋友数 （20 分) 原文地址 如果两个整数各位数字的和是一样的，则被称为是“朋友数”，而那个公共的和就是它们的“朋友证号”。例如 123 和 51 就是朋友数，因为 1+2+3 = 5+1 = 6，而 6 就是它们的朋友证号。给定一些整数，要求你统计一下它们中">
+<meta property="og:title" content="Pat_1064（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1064（乙级） · PAT。1064 朋友数 （20 分) 原文地址 如果两个整数各位数字的和是一样的，则被称为是“朋友数”，而那个公共的和就是它们的“朋友证号”。例如 123 和 51 就是朋友数，因为 1+2+3 = 5+1 = 6，而 6 就是它们的朋友证号。给定一些整数，要求你统计一下它们中">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1064-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1064（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1064（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1064（乙级） · PAT。1064 朋友数 （20 分) 原文地址 如果两个整数各位数字的和是一样的，则被称为是“朋友数”，而那个公共的和就是它们的“朋友证号”。例如 123 和 51 就是朋友数，因为 1+2+3 = 5+1 = 6，而 6 就是它们的朋友证号。给定一些整数，要求你统计一下它们中">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1064-yi-ji-1/","name":"Pat_1064（乙级） · StriveZs 的研究手记","description":"Pat_1064（乙级） · PAT。1064 朋友数 （20 分) 原文地址 如果两个整数各位数字的和是一样的，则被称为是“朋友数”，而那个公共的和就是它们的“朋友证号”。例如 123 和 51 就是朋友数，因为 1+2+3 = 5+1 = 6，而 6 就是它们的朋友证号。给定一些整数，要求你统计一下它们中","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1064（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1064-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1064（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1064（乙级）"># Pat_1064（乙级）
+
+1064 朋友数 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805267416334336)
+
+如果两个整数各位数字的和是一样的，则被称为是“朋友数”，而那个公共的和就是它们的“朋友证号”。例如 123 和 51 就是朋友数，因为 1+2+3 = 5+1 = 6，而 6 就是它们的朋友证号。给定一些整数，要求你统计一下它们中有多少个不同的朋友证号。
+
+### 输入格式：
+
+输入第一行给出正整数 N。随后一行给出 N 个正整数，数字间以空格分隔。题目保证所有数字小于 10​4​​。
+
+### 输出格式：
+
+首先第一行输出给定数字中不同的朋友证号的个数；随后一行按递增顺序输出这些朋友证号，数字间隔一个空格，且行末不得有多余空格。
+
+### 输入样例：
+
+    8
+    123 899 51 998 27 33 36 12
+    
+
+### 输出样例：
+
+    4
+    3 6 9 26
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;map&gt;
+#include&lt;string.h&gt;
+
+using namespace std;
+
+//将字符串转换为整数并求和
+int strToNum(string s1){
+    int sum = 0;
+    for(int i=0;i&lt;s1.length();i++){
+        sum += (s1\[i\] - &#x27;0&#x27;);
+    }
+    return sum;
+}
+
+int main(){
+    int num,ls=0;
+    cin&gt;&gt;num;
+    map&lt;int,int&gt; dir;
+    map&lt;int,int&gt;::iterator pos;
+    for(int i=0;i&lt;num;i++){
+        string s1;
+        cin&gt;&gt;s1;
+        int temp = strToNum(s1);
+        //cout&lt;&lt;temp&lt;&lt;&quot; &quot;;
+        if(dir.count(temp) == 0){
+            dir\[temp\] = 1;
+            ls++;
+        }
+        else{
+            dir\[temp\] += 1;
+        }
+    }
+    //cout&lt;&lt;endl;
+    cout&lt;&lt;ls&lt;&lt;endl;
+    for(pos=dir.begin();pos!=dir.end();pos++){
+        if(pos == dir.begin()){
+            cout&lt;&lt;pos-&gt;first;
+        }
+        else{
+            cout&lt;&lt;&quot; &quot;&lt;&lt;pos-&gt;first;
+        }
+    }
+    cout&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1064 朋友数 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805267416334336" rel="noreferrer">原文地址</a></p>
+<p>如果两个整数各位数字的和是一样的，则被称为是“朋友数”，而那个公共的和就是它们的“朋友证号”。例如 123 和 51 就是朋友数，因为 1+2+3 = 5+1 = 6，而 6 就是它们的朋友证号。给定一些整数，要求你统计一下它们中有多少个不同的朋友证号。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出正整数 N。随后一行给出 N 个正整数，数字间以空格分隔。题目保证所有数字小于 10​4​​。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>首先第一行输出给定数字中不同的朋友证号的个数；随后一行按递增顺序输出这些朋友证号，数字间隔一个空格，且行末不得有多余空格。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>8
+123 899 51 998 27 33 36 12
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>4
+3 6 9 26
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;map&gt;<br>#include&lt;string.h&gt;<br><br>using namespace std;<br><br>//将字符串转换为整数并求和<br>int strToNum(string s1){<br>    int sum = 0;<br>    for(int i=0;i&lt;s1.length();i++){<br>        sum += (s1\[i\] - '0');<br>    }<br>    return sum;<br>}<br><br>int main(){<br>    int num,ls=0;<br>    cin&gt;&gt;num;<br>    map&lt;int,int&gt; dir;<br>    map&lt;int,int&gt;::iterator pos;<br>    for(int i=0;i&lt;num;i++){<br>        string s1;<br>        cin&gt;&gt;s1;<br>        int temp = strToNum(s1);<br>        //cout&lt;&lt;temp&lt;&lt;" ";<br>        if(dir.count(temp) == 0){<br>            dir\[temp\] = 1;<br>            ls++;<br>        }<br>        else{<br>            dir\[temp\] += 1;<br>        }<br>    }<br>    //cout&lt;&lt;endl;<br>    cout&lt;&lt;ls&lt;&lt;endl;<br>    for(pos=dir.begin();pos!=dir.end();pos++){<br>        if(pos == dir.begin()){<br>            cout&lt;&lt;pos-&gt;first;<br>        }<br>        else{<br>            cout&lt;&lt;" "&lt;&lt;pos-&gt;first;<br>        }<br>    }<br>    cout&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1065-yi-ji-1/index.html">Pat_1065（乙级） ↗</a><a href="../../../../2019/03/18/pat-1063-yi-ji-1/index.html">Pat_1063（乙级） ↗</a><a href="../../../../2019/03/18/pat-1066-yi-ji-1/index.html">Pat_1066（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

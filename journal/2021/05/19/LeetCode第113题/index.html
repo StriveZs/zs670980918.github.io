@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.113 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/05/19/LeetCode%E7%AC%AC113%E9%A2%98/">
+<meta name="description" content="LeetCode No.113 · 编程、LeetCode、OJ。LeetCode第113题—路径总和II 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你二叉树的根节点 root 和一个整数目标和 targetSum ，找出所有 从根节点到叶子节点 路径总和等于给">
+<meta property="og:title" content="LeetCode No.113 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.113 · 编程、LeetCode、OJ。LeetCode第113题—路径总和II 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你二叉树的根节点 root 和一个整数目标和 targetSum ，找出所有 从根节点到叶子节点 路径总和等于给">
+<meta property="og:url" content="https://strivezs.com/2021/05/19/LeetCode%E7%AC%AC113%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.113 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.113 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.113 · 编程、LeetCode、OJ。LeetCode第113题—路径总和II 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你二叉树的根节点 root 和一个整数目标和 targetSum ，找出所有 从根节点到叶子节点 路径总和等于给">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/05/19/LeetCode%E7%AC%AC113%E9%A2%98/","name":"LeetCode No.113 · StriveZs 的研究手记","description":"LeetCode No.113 · 编程、LeetCode、OJ。LeetCode第113题—路径总和II 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你二叉树的根节点 root 和一个整数目标和 targetSum ，找出所有 从根节点到叶子节点 路径总和等于给","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.113","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/05/19/LeetCode%E7%AC%AC113%E9%A2%98/","datePublished":"2021-05-19"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.05.19　 /　 编程 · LeetCode · OJ · 二叉树</div><h1>LeetCode No.113</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.113"># LeetCode No.113
+
+# LeetCode第113题—路径总和II
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给你二叉树的根节点 root 和一个整数目标和 targetSum ，找出所有 从根节点到叶子节点 路径总和等于给定目标和的路径。
+
+叶子节点 是指没有子节点的节点。
+
+![figure.1](https://assets.leetcode.com/uploads/2021/01/18/pathsumii1.jpg)
+ 
+```
+示例 1：
+
+输入：root = [5,4,8,11,null,13,4,7,2,null,null,5,1], targetSum = 22
+输出：[[5,4,11,2],[5,8,4,5]]
+```
+
+![figure.2](https://assets.leetcode.com/uploads/2021/01/18/pathsum2.jpg)
+
+```
+示例 2：
+
+输入：root = [1,2,3], targetSum = 5
+输出：[]
+示例 3：
+
+输入：root = [1,2], targetSum = 0
+输出：[]
+ 
+提示：
+
+树中节点总数在范围 [0, 5000] 内
+-1000 &lt;= Node.val &lt;= 1000
+-1000 &lt;= targetSum &lt;= 1000
+```
+
+## 代码
+在上一题的基础上，引入了一个记录路径的数组，这里面不知道为什么
+```reasonml
+self.sumPath(node.right, curSum + node.val, targetSum, curPath.append(node.val))
+```
+会报错，因此这里使用了temp列表来最后和curPaht+temp来得到下一层的路径。
+```python
+python
+# Definition for a binary tree node.
+class TreeNode(object):
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+class Solution(object):
+    pathList = [] # 路径集合
+    def sumPath(self, node, curSum, targetSum, curPath):
+        if node == None:
+            return
+        temp = []
+        temp.append(node.val)
+        # 如果到达叶子节点，则进行总和判断
+        if node.left == None and node.right == None:
+            if curSum + node.val == targetSum:
+                self.pathList.append(curPath + temp)
+        self.sumPath(node.left, curSum + node.val, targetSum,curPath + temp)
+        self.sumPath(node.right, curSum + node.val, targetSum, curPath + temp)
+
+    def pathSum(self, root, targetSum):
+        &quot;&quot;&quot;
+        :type root: TreeNode
+        :type targetSum: int
+        :rtype: bool
+
+        核心思想：
+            采用DFS，每当遇到叶子结点，就去计算当前路径总和，如果等于targetSum, 则将路径添加进去
+        &quot;&quot;&quot;
+        self.pathList = []
+        self.sumPath(root, 0, targetSum, [])
+        return self.pathList
+
+if __name__ == &#x27;__main__&#x27;:
+    root = TreeNode(5)
+    node1 = TreeNode(4)
+    node2 = TreeNode(11)
+    node3 = TreeNode(7)
+    node4 = TreeNode(2)
+    node5 = TreeNode(8)
+    node6 = TreeNode(13)
+    node7 = TreeNode(4)
+    node8 = TreeNode(5)
+    node9 = TreeNode(1)
+    root.left = node1
+    node1.left = node2
+    node2.left = node3
+    node2.right = node4
+    root.right = node5
+    node5.left = node6
+    node5.right = node7
+    node7.left = node8
+    node7.right = node9
+
+    s = Solution()
+    print(s.pathSum(root,22))
+
+```
+</textarea></div><article><h1>LeetCode第113题—路径总和II</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给你二叉树的根节点 root 和一个整数目标和 targetSum ，找出所有 从根节点到叶子节点 路径总和等于给定目标和的路径。</p>
+<p>叶子节点 是指没有子节点的节点。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2021/01/18/pathsumii1.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：root = [5,4,8,11,null,13,4,7,2,null,null,5,1], targetSum = 22<br>输出：[[5,4,11,2],[5,8,4,5]]<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2021/01/18/pathsum2.jpg" alt="figure.2"></p>
+<figure><table><tr><td><pre>示例 2：<br><br>输入：root = [1,2,3], targetSum = 5<br>输出：[]<br>示例 3：<br><br>输入：root = [1,2], targetSum = 0<br>输出：[]<br> <br>提示：<br><br>树中节点总数在范围 [0, 5000] 内<br>-1000 &lt;= Node.val &lt;= 1000<br>-1000 &lt;= targetSum &lt;= 1000<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>在上一题的基础上，引入了一个记录路径的数组，这里面不知道为什么</p>
+<figure><table><tr><td><pre>self.sumPath(node.right, curSum + node.val, targetSum, curPath.append(node.val))<br></pre></td></tr></table></figure>
+<p>会报错，因此这里使用了temp列表来最后和curPaht+temp来得到下一层的路径。</p>
+<figure><table><tr><td><pre>python<br># Definition for a binary tree node.<br>class TreeNode(object):<br>    def __init__(self, val=0, left=None, right=None):<br>        self.val = val<br>        self.left = left<br>        self.right = right<br>class Solution(object):<br>    pathList = [] # 路径集合<br>    def sumPath(self, node, curSum, targetSum, curPath):<br>        if node == None:<br>            return<br>        temp = []<br>        temp.append(node.val)<br>        # 如果到达叶子节点，则进行总和判断<br>        if node.left == None and node.right == None:<br>            if curSum + node.val == targetSum:<br>                self.pathList.append(curPath + temp)<br>        self.sumPath(node.left, curSum + node.val, targetSum,curPath + temp)<br>        self.sumPath(node.right, curSum + node.val, targetSum, curPath + temp)<br><br>    def pathSum(self, root, targetSum):<br>        """<br>        :type root: TreeNode<br>        :type targetSum: int<br>        :rtype: bool<br><br>        核心思想：<br>            采用DFS，每当遇到叶子结点，就去计算当前路径总和，如果等于targetSum, 则将路径添加进去<br>        """<br>        self.pathList = []<br>        self.sumPath(root, 0, targetSum, [])<br>        return self.pathList<br><br>if __name__ == '__main__':<br>    root = TreeNode(5)<br>    node1 = TreeNode(4)<br>    node2 = TreeNode(11)<br>    node3 = TreeNode(7)<br>    node4 = TreeNode(2)<br>    node5 = TreeNode(8)<br>    node6 = TreeNode(13)<br>    node7 = TreeNode(4)<br>    node8 = TreeNode(5)<br>    node9 = TreeNode(1)<br>    root.left = node1<br>    node1.left = node2<br>    node2.left = node3<br>    node2.right = node4<br>    root.right = node5<br>    node5.left = node6<br>    node5.right = node7<br>    node7.left = node8<br>    node7.right = node9<br><br>    s = Solution()<br>    print(s.pathSum(root,22))<br></pre></td></tr></table></figure>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E4%BA%8C%E5%8F%89%E6%A0%91">二叉树</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/05/21/LeetCode%E7%AC%AC114%E9%A2%98/index.html">LeetCode No.114 ↗</a><a href="../../../../2021/05/18/LeetCode%E7%AC%AC112%E9%A2%98/index.html">LeetCode No.112 ↗</a><a href="../../../../2021/05/23/LeetCode%E7%AC%AC116%E9%A2%98/index.html">LeetCode No.116 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

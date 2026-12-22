@@ -1,0 +1,279 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1015（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/11/pat-1015-yi-ji-1/">
+<meta name="description" content="Pat_1015（乙级） · PAT。1015 德才论 （25 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805307551629312 宋代史学家司马光在《资治通鉴》中有一段著名的“德才论”：“是故才德全尽谓之圣">
+<meta property="og:title" content="Pat_1015（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1015（乙级） · PAT。1015 德才论 （25 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805307551629312 宋代史学家司马光在《资治通鉴》中有一段著名的“德才论”：“是故才德全尽谓之圣">
+<meta property="og:url" content="https://strivezs.com/2019/03/11/pat-1015-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1015（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1015（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1015（乙级） · PAT。1015 德才论 （25 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805307551629312 宋代史学家司马光在《资治通鉴》中有一段著名的“德才论”：“是故才德全尽谓之圣">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/11/pat-1015-yi-ji-1/","name":"Pat_1015（乙级） · StriveZs 的研究手记","description":"Pat_1015（乙级） · PAT。1015 德才论 （25 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805307551629312 宋代史学家司马光在《资治通鉴》中有一段著名的“德才论”：“是故才德全尽谓之圣","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1015（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/11/pat-1015-yi-ji-1/","datePublished":"2019-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.11　 /　 PAT</div><h1>Pat_1015（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1015（乙级）"># Pat_1015（乙级）
+
+1015 德才论 （25 分） 地址：https://pintia.cn/problem-sets/994805260223102976/problems/994805307551629312
+
+宋代史学家司马光在《资治通鉴》中有一段著名的“德才论”：“是故才德全尽谓之圣人，才德兼亡谓之愚人，德胜才谓之君子，才胜德谓之小人。凡取人之术，苟不得圣人，君子而与之，与其得小人，不若得愚人。” 现给出一批考生的德才分数，请根据司马光的理论给出录取排名。
+
+### 输入格式：
+
+输入第一行给出 3 个正整数，分别为：N（≤10​5​​），即考生总数；L（≥60），为录取最低分数线，即德分和才分均不低于 L 的考生才有资格被考虑录取；H（&lt;100），为优先录取线——德分和才分均不低于此线的被定义为“才德全尽”，此类考生按德才总分从高到低排序；才分不到但德分到线的一类考生属于“德胜才”，也按总分排序，但排在第一类考生之后；德才分均低于 H，但是德分不低于才分的考生属于“才德兼亡”但尚有“德胜才”者，按总分排序，但排在第二类考生之后；其他达到最低线 L 的考生也按总分排序，但排在第三类考生之后。 随后 N 行，每行给出一位考生的信息，包括：`准考证号 德分 才分`，其中`准考证号`为 8 位整数，德才分为区间 \[0, 100\] 内的整数。数字间以空格分隔。
+
+### 输出格式：
+
+输出第一行首先给出达到最低分数线的考生人数 M，随后 M 行，每行按照输入格式输出一位考生的信息，考生按输入中说明的规则从高到低排序。当某类考生中有多人总分相同时，按其德分降序排列；若德分也并列，则按准考证号的升序输出。
+
+### 输入样例：
+
+    14 60 80
+    10000001 64 90
+    10000002 90 60
+    10000011 85 80
+    10000003 85 80
+    10000004 80 85
+    10000005 82 77
+    10000006 83 76
+    10000007 90 78
+    10000008 75 79
+    10000009 59 90
+    10000010 88 45
+    10000012 80 100
+    10000013 90 99
+    10000014 66 60
+    
+
+### 输出样例：
+
+    12
+    10000013 90 99
+    10000012 80 100
+    10000003 85 80
+    10000011 85 80
+    10000004 80 85
+    10000007 90 78
+    10000006 83 76
+    10000005 82 77
+    10000002 90 60
+    10000014 66 60
+    10000008 75 79
+    10000001 64 90
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;algorithm&gt;
+#include&lt;vector&gt;
+
+using namespace std;
+
+struct mess{
+    int ID;
+    int De;
+    int Cai;
+    int Zong;
+};
+
+bool cmp2(mess a,mess b){
+    if(a.Zong != b.Zong){
+        return a.Zong&gt;b.Zong;
+    }
+    else{
+        if(a.De != b.De){
+            return a.De&gt;b.De;
+        }
+        else{
+            return a.ID&lt;b.ID;
+        }
+    }
+}
+
+int main(){
+    int num,low,better,temp1,temp2,temp3,sum=0;
+    cin&gt;&gt;num&gt;&gt;low&gt;&gt;better;
+    mess student\[num\];
+    vector&lt;mess&gt; first_level;
+    vector&lt;mess&gt; second_level;
+    vector&lt;mess&gt; third_level;
+    vector&lt;mess&gt; forst_level;
+    vector&lt;mess&gt;::iterator pos;
+    for(int i=0;i&lt;num;i++){
+        cin&gt;&gt;temp1&gt;&gt;temp2&gt;&gt;temp3;
+        student\[i\].ID = temp1;
+        student\[i\].De = temp2;
+        student\[i\].Cai = temp3;
+        student\[i\].Zong = temp2 + temp3;
+        if(student\[i\].De&gt;=low &amp;&amp; student\[i\].Cai&gt;=low){
+            if(student\[i\].De&gt;=better &amp;&amp; student\[i\].Cai&gt;=better){
+                first\_level.push\_back(student\[i\]);
+                sum++;
+            }
+            else if(student\[i\].De&gt;=better &amp;&amp; student\[i\].Cai&lt;better){
+                second\_level.push\_back(student\[i\]);
+                sum++;
+            }
+            else if(student\[i\].De&gt;=student\[i\].Cai &amp;&amp; student\[i\].Cai&lt;=better &amp;&amp; student\[i\].De&lt;=better){
+                third\_level.push\_back(student\[i\]);
+                sum++;
+            }
+            else{
+                forst\_level.push\_back(student\[i\]);
+                sum++;
+            }
+        }
+    }
+    cout&lt;&lt;sum&lt;&lt;endl;
+    sort(first\_level.begin(),first\_level.end(),cmp2);
+    sort(second\_level.begin(),second\_level.end(),cmp2);
+    sort(third\_level.begin(),third\_level.end(),cmp2);
+    sort(forst\_level.begin(),forst\_level.end(),cmp2);
+    for(pos = first\_level.begin();pos!=first\_level.end();pos++){
+        cout&lt;&lt;(\*pos).ID&lt;&lt;&quot; &quot;&lt;&lt;(\*pos).De&lt;&lt;&quot; &quot;&lt;&lt;(*pos).Cai&lt;&lt;endl;
+    }
+    for(pos = second\_level.begin();pos!=second\_level.end();pos++){
+        cout&lt;&lt;(\*pos).ID&lt;&lt;&quot; &quot;&lt;&lt;(\*pos).De&lt;&lt;&quot; &quot;&lt;&lt;(*pos).Cai&lt;&lt;endl;
+    }
+    for(pos = third\_level.begin();pos!=third\_level.end();pos++){
+        cout&lt;&lt;(\*pos).ID&lt;&lt;&quot; &quot;&lt;&lt;(\*pos).De&lt;&lt;&quot; &quot;&lt;&lt;(*pos).Cai&lt;&lt;endl;
+    }
+    for(pos = forst\_level.begin();pos!=forst\_level.end();pos++){
+        cout&lt;&lt;(\*pos).ID&lt;&lt;&quot; &quot;&lt;&lt;(\*pos).De&lt;&lt;&quot; &quot;&lt;&lt;(*pos).Cai&lt;&lt;endl;
+    }
+    return 0;
+}
+
+上面代码由于使用的算法不够好，导致两个测试点运行超时 下面改正过得：
+
+#include&lt;vector&gt;  
+#include&lt;cstdio&gt;  
+#include&lt;algorithm&gt;  
+using namespace std;  
+  
+struct student  
+{  
+    int kaohao;  
+    int defen;  
+    int caifen;  
+    int zongfen;  
+};  
+  
+bool compare(student a,student b) //比较a在b前则返回true,表示a在b前面  
+{  
+    if(a.zongfen&gt;b.zongfen)  
+        return true;  
+    else if(a.zongfen == b.zongfen)  
+    {  
+        if(a.defen&gt;b.defen)  
+            return true;  
+        else if(a.defen==b.defen)  
+        {  
+            if(a.kaohao&lt;b.kaohao)  
+                return true;  
+        }  
+    }  
+    return false;  
+}  
+  
+int main()  
+{  
+    vector&lt;student&gt; v1,v2,v3,v4;//表示四类考生  
+    student stu;//学生信息临时保存  
+    int count=0;//达标的学生总数  
+    int N,L,H;  
+  
+    //cin&gt;&gt;N&gt;&gt;L&gt;&gt;H;  
+    scanf(&quot;%d %d %d&quot;,&amp;N,&amp;L,&amp;H);    
+    int K,D,C;  
+    while(N--)  
+    {  
+        //cin&gt;&gt;K&gt;&gt;D&gt;&gt;C;  
+        scanf(&quot;%d%d%d&quot;,&amp;K,&amp;D,&amp;C);    
+        stu.kaohao = K;  
+        stu.defen = D;  
+        stu.caifen = C;  
+        stu.zongfen = D+C;  
+        if(D&gt;=L &amp;&amp; C&gt;=L)  
+        {  
+            count++;  
+            if(D&gt;=H &amp;&amp; C&gt;=H)  
+                v1.push_back(stu);    
+            else if(D&gt;=H &amp;&amp; C&lt;H )  
+                v2.push_back(stu);  
+            else if(D&lt;H &amp;&amp; C&lt;H  &amp;&amp; D&gt;=C)  
+                v3.push_back(stu);  
+            else   
+                v4.push_back(stu);  
+        }  
+      
+    }  
+    printf(&quot;%d\\n&quot;,count);  
+    sort(v1.begin(),v1.end(),compare);  
+    sort(v2.begin(),v2.end(),compare);  
+    sort(v3.begin(),v3.end(),compare);  
+    sort(v4.begin(),v4.end(),compare);  
+  
+    vector&lt;student&gt;::iterator itr;  
+    for(itr=v1.begin();itr!=v1.end();itr++)  
+        printf(&quot;%d %d %d\\n&quot;,itr-&gt;kaohao,itr-&gt;defen,itr-&gt;caifen);  
+    for(itr=v2.begin();itr!=v2.end();itr++)  
+        printf(&quot;%d %d %d\\n&quot;,itr-&gt;kaohao,itr-&gt;defen,itr-&gt;caifen);  
+    for(itr=v3.begin();itr!=v3.end();itr++)  
+        printf(&quot;%d %d %d\\n&quot;,itr-&gt;kaohao,itr-&gt;defen,itr-&gt;caifen);  
+    for(itr=v4.begin();itr!=v4.end();itr++)  
+        printf(&quot;%d %d %d\\n&quot;,itr-&gt;kaohao,itr-&gt;defen,itr-&gt;caifen);  
+  
+    system(&quot;pause&quot;);  
+    return 0;  
+}
+```
+</textarea></div><article><p>1015 德才论 （25 分） 地址：<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805307551629312" rel="noreferrer">https://pintia.cn/problem-sets/994805260223102976/problems/994805307551629312</a></p>
+<p>宋代史学家司马光在《资治通鉴》中有一段著名的“德才论”：“是故才德全尽谓之圣人，才德兼亡谓之愚人，德胜才谓之君子，才胜德谓之小人。凡取人之术，苟不得圣人，君子而与之，与其得小人，不若得愚人。” 现给出一批考生的德才分数，请根据司马光的理论给出录取排名。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出 3 个正整数，分别为：N（≤10​5​​），即考生总数；L（≥60），为录取最低分数线，即德分和才分均不低于 L 的考生才有资格被考虑录取；H（&lt;100），为优先录取线——德分和才分均不低于此线的被定义为“才德全尽”，此类考生按德才总分从高到低排序；才分不到但德分到线的一类考生属于“德胜才”，也按总分排序，但排在第一类考生之后；德才分均低于 H，但是德分不低于才分的考生属于“才德兼亡”但尚有“德胜才”者，按总分排序，但排在第二类考生之后；其他达到最低线 L 的考生也按总分排序，但排在第三类考生之后。 随后 N 行，每行给出一位考生的信息，包括：<code>准考证号 德分 才分</code>，其中<code>准考证号</code>为 8 位整数，德才分为区间 [0, 100] 内的整数。数字间以空格分隔。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>输出第一行首先给出达到最低分数线的考生人数 M，随后 M 行，每行按照输入格式输出一位考生的信息，考生按输入中说明的规则从高到低排序。当某类考生中有多人总分相同时，按其德分降序排列；若德分也并列，则按准考证号的升序输出。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>14 60 80
+10000001 64 90
+10000002 90 60
+10000011 85 80
+10000003 85 80
+10000004 80 85
+10000005 82 77
+10000006 83 76
+10000007 90 78
+10000008 75 79
+10000009 59 90
+10000010 88 45
+10000012 80 100
+10000013 90 99
+10000014 66 60
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>12
+10000013 90 99
+10000012 80 100
+10000003 85 80
+10000011 85 80
+10000004 80 85
+10000007 90 78
+10000006 83 76
+10000005 82 77
+10000002 90 60
+10000014 66 60
+10000008 75 79
+10000001 64 90
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;algorithm&gt;<br>#include&lt;vector&gt;<br><br>using namespace std;<br><br>struct mess{<br>    int ID;<br>    int De;<br>    int Cai;<br>    int Zong;<br>};<br><br>bool cmp2(mess a,mess b){<br>    if(a.Zong != b.Zong){<br>        return a.Zong&gt;b.Zong;<br>    }<br>    else{<br>        if(a.De != b.De){<br>            return a.De&gt;b.De;<br>        }<br>        else{<br>            return a.ID&lt;b.ID;<br>        }<br>    }<br>}<br><br>int main(){<br>    int num,low,better,temp1,temp2,temp3,sum=0;<br>    cin&gt;&gt;num&gt;&gt;low&gt;&gt;better;<br>    mess student\[num\];<br>    vector&lt;mess&gt; first_level;<br>    vector&lt;mess&gt; second_level;<br>    vector&lt;mess&gt; third_level;<br>    vector&lt;mess&gt; forst_level;<br>    vector&lt;mess&gt;::iterator pos;<br>    for(int i=0;i&lt;num;i++){<br>        cin&gt;&gt;temp1&gt;&gt;temp2&gt;&gt;temp3;<br>        student\[i\].ID = temp1;<br>        student\[i\].De = temp2;<br>        student\[i\].Cai = temp3;<br>        student\[i\].Zong = temp2 + temp3;<br>        if(student\[i\].De&gt;=low &amp;&amp; student\[i\].Cai&gt;=low){<br>            if(student\[i\].De&gt;=better &amp;&amp; student\[i\].Cai&gt;=better){<br>                first\_level.push\_back(student\[i\]);<br>                sum++;<br>            }<br>            else if(student\[i\].De&gt;=better &amp;&amp; student\[i\].Cai&lt;better){<br>                second\_level.push\_back(student\[i\]);<br>                sum++;<br>            }<br>            else if(student\[i\].De&gt;=student\[i\].Cai &amp;&amp; student\[i\].Cai&lt;=better &amp;&amp; student\[i\].De&lt;=better){<br>                third\_level.push\_back(student\[i\]);<br>                sum++;<br>            }<br>            else{<br>                forst\_level.push\_back(student\[i\]);<br>                sum++;<br>            }<br>        }<br>    }<br>    cout&lt;&lt;sum&lt;&lt;endl;<br>    sort(first\_level.begin(),first\_level.end(),cmp2);<br>    sort(second\_level.begin(),second\_level.end(),cmp2);<br>    sort(third\_level.begin(),third\_level.end(),cmp2);<br>    sort(forst\_level.begin(),forst\_level.end(),cmp2);<br>    for(pos = first\_level.begin();pos!=first\_level.end();pos++){<br>        cout&lt;&lt;(\*pos).ID&lt;&lt;" "&lt;&lt;(\*pos).De&lt;&lt;" "&lt;&lt;(*pos).Cai&lt;&lt;endl;<br>    }<br>    for(pos = second\_level.begin();pos!=second\_level.end();pos++){<br>        cout&lt;&lt;(\*pos).ID&lt;&lt;" "&lt;&lt;(\*pos).De&lt;&lt;" "&lt;&lt;(*pos).Cai&lt;&lt;endl;<br>    }<br>    for(pos = third\_level.begin();pos!=third\_level.end();pos++){<br>        cout&lt;&lt;(\*pos).ID&lt;&lt;" "&lt;&lt;(\*pos).De&lt;&lt;" "&lt;&lt;(*pos).Cai&lt;&lt;endl;<br>    }<br>    for(pos = forst\_level.begin();pos!=forst\_level.end();pos++){<br>        cout&lt;&lt;(\*pos).ID&lt;&lt;" "&lt;&lt;(\*pos).De&lt;&lt;" "&lt;&lt;(*pos).Cai&lt;&lt;endl;<br>    }<br>    return 0;<br>}<br><br>上面代码由于使用的算法不够好，导致两个测试点运行超时 下面改正过得：<br><br>#include&lt;vector&gt;  <br>#include&lt;cstdio&gt;  <br>#include&lt;algorithm&gt;  <br>using namespace std;  <br>  <br>struct student  <br>{  <br>    int kaohao;  <br>    int defen;  <br>    int caifen;  <br>    int zongfen;  <br>};  <br>  <br>bool compare(student a,student b) //比较a在b前则返回true,表示a在b前面  <br>{  <br>    if(a.zongfen&gt;b.zongfen)  <br>        return true;  <br>    else if(a.zongfen == b.zongfen)  <br>    {  <br>        if(a.defen&gt;b.defen)  <br>            return true;  <br>        else if(a.defen==b.defen)  <br>        {  <br>            if(a.kaohao&lt;b.kaohao)  <br>                return true;  <br>        }  <br>    }  <br>    return false;  <br>}  <br>  <br>int main()  <br>{  <br>    vector&lt;student&gt; v1,v2,v3,v4;//表示四类考生  <br>    student stu;//学生信息临时保存  <br>    int count=0;//达标的学生总数  <br>    int N,L,H;  <br>  <br>    //cin&gt;&gt;N&gt;&gt;L&gt;&gt;H;  <br>    scanf("%d %d %d",&amp;N,&amp;L,&amp;H);    <br>    int K,D,C;  <br>    while(N--)  <br>    {  <br>        //cin&gt;&gt;K&gt;&gt;D&gt;&gt;C;  <br>        scanf("%d%d%d",&amp;K,&amp;D,&amp;C);    <br>        stu.kaohao = K;  <br>        stu.defen = D;  <br>        stu.caifen = C;  <br>        stu.zongfen = D+C;  <br>        if(D&gt;=L &amp;&amp; C&gt;=L)  <br>        {  <br>            count++;  <br>            if(D&gt;=H &amp;&amp; C&gt;=H)  <br>                v1.push_back(stu);    <br>            else if(D&gt;=H &amp;&amp; C&lt;H )  <br>                v2.push_back(stu);  <br>            else if(D&lt;H &amp;&amp; C&lt;H  &amp;&amp; D&gt;=C)  <br>                v3.push_back(stu);  <br>            else   <br>                v4.push_back(stu);  <br>        }  <br>      <br>    }  <br>    printf("%d\\n",count);  <br>    sort(v1.begin(),v1.end(),compare);  <br>    sort(v2.begin(),v2.end(),compare);  <br>    sort(v3.begin(),v3.end(),compare);  <br>    sort(v4.begin(),v4.end(),compare);  <br>  <br>    vector&lt;student&gt;::iterator itr;  <br>    for(itr=v1.begin();itr!=v1.end();itr++)  <br>        printf("%d %d %d\\n",itr-&gt;kaohao,itr-&gt;defen,itr-&gt;caifen);  <br>    for(itr=v2.begin();itr!=v2.end();itr++)  <br>        printf("%d %d %d\\n",itr-&gt;kaohao,itr-&gt;defen,itr-&gt;caifen);  <br>    for(itr=v3.begin();itr!=v3.end();itr++)  <br>        printf("%d %d %d\\n",itr-&gt;kaohao,itr-&gt;defen,itr-&gt;caifen);  <br>    for(itr=v4.begin();itr!=v4.end();itr++)  <br>        printf("%d %d %d\\n",itr-&gt;kaohao,itr-&gt;defen,itr-&gt;caifen);  <br>  <br>    system("pause");  <br>    return 0;  <br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/11/pat-1016-yi-ji-1/index.html">Pat_1016（乙级） ↗</a><a href="../../../../2019/03/11/pat-1014-yi-ji-1/index.html">Pat_1014（乙级） ↗</a><a href="../../../../2019/03/11/pat-1017-yi-ji-1/index.html">Pat_1017（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,190 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.76 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/04/06/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E5%85%AD%E9%A2%98/">
+<meta name="description" content="LeetCode No.76 · 编程、LeetCode、OJ。LeetCode第七十六题—最小覆盖子串 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个字符串 s 、一个字符串 t 。返回 s 中涵盖 t 所有字符的最小子串。如果 s 中不存在涵盖 t 所有字">
+<meta property="og:title" content="LeetCode No.76 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.76 · 编程、LeetCode、OJ。LeetCode第七十六题—最小覆盖子串 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个字符串 s 、一个字符串 t 。返回 s 中涵盖 t 所有字符的最小子串。如果 s 中不存在涵盖 t 所有字">
+<meta property="og:url" content="https://strivezs.com/2021/04/06/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E5%85%AD%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.76 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.76 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.76 · 编程、LeetCode、OJ。LeetCode第七十六题—最小覆盖子串 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个字符串 s 、一个字符串 t 。返回 s 中涵盖 t 所有字符的最小子串。如果 s 中不存在涵盖 t 所有字">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/04/06/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E5%85%AD%E9%A2%98/","name":"LeetCode No.76 · StriveZs 的研究手记","description":"LeetCode No.76 · 编程、LeetCode、OJ。LeetCode第七十六题—最小覆盖子串 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个字符串 s 、一个字符串 t 。返回 s 中涵盖 t 所有字符的最小子串。如果 s 中不存在涵盖 t 所有字","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.76","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/04/06/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E5%85%AD%E9%A2%98/","datePublished":"2021-04-06"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.04.06　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.76</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.76"># LeetCode No.76
+
+# LeetCode第七十六题—最小覆盖子串
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给你一个字符串 s 、一个字符串 t 。返回 s 中涵盖 t 所有字符的最小子串。如果 s 中不存在涵盖 t 所有字符的子串，则返回空字符串 &quot;&quot; 。
+
+注意：如果 s 中存在这样的子串，我们保证它是唯一的答案。
+
+```
+
+示例 1：
+
+输入：s = &quot;ADOBECODEBANC&quot;, t = &quot;ABC&quot;
+输出：&quot;BANC&quot;
+示例 2：
+
+输入：s = &quot;a&quot;, t = &quot;a&quot;
+输出：&quot;a&quot;
+ 
+
+提示：
+
+1 &lt;= s.length, t.length &lt;= 105
+s 和 t 由英文字母组成
+```
+
+## 代码
+### 学习一手滑窗模板
+```
+lo, hi = 0, 0
+while hi &lt; n:
+    window += grumpy[hi] * customers[hi]        # 右值进入窗口
+    while hi - lo + 1 &gt; X:                      # 维护大小为X的窗口
+        window -= grumpy[lo] * customers[lo]    # 左值退出窗口
+        lo += 1                                 # 左指针前进1
+    &lt;do...&gt;                                     # 任务1
+    hi += 1                                     # 右指针前进1
+```
+### Sliding Window
+参考带佬的滑窗模板版本：
+```
+class Solution(object):
+    def minWindow(self, s, t):
+        &quot;&quot;&quot;
+        :type s: str
+        :type t: str
+        :rtype: str
+        &quot;&quot;&quot;
+        ans = &#x27;&#x27;
+        minLen = float(&#x27;Inf&#x27;)
+        lo, hi = 0, 0
+        window = Counter()
+        t = Counter(t)
+        while hi &lt; len(s):
+            # 入窗
+            window[s[hi]] += 1
+            # 维护窗口大小
+            while all(map(lambda x: window[x] &gt;= t[x], t.keys())):
+                # 筛选符合条件的最短长度
+                if hi - lo + 1 &lt; minLen:
+                    ans = s[lo:hi+1]
+                    minLen = hi - lo + 1
+                # 出窗
+                window[s[lo]] -= 1
+                lo += 1
+            # 窗口右端右移
+            hi += 1
+        return ans
+```
+
+### 最后一个用例超时版本
+感觉思路很清晰，一写就超时 妈的  
+感觉可以在时间复杂度上得到很大的优化，比如统计信息等等。for 循环太多了
+
+```
+import copy
+class Solution(object):
+    def judge(self,Dict,tList):
+        for i in range(len(tList)):
+            if Dict[tList[i]] &gt; 0:
+                return False
+        return True
+
+    def minWindow(self, s, t):
+        &quot;&quot;&quot;
+        :type s: str
+        :type t: str
+        :rtype: str
+        
+            核心思想:
+                    采用双指针记录滑窗头尾位置
+                    从头滑窗，如果t.split的每个字符串都在，则记录这个字符串
+                    剪枝：如果滑窗的长度长于当前最短的长度则直接跳转到下一个属于t字母的位置重新进行滑窗
+        &quot;&quot;&quot;
+        if len(t) &gt; len(s):
+            return &quot;&quot;
+        if s == t:
+            return s
+        if len(s) == 1:
+            if s == t:
+                return s
+            else:
+                return &quot;&quot;
+        windowStart = 0
+        windowEnd = 0
+        minLen = len(s)
+        res = &#x27;&#x27;
+        tList = list(t)
+        # 生成每个字母的个数统计字典，然后后面用减法
+        zeroList = [0 for i in range(len(tList))]
+        staticDict = dict(zip(tList,zeroList)) # 创建查询字典 记录每个单词的个数
+        for i in range(len(t)):
+            staticDict[t[i]] += 1
+        searchDict = copy.copy(staticDict) # 创建查询字典，用于下面减法
+        #print(searchDict)
+        while len(s) - windowStart &gt;= len(t): # 如果可滑窗的范围小于t的长度，则结束循环
+            if windowEnd == len(s): # 越界直接结束
+                break
+            temp = s[windowEnd]
+            #print(temp)
+            if s[windowEnd] in tList:
+                searchDict[s[windowEnd]] -= 1  # 记录值＋1
+                if self.judge(searchDict,tList): # 判断是否所有记录值均不为0
+                    # 记录满足条件的更短字符串
+                    if minLen &gt;= windowEnd - windowStart + 1:
+                        minLen = windowEnd - windowStart + 1
+                        res = s[windowStart:windowEnd+1]
+                    searchDict = copy.copy(staticDict) # 重置
+                    flag = True
+                    # 直接从下一个位于t中的字母开始
+                    for i in range(windowStart+1,len(s)):
+                        if s[i] in tList:
+                            windowStart = i
+                            flag = False
+                            break
+                    if flag:
+                        break
+                    # 新的开始 重置windowEnd
+                    windowEnd = windowStart
+                else:
+                    windowEnd += 1
+            else:
+                windowEnd += 1
+        return res
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.minWindow(s = &quot;abc&quot;, t = &quot;ac&quot;))
+```
+</textarea></div><article><h1>LeetCode第七十六题—最小覆盖子串</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给你一个字符串 s 、一个字符串 t 。返回 s 中涵盖 t 所有字符的最小子串。如果 s 中不存在涵盖 t 所有字符的子串，则返回空字符串 “” 。</p>
+<p>注意：如果 s 中存在这样的子串，我们保证它是唯一的答案。</p>
+<figure><table><tr><td><pre><br>示例 1：<br><br>输入：s = "ADOBECODEBANC", t = "ABC"<br>输出："BANC"<br>示例 2：<br><br>输入：s = "a", t = "a"<br>输出："a"<br> <br><br>提示：<br><br>1 &lt;= s.length, t.length &lt;= 105<br>s 和 t 由英文字母组成<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<h3><a>¶</a>学习一手滑窗模板</h3>
+<figure><table><tr><td><pre>lo, hi = 0, 0<br>while hi &lt; n:<br>    window += grumpy[hi] * customers[hi]        # 右值进入窗口<br>    while hi - lo + 1 &gt; X:                      # 维护大小为X的窗口<br>        window -= grumpy[lo] * customers[lo]    # 左值退出窗口<br>        lo += 1                                 # 左指针前进1<br>    &lt;do...&gt;                                     # 任务1<br>    hi += 1                                     # 右指针前进1<br></pre></td></tr></table></figure>
+<h3><a>¶</a>Sliding Window</h3>
+<p>参考带佬的滑窗模板版本：</p>
+<figure><table><tr><td><pre>class Solution(object):<br>    def minWindow(self, s, t):<br>        """<br>        :type s: str<br>        :type t: str<br>        :rtype: str<br>        """<br>        ans = ''<br>        minLen = float('Inf')<br>        lo, hi = 0, 0<br>        window = Counter()<br>        t = Counter(t)<br>        while hi &lt; len(s):<br>            # 入窗<br>            window[s[hi]] += 1<br>            # 维护窗口大小<br>            while all(map(lambda x: window[x] &gt;= t[x], t.keys())):<br>                # 筛选符合条件的最短长度<br>                if hi - lo + 1 &lt; minLen:<br>                    ans = s[lo:hi+1]<br>                    minLen = hi - lo + 1<br>                # 出窗<br>                window[s[lo]] -= 1<br>                lo += 1<br>            # 窗口右端右移<br>            hi += 1<br>        return ans<br></pre></td></tr></table></figure>
+<h3><a>¶</a>最后一个用例超时版本</h3>
+<p>感觉思路很清晰，一写就超时 妈的<br>
+感觉可以在时间复杂度上得到很大的优化，比如统计信息等等。for 循环太多了</p>
+<figure><table><tr><td><pre>import copy<br>class Solution(object):<br>    def judge(self,Dict,tList):<br>        for i in range(len(tList)):<br>            if Dict[tList[i]] &gt; 0:<br>                return False<br>        return True<br><br>    def minWindow(self, s, t):<br>        """<br>        :type s: str<br>        :type t: str<br>        :rtype: str<br>        <br>            核心思想:<br>                    采用双指针记录滑窗头尾位置<br>                    从头滑窗，如果t.split的每个字符串都在，则记录这个字符串<br>                    剪枝：如果滑窗的长度长于当前最短的长度则直接跳转到下一个属于t字母的位置重新进行滑窗<br>        """<br>        if len(t) &gt; len(s):<br>            return ""<br>        if s == t:<br>            return s<br>        if len(s) == 1:<br>            if s == t:<br>                return s<br>            else:<br>                return ""<br>        windowStart = 0<br>        windowEnd = 0<br>        minLen = len(s)<br>        res = ''<br>        tList = list(t)<br>        # 生成每个字母的个数统计字典，然后后面用减法<br>        zeroList = [0 for i in range(len(tList))]<br>        staticDict = dict(zip(tList,zeroList)) # 创建查询字典 记录每个单词的个数<br>        for i in range(len(t)):<br>            staticDict[t[i]] += 1<br>        searchDict = copy.copy(staticDict) # 创建查询字典，用于下面减法<br>        #print(searchDict)<br>        while len(s) - windowStart &gt;= len(t): # 如果可滑窗的范围小于t的长度，则结束循环<br>            if windowEnd == len(s): # 越界直接结束<br>                break<br>            temp = s[windowEnd]<br>            #print(temp)<br>            if s[windowEnd] in tList:<br>                searchDict[s[windowEnd]] -= 1  # 记录值＋1<br>                if self.judge(searchDict,tList): # 判断是否所有记录值均不为0<br>                    # 记录满足条件的更短字符串<br>                    if minLen &gt;= windowEnd - windowStart + 1:<br>                        minLen = windowEnd - windowStart + 1<br>                        res = s[windowStart:windowEnd+1]<br>                    searchDict = copy.copy(staticDict) # 重置<br>                    flag = True<br>                    # 直接从下一个位于t中的字母开始<br>                    for i in range(windowStart+1,len(s)):<br>                        if s[i] in tList:<br>                            windowStart = i<br>                            flag = False<br>                            break<br>                    if flag:<br>                        break<br>                    # 新的开始 重置windowEnd<br>                    windowEnd = windowStart<br>                else:<br>                    windowEnd += 1<br>            else:<br>                windowEnd += 1<br>        return res<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.minWindow(s = "abc", t = "ac"))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/04/07/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.77 ↗</a><a href="../../../../2021/04/05/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%BA%94%E9%A2%98/index.html">LeetCode No.75 ↗</a><a href="../../../../2021/04/08/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E5%85%AB%E9%A2%98%E2%80%94%E7%BB%84%E5%90%88/index.html">LeetCode No.78 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

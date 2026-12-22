@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LRU缓存机制 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/07/19/LRU%28%E6%9C%80%E8%BF%91%E6%9C%80%E5%B0%91%E4%BD%BF%E7%94%A8%29%E7%BC%93%E5%AD%98%E6%9C%BA%E5%88%B6/">
+<meta name="description" content="LRU缓存机制 · 操作系统、LRU、计算机知识。LRU(最近最少使用)缓存机制 LRU：最近最少使用缓存机制 其设计的原则依据：如果一个数据在最近一段时间没有被访问到，那么在将来它被访问的可能性也很小。也就是说，当限定的空间已存满数据时，应当把最久没有被访问到的数据淘汰。 假定系统为某进程分配了3个物理块，">
+<meta property="og:title" content="LRU缓存机制 · StriveZs 的研究手记">
+<meta property="og:description" content="LRU缓存机制 · 操作系统、LRU、计算机知识。LRU(最近最少使用)缓存机制 LRU：最近最少使用缓存机制 其设计的原则依据：如果一个数据在最近一段时间没有被访问到，那么在将来它被访问的可能性也很小。也就是说，当限定的空间已存满数据时，应当把最久没有被访问到的数据淘汰。 假定系统为某进程分配了3个物理块，">
+<meta property="og:url" content="https://strivezs.com/2021/07/19/LRU%28%E6%9C%80%E8%BF%91%E6%9C%80%E5%B0%91%E4%BD%BF%E7%94%A8%29%E7%BC%93%E5%AD%98%E6%9C%BA%E5%88%B6/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LRU缓存机制 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LRU缓存机制 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LRU缓存机制 · 操作系统、LRU、计算机知识。LRU(最近最少使用)缓存机制 LRU：最近最少使用缓存机制 其设计的原则依据：如果一个数据在最近一段时间没有被访问到，那么在将来它被访问的可能性也很小。也就是说，当限定的空间已存满数据时，应当把最久没有被访问到的数据淘汰。 假定系统为某进程分配了3个物理块，">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/07/19/LRU%28%E6%9C%80%E8%BF%91%E6%9C%80%E5%B0%91%E4%BD%BF%E7%94%A8%29%E7%BC%93%E5%AD%98%E6%9C%BA%E5%88%B6/","name":"LRU缓存机制 · StriveZs 的研究手记","description":"LRU缓存机制 · 操作系统、LRU、计算机知识。LRU(最近最少使用)缓存机制 LRU：最近最少使用缓存机制 其设计的原则依据：如果一个数据在最近一段时间没有被访问到，那么在将来它被访问的可能性也很小。也就是说，当限定的空间已存满数据时，应当把最久没有被访问到的数据淘汰。 假定系统为某进程分配了3个物理块，","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LRU缓存机制","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/07/19/LRU%28%E6%9C%80%E8%BF%91%E6%9C%80%E5%B0%91%E4%BD%BF%E7%94%A8%29%E7%BC%93%E5%AD%98%E6%9C%BA%E5%88%B6/","datePublished":"2021-07-19"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.07.19　 /　 操作系统 · LRU · 计算机知识</div><h1>LRU缓存机制</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LRU缓存机制"># LRU缓存机制
+
+# LRU(最近最少使用)缓存机制
+LRU：最近最少使用缓存机制
+
+其设计的原则依据：如果一个数据在最近一段时间没有被访问到，那么在将来它被访问的可能性也很小。也就是说，当限定的空间已存满数据时，应当把最久没有被访问到的数据淘汰。
+假定系统为某进程分配了3个物理块，进程运行时的页面走向为 7 0 1 2 0 3 0 4，开始时3个物理块均为空，那么LRU算法是如下工作的：
+
+![figure.1](https://img-blog.csdnimg.cn/20191102105842382.png)
+
+上述操纵通过一个双向链表就可以轻松实现了。  
+只需要每次将不论是否出现在链表中的值都置于链表的头就可以了，如果链表满了，就将链表的元素移除链表。
+</textarea></div><article><h1>LRU(最近最少使用)缓存机制</h1>
+<p>LRU：最近最少使用缓存机制</p>
+<p>其设计的原则依据：如果一个数据在最近一段时间没有被访问到，那么在将来它被访问的可能性也很小。也就是说，当限定的空间已存满数据时，应当把最久没有被访问到的数据淘汰。<br>
+假定系统为某进程分配了3个物理块，进程运行时的页面走向为 7 0 1 2 0 3 0 4，开始时3个物理块均为空，那么LRU算法是如下工作的：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://img-blog.csdnimg.cn/20191102105842382.png" alt="figure.1"></p>
+<p>上述操纵通过一个双向链表就可以轻松实现了。<br>
+只需要每次将不论是否出现在链表中的值都置于链表的头就可以了，如果链表满了，就将链表的元素移除链表。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E4%B8%8E%E7%BB%93%E6%9E%84">算法与结构</a><a href="../../../../archive.html?tag=%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F">操作系统</a><a href="../../../../archive.html?tag=LRU">LRU</a><a href="../../../../archive.html?tag=%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%9F%A5%E8%AF%86">计算机知识</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/07/02/zuo-ye-diao-du-suan-fa-1/index.html">作业调度算法 ↗</a><a href="../../../../2018/06/30/jin-cheng-diao-du-suan-fa-1/index.html">进程调度算法 ↗</a><a href="../../../../2018/06/12/jin-cheng-tong-bu-zhi-sheng-chan-zhe-xiao-fei-zhe-wen-ti-1/index.html">进程同步之生产者消费者问题 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

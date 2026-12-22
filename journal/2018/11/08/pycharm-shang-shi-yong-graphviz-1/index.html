@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>PyCharm上使用Graphviz · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/11/08/pycharm-shang-shi-yong-graphviz-1/">
+<meta name="description" content="PyCharm上使用Graphviz · Python、Graphviz。由于最近需要用到Graphviz去画图，所以今天就介绍了自己是如何在pycharm上使用graphviz进行画图的。 环境配置 1.首先先去官网上下载安装程序，地址为： http://www.graphviz.org/Download_">
+<meta property="og:title" content="PyCharm上使用Graphviz · StriveZs 的研究手记">
+<meta property="og:description" content="PyCharm上使用Graphviz · Python、Graphviz。由于最近需要用到Graphviz去画图，所以今天就介绍了自己是如何在pycharm上使用graphviz进行画图的。 环境配置 1.首先先去官网上下载安装程序，地址为： http://www.graphviz.org/Download_">
+<meta property="og:url" content="https://strivezs.com/2018/11/08/pycharm-shang-shi-yong-graphviz-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="PyCharm上使用Graphviz · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PyCharm上使用Graphviz · StriveZs 的研究手记">
+<meta name="twitter:description" content="PyCharm上使用Graphviz · Python、Graphviz。由于最近需要用到Graphviz去画图，所以今天就介绍了自己是如何在pycharm上使用graphviz进行画图的。 环境配置 1.首先先去官网上下载安装程序，地址为： http://www.graphviz.org/Download_">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/11/08/pycharm-shang-shi-yong-graphviz-1/","name":"PyCharm上使用Graphviz · StriveZs 的研究手记","description":"PyCharm上使用Graphviz · Python、Graphviz。由于最近需要用到Graphviz去画图，所以今天就介绍了自己是如何在pycharm上使用graphviz进行画图的。 环境配置 1.首先先去官网上下载安装程序，地址为： http://www.graphviz.org/Download_","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"PyCharm上使用Graphviz","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/11/08/pycharm-shang-shi-yong-graphviz-1/","datePublished":"2018-11-08"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.11.08　 /　 Python · Graphviz</div><h1>PyCharm上使用Graphviz</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="PyCharm上使用Graphviz"># PyCharm上使用Graphviz
+
+**由于最近需要用到Graphviz去画图，所以今天就介绍了自己是如何在pycharm上使用graphviz进行画图的。** **环境配置** 1.首先先去官网上下载安装程序，地址为：http://www.graphviz.org/Download_windows.php （旧站配图链接已移除） 2.接下来打开你的PyCharm在setting中安装Graphviz的包，或者你可以直接在命令行里面使用pip进行安装，再不行直接下载轮子手动安装吧。 （旧站配图链接已移除） 3.接下来需要配置一下系统的环境变量（在Path中添加路径） 首先是配置用户的环境变量（旧站配图链接已移除） 然后是修改系统的环境变量（旧站配图链接已移除） 4.配置完成之后重启PyCharm即可使用了呀。   具体使用例子：
+```
+g = Digraph(&#x27;test&#x27;)
+g.node(name=&#x27;a&#x27;, color=&#x27;red&#x27;) #设置点
+g.node(name=&#x27;b&#x27;, color=&#x27;red&#x27;)
+g.edge(&#x27;a&#x27;,&#x27;b&#x27;,&#x27;c&#x27;,color=&#x27;blue&#x27;)  #c为边的名字 ab分别为起始点和终止点
+g.view()
+```
+运行之后的结果： （旧站配图链接已移除）
+</textarea></div><article><p><strong>由于最近需要用到Graphviz去画图，所以今天就介绍了自己是如何在pycharm上使用graphviz进行画图的。</strong> <strong>环境配置</strong> 1.首先先去官网上下载安装程序，地址为：<a href="http://www.graphviz.org/Download_windows.php" rel="noreferrer">http://www.graphviz.org/Download_windows.php</a> <span class="oldimage">（旧站配图链接已移除）</span> 2.接下来打开你的PyCharm在setting中安装Graphviz的包，或者你可以直接在命令行里面使用pip进行安装，再不行直接下载轮子手动安装吧。 <span class="oldimage">（旧站配图链接已移除）</span> 3.接下来需要配置一下系统的环境变量（在Path中添加路径） 首先是配置用户的环境变量<span class="oldimage">（旧站配图链接已移除）</span> 然后是修改系统的环境变量<span class="oldimage">（旧站配图链接已移除）</span> 4.配置完成之后重启PyCharm即可使用了呀。   具体使用例子：</p>
+<figure><table><tr><td><pre>g = Digraph('test')<br>g.node(name='a', color='red') #设置点<br>g.node(name='b', color='red')<br>g.edge('a','b','c',color='blue')  #c为边的名字 ab分别为起始点和终止点<br>g.view()<br></pre></td></tr></table></figure>
+<p>运行之后的结果： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7">开发工具</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=Graphviz">Graphviz</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/05/ico-tu-pian-sheng-cheng-qi-1/index.html">ICO图片生成器 ↗</a><a href="../../../../2020/01/13/Anaconda%E5%9C%A8%E6%96%B0%E5%BB%BA%E4%B8%80%E4%B8%AA%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E5%90%8E%E5%AE%89%E8%A3%85pip%E5%B9%B6%E8%A7%A3%E5%86%B3%E7%9B%B8%E5%85%B3%E9%97%AE%E9%A2%98/index.html">Anaconda`s problem of pip ↗</a><a href="../../../../2018/03/10/ru-he-gei-pycharm-an-zhuang-di-san-fang-ku-1/index.html">如何给PyCharm安装第三方库┑(￣Д ￣)┍ ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

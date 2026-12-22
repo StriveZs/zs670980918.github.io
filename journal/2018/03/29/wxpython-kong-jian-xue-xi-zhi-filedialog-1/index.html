@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Wxpython控件学习之FileDialog · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/03/29/wxpython-kong-jian-xue-xi-zhi-filedialog-1/">
+<meta name="description" content="Wxpython控件学习之FileDialog · Python、WxPython。查看原文配图（旧图床）↗ ¶ wxpython也是PythonGUI开发所使用到的一个第三方库，它比PyQt和tkinter 更加的方便适用于小型图形界面的开发。 安装方面： 如果没有安装wxpython的朋友这里有下载地址：">
+<meta property="og:title" content="Wxpython控件学习之FileDialog · StriveZs 的研究手记">
+<meta property="og:description" content="Wxpython控件学习之FileDialog · Python、WxPython。查看原文配图（旧图床）↗ ¶ wxpython也是PythonGUI开发所使用到的一个第三方库，它比PyQt和tkinter 更加的方便适用于小型图形界面的开发。 安装方面： 如果没有安装wxpython的朋友这里有下载地址：">
+<meta property="og:url" content="https://strivezs.com/2018/03/29/wxpython-kong-jian-xue-xi-zhi-filedialog-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Wxpython控件学习之FileDialog · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wxpython控件学习之FileDialog · StriveZs 的研究手记">
+<meta name="twitter:description" content="Wxpython控件学习之FileDialog · Python、WxPython。查看原文配图（旧图床）↗ ¶ wxpython也是PythonGUI开发所使用到的一个第三方库，它比PyQt和tkinter 更加的方便适用于小型图形界面的开发。 安装方面： 如果没有安装wxpython的朋友这里有下载地址：">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/03/29/wxpython-kong-jian-xue-xi-zhi-filedialog-1/","name":"Wxpython控件学习之FileDialog · StriveZs 的研究手记","description":"Wxpython控件学习之FileDialog · Python、WxPython。查看原文配图（旧图床）↗ ¶ wxpython也是PythonGUI开发所使用到的一个第三方库，它比PyQt和tkinter 更加的方便适用于小型图形界面的开发。 安装方面： 如果没有安装wxpython的朋友这里有下载地址：","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Wxpython控件学习之FileDialog","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/03/29/wxpython-kong-jian-xue-xi-zhi-filedialog-1/","datePublished":"2018-03-29"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.03.29　 /　 Python · WxPython</div><h1>Wxpython控件学习之FileDialog</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Wxpython控件学习之FileDialog"># Wxpython控件学习之FileDialog
+
+（旧站配图链接已移除）
+
+### wxpython也是PythonGUI开发所使用到的一个第三方库，它比PyQt和tkinter 更加的方便适用于小型图形界面的开发。
+
+安装方面： 如果没有安装wxpython的朋友这里有下载地址：https://www.wxpython.org/ 也可以在命令提示符界面输入 pip install wxpython 来进行安装 同样如果你使用PyCharm 那么就可以在setting 里面直接安装 比较方便。   我为什么会分享关于FileDialog相关方面的东西？ 是因为之前我在写一个小程序的时候不会使用文件保存对话框，于是就查了不少的资料，在CSDN上找了相关方面的知识，于是就总结了一下。   wx.FileDialog 允许用户从系统的文件中选择一个或者多个文件。支持通配符，可以让用户选择关心的文件。例如：&quot;BMP files (*.bmp)|*.bmp|GIF files (*.gif)|*.gif&quot;只会显示和选择图片后缀类型是bmp 和gif。 样文件的类型可以自定义。   这里是调用windows系统提供的文件对话进行使用 Window Styles
+
+wx.FD_OPEN
+
+单个文件选择对话框
+
+wx.FD_SAVE
+
+文件保存对话框
+
+wx.FD\_OVERWRITE\_PROMPT
+
+只对于保存对话框有效，当覆盖文件的时候，会弹出提醒对话框
+
+wx.FD_MULTIPLE
+
+只对于打开对话框有效，支持多选
+
+wx.FD\_CHANGE\_DIR
+
+改变当前工作目录为用户选择的文件夹
+
+  方法集： （旧站配图链接已移除）   如果图片不清楚这里有图片的下载地址：方法集（旧站附件链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span></p>
+<h3><a>¶</a>wxpython也是PythonGUI开发所使用到的一个第三方库，它比PyQt和tkinter 更加的方便适用于小型图形界面的开发。</h3>
+<p>安装方面： 如果没有安装wxpython的朋友这里有下载地址：<a href="https://www.wxpython.org/" rel="noreferrer">https://www.wxpython.org/</a> 也可以在命令提示符界面输入 pip install wxpython 来进行安装 同样如果你使用PyCharm 那么就可以在setting 里面直接安装 比较方便。   我为什么会分享关于FileDialog相关方面的东西？ 是因为之前我在写一个小程序的时候不会使用文件保存对话框，于是就查了不少的资料，在CSDN上找了相关方面的知识，于是就总结了一下。   wx.FileDialog 允许用户从系统的文件中选择一个或者多个文件。支持通配符，可以让用户选择关心的文件。例如："BMP files (<em>.bmp)|</em>.bmp|GIF files (<em>.gif)|</em>.gif"只会显示和选择图片后缀类型是bmp 和gif。 样文件的类型可以自定义。   这里是调用windows系统提供的文件对话进行使用 Window Styles</p>
+<p>wx.FD_OPEN</p>
+<p>单个文件选择对话框</p>
+<p>wx.FD_SAVE</p>
+<p>文件保存对话框</p>
+<p>wx.FD_OVERWRITE_PROMPT</p>
+<p>只对于保存对话框有效，当覆盖文件的时候，会弹出提醒对话框</p>
+<p>wx.FD_MULTIPLE</p>
+<p>只对于打开对话框有效，支持多选</p>
+<p>wx.FD_CHANGE_DIR</p>
+<p>改变当前工作目录为用户选择的文件夹</p>
+<p>方法集： <span class="oldimage">（旧站配图链接已移除）</span>   如果图片不清楚这里有图片的下载地址：方法集（旧站附件链接已移除）</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=WxPython">WxPython</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/27/python-wxpython-gu-ge-liu-lan-li-shi-fen-xi-xiao-cheng-xu-1/index.html">Python&amp;wxPython 谷歌浏览历史分析小程序 ↗</a><a href="../../../../2018/05/31/wxpython-shi-xian-er-wei-ma-sheng-cheng-qi-1/index.html">wxpython实现二维码生成器 ↗</a><a href="../../../../2018/03/31/pyqt5-xue-xi-bi-ji-liu-1/index.html">PyQt5学习笔记（六） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

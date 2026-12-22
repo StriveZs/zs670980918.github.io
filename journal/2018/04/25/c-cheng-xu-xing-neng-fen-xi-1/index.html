@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++程序性能分析 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/04/25/c-cheng-xu-xing-neng-fen-xi-1/">
+<meta name="description" content="C++程序性能分析 · C/C++、Performance Analysis。查看原文配图（旧图床）↗ 程序性能是指运行这个程序所需要的内存和时间的多少。 使用分析方法和实现方法来确定一个程序的性能。在性能分析时，采用分析方法，而在性能测量时，使用实验方法。 一个程序的空间复杂度是指该程序的运行所需内存的大小">
+<meta property="og:title" content="C++程序性能分析 · StriveZs 的研究手记">
+<meta property="og:description" content="C++程序性能分析 · C/C++、Performance Analysis。查看原文配图（旧图床）↗ 程序性能是指运行这个程序所需要的内存和时间的多少。 使用分析方法和实现方法来确定一个程序的性能。在性能分析时，采用分析方法，而在性能测量时，使用实验方法。 一个程序的空间复杂度是指该程序的运行所需内存的大小">
+<meta property="og:url" content="https://strivezs.com/2018/04/25/c-cheng-xu-xing-neng-fen-xi-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++程序性能分析 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++程序性能分析 · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++程序性能分析 · C/C++、Performance Analysis。查看原文配图（旧图床）↗ 程序性能是指运行这个程序所需要的内存和时间的多少。 使用分析方法和实现方法来确定一个程序的性能。在性能分析时，采用分析方法，而在性能测量时，使用实验方法。 一个程序的空间复杂度是指该程序的运行所需内存的大小">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/04/25/c-cheng-xu-xing-neng-fen-xi-1/","name":"C++程序性能分析 · StriveZs 的研究手记","description":"C++程序性能分析 · C/C++、Performance Analysis。查看原文配图（旧图床）↗ 程序性能是指运行这个程序所需要的内存和时间的多少。 使用分析方法和实现方法来确定一个程序的性能。在性能分析时，采用分析方法，而在性能测量时，使用实验方法。 一个程序的空间复杂度是指该程序的运行所需内存的大小","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++程序性能分析","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/04/25/c-cheng-xu-xing-neng-fen-xi-1/","datePublished":"2018-04-25"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.04.25　 /　 C/C++ · Performance Analysis</div><h1>C++程序性能分析</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++程序性能分析"># C++程序性能分析
+
+（旧站配图链接已移除） 程序性能是指运行这个程序所需要的内存和时间的多少。 使用分析方法和实现方法来确定一个程序的性能。在性能分析时，采用分析方法，而在性能测量时，使用实验方法。 一个程序的空间复杂度是指该程序的运行所需内存的大小。 一个程序的时间复杂度是指运行程序所需要的时间。 （旧站配图链接已移除） 程序的空间复杂度主要由以下部分构成：
+
+1.  指令空间 编译之后的程序指令所需要的存储空间
+2.  数据空间 由常量和动态对象所需要的空间组成
+3.  环境栈空间 环境栈是用来保存暂停的函数和方法在恢复运行时所需要的信息
+
+  指令空间的数量取决于： 把程序转换成机器代码的编译器 在编译时的编译器选项 目标计算机   数据空间： 32位计算机上C++数据类型通常占用的空间 （旧站配图链接已移除） 环境栈空间： 当一个函数被调用时，下面的数据将被保存在环境栈中：
+
+*   返回地址
+*   正在调用的函数的所有局部变量的值以及形式参数的值
+
+注：实际使用的编辑器影响环境栈所需空间大小。 （旧站配图链接已移除） 时间复杂度： 影响空间复杂度的因素也影响时间复杂度。 一个算数操作的时间取决于操作数的类型，所以要精确地计算运行时间，必须按照数据类型对操作进行分类。 估计一个程序的运行时间两种方法： （1） 找出一个或多个关键操作，确定他们的执行时间 （2） 确定程序总的步数   一个程序的时间复杂度可以通过它进行的for循环次数进行计算。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 程序性能是指运行这个程序所需要的内存和时间的多少。 使用分析方法和实现方法来确定一个程序的性能。在性能分析时，采用分析方法，而在性能测量时，使用实验方法。 一个程序的空间复杂度是指该程序的运行所需内存的大小。 一个程序的时间复杂度是指运行程序所需要的时间。 <span class="oldimage">（旧站配图链接已移除）</span> 程序的空间复杂度主要由以下部分构成：</p>
+<ol>
+<li>指令空间 编译之后的程序指令所需要的存储空间</li>
+<li>数据空间 由常量和动态对象所需要的空间组成</li>
+<li>环境栈空间 环境栈是用来保存暂停的函数和方法在恢复运行时所需要的信息</li>
+</ol>
+<p>指令空间的数量取决于： 把程序转换成机器代码的编译器 在编译时的编译器选项 目标计算机   数据空间： 32位计算机上C++数据类型通常占用的空间 <span class="oldimage">（旧站配图链接已移除）</span> 环境栈空间： 当一个函数被调用时，下面的数据将被保存在环境栈中：</p>
+<ul>
+<li>返回地址</li>
+<li>正在调用的函数的所有局部变量的值以及形式参数的值</li>
+</ul>
+<p>注：实际使用的编辑器影响环境栈所需空间大小。 <span class="oldimage">（旧站配图链接已移除）</span> 时间复杂度： 影响空间复杂度的因素也影响时间复杂度。 一个算数操作的时间取决于操作数的类型，所以要精确地计算运行时间，必须按照数据类型对操作进行分类。 估计一个程序的运行时间两种方法： （1） 找出一个或多个关键操作，确定他们的执行时间 （2） 确定程序总的步数   一个程序的时间复杂度可以通过它进行的for循环次数进行计算。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=Performance%20Analysis">Performance Analysis</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/03/c-zhi-zhen-shu-zu-xue-xi-1/index.html">C++指针数组学习 ↗</a><a href="../../../../2018/05/04/c-dong-tai-nei-cun-de-shi-yong-1/index.html">C++动态内存的使用 ↗</a><a href="../../../../2018/05/06/c-zhi-vector-shi-yong-1/index.html">C++之vector使用 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,215 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1054（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1054-yi-ji-1/">
+<meta name="description" content="Pat_1054（乙级） · PAT。1054 求平均值 （20 分) 原文地址 本题的基本要求非常简单：给定 N 个实数，计算它们的平均值。但复杂的是有些输入数据可能是非法的。一个“合法”的输入是 [−1000,1000] 区间内的实数，并且最多精确到小数点后 2 位。当你计算平均值的时候，不能把那些非法的">
+<meta property="og:title" content="Pat_1054（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1054（乙级） · PAT。1054 求平均值 （20 分) 原文地址 本题的基本要求非常简单：给定 N 个实数，计算它们的平均值。但复杂的是有些输入数据可能是非法的。一个“合法”的输入是 [−1000,1000] 区间内的实数，并且最多精确到小数点后 2 位。当你计算平均值的时候，不能把那些非法的">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1054-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1054（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1054（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1054（乙级） · PAT。1054 求平均值 （20 分) 原文地址 本题的基本要求非常简单：给定 N 个实数，计算它们的平均值。但复杂的是有些输入数据可能是非法的。一个“合法”的输入是 [−1000,1000] 区间内的实数，并且最多精确到小数点后 2 位。当你计算平均值的时候，不能把那些非法的">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1054-yi-ji-1/","name":"Pat_1054（乙级） · StriveZs 的研究手记","description":"Pat_1054（乙级） · PAT。1054 求平均值 （20 分) 原文地址 本题的基本要求非常简单：给定 N 个实数，计算它们的平均值。但复杂的是有些输入数据可能是非法的。一个“合法”的输入是 [−1000,1000] 区间内的实数，并且最多精确到小数点后 2 位。当你计算平均值的时候，不能把那些非法的","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1054（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1054-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1054（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1054（乙级）"># Pat_1054（乙级）
+
+1054 求平均值 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805272659214336)
+
+本题的基本要求非常简单：给定 N 个实数，计算它们的平均值。但复杂的是有些输入数据可能是非法的。一个“合法”的输入是 \[−1000,1000\] 区间内的实数，并且最多精确到小数点后 2 位。当你计算平均值的时候，不能把那些非法的数据算在内。
+
+### 输入格式：
+
+输入第一行给出正整数 N（≤100）。随后一行给出 N 个实数，数字间以一个空格分隔。
+
+### 输出格式：
+
+对每个非法输入，在一行中输出 `ERROR: X is not a legal number`，其中 `X` 是输入。最后在一行中输出结果：`The average of K numbers is Y`，其中 `K` 是合法输入的个数，`Y` 是它们的平均值，精确到小数点后 2 位。如果平均值无法计算，则用 `Undefined` 替换 `Y`。如果 `K` 为 1，则输出 `The average of 1 number is Y`。
+
+### 输入样例 1：
+
+    7
+    5 -3.2 aaa 9999 2.3.4 7.123 2.35
+    
+
+### 输出样例 1：
+
+    ERROR: aaa is not a legal number
+    ERROR: 9999 is not a legal number
+    ERROR: 2.3.4 is not a legal number
+    ERROR: 7.123 is not a legal number
+    The average of 3 numbers is 1.38
+    
+
+### 输入样例 2：
+
+    2
+    aaa -9999
+    
+
+### 输出样例 2：
+
+    ERROR: aaa is not a legal number
+    ERROR: -9999 is not a legal number
+    The average of 0 numbers is Undefined
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+#include&lt;math.h&gt;
+#include&lt;algorithm&gt;
+#include&lt;cstdio&gt;
+//第三个测试点为K=1时 输出的是number而不是numbers
+//第四个测试点是边界值的考察
+using namespace std;
+
+//将字符串中小数点前面的字符转换为整数
+int strToNum(string s1){
+    int len = s1.length();
+    int num = 0;
+    reverse(s1.begin(),s1.end());
+    while(len &gt; 0){
+        num += (s1\[len-1\] - &#x27;0&#x27;)*round(pow(10,len-1));
+        len--;
+    }
+    return num;
+}
+
+//将小数点后面的小数转换为小数 例如可以将213 转换为0.213
+float strToPoint(string s1){
+    int len = s1.length();
+    float num = 0;
+    int i = 0;
+    while(i &lt; len){
+        num += (s1\[i\] - &#x27;0&#x27;)\*pow(10,(i+1)\*-1);
+        i++;
+    }
+    return num;
+}
+
+//判断是否每个输入的数据均为数字 小数点除外
+bool IsNum(string s1){
+    bool flag = true;
+    for(int i=0;i&lt;s1.length();i++){
+        if(s1\[i\] &lt; &#x27;0&#x27; || s1\[i\] &gt; &#x27;9&#x27;){
+            if(s1\[i\] != &#x27;.&#x27;){
+                flag = false;
+                break;
+            }
+        }
+    }
+    return flag;
+}
+
+int main(){
+    int num,sum_num=0;
+    double sum=0;
+    cin&gt;&gt;num;
+    for(int i=0;i&lt;num;i++){
+        int index = -1; //小数点下标
+        bool fu = false; //负数标志
+        bool point = false; //小数标志
+        bool legal = false; //是否合法标志
+        string s1,s2,front\_point,back\_point;
+        cin&gt;&gt;s2;
+        if(s2\[0\] == &#x27;-&#x27;){
+            s1 = s2.substr(1,s2.length());
+            fu = true;
+        }
+        else{
+            s1 = s2;
+        }
+        //cout&lt;&lt;i&lt;&lt;endl;
+        if(IsNum(s1)){
+            //小数处理
+            //cout&lt;&lt;count(s1.begin(),s1.end(),&#x27;.&#x27;)&lt;&lt;endl;
+            if(count(s1.begin(),s1.end(),&#x27;.&#x27;) == 1){ //带小数的要考虑边界值
+                //cout&lt;&lt;&quot;qwe&quot;&lt;&lt;endl;
+                point = true;
+                index = s1.find(&#x27;.&#x27;);
+                front_point = s1.substr(0,index);
+                back_point = s1.substr(index+1,s1.length()-index-1);
+                if(back_point.length() &lt;= 2){
+                    int temp1 = strToNum(front_point);
+                    double temp2 = strToPoint(back_point);
+                    double t = temp1+temp2;
+                    if(fu){
+                        t = t*-1;
+                    }
+                    if(t&gt;=-1000 &amp;&amp; t&lt;=1000){
+                        sum += t;
+                        sum_num++;
+                        legal = true;
+                    }
+                }
+            }
+            //整数处理
+            else{
+                //cout&lt;&lt;&quot;asd&quot;&lt;&lt;endl;
+                int temp = strToNum(s1);
+                if(fu){
+                    temp = temp * -1;
+                }
+                if(temp&gt;=-1000 &amp;&amp; temp&lt;=1000){
+                    sum += temp;
+                    sum_num++;
+                    legal = true;
+                }
+            }
+        }
+        if(!legal){
+            cout&lt;&lt;&quot;ERROR: &quot;&lt;&lt;s2&lt;&lt;&quot; is not a legal number&quot;&lt;&lt;endl;
+        }
+    }
+    if(sum_num == 0){
+        cout&lt;&lt;&quot;The average of 0 numbers is Undefined&quot;&lt;&lt;endl;
+    }
+    else if(sum_num == 1){
+        cout&lt;&lt;&quot;The average of 1 number is &quot;;
+        printf(&quot;%0.2f\\n&quot;,sum);
+    }
+    else{
+        cout&lt;&lt;&quot;The average of &quot;&lt;&lt;sum_num&lt;&lt;&quot; numbers is &quot;;
+        printf(&quot;%0.2f\\n&quot;,double(sum/sum_num));
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1054 求平均值 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805272659214336" rel="noreferrer">原文地址</a></p>
+<p>本题的基本要求非常简单：给定 N 个实数，计算它们的平均值。但复杂的是有些输入数据可能是非法的。一个“合法”的输入是 [−1000,1000] 区间内的实数，并且最多精确到小数点后 2 位。当你计算平均值的时候，不能把那些非法的数据算在内。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出正整数 N（≤100）。随后一行给出 N 个实数，数字间以一个空格分隔。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>对每个非法输入，在一行中输出 <code>ERROR: X is not a legal number</code>，其中 <code>X</code> 是输入。最后在一行中输出结果：<code>The average of K numbers is Y</code>，其中 <code>K</code> 是合法输入的个数，<code>Y</code> 是它们的平均值，精确到小数点后 2 位。如果平均值无法计算，则用 <code>Undefined</code> 替换 <code>Y</code>。如果 <code>K</code> 为 1，则输出 <code>The average of 1 number is Y</code>。</p>
+<h3><a>¶</a>输入样例 1：</h3>
+<pre><code>7
+5 -3.2 aaa 9999 2.3.4 7.123 2.35
+</code></pre>
+<h3><a>¶</a>输出样例 1：</h3>
+<pre><code>ERROR: aaa is not a legal number
+ERROR: 9999 is not a legal number
+ERROR: 2.3.4 is not a legal number
+ERROR: 7.123 is not a legal number
+The average of 3 numbers is 1.38
+</code></pre>
+<h3><a>¶</a>输入样例 2：</h3>
+<pre><code>2
+aaa -9999
+</code></pre>
+<h3><a>¶</a>输出样例 2：</h3>
+<pre><code>ERROR: aaa is not a legal number
+ERROR: -9999 is not a legal number
+The average of 0 numbers is Undefined
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br>#include&lt;math.h&gt;<br>#include&lt;algorithm&gt;<br>#include&lt;cstdio&gt;<br>//第三个测试点为K=1时 输出的是number而不是numbers<br>//第四个测试点是边界值的考察<br>using namespace std;<br><br>//将字符串中小数点前面的字符转换为整数<br>int strToNum(string s1){<br>    int len = s1.length();<br>    int num = 0;<br>    reverse(s1.begin(),s1.end());<br>    while(len &gt; 0){<br>        num += (s1\[len-1\] - '0')*round(pow(10,len-1));<br>        len--;<br>    }<br>    return num;<br>}<br><br>//将小数点后面的小数转换为小数 例如可以将213 转换为0.213<br>float strToPoint(string s1){<br>    int len = s1.length();<br>    float num = 0;<br>    int i = 0;<br>    while(i &lt; len){<br>        num += (s1\[i\] - '0')\*pow(10,(i+1)\*-1);<br>        i++;<br>    }<br>    return num;<br>}<br><br>//判断是否每个输入的数据均为数字 小数点除外<br>bool IsNum(string s1){<br>    bool flag = true;<br>    for(int i=0;i&lt;s1.length();i++){<br>        if(s1\[i\] &lt; '0' || s1\[i\] &gt; '9'){<br>            if(s1\[i\] != '.'){<br>                flag = false;<br>                break;<br>            }<br>        }<br>    }<br>    return flag;<br>}<br><br>int main(){<br>    int num,sum_num=0;<br>    double sum=0;<br>    cin&gt;&gt;num;<br>    for(int i=0;i&lt;num;i++){<br>        int index = -1; //小数点下标<br>        bool fu = false; //负数标志<br>        bool point = false; //小数标志<br>        bool legal = false; //是否合法标志<br>        string s1,s2,front\_point,back\_point;<br>        cin&gt;&gt;s2;<br>        if(s2\[0\] == '-'){<br>            s1 = s2.substr(1,s2.length());<br>            fu = true;<br>        }<br>        else{<br>            s1 = s2;<br>        }<br>        //cout&lt;&lt;i&lt;&lt;endl;<br>        if(IsNum(s1)){<br>            //小数处理<br>            //cout&lt;&lt;count(s1.begin(),s1.end(),'.')&lt;&lt;endl;<br>            if(count(s1.begin(),s1.end(),'.') == 1){ //带小数的要考虑边界值<br>                //cout&lt;&lt;"qwe"&lt;&lt;endl;<br>                point = true;<br>                index = s1.find('.');<br>                front_point = s1.substr(0,index);<br>                back_point = s1.substr(index+1,s1.length()-index-1);<br>                if(back_point.length() &lt;= 2){<br>                    int temp1 = strToNum(front_point);<br>                    double temp2 = strToPoint(back_point);<br>                    double t = temp1+temp2;<br>                    if(fu){<br>                        t = t*-1;<br>                    }<br>                    if(t&gt;=-1000 &amp;&amp; t&lt;=1000){<br>                        sum += t;<br>                        sum_num++;<br>                        legal = true;<br>                    }<br>                }<br>            }<br>            //整数处理<br>            else{<br>                //cout&lt;&lt;"asd"&lt;&lt;endl;<br>                int temp = strToNum(s1);<br>                if(fu){<br>                    temp = temp * -1;<br>                }<br>                if(temp&gt;=-1000 &amp;&amp; temp&lt;=1000){<br>                    sum += temp;<br>                    sum_num++;<br>                    legal = true;<br>                }<br>            }<br>        }<br>        if(!legal){<br>            cout&lt;&lt;"ERROR: "&lt;&lt;s2&lt;&lt;" is not a legal number"&lt;&lt;endl;<br>        }<br>    }<br>    if(sum_num == 0){<br>        cout&lt;&lt;"The average of 0 numbers is Undefined"&lt;&lt;endl;<br>    }<br>    else if(sum_num == 1){<br>        cout&lt;&lt;"The average of 1 number is ";<br>        printf("%0.2f\\n",sum);<br>    }<br>    else{<br>        cout&lt;&lt;"The average of "&lt;&lt;sum_num&lt;&lt;" numbers is ";<br>        printf("%0.2f\\n",double(sum/sum_num));<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1055-yi-ji-1/index.html">Pat_1055（乙级） ↗</a><a href="../../../../2019/03/18/pat-1053-yi-ji-1/index.html">Pat_1053（乙级） ↗</a><a href="../../../../2019/03/18/pat-1056-yi-ji-1/index.html">Pat_1056（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>管理登录 · StriveZs</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/login.css">
+<script src="/login.js" defer></script>
+</head>
+<body>
+<main>
+  <header><img src="/mark.svg" alt="" width="40" height="40">StriveZs</header>
+  <section>
+    <h1>登录管理后台</h1>
+    <form id="request">
+      <label for="email">管理员邮箱</label>
+      <input id="email" autocomplete="email" type="email" placeholder="输入邮箱地址" maxlength="254" required>
+      <button>发送验证码</button>
+      <button type="button" id="have" hidden>已有验证码</button>
+    </form>
+    <form id="verify" hidden>
+      <label for="code">邮箱验证码</label>
+      <input id="code" inputmode="numeric" autocomplete="one-time-code" placeholder="8 位数字" pattern="[0-9]{8}" maxlength="8" required>
+      <button>验证并登录</button>
+      <button type="button" id="again">重新发送</button>
+      <button type="button" id="edit">修改邮箱</button>
+    </form>
+    <p id="status" role="status">仅限站点管理员使用。验证码 5 分钟内有效。</p>
+    <noscript>请启用 JavaScript 后登录。</noscript>
+  </section>
+  <a href="https://strivezs.com/">← 返回主站</a>
+</main>
+</body></html>

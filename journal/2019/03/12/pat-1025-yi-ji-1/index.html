@@ -1,0 +1,190 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1025（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1025-yi-ji-1/">
+<meta name="description" content="Pat_1025（乙级） · PAT。1025 反转链表 （25 分） 原文地址 给定一个常数 K 以及一个单链表 L，请编写程序将 L 中每 K 个结点反转。例如：给定 L 为 1→2→3→4→5→6，K 为 3，则输出应该为 3→2→1→6→5→4；如果 K 为 4，则输出应该为 4→3→2→1→5→6，">
+<meta property="og:title" content="Pat_1025（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1025（乙级） · PAT。1025 反转链表 （25 分） 原文地址 给定一个常数 K 以及一个单链表 L，请编写程序将 L 中每 K 个结点反转。例如：给定 L 为 1→2→3→4→5→6，K 为 3，则输出应该为 3→2→1→6→5→4；如果 K 为 4，则输出应该为 4→3→2→1→5→6，">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1025-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1025（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1025（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1025（乙级） · PAT。1025 反转链表 （25 分） 原文地址 给定一个常数 K 以及一个单链表 L，请编写程序将 L 中每 K 个结点反转。例如：给定 L 为 1→2→3→4→5→6，K 为 3，则输出应该为 3→2→1→6→5→4；如果 K 为 4，则输出应该为 4→3→2→1→5→6，">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1025-yi-ji-1/","name":"Pat_1025（乙级） · StriveZs 的研究手记","description":"Pat_1025（乙级） · PAT。1025 反转链表 （25 分） 原文地址 给定一个常数 K 以及一个单链表 L，请编写程序将 L 中每 K 个结点反转。例如：给定 L 为 1→2→3→4→5→6，K 为 3，则输出应该为 3→2→1→6→5→4；如果 K 为 4，则输出应该为 4→3→2→1→5→6，","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1025（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1025-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1025（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1025（乙级）"># Pat_1025（乙级）
+
+1025 反转链表 （25 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805296180871168)
+
+给定一个常数 K 以及一个单链表 L，请编写程序将 L 中每 K 个结点反转。例如：给定 L 为 1→2→3→4→5→6，K 为 3，则输出应该为 3→2→1→6→5→4；如果 K 为 4，则输出应该为 4→3→2→1→5→6，即最后不到 K 个元素不反转。
+
+### 输入格式：
+
+每个输入包含 1 个测试用例。每个测试用例第 1 行给出第 1 个结点的地址、结点总个数正整数 N (≤10​5​​)、以及正整数 K (≤N)，即要求反转的子链结点的个数。结点的地址是 5 位非负整数，NULL 地址用 −1 表示。 接下来有 N 行，每行格式为：
+
+    Address Data Next
+    
+
+其中 `Address` 是结点地址，`Data` 是该结点保存的整数数据，`Next` 是下一结点的地址。
+
+### 输出格式：
+
+对每个测试用例，顺序输出反转后的链表，其上每个结点占一行，格式与输入相同。
+
+### 输入样例：
+
+    00100 6 4
+    00000 4 99999
+    00100 1 12309
+    68237 6 -1
+    33218 3 00000
+    99999 5 68237
+    12309 2 33218
+    
+
+### 输出样例：
+
+    00000 4 33218
+    33218 3 12309
+    12309 2 00100
+    00100 1 99999
+    99999 5 68237
+    68237 6 -1
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;map&gt;
+#include&lt;algorithm&gt;
+
+/*这里一定要注意 对于链表的排序 一定不能使用排序算法  应该采用map类似字典的方式去寻找下一个节点
+对于逆序的话则是采用reverse来进行高效的逆置*/
+using namespace std;
+
+struct Node{
+    string address;
+    int data;
+    string next;
+};
+
+void sorted(Node nodes\[\],int num){
+    string s1,s2;
+    int t;
+    for(int i=0;i&lt;num-1;i++){
+        for(int j = i+1;j&lt;num;j++){
+            if(nodes\[i\].next == nodes\[j\].address){
+                s1 = nodes\[i+1\].address;
+                t = nodes\[i+1\].data;
+                s2 = nodes\[i+1\].next;
+                nodes\[i+1\].address = nodes\[j\].address;
+                nodes\[i+1\].data = nodes\[j\].data;
+                nodes\[i+1\].next = nodes\[j\].next;
+                nodes\[j\].address = s1;
+                nodes\[j\].data = t;
+                nodes\[j\].next = s2;
+            }
+        }
+    }
+}
+
+int main(){
+    map&lt;string,Node&gt; qwe;
+    string start;
+    int num,temp;
+    cin&gt;&gt;start&gt;&gt;num&gt;&gt;temp;
+    Node nodes\[num\];
+    for(int i=0;i&lt;num;i++){
+        string s1,s2,s3,s4;
+        int t,t1;
+        cin&gt;&gt;s1&gt;&gt;t&gt;&gt;s2;
+        qwe\[s1\].data = t;
+        qwe\[s1\].next = s2;
+    }
+    int num1=0;
+    for(int i=0;i&lt;num;i++){
+        nodes\[i\] = {start,qwe\[start\].data,&quot;0&quot;};
+        start = qwe\[start\].next;
+        if(start == &quot;-1&quot;){
+            num1 = i+1;
+            break;
+        }
+    }
+    //sorted(nodes,num);
+    /*cout&lt;&lt;endl;
+    for(int i=0;i&lt;num1;i++){
+        cout&lt;&lt;nodes\[i\].address&lt;&lt;&quot; &quot;&lt;&lt;nodes\[i\].data&lt;&lt;&quot; &quot;&lt;&lt;nodes\[i\].next&lt;&lt;endl;
+    }
+    cout&lt;&lt;endl;*/
+    if(temp &gt; num1){ //不足temp个的情况
+        for(int i=0;i&lt;num1;i++){
+            cout&lt;&lt;nodes\[i\].address&lt;&lt;&quot; &quot;&lt;&lt;nodes\[i\].data&lt;&lt;&quot; &quot;&lt;&lt;nodes\[i\].next&lt;&lt;endl;
+        }
+    }
+    else if(temp == num1){
+        reverse(nodes,nodes+num1);
+        for(int i=0;i&lt;num1;i++){
+            if(i == num1-1){
+                cout&lt;&lt;nodes\[i\].address&lt;&lt;&quot; &quot;&lt;&lt;nodes\[i\].data&lt;&lt;&quot; -1&quot;&lt;&lt;endl;
+            }
+            else{
+                cout&lt;&lt;nodes\[i\].address&lt;&lt;&quot; &quot;&lt;&lt;nodes\[i\].data&lt;&lt;&quot; &quot;&lt;&lt;nodes\[i+1\].address&lt;&lt;endl;
+            }
+        }
+    }
+    else{
+        int sum,rez,m,n,step=0;
+        sum = num1 / temp; //总共sum次反转
+        rez = num1 % temp; //剩余rez个不反转
+        for(int i=0;i&lt;sum;i++){
+            m = i * temp;
+            n = (i + 1) * temp;
+            reverse(nodes+m,nodes+n);
+        }
+        for(int i=0;i&lt;num1;i++){
+            if(i == num1-1){
+                cout&lt;&lt;nodes\[i\].address&lt;&lt;&quot; &quot;&lt;&lt;nodes\[i\].data&lt;&lt;&quot; -1&quot;&lt;&lt;endl;
+            }
+            else{
+                cout&lt;&lt;nodes\[i\].address&lt;&lt;&quot; &quot;&lt;&lt;nodes\[i\].data&lt;&lt;&quot; &quot;&lt;&lt;nodes\[i+1\].address&lt;&lt;endl;
+            }
+        }
+    }
+}
+```
+</textarea></div><article><p>1025 反转链表 （25 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805296180871168" rel="noreferrer">原文地址</a></p>
+<p>给定一个常数 K 以及一个单链表 L，请编写程序将 L 中每 K 个结点反转。例如：给定 L 为 1→2→3→4→5→6，K 为 3，则输出应该为 3→2→1→6→5→4；如果 K 为 4，则输出应该为 4→3→2→1→5→6，即最后不到 K 个元素不反转。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>每个输入包含 1 个测试用例。每个测试用例第 1 行给出第 1 个结点的地址、结点总个数正整数 N (≤10​5​​)、以及正整数 K (≤N)，即要求反转的子链结点的个数。结点的地址是 5 位非负整数，NULL 地址用 −1 表示。 接下来有 N 行，每行格式为：</p>
+<pre><code>Address Data Next
+</code></pre>
+<p>其中 <code>Address</code> 是结点地址，<code>Data</code> 是该结点保存的整数数据，<code>Next</code> 是下一结点的地址。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>对每个测试用例，顺序输出反转后的链表，其上每个结点占一行，格式与输入相同。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>00100 6 4
+00000 4 99999
+00100 1 12309
+68237 6 -1
+33218 3 00000
+99999 5 68237
+12309 2 33218
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>00000 4 33218
+33218 3 12309
+12309 2 00100
+00100 1 99999
+99999 5 68237
+68237 6 -1
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;map&gt;<br>#include&lt;algorithm&gt;<br><br>/*这里一定要注意 对于链表的排序 一定不能使用排序算法  应该采用map类似字典的方式去寻找下一个节点<br>对于逆序的话则是采用reverse来进行高效的逆置*/<br>using namespace std;<br><br>struct Node{<br>    string address;<br>    int data;<br>    string next;<br>};<br><br>void sorted(Node nodes\[\],int num){<br>    string s1,s2;<br>    int t;<br>    for(int i=0;i&lt;num-1;i++){<br>        for(int j = i+1;j&lt;num;j++){<br>            if(nodes\[i\].next == nodes\[j\].address){<br>                s1 = nodes\[i+1\].address;<br>                t = nodes\[i+1\].data;<br>                s2 = nodes\[i+1\].next;<br>                nodes\[i+1\].address = nodes\[j\].address;<br>                nodes\[i+1\].data = nodes\[j\].data;<br>                nodes\[i+1\].next = nodes\[j\].next;<br>                nodes\[j\].address = s1;<br>                nodes\[j\].data = t;<br>                nodes\[j\].next = s2;<br>            }<br>        }<br>    }<br>}<br><br>int main(){<br>    map&lt;string,Node&gt; qwe;<br>    string start;<br>    int num,temp;<br>    cin&gt;&gt;start&gt;&gt;num&gt;&gt;temp;<br>    Node nodes\[num\];<br>    for(int i=0;i&lt;num;i++){<br>        string s1,s2,s3,s4;<br>        int t,t1;<br>        cin&gt;&gt;s1&gt;&gt;t&gt;&gt;s2;<br>        qwe\[s1\].data = t;<br>        qwe\[s1\].next = s2;<br>    }<br>    int num1=0;<br>    for(int i=0;i&lt;num;i++){<br>        nodes\[i\] = {start,qwe\[start\].data,"0"};<br>        start = qwe\[start\].next;<br>        if(start == "-1"){<br>            num1 = i+1;<br>            break;<br>        }<br>    }<br>    //sorted(nodes,num);<br>    /*cout&lt;&lt;endl;<br>    for(int i=0;i&lt;num1;i++){<br>        cout&lt;&lt;nodes\[i\].address&lt;&lt;" "&lt;&lt;nodes\[i\].data&lt;&lt;" "&lt;&lt;nodes\[i\].next&lt;&lt;endl;<br>    }<br>    cout&lt;&lt;endl;*/<br>    if(temp &gt; num1){ //不足temp个的情况<br>        for(int i=0;i&lt;num1;i++){<br>            cout&lt;&lt;nodes\[i\].address&lt;&lt;" "&lt;&lt;nodes\[i\].data&lt;&lt;" "&lt;&lt;nodes\[i\].next&lt;&lt;endl;<br>        }<br>    }<br>    else if(temp == num1){<br>        reverse(nodes,nodes+num1);<br>        for(int i=0;i&lt;num1;i++){<br>            if(i == num1-1){<br>                cout&lt;&lt;nodes\[i\].address&lt;&lt;" "&lt;&lt;nodes\[i\].data&lt;&lt;" -1"&lt;&lt;endl;<br>            }<br>            else{<br>                cout&lt;&lt;nodes\[i\].address&lt;&lt;" "&lt;&lt;nodes\[i\].data&lt;&lt;" "&lt;&lt;nodes\[i+1\].address&lt;&lt;endl;<br>            }<br>        }<br>    }<br>    else{<br>        int sum,rez,m,n,step=0;<br>        sum = num1 / temp; //总共sum次反转<br>        rez = num1 % temp; //剩余rez个不反转<br>        for(int i=0;i&lt;sum;i++){<br>            m = i * temp;<br>            n = (i + 1) * temp;<br>            reverse(nodes+m,nodes+n);<br>        }<br>        for(int i=0;i&lt;num1;i++){<br>            if(i == num1-1){<br>                cout&lt;&lt;nodes\[i\].address&lt;&lt;" "&lt;&lt;nodes\[i\].data&lt;&lt;" -1"&lt;&lt;endl;<br>            }<br>            else{<br>                cout&lt;&lt;nodes\[i\].address&lt;&lt;" "&lt;&lt;nodes\[i\].data&lt;&lt;" "&lt;&lt;nodes\[i+1\].address&lt;&lt;endl;<br>            }<br>        }<br>    }<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1026-yi-ji-1/index.html">Pat_1026（乙级） ↗</a><a href="../../../../2019/03/12/pat-1024-yi-ji-1/index.html">Pat_1024（乙级） ↗</a><a href="../../../../2019/03/12/pat-1027-yi-ji-1/index.html">Pat_1027（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

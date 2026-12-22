@@ -1,0 +1,141 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.50 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/03/10/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E9%A2%98/">
+<meta name="description" content="LeetCode No.50 · 编程、LeetCode、OJ。LeetCode第五十题 ¶ 题目描述 现 pow(x, n) ，即计算 x 的 n 次幂函数（即，xn）。 示例 1： 输入：x = 2.00000, n = 10 输出：1024.00000 示例 2： 输入：x = 2.10000, n =">
+<meta property="og:title" content="LeetCode No.50 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.50 · 编程、LeetCode、OJ。LeetCode第五十题 ¶ 题目描述 现 pow(x, n) ，即计算 x 的 n 次幂函数（即，xn）。 示例 1： 输入：x = 2.00000, n = 10 输出：1024.00000 示例 2： 输入：x = 2.10000, n =">
+<meta property="og:url" content="https://strivezs.com/2021/03/10/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.50 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.50 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.50 · 编程、LeetCode、OJ。LeetCode第五十题 ¶ 题目描述 现 pow(x, n) ，即计算 x 的 n 次幂函数（即，xn）。 示例 1： 输入：x = 2.00000, n = 10 输出：1024.00000 示例 2： 输入：x = 2.10000, n =">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/03/10/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E9%A2%98/","name":"LeetCode No.50 · StriveZs 的研究手记","description":"LeetCode No.50 · 编程、LeetCode、OJ。LeetCode第五十题 ¶ 题目描述 现 pow(x, n) ，即计算 x 的 n 次幂函数（即，xn）。 示例 1： 输入：x = 2.00000, n = 10 输出：1024.00000 示例 2： 输入：x = 2.10000, n =","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.50","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/03/10/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E9%A2%98/","datePublished":"2021-03-10"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.03.10　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.50</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.50"># LeetCode No.50
+
+# LeetCode第五十题
+## 题目描述
+现 pow(x, n) ，即计算 x 的 n 次幂函数（即，xn）。
+
+ 
+```
+示例 1：
+
+输入：x = 2.00000, n = 10
+输出：1024.00000
+示例 2：
+
+输入：x = 2.10000, n = 3
+输出：9.26100
+示例 3：
+
+输入：x = 2.00000, n = -2
+输出：0.25000
+解释：2-2 = 1/22 = 1/4 = 0.25
+ 
+
+提示：
+
+-100.0 &lt; x &lt; 100.0
+-231 &lt;= n &lt;= 231-1
+-104 &lt;= xn &lt;= 104
+```
+## 代码
+```
+class Solution(object):
+    def TimeOut(self, x, n):
+        &quot;&quot;&quot;
+        :type x: float
+        :type n: int
+        :rtype: float
+
+        核心思想:
+                1. 第一种方法，有一个测试用例超时了
+                如果n小于0的话，则使用1/x，重复n次
+                如果n大于0的话，则使用1*x 重复n次
+                如果n等于0的话，返回1
+                注意结果要保留5位小数, 结果类型为float
+
+                2. 第二种方法，采用快速幂方法
+        &quot;&quot;&quot;
+        if n == 0:
+            return 1.0000
+
+        result = float(1.0000)
+        flag = True
+        if n &lt; 0:
+            flag = False
+        for i in range(abs(n)):
+            if flag:
+                result = result * x
+            else:
+                result = result / x
+
+        return float(format(result,&#x27;.5f&#x27;))
+
+    def myPow(self, x, n):
+        &quot;&quot;&quot;
+        :type x: float
+        :type n: int
+        :rtype: float
+
+        核心思想:
+                1. 第一种方法，有一个测试用例超时了
+                如果n小于0的话，则使用1/x，重复n次
+                如果n大于0的话，则使用1*x 重复n次
+                如果n等于0的话，返回1
+                注意结果要保留5位小数, 结果类型为float
+
+                2. 第二种方法，采用快速幂方法
+                快速幂算法能帮我们算出指数非常大的幂，传统的求幂算法之所以时间复杂度非常高（为O(指数n)），
+                就是因为当指数n非常大的时候，需要执行的循环操作次数也非常大。
+                所以我们快速幂算法的核心思想就是每一步都把指数分成两半，而相应的底数做平方运算。
+                这样不仅能把非常大的指数给不断变小，所需要执行的循环次数也变小，而最后表示的结果却一直不会变。
+
+                3^10=3*3*3*3*3*3*3*3*3*3
+
+                //尽量想办法把指数变小来，这里的指数为10
+
+                3^10=(3*3)*(3*3)*(3*3)*(3*3)*(3*3)
+
+                3^10=(3*3)^5
+
+                3^10=9^5
+        &quot;&quot;&quot;
+        # 由于python递归和其他语言的递归调用方式不用，因此需要单独声明一个新的函数来进行递归调用
+        def call_pow(x,n):
+            # 采用递归方式调用
+            if n == 0:
+                return 1.0
+            elif n &gt; 0 and n % 2 == 0:  # 如果指数可以被2取余为0，则x变平方 指数除2  比如: 3^4 变成(3^2)^2 = (3*3)^2
+                return call_pow(x * x, n / 2)
+            elif n &gt; 0:
+                return call_pow(x, n - 1)*x  # 如果n不能被2整除，则减一
+            else:
+                return 1 / call_pow(x, -n)  # 单独处理n为负数的情况
+
+        return float(format(call_pow(x,n),&#x27;.5f&#x27;))
+
+
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.myPow(x = 8.88023, n = 3))
+```
+</textarea></div><article><h1>LeetCode第五十题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>现 pow(x, n) ，即计算 x 的 n 次幂函数（即，xn）。</p>
+<p></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：x = 2.00000, n = 10<br>输出：1024.00000<br>示例 2：<br><br>输入：x = 2.10000, n = 3<br>输出：9.26100<br>示例 3：<br><br>输入：x = 2.00000, n = -2<br>输出：0.25000<br>解释：2-2 = 1/22 = 1/4 = 0.25<br> <br><br>提示：<br><br>-100.0 &lt; x &lt; 100.0<br>-231 &lt;= n &lt;= 231-1<br>-104 &lt;= xn &lt;= 104<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def TimeOut(self, x, n):<br>        """<br>        :type x: float<br>        :type n: int<br>        :rtype: float<br><br>        核心思想:<br>                1. 第一种方法，有一个测试用例超时了<br>                如果n小于0的话，则使用1/x，重复n次<br>                如果n大于0的话，则使用1*x 重复n次<br>                如果n等于0的话，返回1<br>                注意结果要保留5位小数, 结果类型为float<br><br>                2. 第二种方法，采用快速幂方法<br>        """<br>        if n == 0:<br>            return 1.0000<br><br>        result = float(1.0000)<br>        flag = True<br>        if n &lt; 0:<br>            flag = False<br>        for i in range(abs(n)):<br>            if flag:<br>                result = result * x<br>            else:<br>                result = result / x<br><br>        return float(format(result,'.5f'))<br><br>    def myPow(self, x, n):<br>        """<br>        :type x: float<br>        :type n: int<br>        :rtype: float<br><br>        核心思想:<br>                1. 第一种方法，有一个测试用例超时了<br>                如果n小于0的话，则使用1/x，重复n次<br>                如果n大于0的话，则使用1*x 重复n次<br>                如果n等于0的话，返回1<br>                注意结果要保留5位小数, 结果类型为float<br><br>                2. 第二种方法，采用快速幂方法<br>                快速幂算法能帮我们算出指数非常大的幂，传统的求幂算法之所以时间复杂度非常高（为O(指数n)），<br>                就是因为当指数n非常大的时候，需要执行的循环操作次数也非常大。<br>                所以我们快速幂算法的核心思想就是每一步都把指数分成两半，而相应的底数做平方运算。<br>                这样不仅能把非常大的指数给不断变小，所需要执行的循环次数也变小，而最后表示的结果却一直不会变。<br><br>                3^10=3*3*3*3*3*3*3*3*3*3<br><br>                //尽量想办法把指数变小来，这里的指数为10<br><br>                3^10=(3*3)*(3*3)*(3*3)*(3*3)*(3*3)<br><br>                3^10=(3*3)^5<br><br>                3^10=9^5<br>        """<br>        # 由于python递归和其他语言的递归调用方式不用，因此需要单独声明一个新的函数来进行递归调用<br>        def call_pow(x,n):<br>            # 采用递归方式调用<br>            if n == 0:<br>                return 1.0<br>            elif n &gt; 0 and n % 2 == 0:  # 如果指数可以被2取余为0，则x变平方 指数除2  比如: 3^4 变成(3^2)^2 = (3*3)^2<br>                return call_pow(x * x, n / 2)<br>            elif n &gt; 0:<br>                return call_pow(x, n - 1)*x  # 如果n不能被2整除，则减一<br>            else:<br>                return 1 / call_pow(x, -n)  # 单独处理n为负数的情况<br><br>        return float(format(call_pow(x,n),'.5f'))<br><br><br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.myPow(x = 8.88023, n = 3))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/03/11/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E4%B8%80%E9%A2%98/index.html">LeetCode No.51 ↗</a><a href="../../../../2021/03/09/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B9%9D%E9%A2%98/index.html">LeetCode No.49 ↗</a><a href="../../../../2021/03/12/LeetCode%E7%AC%AC%E4%BA%94%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.52 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

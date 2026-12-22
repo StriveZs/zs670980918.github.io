@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1074（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1074-yi-ji-1/">
+<meta name="description" content="Pat_1074（乙级） · PAT。1074 宇宙无敌加法器 （20 分) 原文地址 地球人习惯使用十进制数，并且默认一个数字的每一位都是十进制的。而在 PAT 星人开挂的世界里，每个数字的每一位都是不同进制的，这种神奇的数字称为“PAT数”。每个 PAT 星人都必须熟记各位数字的进制表，例如“……0527">
+<meta property="og:title" content="Pat_1074（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1074（乙级） · PAT。1074 宇宙无敌加法器 （20 分) 原文地址 地球人习惯使用十进制数，并且默认一个数字的每一位都是十进制的。而在 PAT 星人开挂的世界里，每个数字的每一位都是不同进制的，这种神奇的数字称为“PAT数”。每个 PAT 星人都必须熟记各位数字的进制表，例如“……0527">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1074-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1074（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1074（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1074（乙级） · PAT。1074 宇宙无敌加法器 （20 分) 原文地址 地球人习惯使用十进制数，并且默认一个数字的每一位都是十进制的。而在 PAT 星人开挂的世界里，每个数字的每一位都是不同进制的，这种神奇的数字称为“PAT数”。每个 PAT 星人都必须熟记各位数字的进制表，例如“……0527">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1074-yi-ji-1/","name":"Pat_1074（乙级） · StriveZs 的研究手记","description":"Pat_1074（乙级） · PAT。1074 宇宙无敌加法器 （20 分) 原文地址 地球人习惯使用十进制数，并且默认一个数字的每一位都是十进制的。而在 PAT 星人开挂的世界里，每个数字的每一位都是不同进制的，这种神奇的数字称为“PAT数”。每个 PAT 星人都必须熟记各位数字的进制表，例如“……0527","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1074（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1074-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1074（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1074（乙级）"># Pat_1074（乙级）
+
+1074 宇宙无敌加法器 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805263297527808)
+
+地球人习惯使用十进制数，并且默认一个数字的每一位都是十进制的。而在 PAT 星人开挂的世界里，每个数字的每一位都是不同进制的，这种神奇的数字称为“PAT数”。每个 PAT 星人都必须熟记各位数字的进制表，例如“……0527”就表示最低位是 7 进制数、第 2 位是 2 进制数、第 3 位是 5 进制数、第 4 位是 10 进制数，等等。每一位的进制 d 或者是 0（表示十进制）、或者是 \[2，9\] 区间内的整数。理论上这个进制表应该包含无穷多位数字，但从实际应用出发，PAT 星人通常只需要记住前 20 位就够用了，以后各位默认为 10 进制。 在这样的数字系统中，即使是简单的加法运算也变得不简单。例如对应进制表“0527”，该如何计算“6203 + 415”呢？我们得首先计算最低位：3 + 5 = 8；因为最低位是 7 进制的，所以我们得到 1 和 1 个进位。第 2 位是：0 + 1 + 1（进位）= 2；因为此位是 2 进制的，所以我们得到 0 和 1 个进位。第 3 位是：2 + 4 + 1（进位）= 7；因为此位是 5 进制的，所以我们得到 2 和 1 个进位。第 4 位是：6 + 1（进位）= 7；因为此位是 10 进制的，所以我们就得到 7。最后我们得到：6203 + 415 = 7201。
+
+### 输入格式：
+
+输入首先在第一行给出一个 N 位的进制表（0 &lt; N ≤ 20），以回车结束。 随后两行，每行给出一个不超过 N 位的非负的 PAT 数。
+
+### 输出格式：
+
+在一行中输出两个 PAT 数之和。
+
+### 输入样例：
+
+    30527
+    06203
+    415
+    
+
+### 输出样例：
+
+    7201
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+
+int main(){
+    string pat,num1,num2,result=&quot;&quot;;
+    cin&gt;&gt;pat&gt;&gt;num1&gt;&gt;num2;
+    int num;
+    num = pat.length() - num1.length();
+    string tt(num,&#x27;0&#x27;);
+    num1 = tt + num1;
+    num = pat.length() - num2.length();
+    string tt1(num,&#x27;0&#x27;);
+    num2 = tt1 + num2;
+    reverse(pat.begin(),pat.end());
+    reverse(num1.begin(),num1.end());
+    reverse(num2.begin(),num2.end());
+    int flag = 0; //进位标志
+    for(int i=0;i&lt;num1.length();i++){
+        int jinzhi;
+        if(pat\[i\] == &#x27;d&#x27;){
+            jinzhi = 0;
+        }
+        else{
+            jinzhi = pat\[i\] - &#x27;0&#x27;;
+        }
+        int t1,t2;
+        t1 = num1\[i\] - &#x27;0&#x27;;
+        t2 = num2\[i\] - &#x27;0&#x27;;
+        if(jinzhi == 0){
+            jinzhi = 10;
+            result += (((t1+t2+flag)%jinzhi) + &#x27;0&#x27;);
+            flag = (t1+t2+flag)/jinzhi;
+        }
+        else{
+            result += (((t1+t2+flag)%jinzhi) + &#x27;0&#x27;);
+            flag = (t1+t2+flag)/jinzhi;
+        }
+    }
+    if(flag != 0){
+        result += (flag + &#x27;0&#x27;); //特别处理如果大于进制表的位数 则对进位的数据按照十进制来添加到头
+    }
+    reverse(result.begin(),result.end());
+    if(result.find\_first\_not_of(&#x27;0&#x27;) == string::npos){
+        cout&lt;&lt;0&lt;&lt;endl;
+    }
+    else{
+        cout&lt;&lt;result.substr(result.find\_first\_not_of(&#x27;0&#x27;),result.length())&lt;&lt;endl;
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1074 宇宙无敌加法器 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805263297527808" rel="noreferrer">原文地址</a></p>
+<p>地球人习惯使用十进制数，并且默认一个数字的每一位都是十进制的。而在 PAT 星人开挂的世界里，每个数字的每一位都是不同进制的，这种神奇的数字称为“PAT数”。每个 PAT 星人都必须熟记各位数字的进制表，例如“……0527”就表示最低位是 7 进制数、第 2 位是 2 进制数、第 3 位是 5 进制数、第 4 位是 10 进制数，等等。每一位的进制 d 或者是 0（表示十进制）、或者是 [2，9] 区间内的整数。理论上这个进制表应该包含无穷多位数字，但从实际应用出发，PAT 星人通常只需要记住前 20 位就够用了，以后各位默认为 10 进制。 在这样的数字系统中，即使是简单的加法运算也变得不简单。例如对应进制表“0527”，该如何计算“6203 + 415”呢？我们得首先计算最低位：3 + 5 = 8；因为最低位是 7 进制的，所以我们得到 1 和 1 个进位。第 2 位是：0 + 1 + 1（进位）= 2；因为此位是 2 进制的，所以我们得到 0 和 1 个进位。第 3 位是：2 + 4 + 1（进位）= 7；因为此位是 5 进制的，所以我们得到 2 和 1 个进位。第 4 位是：6 + 1（进位）= 7；因为此位是 10 进制的，所以我们就得到 7。最后我们得到：6203 + 415 = 7201。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入首先在第一行给出一个 N 位的进制表（0 &lt; N ≤ 20），以回车结束。 随后两行，每行给出一个不超过 N 位的非负的 PAT 数。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出两个 PAT 数之和。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>30527
+06203
+415
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>7201
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br><br>int main(){<br>    string pat,num1,num2,result="";<br>    cin&gt;&gt;pat&gt;&gt;num1&gt;&gt;num2;<br>    int num;<br>    num = pat.length() - num1.length();<br>    string tt(num,'0');<br>    num1 = tt + num1;<br>    num = pat.length() - num2.length();<br>    string tt1(num,'0');<br>    num2 = tt1 + num2;<br>    reverse(pat.begin(),pat.end());<br>    reverse(num1.begin(),num1.end());<br>    reverse(num2.begin(),num2.end());<br>    int flag = 0; //进位标志<br>    for(int i=0;i&lt;num1.length();i++){<br>        int jinzhi;<br>        if(pat\[i\] == 'd'){<br>            jinzhi = 0;<br>        }<br>        else{<br>            jinzhi = pat\[i\] - '0';<br>        }<br>        int t1,t2;<br>        t1 = num1\[i\] - '0';<br>        t2 = num2\[i\] - '0';<br>        if(jinzhi == 0){<br>            jinzhi = 10;<br>            result += (((t1+t2+flag)%jinzhi) + '0');<br>            flag = (t1+t2+flag)/jinzhi;<br>        }<br>        else{<br>            result += (((t1+t2+flag)%jinzhi) + '0');<br>            flag = (t1+t2+flag)/jinzhi;<br>        }<br>    }<br>    if(flag != 0){<br>        result += (flag + '0'); //特别处理如果大于进制表的位数 则对进位的数据按照十进制来添加到头<br>    }<br>    reverse(result.begin(),result.end());<br>    if(result.find\_first\_not_of('0') == string::npos){<br>        cout&lt;&lt;0&lt;&lt;endl;<br>    }<br>    else{<br>        cout&lt;&lt;result.substr(result.find\_first\_not_of('0'),result.length())&lt;&lt;endl;<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1075-yi-ji-1/index.html">Pat_1075（乙级） ↗</a><a href="../../../../2019/03/18/pat-1073-yi-ji-1/index.html">Pat_1073（乙级） ↗</a><a href="../../../../2019/03/18/pat-1076-yi-ji-1/index.html">Pat_1076（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

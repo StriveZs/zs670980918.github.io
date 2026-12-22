@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Windows下配置VSCode · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/04/17/windows-xia-pei-zhi-vscode-1/">
+<meta name="description" content="Windows下配置VSCode · Windows、VS Code。弄了很久总算搞好了，这里分享一下，QWQ 一、软件安装 先去VSCode官网下载安装包 地址为： https://code.visualstudio.com/Download 二、安装配置插件 先打开VSCode，打开扩展程序安装并安装如下">
+<meta property="og:title" content="Windows下配置VSCode · StriveZs 的研究手记">
+<meta property="og:description" content="Windows下配置VSCode · Windows、VS Code。弄了很久总算搞好了，这里分享一下，QWQ 一、软件安装 先去VSCode官网下载安装包 地址为： https://code.visualstudio.com/Download 二、安装配置插件 先打开VSCode，打开扩展程序安装并安装如下">
+<meta property="og:url" content="https://strivezs.com/2019/04/17/windows-xia-pei-zhi-vscode-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Windows下配置VSCode · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Windows下配置VSCode · StriveZs 的研究手记">
+<meta name="twitter:description" content="Windows下配置VSCode · Windows、VS Code。弄了很久总算搞好了，这里分享一下，QWQ 一、软件安装 先去VSCode官网下载安装包 地址为： https://code.visualstudio.com/Download 二、安装配置插件 先打开VSCode，打开扩展程序安装并安装如下">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/04/17/windows-xia-pei-zhi-vscode-1/","name":"Windows下配置VSCode · StriveZs 的研究手记","description":"Windows下配置VSCode · Windows、VS Code。弄了很久总算搞好了，这里分享一下，QWQ 一、软件安装 先去VSCode官网下载安装包 地址为： https://code.visualstudio.com/Download 二、安装配置插件 先打开VSCode，打开扩展程序安装并安装如下","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Windows下配置VSCode","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/04/17/windows-xia-pei-zhi-vscode-1/","datePublished":"2019-04-17"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.04.17　 /　 Windows · VS Code</div><h1>Windows下配置VSCode</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Windows下配置VSCode"># Windows下配置VSCode
+
+**弄了很久总算搞好了，这里分享一下，QWQ** 一、软件安装 先去VSCode官网下载安装包 地址为：[https://code.visualstudio.com/Download](https://code.visualstudio.com/Download) 二、安装配置插件 先打开VSCode，打开扩展程序安装并安装如下插件： （旧站配图链接已移除） 其中C/C++、C/C++ Clang和Code Runner是必备的，如果你需要中文版则可以安装Chinese language这个插件安装好后要重启以下VSCode 三、安装MinGW 首先如果没有codeblock或者DevC++的则可以考虑去官网下载MinGW的安装程序 网址为：[https://osdn.net/projects/mingw/releases/p15522](https://osdn.net/projects/mingw/releases/p15522) 具体安装过程详见：[https://blog.csdn.net/bat67/article/details/76095813](https://blog.csdn.net/bat67/article/details/76095813) 这里由于我已经安装过CodeBlock则不需要再次安装了，也就不过多的说了。 四、配置系统环境变量 如图操作即可，记得配置完环境变量要重启VSCode （旧站配图链接已移除） 五、配置c\_cpp\_properties.json文件 首先要创建一个工作环境的文件夹，然后在这里面通过设置调出该文件，按照如下配置即可 （旧站配图链接已移除） 这里需要注意的是添加如下一行代码即可：
+
+&quot;E:/codeblock/CodeBlocks/MinGW/include/**&quot;
+
+添加完成之后在工作区创建一个Cpp文件使用运行即可。
+</textarea></div><article><p><strong>弄了很久总算搞好了，这里分享一下，QWQ</strong> 一、软件安装 先去VSCode官网下载安装包 地址为：<a href="https://code.visualstudio.com/Download" rel="noreferrer">https://code.visualstudio.com/Download</a> 二、安装配置插件 先打开VSCode，打开扩展程序安装并安装如下插件： <span class="oldimage">（旧站配图链接已移除）</span> 其中C/C++、C/C++ Clang和Code Runner是必备的，如果你需要中文版则可以安装Chinese language这个插件安装好后要重启以下VSCode 三、安装MinGW 首先如果没有codeblock或者DevC++的则可以考虑去官网下载MinGW的安装程序 网址为：<a href="https://osdn.net/projects/mingw/releases/p15522" rel="noreferrer">https://osdn.net/projects/mingw/releases/p15522</a> 具体安装过程详见：<a href="https://blog.csdn.net/bat67/article/details/76095813" rel="noreferrer">https://blog.csdn.net/bat67/article/details/76095813</a> 这里由于我已经安装过CodeBlock则不需要再次安装了，也就不过多的说了。 四、配置系统环境变量 如图操作即可，记得配置完环境变量要重启VSCode <span class="oldimage">（旧站配图链接已移除）</span> 五、配置c_cpp_properties.json文件 首先要创建一个工作环境的文件夹，然后在这里面通过设置调出该文件，按照如下配置即可 <span class="oldimage">（旧站配图链接已移除）</span> 这里需要注意的是添加如下一行代码即可：</p>
+<p>“E:/codeblock/CodeBlocks/MinGW/include/**”</p>
+<p>添加完成之后在工作区创建一个Cpp文件使用运行即可。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7">开发工具</a><a href="../../../../archive.html?tag=Windows">Windows</a><a href="../../../../archive.html?tag=VS%20Code">VS Code</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/07/09/MAC%2BVSCode%2BLatex%20%E9%85%8D%E7%BD%AELatex%E7%BC%96%E5%86%99%E7%8E%AF%E5%A2%83/index.html">MAC+VSCode+Latex 配置Latex编写环境 ↗</a><a href="../../../../2018/07/05/sqlserversetting-1/index.html">SQLServerWindows用户登陆转为混合登陆 ↗</a><a href="../../../../2018/03/06/ru-he-gei-wordpress-shang-chuan-zhu-ti-tt-1/index.html">如何给WordPress上传主题┗( T﹏T )┛ ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

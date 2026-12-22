@@ -1,0 +1,190 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1005（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/11/pat-1005-yi-ji-1/">
+<meta name="description" content="Pat_1005（乙级） · PAT。1005 继续(3n+1)猜想 （25 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805320306507776 卡拉兹(Callatz)猜想已经在1001中给出了描述。在这个">
+<meta property="og:title" content="Pat_1005（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1005（乙级） · PAT。1005 继续(3n+1)猜想 （25 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805320306507776 卡拉兹(Callatz)猜想已经在1001中给出了描述。在这个">
+<meta property="og:url" content="https://strivezs.com/2019/03/11/pat-1005-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1005（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1005（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1005（乙级） · PAT。1005 继续(3n+1)猜想 （25 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805320306507776 卡拉兹(Callatz)猜想已经在1001中给出了描述。在这个">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/11/pat-1005-yi-ji-1/","name":"Pat_1005（乙级） · StriveZs 的研究手记","description":"Pat_1005（乙级） · PAT。1005 继续(3n+1)猜想 （25 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805320306507776 卡拉兹(Callatz)猜想已经在1001中给出了描述。在这个","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1005（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/11/pat-1005-yi-ji-1/","datePublished":"2019-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.11　 /　 PAT</div><h1>Pat_1005（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1005（乙级）"># Pat_1005（乙级）
+
+1005 继续(3n+1)猜想 （25 分） 地址：https://pintia.cn/problem-sets/994805260223102976/problems/994805320306507776
+
+卡拉兹(Callatz)猜想已经在1001中给出了描述。在这个题目里，情况稍微有些复杂。 当我们验证卡拉兹猜想的时候，为了避免重复计算，可以记录下递推过程中遇到的每一个数。例如对 n=3 进行验证的时候，我们需要计算 3、5、8、4、2、1，则当我们对 n=5、8、4、2 进行验证的时候，就可以直接判定卡拉兹猜想的真伪，而不需要重复计算，因为这 4 个数已经在验证3的时候遇到过了，我们称 5、8、4、2 是被 3“覆盖”的数。我们称一个数列中的某个数 n 为“关键数”，如果 n 不能被数列中的其他数字所覆盖。 现在给定一系列待验证的数字，我们只需要验证其中的几个关键数，就可以不必再重复验证余下的数字。你的任务就是找出这些关键数字，并按从大到小的顺序输出它们。
+
+### 输入格式：
+
+每个测试输入包含 1 个测试用例，第 1 行给出一个正整数 K (&lt;100)，第 2 行给出 K 个互不相同的待验证的正整数 n (1&lt;n≤100)的值，数字间用空格隔开。
+
+### 输出格式：
+
+每个测试用例的输出占一行，按从大到小的顺序输出关键数字。数字间用 1 个空格隔开，但一行中最后一个数字后没有空格。
+
+### 输入样例：
+
+    6
+    3 5 6 7 8 11
+    
+
+### 输出样例：
+
+    7 6
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;set&gt;
+#include&lt;algorithm&gt;
+#include&lt;string.h&gt;
+#include&lt;stack&gt;
+
+using namespace std;
+
+bool isIn(int n,set&lt;int&gt; a){
+    set&lt;int&gt;::iterator pos;
+    bool flag = false;
+    for(pos = a.begin();pos!=a.end();pos++){
+        if(*pos == n){
+            flag = true;
+            break;
+        }
+    }
+    return flag;
+}
+
+int Find(int n,set&lt;int&gt; a){
+    set&lt;int&gt;::iterator pos;
+    int i=0;
+    for(pos=a.begin();pos!=a.end();pos++){
+        if(n == *pos){
+            break;
+        }
+        i++;
+    }
+    return i;
+}
+
+int FindNum(int n,set&lt;int&gt; a){
+    set&lt;int&gt;::iterator pos;
+    int i=0;
+    for(pos=a.begin();pos!=a.end();pos++){
+        if(n == i){
+            return *pos;
+        }
+        i++;
+    }
+}
+
+int main(){
+    set&lt;int&gt;::iterator pos;
+    set&lt;int&gt; result;
+    int m,sum;
+    cin&gt;&gt;m;
+    sum = m;
+    set&lt;int&gt; qun;
+    set&lt;int&gt; qunNumber\[m\];
+    int t=0;
+    while(m&gt;0){
+        int n=0;
+        cin&gt;&gt;n;
+        qun.insert(n);
+        while(n != 1){
+            qunNumber\[t\].insert(n);
+            if(n%2 == 0){
+                n = n/2;
+            }
+            else{
+                n = (3*n+1)/2;
+            }
+        }
+        t++;
+        m--;
+        /*cout&lt;&lt;&quot;No.&quot;&lt;&lt;m&lt;&lt;&quot; &quot;;
+        for(pos = linshi.begin();pos!=linshi.end();pos++){
+            cout&lt;&lt;*pos&lt;&lt;&quot; &quot;;
+        }
+        cout&lt;&lt;endl;*/
+    }
+    /*for(int i=0;i&lt;sum;i++){
+        for(pos = qunNumber\[i\].begin();pos!=qunNumber\[i\].end();pos++){
+            cout&lt;&lt;*pos&lt;&lt;&quot; &quot;;
+        }
+        cout&lt;&lt;endl;
+    }*/
+    /*for(pos = qun.begin();pos!=qun.end();pos++){
+        cout&lt;&lt;*pos&lt;&lt;&quot; &quot;;
+    }
+    cout&lt;&lt;endl;*/
+    int tongJi\[sum\];
+    memset(tongJi,0,sum*4);
+    for(int i=0;i&lt;sum;i++){
+        for(pos=qunNumber\[i\].begin();pos!=qunNumber\[i\].end();pos++){
+            if(isIn(*pos,qun)){
+                int t = *pos;
+                int index=Find(t,qun);
+                tongJi\[index\]++;
+            }
+        }
+    }
+    /*for(int i=0;i&lt;sum;i++)
+        cout&lt;&lt;tongJi\[i\]&lt;&lt;&quot; &quot;;
+    cout&lt;&lt;endl;*/
+    for(int i=0;i&lt;sum;i++){
+        if(tongJi\[i\] == 1){
+            t=FindNum(i,qun);
+            result.insert(t);
+        }
+    }
+    /*for(pos = qun.begin();pos!=qun.end();pos++){
+        cout&lt;&lt;*pos&lt;&lt;&quot; &quot;;
+    }
+    cout&lt;&lt;endl;*/
+    stack&lt;int&gt; result1;
+    for(pos=result.begin();pos!=result.end();pos++){
+        result1.push(*pos);
+    }
+    while(result1.size()!=1){
+        t = result1.top();
+        result1.pop();
+        cout&lt;&lt;t&lt;&lt;&quot; &quot;;
+    }
+    cout&lt;&lt;result1.top()&lt;&lt;endl;
+
+    /*cout&lt;&lt;endl;
+    for(pos = result.begin();pos!=result.end();pos++){
+        cout&lt;&lt;*pos&lt;&lt;&quot; &quot;;
+    }
+    cout&lt;&lt;endl;*/
+    return 0;
+}
+```
+</textarea></div><article><p>1005 继续(3n+1)猜想 （25 分） 地址：<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805320306507776" rel="noreferrer">https://pintia.cn/problem-sets/994805260223102976/problems/994805320306507776</a></p>
+<p>卡拉兹(Callatz)猜想已经在1001中给出了描述。在这个题目里，情况稍微有些复杂。 当我们验证卡拉兹猜想的时候，为了避免重复计算，可以记录下递推过程中遇到的每一个数。例如对 n=3 进行验证的时候，我们需要计算 3、5、8、4、2、1，则当我们对 n=5、8、4、2 进行验证的时候，就可以直接判定卡拉兹猜想的真伪，而不需要重复计算，因为这 4 个数已经在验证3的时候遇到过了，我们称 5、8、4、2 是被 3“覆盖”的数。我们称一个数列中的某个数 n 为“关键数”，如果 n 不能被数列中的其他数字所覆盖。 现在给定一系列待验证的数字，我们只需要验证其中的几个关键数，就可以不必再重复验证余下的数字。你的任务就是找出这些关键数字，并按从大到小的顺序输出它们。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>每个测试输入包含 1 个测试用例，第 1 行给出一个正整数 K (&lt;100)，第 2 行给出 K 个互不相同的待验证的正整数 n (1&lt;n≤100)的值，数字间用空格隔开。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>每个测试用例的输出占一行，按从大到小的顺序输出关键数字。数字间用 1 个空格隔开，但一行中最后一个数字后没有空格。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>6
+3 5 6 7 8 11
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>7 6
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;set&gt;<br>#include&lt;algorithm&gt;<br>#include&lt;string.h&gt;<br>#include&lt;stack&gt;<br><br>using namespace std;<br><br>bool isIn(int n,set&lt;int&gt; a){<br>    set&lt;int&gt;::iterator pos;<br>    bool flag = false;<br>    for(pos = a.begin();pos!=a.end();pos++){<br>        if(*pos == n){<br>            flag = true;<br>            break;<br>        }<br>    }<br>    return flag;<br>}<br><br>int Find(int n,set&lt;int&gt; a){<br>    set&lt;int&gt;::iterator pos;<br>    int i=0;<br>    for(pos=a.begin();pos!=a.end();pos++){<br>        if(n == *pos){<br>            break;<br>        }<br>        i++;<br>    }<br>    return i;<br>}<br><br>int FindNum(int n,set&lt;int&gt; a){<br>    set&lt;int&gt;::iterator pos;<br>    int i=0;<br>    for(pos=a.begin();pos!=a.end();pos++){<br>        if(n == i){<br>            return *pos;<br>        }<br>        i++;<br>    }<br>}<br><br>int main(){<br>    set&lt;int&gt;::iterator pos;<br>    set&lt;int&gt; result;<br>    int m,sum;<br>    cin&gt;&gt;m;<br>    sum = m;<br>    set&lt;int&gt; qun;<br>    set&lt;int&gt; qunNumber\[m\];<br>    int t=0;<br>    while(m&gt;0){<br>        int n=0;<br>        cin&gt;&gt;n;<br>        qun.insert(n);<br>        while(n != 1){<br>            qunNumber\[t\].insert(n);<br>            if(n%2 == 0){<br>                n = n/2;<br>            }<br>            else{<br>                n = (3*n+1)/2;<br>            }<br>        }<br>        t++;<br>        m--;<br>        /*cout&lt;&lt;"No."&lt;&lt;m&lt;&lt;" ";<br>        for(pos = linshi.begin();pos!=linshi.end();pos++){<br>            cout&lt;&lt;*pos&lt;&lt;" ";<br>        }<br>        cout&lt;&lt;endl;*/<br>    }<br>    /*for(int i=0;i&lt;sum;i++){<br>        for(pos = qunNumber\[i\].begin();pos!=qunNumber\[i\].end();pos++){<br>            cout&lt;&lt;*pos&lt;&lt;" ";<br>        }<br>        cout&lt;&lt;endl;<br>    }*/<br>    /*for(pos = qun.begin();pos!=qun.end();pos++){<br>        cout&lt;&lt;*pos&lt;&lt;" ";<br>    }<br>    cout&lt;&lt;endl;*/<br>    int tongJi\[sum\];<br>    memset(tongJi,0,sum*4);<br>    for(int i=0;i&lt;sum;i++){<br>        for(pos=qunNumber\[i\].begin();pos!=qunNumber\[i\].end();pos++){<br>            if(isIn(*pos,qun)){<br>                int t = *pos;<br>                int index=Find(t,qun);<br>                tongJi\[index\]++;<br>            }<br>        }<br>    }<br>    /*for(int i=0;i&lt;sum;i++)<br>        cout&lt;&lt;tongJi\[i\]&lt;&lt;" ";<br>    cout&lt;&lt;endl;*/<br>    for(int i=0;i&lt;sum;i++){<br>        if(tongJi\[i\] == 1){<br>            t=FindNum(i,qun);<br>            result.insert(t);<br>        }<br>    }<br>    /*for(pos = qun.begin();pos!=qun.end();pos++){<br>        cout&lt;&lt;*pos&lt;&lt;" ";<br>    }<br>    cout&lt;&lt;endl;*/<br>    stack&lt;int&gt; result1;<br>    for(pos=result.begin();pos!=result.end();pos++){<br>        result1.push(*pos);<br>    }<br>    while(result1.size()!=1){<br>        t = result1.top();<br>        result1.pop();<br>        cout&lt;&lt;t&lt;&lt;" ";<br>    }<br>    cout&lt;&lt;result1.top()&lt;&lt;endl;<br><br>    /*cout&lt;&lt;endl;<br>    for(pos = result.begin();pos!=result.end();pos++){<br>        cout&lt;&lt;*pos&lt;&lt;" ";<br>    }<br>    cout&lt;&lt;endl;*/<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/11/pat-1006-yi-ji-1/index.html">Pat_1006（乙级） ↗</a><a href="../../../../2019/03/11/pat-1004-yi-ji-1/index.html">Pat_1004（乙级） ↗</a><a href="../../../../2019/03/11/pat-1007-yi-ji-1/index.html">Pat_1007（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

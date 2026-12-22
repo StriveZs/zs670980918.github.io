@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Hexo中适用于Next主题的评论功能Gitalk · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/12/31/Hexo%E4%B8%AD%E9%80%82%E7%94%A8%E4%BA%8ENext%E4%B8%BB%E9%A2%98%E7%9A%84%E8%AF%84%E8%AE%BA%E5%8A%9F%E8%83%BDGitalk/">
+<meta name="description" content="Hexo中适用于Next主题的评论功能Gitalk · 美化、Hexo、next。Hexo中适用于Next主题的评论功能Gitalk Gitalk 是一款基于 Github Issue 和 Preact 开发的评论插件，评论时需使用 Github 账号进行登录，另一款 Gitment 与之类似。这里记录下在 ">
+<meta property="og:title" content="Hexo中适用于Next主题的评论功能Gitalk · StriveZs 的研究手记">
+<meta property="og:description" content="Hexo中适用于Next主题的评论功能Gitalk · 美化、Hexo、next。Hexo中适用于Next主题的评论功能Gitalk Gitalk 是一款基于 Github Issue 和 Preact 开发的评论插件，评论时需使用 Github 账号进行登录，另一款 Gitment 与之类似。这里记录下在 ">
+<meta property="og:url" content="https://strivezs.com/2019/12/31/Hexo%E4%B8%AD%E9%80%82%E7%94%A8%E4%BA%8ENext%E4%B8%BB%E9%A2%98%E7%9A%84%E8%AF%84%E8%AE%BA%E5%8A%9F%E8%83%BDGitalk/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Hexo中适用于Next主题的评论功能Gitalk · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hexo中适用于Next主题的评论功能Gitalk · StriveZs 的研究手记">
+<meta name="twitter:description" content="Hexo中适用于Next主题的评论功能Gitalk · 美化、Hexo、next。Hexo中适用于Next主题的评论功能Gitalk Gitalk 是一款基于 Github Issue 和 Preact 开发的评论插件，评论时需使用 Github 账号进行登录，另一款 Gitment 与之类似。这里记录下在 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/12/31/Hexo%E4%B8%AD%E9%80%82%E7%94%A8%E4%BA%8ENext%E4%B8%BB%E9%A2%98%E7%9A%84%E8%AF%84%E8%AE%BA%E5%8A%9F%E8%83%BDGitalk/","name":"Hexo中适用于Next主题的评论功能Gitalk · StriveZs 的研究手记","description":"Hexo中适用于Next主题的评论功能Gitalk · 美化、Hexo、next。Hexo中适用于Next主题的评论功能Gitalk Gitalk 是一款基于 Github Issue 和 Preact 开发的评论插件，评论时需使用 Github 账号进行登录，另一款 Gitment 与之类似。这里记录下在 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Hexo中适用于Next主题的评论功能Gitalk","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/12/31/Hexo%E4%B8%AD%E9%80%82%E7%94%A8%E4%BA%8ENext%E4%B8%BB%E9%A2%98%E7%9A%84%E8%AF%84%E8%AE%BA%E5%8A%9F%E8%83%BDGitalk/","datePublished":"2019-12-31"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.12.31　 /　 美化 · Hexo · next · 评论 · Gitalk</div><h1>Hexo中适用于Next主题的评论功能Gitalk</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Hexo中适用于Next主题的评论功能Gitalk"># Hexo中适用于Next主题的评论功能Gitalk
+
+Gitalk 是一款基于 Github Issue 和 Preact 开发的评论插件，评论时需使用 Github 账号进行登录，另一款 Gitment 与之类似。这里记录下在 NexT 主题中集成 Gitalk 的相关步骤。
+
+## 注册应用
+可直接打开：https://github.com/settings/applications/new 进行注册（此操作需要登录）
+1. 填写注册信息
+![figure](https://gitee.com/zyp521/upload_image/raw/master/9TUhWA.png)
+2. 参数详解
+```
+# 参数说明:
+
+Application name： # 应用名称，随意填写
+
+Homepage URL： # 网站URL，如 http://blog.strivezs.com/
+
+Application description # 描述，随意填写
+
+Authorization callback URL：# 网站URL，http://blog.strivezs.com/
+```
+3. 管理界面
+![figure](https://gitee.com/zyp521/upload_image/raw/master/jEtsnW.png)
+
+## 配置
+### 创建gitalk.swig文件
+定位到路径/themes/next/layout/_third-party/comments/，创建gitalk.swig文件，内容：
+```
+   {% if page.comments &amp;&amp; theme.gitalk.enable %}
+   &lt;link rel=&quot;stylesheet&quot; href=&quot;https://unpkg.com/gitalk/dist/gitalk.css&quot;&gt;
+   &lt;script src=&quot;https://unpkg.com/gitalk/dist/gitalk.min.js&quot;&gt;&lt;/script&gt;
+   &lt;script src=&quot;https://cdn.bootcss.com/blueimp-md5/2.10.0/js/md5.min.js&quot;&gt;&lt;/script&gt;
+   &lt;script type=&quot;text/javascript&quot;&gt;
+        var gitalk = new Gitalk({
+          clientID: &#x27;{{ theme.gitalk.ClientID }}&#x27;,
+          clientSecret: &#x27;{{ theme.gitalk.ClientSecret }}&#x27;,
+          repo: &#x27;{{ theme.gitalk.repo }}&#x27;,
+          owner: &#x27;{{ theme.gitalk.githubID }}&#x27;,
+          admin: [&#x27;{{ theme.gitalk.adminUser }}&#x27;],
+          id: md5(window.location.pathname),
+          distractionFreeMode: &#x27;{{ theme.gitalk.distractionFreeMode }}&#x27;
+        })
+        gitalk.render(&#x27;gitalk-container&#x27;)
+       &lt;/script&gt;
+{% endif %}
+```
+### 引入gitalk.swig
+在同级目录下的index.swig里面加入
+```
+{% include &#x27;gitalk.swig&#x27; %}
+```
+### 修改comments.swig，添加gitalk
+修改 /themes/next/layout/_partials/comments.swig，添加内容如下，与前面的elseif同一级别上:
+```
+{% elseif theme.gitalk.enable %}
+ &lt;div id=&quot;gitalk-container&quot;&gt;&lt;/div&gt;
+```
+
+### 新建gitalk.styl样式
+定位到/themes/next/source/css/_common/components/third-party/然后创建gitalk.styl文件，内容如下：
+```
+.gt-header a, .gt-comments a, .gt-popup a
+  border-bottom: none;
+.gt-container .gt-popup .gt-action.is--active:before
+  top: 0.7em;
+```
+
+### 引入gitalk.styl样式
+然后在同级别的third-party.styl中导入:
+```
+@import &quot;gitalk&quot;;
+```
+
+### 修改主题配置文件
+在主题配置文件theme/next/_config.yml中添加如下内容:
+```
+# gitalk评论
+gitalk:
+  enable: true
+  githubID: StriveZs
+  repo: name.github.io
+  ClientID: 4a8689xxxxxxxxde63c1
+  ClientSecret: YOUR_CLIENT_SECRET
+  adminUser: StriveZs
+  distractionFreeMode: true
+
+```
+==说明==
+```
+githubID : 你的github ID，用来说明你是个人还是某个组织的；
+
+repo : 你要新建一个repo来保存这些comments，这里repo就随便新建一个就行；
+
+ClientID 和 ClientSecret : 就是文章开头新建APP的那些，请注意，这个一定要和你部署的网站的对应起来，一个网站对应一个这个client；
+
+adminUser: 你的admin 用户名，通常就是你自己
+```
+
+以上就是NexT中添加gitalk评论的配置，博客上传到GitHub上后，打开页面进入某一博客内容下，就可看到评论处。
+</textarea></div><article><h1>Hexo中适用于Next主题的评论功能Gitalk</h1>
+<p>Gitalk 是一款基于 Github Issue 和 Preact 开发的评论插件，评论时需使用 Github 账号进行登录，另一款 Gitment 与之类似。这里记录下在 NexT 主题中集成 Gitalk 的相关步骤。</p>
+<h2><a>¶</a>注册应用</h2>
+<p>可直接打开：<a href="https://github.com/settings/applications/new" rel="noreferrer">https://github.com/settings/applications/new</a> 进行注册（此操作需要登录）</p>
+<ol>
+<li>填写注册信息<br>
+<img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/9TUhWA.png" alt="figure"></li>
+<li>参数详解</li>
+</ol>
+<figure><table><tr><td><pre># 参数说明:<br><br>Application name： # 应用名称，随意填写<br><br>Homepage URL： # 网站URL，如 http://blog.strivezs.com/<br><br>Application description # 描述，随意填写<br><br>Authorization callback URL：# 网站URL，http://blog.strivezs.com/<br></pre></td></tr></table></figure>
+<ol>
+<li>管理界面<br>
+<img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/jEtsnW.png" alt="figure"></li>
+</ol>
+<h2><a>¶</a>配置</h2>
+<h3><a>¶</a>创建gitalk.swig文件</h3>
+<p>定位到路径/themes/next/layout/_third-party/comments/，创建gitalk.swig文件，内容：</p>
+<figure><table><tr><td><pre>   {% if page.comments &amp;&amp; theme.gitalk.enable %}<br>   &lt;link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css"&gt;<br>   &lt;script src="https://unpkg.com/gitalk/dist/gitalk.min.js"&gt;&lt;/script&gt;<br>   &lt;script src="https://cdn.bootcss.com/blueimp-md5/2.10.0/js/md5.min.js"&gt;&lt;/script&gt;<br>   &lt;script type="text/javascript"&gt;<br>        var gitalk = new Gitalk({<br>          clientID: '{{ theme.gitalk.ClientID }}',<br>          clientSecret: '{{ theme.gitalk.ClientSecret }}',<br>          repo: '{{ theme.gitalk.repo }}',<br>          owner: '{{ theme.gitalk.githubID }}',<br>          admin: ['{{ theme.gitalk.adminUser }}'],<br>          id: md5(window.location.pathname),<br>          distractionFreeMode: '{{ theme.gitalk.distractionFreeMode }}'<br>        })<br>        gitalk.render('gitalk-container')<br>       &lt;/script&gt;<br>{% endif %}<br></pre></td></tr></table></figure>
+<h3><a>¶</a>引入gitalk.swig</h3>
+<p>在同级目录下的index.swig里面加入</p>
+<figure><table><tr><td><pre>{% include 'gitalk.swig' %}<br></pre></td></tr></table></figure>
+<h3><a>¶</a>修改comments.swig，添加gitalk</h3>
+<p>修改 /themes/next/layout/_partials/comments.swig，添加内容如下，与前面的elseif同一级别上:</p>
+<figure><table><tr><td><pre>{% elseif theme.gitalk.enable %}<br> &lt;div id="gitalk-container"&gt;&lt;/div&gt;<br></pre></td></tr></table></figure>
+<h3><a>¶</a>新建gitalk.styl样式</h3>
+<p>定位到/themes/next/source/css/_common/components/third-party/然后创建gitalk.styl文件，内容如下：</p>
+<figure><table><tr><td><pre>.gt-header a, .gt-comments a, .gt-popup a<br>  border-bottom: none;<br>.gt-container .gt-popup .gt-action.is--active:before<br>  top: 0.7em;<br></pre></td></tr></table></figure>
+<h3><a>¶</a>引入gitalk.styl样式</h3>
+<p>然后在同级别的third-party.styl中导入:</p>
+<figure><table><tr><td><pre>@import "gitalk";<br></pre></td></tr></table></figure>
+<h3><a>¶</a>修改主题配置文件</h3>
+<p>在主题配置文件theme/next/_config.yml中添加如下内容:</p>
+<figure><table><tr><td><pre># gitalk评论<br>gitalk:<br>  enable: true<br>  githubID: StriveZs<br>  repo: name.github.io<br>  ClientID: 4a8689xxxxxxxxde63c1<br>  ClientSecret: YOUR_CLIENT_SECRET<br>  adminUser: StriveZs<br>  distractionFreeMode: true<br></pre></td></tr></table></figure>
+<p>==说明==</p>
+<figure><table><tr><td><pre>githubID : 你的github ID，用来说明你是个人还是某个组织的；<br><br>repo : 你要新建一个repo来保存这些comments，这里repo就随便新建一个就行；<br><br>ClientID 和 ClientSecret : 就是文章开头新建APP的那些，请注意，这个一定要和你部署的网站的对应起来，一个网站对应一个这个client；<br><br>adminUser: 你的admin 用户名，通常就是你自己<br></pre></td></tr></table></figure>
+<p>以上就是NexT中添加gitalk评论的配置，博客上传到GitHub上后，打开页面进入某一博客内容下，就可看到评论处。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=%E7%BE%8E%E5%8C%96">美化</a><a href="../../../../archive.html?tag=Hexo">Hexo</a><a href="../../../../archive.html?tag=next">next</a><a href="../../../../archive.html?tag=%E8%AF%84%E8%AE%BA">评论</a><a href="../../../../archive.html?tag=Gitalk">Gitalk</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/12/31/Hexo%E4%B8%AD%E6%B7%BB%E5%8A%A0%E5%8A%A8%E6%80%812d%E4%BA%8C%E6%AC%A1%E5%85%83%E4%BA%BA%E7%89%A9%E6%A8%A1%E5%9E%8B/index.html">Hexo中添加动态2d二次元人物模型 ↗</a><a href="../../../../2019/12/31/Hexo%E4%B8%AD%E5%BD%92%E6%A1%A3%E9%A1%B5%E7%BE%8E%E5%8C%96/index.html">Hexo中归档页美化 ↗</a><a href="../../../../2019/12/31/Hexo%E4%B8%ADNext%E4%B8%BB%E9%A2%98%E5%9C%A8%E4%B8%BB%E9%A1%B5%E6%B7%BB%E5%8A%A0%E7%B2%92%E5%AD%90%E6%95%88%E6%9E%9C%E6%97%B6%E9%92%9F/index.html">Hexo中Next主题在主页添加粒子效果时钟 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

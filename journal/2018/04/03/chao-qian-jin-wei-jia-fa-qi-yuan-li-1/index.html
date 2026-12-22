@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>超前进位加法器原理 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/04/03/chao-qian-jin-wei-jia-fa-qi-yuan-li-1/">
+<meta name="description" content="超前进位加法器原理 · Computer Architecture。查看原文配图（旧图床）↗ ¶ 超前进位加法器(carry look ahead adder)是对普通的全加器进行改良而设计成的并行加法器，主要是针对普通全加器串联时互相进位产生的延迟进行了改良。超前进位加法器是通过增加了一个不是十分复杂的逻辑">
+<meta property="og:title" content="超前进位加法器原理 · StriveZs 的研究手记">
+<meta property="og:description" content="超前进位加法器原理 · Computer Architecture。查看原文配图（旧图床）↗ ¶ 超前进位加法器(carry look ahead adder)是对普通的全加器进行改良而设计成的并行加法器，主要是针对普通全加器串联时互相进位产生的延迟进行了改良。超前进位加法器是通过增加了一个不是十分复杂的逻辑">
+<meta property="og:url" content="https://strivezs.com/2018/04/03/chao-qian-jin-wei-jia-fa-qi-yuan-li-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="超前进位加法器原理 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="超前进位加法器原理 · StriveZs 的研究手记">
+<meta name="twitter:description" content="超前进位加法器原理 · Computer Architecture。查看原文配图（旧图床）↗ ¶ 超前进位加法器(carry look ahead adder)是对普通的全加器进行改良而设计成的并行加法器，主要是针对普通全加器串联时互相进位产生的延迟进行了改良。超前进位加法器是通过增加了一个不是十分复杂的逻辑">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/04/03/chao-qian-jin-wei-jia-fa-qi-yuan-li-1/","name":"超前进位加法器原理 · StriveZs 的研究手记","description":"超前进位加法器原理 · Computer Architecture。查看原文配图（旧图床）↗ ¶ 超前进位加法器(carry look ahead adder)是对普通的全加器进行改良而设计成的并行加法器，主要是针对普通全加器串联时互相进位产生的延迟进行了改良。超前进位加法器是通过增加了一个不是十分复杂的逻辑","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"超前进位加法器原理","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/04/03/chao-qian-jin-wei-jia-fa-qi-yuan-li-1/","datePublished":"2018-04-03"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.04.03　 /　 Computer Architecture</div><h1>超前进位加法器原理</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="超前进位加法器原理"># 超前进位加法器原理
+
+（旧站配图链接已移除）
+
+### 超前进位加法器(carry look ahead adder)是对普通的全加器进行改良而设计成的并行加法器，主要是针对普通全加器串联时互相进位产生的延迟进行了改良。超前进位加法器是通过增加了一个不是十分复杂的逻辑电路来做到这点的。
+
+  这里先讲一下缘由： 在普通的串行加法器运算中，下一步的运算需要的等待上一步的进位来进行，这样很大程度上影响了运算的速度。为了提高运算速度所以设计了超前进位加法器。 两个加数（以四位为例）X4X3X2X1和Y4Y3Y2Y1 穿行加法器的原理（给出式子）： C1 = X1\*Y1 + (X1+Y1)\*C0   C0为初始进位 分析：这是是用来判断是否有进位的如果X1和Y1均为1 则C1为1代表有进位，如果X1或者Y1中有一个为1 且C0为1 则C1为1 以此类推C2，C3，C4 C1 = X1\*Y1 + (X1+Y1)\*C0 C2 = X2\*Y2 + (X2+Y2)\*C1 C3 = X3\*Y3 + (X3+Y3)\*C2 C4 = X4\*Y4 + (X4+Y4)\*C3 这是串行加法器的运算原理。计算每次进位时都需要上一次的进位结果所以如果没还需要的等待，这样会大大影响运算速度因此便有了超前进位加法器。 （旧站配图链接已移除） 超前进位加法器原理（以式子为主）： 根据上面串行加法器的式子可以找出一个规律，C2中的C1可以用C1式子的值来替换。 这样就得出了如下式子： C2 = X2\*Y2 + (X2+Y2)\*（C1 = X1\*Y1 + (X1+Y1)\*C0） 以此类推可得： C1 = X1\*Y1 + (X1+Y1)\*C0 C2 = X2\*Y2 + (X2+Y2)\*（C1 = X1\*Y1 + (X1+Y1)\*C0） C3 = X3\*Y3 + (X3+Y3)\*（X2\*Y2 + (X2+Y2)\*（C1 = X1\*Y1 + (X1+Y1)\*C0）） C4 = X4\*Y4 + (X4+Y4)\*（X3\*Y3 + (X3+Y3)\*（X2\*Y2 + (X2+Y2)\*（C1 = X1\*Y1 + (X1+Y1)\*C0））） 然后可以设置Pi和Gi，Gi 定义为进位产生信号，Pi定义为进位传递信号 令Gi = Xi\*Yi ，Pi=Xi+Yi 将上面式子进行变换可得： C1 = G1 + P1\*C0 C2 = G2 + P2*（G1 + P1\*C0） C3 = G3 + P3\*（G2 + P2*（G1 + P1\*C0）） C4 = G4 + P4\*（G3 + P3*（G2 + P2*（G1 + P1*C0）））   由此可以看出，各级的进位彼此独立产生，只与输入数据和C0有关，将各级间的进位级联传播给去掉了，因此减小了进位产生的延迟。 这样就可提高计算速度了。 （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span></p>
+<h3><a>¶</a>超前进位加法器(carry look ahead adder)是对普通的全加器进行改良而设计成的并行加法器，主要是针对普通全加器串联时互相进位产生的延迟进行了改良。超前进位加法器是通过增加了一个不是十分复杂的逻辑电路来做到这点的。</h3>
+<p>这里先讲一下缘由： 在普通的串行加法器运算中，下一步的运算需要的等待上一步的进位来进行，这样很大程度上影响了运算的速度。为了提高运算速度所以设计了超前进位加法器。 两个加数（以四位为例）X4X3X2X1和Y4Y3Y2Y1 穿行加法器的原理（给出式子）： C1 = X1*Y1 + (X1+Y1)*C0   C0为初始进位 分析：这是是用来判断是否有进位的如果X1和Y1均为1 则C1为1代表有进位，如果X1或者Y1中有一个为1 且C0为1 则C1为1 以此类推C2，C3，C4 C1 = X1*Y1 + (X1+Y1)*C0 C2 = X2*Y2 + (X2+Y2)*C1 C3 = X3*Y3 + (X3+Y3)*C2 C4 = X4*Y4 + (X4+Y4)*C3 这是串行加法器的运算原理。计算每次进位时都需要上一次的进位结果所以如果没还需要的等待，这样会大大影响运算速度因此便有了超前进位加法器。 <span class="oldimage">（旧站配图链接已移除）</span> 超前进位加法器原理（以式子为主）： 根据上面串行加法器的式子可以找出一个规律，C2中的C1可以用C1式子的值来替换。 这样就得出了如下式子： C2 = X2*Y2 + (X2+Y2)*（C1 = X1*Y1 + (X1+Y1)*C0） 以此类推可得： C1 = X1*Y1 + (X1+Y1)*C0 C2 = X2*Y2 + (X2+Y2)*（C1 = X1*Y1 + (X1+Y1)*C0） C3 = X3*Y3 + (X3+Y3)*（X2*Y2 + (X2+Y2)*（C1 = X1*Y1 + (X1+Y1)*C0）） C4 = X4*Y4 + (X4+Y4)*（X3*Y3 + (X3+Y3)*（X2*Y2 + (X2+Y2)*（C1 = X1*Y1 + (X1+Y1)*C0））） 然后可以设置Pi和Gi，Gi 定义为进位产生信号，Pi定义为进位传递信号 令Gi = Xi*Yi ，Pi=Xi+Yi 将上面式子进行变换可得： C1 = G1 + P1*C0 C2 = G2 + P2*（G1 + P1*C0） C3 = G3 + P3*（G2 + P2*（G1 + P1*C0）） C4 = G4 + P4*（G3 + P3*（G2 + P2*（G1 + P1*C0）））   由此可以看出，各级的进位彼此独立产生，只与输入数据和C0有关，将各级间的进位级联传播给去掉了，因此减小了进位产生的延迟。 这样就可提高计算速度了。 <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%BD%91%E7%BB%9C">系统与网络</a><a href="../../../../archive.html?tag=Computer%20Architecture">Computer Architecture</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/04/di-zhi-1-1-1-1cloudflare-tui-xin-de-dns-fu-wu-1/index.html">地址 1.1.1.1，Cloudflare 推新的 DNS 服务 ↗</a><a href="../../../../2018/04/11/c-yu-yan-shi-yong-duo-xian-cheng-fen-xi-he-li-zi-1/index.html">C语言使用多线程分析和例子 ↗</a><a href="../../../../2018/04/24/sheng-chan-zhe-xiao-fei-zhe-wen-ti-c-shi-xian-1/index.html">生产者消费者问题C++实现 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

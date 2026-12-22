@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>k-邻近算法应用实例 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/04/08/k-lin-jin-suan-fa-ying-yong-shi-li-1/">
+<meta name="description" content="k-邻近算法应用实例 · KNN、机器学习、Matplotlib。这里使用k-邻近算法解决约会网站问题： 步骤： 收集数据：提供文本文件。 准备数据：使用python解析文本文件。 分析算法：使用Matplotlib画二维扩散图 训练算法：此步骤使用于k-邻近算法 测试算法：使用海伦提供的部分数据作为测试样本">
+<meta property="og:title" content="k-邻近算法应用实例 · StriveZs 的研究手记">
+<meta property="og:description" content="k-邻近算法应用实例 · KNN、机器学习、Matplotlib。这里使用k-邻近算法解决约会网站问题： 步骤： 收集数据：提供文本文件。 准备数据：使用python解析文本文件。 分析算法：使用Matplotlib画二维扩散图 训练算法：此步骤使用于k-邻近算法 测试算法：使用海伦提供的部分数据作为测试样本">
+<meta property="og:url" content="https://strivezs.com/2018/04/08/k-lin-jin-suan-fa-ying-yong-shi-li-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="k-邻近算法应用实例 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="k-邻近算法应用实例 · StriveZs 的研究手记">
+<meta name="twitter:description" content="k-邻近算法应用实例 · KNN、机器学习、Matplotlib。这里使用k-邻近算法解决约会网站问题： 步骤： 收集数据：提供文本文件。 准备数据：使用python解析文本文件。 分析算法：使用Matplotlib画二维扩散图 训练算法：此步骤使用于k-邻近算法 测试算法：使用海伦提供的部分数据作为测试样本">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/04/08/k-lin-jin-suan-fa-ying-yong-shi-li-1/","name":"k-邻近算法应用实例 · StriveZs 的研究手记","description":"k-邻近算法应用实例 · KNN、机器学习、Matplotlib。这里使用k-邻近算法解决约会网站问题： 步骤： 收集数据：提供文本文件。 准备数据：使用python解析文本文件。 分析算法：使用Matplotlib画二维扩散图 训练算法：此步骤使用于k-邻近算法 测试算法：使用海伦提供的部分数据作为测试样本","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"k-邻近算法应用实例","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/04/08/k-lin-jin-suan-fa-ying-yong-shi-li-1/","datePublished":"2018-04-08"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.04.08　 /　 KNN · 机器学习 · Matplotlib</div><h1>k-邻近算法应用实例</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="k-邻近算法应用实例"># k-邻近算法应用实例
+
+这里使用k-邻近算法解决约会网站问题： 步骤：
+
+*   收集数据：提供文本文件。
+*   准备数据：使用python解析文本文件。
+*   分析算法：使用Matplotlib画二维扩散图
+*   训练算法：此步骤使用于k-邻近算法
+*   测试算法：使用海伦提供的部分数据作为测试样本。测试样本和费测试样本的区别在于：测试样本是已经完成分类的数据，如果预测分类与实际类别不同，则标记为一个错误。
+*   使用算法：产生简单的命令行程序，然后海伦可以输入一些特征数据以判断对方是否为自己喜欢的类型。
+
+准备数据算法： （旧站配图链接已移除） 测试算法： 使用matplotlib绘制第一列和第二列所有数据的散点图 （旧站配图链接已移除） （旧站配图链接已移除） 归一化特征值：在有的时候会有一个特征值占的权重比较大影响整个计算结果，因此要进行归一化。即将所有的数据范围限制到0到1或-1到1之间 可以使用公式：newvalue=（oldValue-min）/（max-min） max和min分别是数据集中的最小特征值和最大特征值 （旧站配图链接已移除） 测试代码： （旧站配图链接已移除） 结果： （旧站配图链接已移除） 约会网站预测函数： （旧站配图链接已移除） 测试： （旧站配图链接已移除）（旧站配图链接已移除）   里面的datingtestset2.txt数据集文件的下载地址： https://download.csdn.net/download/qq_16184125/10331188
+</textarea></div><article><p>这里使用k-邻近算法解决约会网站问题： 步骤：</p>
+<ul>
+<li>收集数据：提供文本文件。</li>
+<li>准备数据：使用python解析文本文件。</li>
+<li>分析算法：使用Matplotlib画二维扩散图</li>
+<li>训练算法：此步骤使用于k-邻近算法</li>
+<li>测试算法：使用海伦提供的部分数据作为测试样本。测试样本和费测试样本的区别在于：测试样本是已经完成分类的数据，如果预测分类与实际类别不同，则标记为一个错误。</li>
+<li>使用算法：产生简单的命令行程序，然后海伦可以输入一些特征数据以判断对方是否为自己喜欢的类型。</li>
+</ul>
+<p>准备数据算法： <span class="oldimage">（旧站配图链接已移除）</span> 测试算法： 使用matplotlib绘制第一列和第二列所有数据的散点图 <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span> 归一化特征值：在有的时候会有一个特征值占的权重比较大影响整个计算结果，因此要进行归一化。即将所有的数据范围限制到0到1或-1到1之间 可以使用公式：newvalue=（oldValue-min）/（max-min） max和min分别是数据集中的最小特征值和最大特征值 <span class="oldimage">（旧站配图链接已移除）</span> 测试代码： <span class="oldimage">（旧站配图链接已移除）</span> 结果： <span class="oldimage">（旧站配图链接已移除）</span> 约会网站预测函数： <span class="oldimage">（旧站配图链接已移除）</span> 测试： <span class="oldimage">（旧站配图链接已移除）</span><span class="oldimage">（旧站配图链接已移除）</span>   里面的datingtestset2.txt数据集文件的下载地址： <a href="https://download.csdn.net/download/qq_16184125/10331188" rel="noreferrer">https://download.csdn.net/download/qq_16184125/10331188</a></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a href="../../../../archive.html?tag=KNN">KNN</a><a href="../../../../archive.html?tag=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a href="../../../../archive.html?tag=Matplotlib">Matplotlib</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/09/k-lin-jin-suan-fa-ying-yong-shi-li-yi-ji-fen-xi-1/index.html">k-邻近算法应用实例以及分析 ↗</a><a href="../../../../2018/04/07/ji-qi-xue-xi-zhi-k-lin-jin-suan-fa-1/index.html">机器学习之k-邻近算法 ↗</a><a href="../../../../2018/04/13/ji-qi-xue-xi-zhi-jue-ce-shu-yi-1/index.html">机器学习之决策树（一） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

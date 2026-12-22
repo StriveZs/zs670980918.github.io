@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.67 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/03/28/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E4%B8%83%E9%A2%98%E2%80%94%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%B1%82%E5%92%8C/">
+<meta name="description" content="LeetCode No.67 · 编程、LeetCode、OJ。LeetCode第六十七题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你两个二进制字符串，返回它们的和（用二进制表示）。 输入为 非空 字符串且只包含数字 1 和 0。 示例 1: 输入: a = ">
+<meta property="og:title" content="LeetCode No.67 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.67 · 编程、LeetCode、OJ。LeetCode第六十七题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你两个二进制字符串，返回它们的和（用二进制表示）。 输入为 非空 字符串且只包含数字 1 和 0。 示例 1: 输入: a = ">
+<meta property="og:url" content="https://strivezs.com/2021/03/28/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E4%B8%83%E9%A2%98%E2%80%94%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%B1%82%E5%92%8C/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.67 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.67 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.67 · 编程、LeetCode、OJ。LeetCode第六十七题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你两个二进制字符串，返回它们的和（用二进制表示）。 输入为 非空 字符串且只包含数字 1 和 0。 示例 1: 输入: a = ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/03/28/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E4%B8%83%E9%A2%98%E2%80%94%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%B1%82%E5%92%8C/","name":"LeetCode No.67 · StriveZs 的研究手记","description":"LeetCode No.67 · 编程、LeetCode、OJ。LeetCode第六十七题 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你两个二进制字符串，返回它们的和（用二进制表示）。 输入为 非空 字符串且只包含数字 1 和 0。 示例 1: 输入: a = ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.67","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/03/28/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E4%B8%83%E9%A2%98%E2%80%94%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%B1%82%E5%92%8C/","datePublished":"2021-03-28"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.03.28　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.67</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.67"># LeetCode No.67
+
+# LeetCode第六十七题
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给你两个二进制字符串，返回它们的和（用二进制表示）。
+
+输入为 非空 字符串且只包含数字 1 和 0。
+
+```
+示例 1:
+
+输入: a = &quot;11&quot;, b = &quot;1&quot;
+输出: &quot;100&quot;
+示例 2:
+
+输入: a = &quot;1010&quot;, b = &quot;1011&quot;
+输出: &quot;10101&quot;
+ 
+
+提示：
+
+每个字符串仅由字符 &#x27;0&#x27; 或 &#x27;1&#x27; 组成。
+1 &lt;= a.length, b.length &lt;= 10^4
+字符串如果不是 &quot;0&quot; ，就都不含前导零。
+```
+
+## 代码
+15分钟解决，进行二进制加法模拟即可，当然可以偷鸡使用强制类型转换做， 执行用时：36 ms, 在所有 Python3 提交中击败了91.34%的用户内存消耗：14.8 MB, 在所有 Python3 提交中击败了71.90%的用户
+```
+class Solution(object):
+    def addBinary(self, a, b):
+        &quot;&quot;&quot;
+        :type a: str
+        :type b: str
+        :rtype: str
+
+        核心思想：
+                有两种解决办法：
+                    1. 直接用Python的强制类型转换 return bin(int(a,2)+int(b,2))[2:]
+                    2. 用二进制算法来算 为2进1  模拟进位
+                        先补位，将短位数补成长的位数长度
+                        在进行进位加法
+        &quot;&quot;&quot;
+        result = &#x27;&#x27; # 结果先用字符串存储
+        lenA = len(a)
+        lenB = len(b)
+        if lenA &gt; lenB:
+            str0 = [&#x27;0&#x27; for i in range(lenA-lenB)]
+            t = &#x27;&#x27;.join(str0)
+            b = t + b
+            lenB = lenA
+        elif lenB &gt; lenA:
+            str0 = [&#x27;0&#x27; for i in range(lenB - lenA)]
+            t = &#x27;&#x27;.join(str0)
+            a = t + a
+            lenA = lenB
+        flag = False # 用来表示短位相加之后是否会进位
+        for i in range(lenA):
+            tt = 0 # 进位1
+            if flag:
+                tt = 1
+            #print(int(a[lenA-i-1]))
+            #print(int(b[lenA-i-1]))
+            temp = int(a[lenA-i-1]) + int(b[lenA-i-1]) + tt
+            if temp == 3:
+                flag = True
+                result = &#x27;1&#x27; + result
+            elif temp == 2:
+                flag = True
+                result = &#x27;0&#x27; + result
+            else:
+                flag = False
+                result = str(temp) + result
+        if flag:
+            result = &#x27;1&#x27; + result
+        return result
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.addBinary(&quot;1&quot;, b = &quot;111&quot;))
+
+
+```
+</textarea></div><article><h1>LeetCode第六十七题</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给你两个二进制字符串，返回它们的和（用二进制表示）。</p>
+<p>输入为 非空 字符串且只包含数字 1 和 0。</p>
+<figure><table><tr><td><pre>示例 1:<br><br>输入: a = "11", b = "1"<br>输出: "100"<br>示例 2:<br><br>输入: a = "1010", b = "1011"<br>输出: "10101"<br> <br><br>提示：<br><br>每个字符串仅由字符 '0' 或 '1' 组成。<br>1 &lt;= a.length, b.length &lt;= 10^4<br>字符串如果不是 "0" ，就都不含前导零。<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>15分钟解决，进行二进制加法模拟即可，当然可以偷鸡使用强制类型转换做， 执行用时：36 ms, 在所有 Python3 提交中击败了91.34%的用户内存消耗：14.8 MB, 在所有 Python3 提交中击败了71.90%的用户</p>
+<figure><table><tr><td><pre>class Solution(object):<br>    def addBinary(self, a, b):<br>        """<br>        :type a: str<br>        :type b: str<br>        :rtype: str<br><br>        核心思想：<br>                有两种解决办法：<br>                    1. 直接用Python的强制类型转换 return bin(int(a,2)+int(b,2))[2:]<br>                    2. 用二进制算法来算 为2进1  模拟进位<br>                        先补位，将短位数补成长的位数长度<br>                        在进行进位加法<br>        """<br>        result = '' # 结果先用字符串存储<br>        lenA = len(a)<br>        lenB = len(b)<br>        if lenA &gt; lenB:<br>            str0 = ['0' for i in range(lenA-lenB)]<br>            t = ''.join(str0)<br>            b = t + b<br>            lenB = lenA<br>        elif lenB &gt; lenA:<br>            str0 = ['0' for i in range(lenB - lenA)]<br>            t = ''.join(str0)<br>            a = t + a<br>            lenA = lenB<br>        flag = False # 用来表示短位相加之后是否会进位<br>        for i in range(lenA):<br>            tt = 0 # 进位1<br>            if flag:<br>                tt = 1<br>            #print(int(a[lenA-i-1]))<br>            #print(int(b[lenA-i-1]))<br>            temp = int(a[lenA-i-1]) + int(b[lenA-i-1]) + tt<br>            if temp == 3:<br>                flag = True<br>                result = '1' + result<br>            elif temp == 2:<br>                flag = True<br>                result = '0' + result<br>            else:<br>                flag = False<br>                result = str(temp) + result<br>        if flag:<br>            result = '1' + result<br>        return result<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.addBinary("1", b = "111"))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/03/29/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E5%85%AB%E9%A2%98/index.html">LeetCode No.68 ↗</a><a href="../../../../2021/03/27/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E5%85%AD%E9%A2%98/index.html">LeetCode No.66 ↗</a><a href="../../../../2021/03/30/LeetCode%E7%AC%AC%E5%85%AD%E5%8D%81%E4%B9%9D%E9%A2%98/index.html">LeetCode No.69 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

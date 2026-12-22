@@ -1,0 +1,341 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++实现银行家算法 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/19/c-shi-xian-yin-xing-jia-suan-fa-1/">
+<meta name="description" content="C++实现银行家算法 · C/C++、银行家算法。查看原文配图（旧图床）↗ 设计一个n个并发进程共享m个系统资源的程序实现银行家算法。要求包含： (1) 能显示当前系统资源的占用和剩余情况； (2) 进程提出资源请求，如何可以满足则分配，如果不可以满足则阻塞。 (3) 将银行家算法和随机算法进行比较。 银行家">
+<meta property="og:title" content="C++实现银行家算法 · StriveZs 的研究手记">
+<meta property="og:description" content="C++实现银行家算法 · C/C++、银行家算法。查看原文配图（旧图床）↗ 设计一个n个并发进程共享m个系统资源的程序实现银行家算法。要求包含： (1) 能显示当前系统资源的占用和剩余情况； (2) 进程提出资源请求，如何可以满足则分配，如果不可以满足则阻塞。 (3) 将银行家算法和随机算法进行比较。 银行家">
+<meta property="og:url" content="https://strivezs.com/2018/05/19/c-shi-xian-yin-xing-jia-suan-fa-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++实现银行家算法 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++实现银行家算法 · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++实现银行家算法 · C/C++、银行家算法。查看原文配图（旧图床）↗ 设计一个n个并发进程共享m个系统资源的程序实现银行家算法。要求包含： (1) 能显示当前系统资源的占用和剩余情况； (2) 进程提出资源请求，如何可以满足则分配，如果不可以满足则阻塞。 (3) 将银行家算法和随机算法进行比较。 银行家">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/19/c-shi-xian-yin-xing-jia-suan-fa-1/","name":"C++实现银行家算法 · StriveZs 的研究手记","description":"C++实现银行家算法 · C/C++、银行家算法。查看原文配图（旧图床）↗ 设计一个n个并发进程共享m个系统资源的程序实现银行家算法。要求包含： (1) 能显示当前系统资源的占用和剩余情况； (2) 进程提出资源请求，如何可以满足则分配，如果不可以满足则阻塞。 (3) 将银行家算法和随机算法进行比较。 银行家","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++实现银行家算法","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/19/c-shi-xian-yin-xing-jia-suan-fa-1/","datePublished":"2018-05-19"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.19　 /　 C/C++ · 银行家算法</div><h1>C++实现银行家算法</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++实现银行家算法"># C++实现银行家算法
+
+（旧站配图链接已移除） 设计一个n个并发进程共享m个系统资源的程序实现银行家算法。要求包含：    (1) 能显示当前系统资源的占用和剩余情况； (2) 进程提出资源请求，如何可以满足则分配，如果不可以满足则阻塞。 (3) 将银行家算法和随机算法进行比较。 银行家算法 在避免死锁的方法中，所施加的限制条件较弱，有可能获得令人满意的系统性能。在该方法中把系统的状态分为安全状态和不安全状态，只要能使系统始终都处于安全状态，便可以避免发生死锁。 银行家算法的基本思想是分配资源之前，判断系统是否是安全的；若是，才分配。它是最具有代表性的避免死锁的算法。 设进程process提出请求REQUEST \[i\]，则银行家算法按如下规则进行判断。 (1)如果REQUEST \[cusneed\] \[i\]&lt;= NEED\[cusneed\]\[i\]，则转（2)；否则，出错。 (2)如果REQUEST \[cusneed\] \[i\]&lt;= AVAILABLE\[i\]，则转（3)；否则，等待。 (3)系统试探分配资源，修改相关数据： AVAILABLE\[i\]-=REQUEST\[cusneed\]\[i\]; ALLOCATION\[cusneed\]\[i\]+=REQUEST\[cusneed\]\[i\]; NEED\[cusneed\]\[i\]-=REQUEST\[cusneed\]\[i\]; (4)系统执行安全性检查，如安全，则分配成立；否则试探险性分配作废，系统恢复原状，进程等待。 安全性检查算法 （1）设置两个工作向量Work=AVAILABLE;FINISH （2）从进程集合中找到一个满足下述条件的进程， FINISH==false; NEED&lt;=Work; 如找到，执行（3)；否则，执行（4)   （3）设进程获得资源，可顺利执行，直至完成，从而释放资源。 Work=Work+ALLOCATION; Finish=true; GOTO 2 流程图： （旧站配图链接已移除）   代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+
+using namespace std;
+
+#define process 5 //并发进程数
+#define resource 3 //资源种数
+
+//PCB模块结构
+struct PCB{
+    int Name;  //进程名
+    char State;  //状态  R为就绪 N为没有就绪
+    int Request\[resource\];  //对资源的申请量
+    int Need\[resource\];  //资源的需求总量
+    int Allocation\[resource\];  //对于资源的占有量
+    int Max\[resource\]; //对资源的最大需求量
+    int Wa\[resource\];  //Work+Allocation的需求量
+    int ZY\[resource\]; //Work资源值
+    bool Finish;  //能执行完标志
+}Process\[process\],Process_back\[process\];
+//Process_back\[process\] 作为预分配的备份数据 以便于恢复
+
+struct Available{  //资源模块
+    int available;  //资源数目
+    int work;  //工作向量
+}Resource\[resource\],Resource_back\[resource\];
+
+//Resource_back\[resource\] 作为预分配的备份数据 以便于恢复
+
+int a\[resource\]; //临时数组
+int safelist\[process\];  //安全序列
+int p_num=0;  //当前完成的进程数
+
+void ShowZiYuan()  //绘制进程数据图
+{
+    cout&lt;&lt;&quot;当前进程数据图：&quot;&lt;&lt;endl;
+    cout&lt;&lt;&quot;  进程名            Max            Allocation            Need            状态&quot;&lt;&lt;endl;
+    for(int i=0;i&lt;process;i++)
+    {
+        cout&lt;&lt;&quot;Process&quot;&lt;&lt;Process\[i\].Name;
+        cout&lt;&lt;&quot;           &quot;;
+        for(int j=0;j&lt;resource;j++)
+            cout&lt;&lt;Process\[i\].Max\[j\]&lt;&lt;&quot; &quot;;
+        cout&lt;&lt;&quot;           &quot;;
+        for(int j=0;j&lt;resource;j++)
+            cout&lt;&lt;Process\[i\].Allocation\[j\]&lt;&lt;&quot; &quot;;
+        cout&lt;&lt;&quot;              &quot;;
+        for(int j=0;j&lt;resource;j++)
+            cout&lt;&lt;Process\[i\].Need\[j\]&lt;&lt;&quot; &quot;;
+        cout&lt;&lt;&quot;           &quot;;
+        cout&lt;&lt;Process\[i\].State&lt;&lt;endl;
+    }
+    cout&lt;&lt;endl;
+}
+void init()  //初始化所有数据
+{
+    int Maxs\[process\]\[resource\]={ {7,5,3},{3,2,2},{9,0,2},{2,2,2},{4,3,3}};
+    int Allocations\[process\]\[resource\]={ {0,1,0},{2,0,0},{3,0,2},{2,1,1},{0,0,2}};
+    for(int i=0;i&lt;process;i++)
+    {
+        Process\[i\].Name=i+1;
+        Process\[i\].State=&#x27;R&#x27;;
+        for(int j=0;j&lt;resource;j++)
+            {
+                Process\[i\].Request\[j\]=0;
+                Process\[i\].Wa\[j\]=0;
+                Process\[i\].ZY\[j\]=0;
+            }
+        Process\[i\].Finish=false;
+        for(int j=0;j&lt;resource;j++)
+        {
+            Process\[i\].Max\[j\]=Maxs\[i\]\[j\];
+            Process\[i\].Allocation\[j\]=Allocations\[i\]\[j\];
+        }
+        for(int j=0;j&lt;resource;j++)
+            Process\[i\].Need\[j\]=Process\[i\].Max\[j\]-Process\[i\].Allocation\[j\];
+    }
+    Resource\[0\].available = 10;
+    Resource\[1\].available = 12;
+    Resource\[2\].available = 11;
+
+}
+
+void ShowSafeList()  //显示安全序列
+{
+    cout&lt;&lt;&quot;安全序列为：&quot;&lt;&lt;endl;
+    for(int i=0;i&lt;process-1;i++)
+        cout&lt;&lt;safelist\[i\]&lt;&lt;&quot;-&gt;&quot;;
+    cout&lt;&lt;safelist\[process-1\]&lt;&lt;endl;
+}
+
+void ShowYuFen()  //绘制成功预分配图
+{
+    cout&lt;&lt;&quot;成功预分配图&quot;&lt;&lt;endl;
+    cout&lt;&lt;&quot;  进程名            Work            Need            Allocation            Work+Allocation            Finish&quot;&lt;&lt;endl;
+    for(int i=0;i&lt;process;i++)
+    {
+        cout&lt;&lt;&quot;Process&quot;&lt;&lt;Process\[i\].Name;
+        cout&lt;&lt;&quot;           &quot;;
+        if(i==0)
+        {
+            for(int j=0;j&lt;resource;j++)
+                cout&lt;&lt;a\[j\]&lt;&lt;&quot; &quot;;
+            cout&lt;&lt;&quot;           &quot;;
+        }
+        if(i&gt;0)
+        {
+            for(int j=0;j&lt;resource;j++)
+                cout&lt;&lt;Process\[i\].ZY\[j\]&lt;&lt;&quot; &quot;;
+            cout&lt;&lt;&quot;           &quot;;
+        }
+        for(int j=0;j&lt;resource;j++)
+            cout&lt;&lt;Process\[i\].Need\[j\]&lt;&lt;&quot; &quot;;
+        cout&lt;&lt;&quot;           &quot;;
+        for(int j=0;j&lt;resource;j++)
+            cout&lt;&lt;Process\[i\].Allocation\[j\]&lt;&lt;&quot; &quot;;
+        cout&lt;&lt;&quot;                &quot;;
+        for(int j=0;j&lt;resource;j++)
+            cout&lt;&lt;Process\[i\].Wa\[j\]&lt;&lt;&quot; &quot;;
+        cout&lt;&lt;&quot;                 &quot;;
+        if(Process\[i\].Finish == 1)
+           cout&lt;&lt;&quot;true&quot;&lt;&lt;endl;
+        else
+            cout&lt;&lt;&quot;false&quot;&lt;&lt;endl;
+    }
+    cout&lt;&lt;endl;
+    ShowSafeList();
+}
+
+void BackUp()  //数据备份
+{
+    for(int i=0;i&lt;process;i++)
+        Process_back\[i\]=Process\[i\];
+    for(int i=0;i&lt;resource;i++)
+        Resource_back\[i\]=Resource\[i\];
+
+}
+
+void ReBack()  //数据还原
+{
+    for(int i=0;i&lt;process;i++)
+        Process\[i\]=Process_back\[i\];
+    for(int i=0;i&lt;resource;i++)
+        Resource\[i\]=Resource_back\[i\];
+}
+
+
+int num;
+int aff\[resource\];
+
+bool InputRequest()  //输入请求
+{
+    cout&lt;&lt;&quot;输入进程号以及请求的资源数目：&quot;;
+    cin&gt;&gt;num;
+    for(int i=0;i&lt;resource;i++)
+        cin&gt;&gt;aff\[i\];
+    int flag = 0;
+    for(int i=0;i&lt;resource;i++)
+    {
+        if(Process\[num-1\].Need\[i\]&lt;aff\[i\])
+        {
+            cout&lt;&lt;&quot;超出需求上限，请求操作失败&quot;&lt;&lt;endl;
+            flag = 1;
+            break;
+        }
+        if(Resource\[i\].available&lt;aff\[i\])
+        {
+            cout&lt;&lt;&quot;超过当前可获得的资源，请求操作失败&quot;&lt;&lt;endl;
+            flag = 1;
+            break;
+        }
+    }
+    if(flag == 1)
+    {
+        ReBack();
+        return false;
+    }
+    for(int i=0;i&lt;resource;i++)
+    {
+        Process\[num-1\].Need\[i\] -= aff\[i\];
+        Process\[num-1\].Allocation\[i\] += aff\[i\];
+        Resource\[i\].available -= aff\[i\];
+    }
+    //ShowZiYuan();
+    for(int i=0;i&lt;process;i++)
+        Process\[i\].Finish = false;
+    return true;
+}
+
+bool IsSafe()  //安全性检测算法
+{
+    int t=0;
+    //ShowZiYuan();
+    for(int i=0;i&lt;resource;i++)
+    {
+        a\[i\]=Resource\[i\].available;
+    }
+    for(int i=0;i&lt;process;i++)
+    {
+        for(int j=0;j&lt;resource;j++)
+           {
+               if(Process\[i\].Need\[i\]&gt;Resource\[i\].available)
+              {
+                  t++;
+                  break;
+              }
+           }
+        if(t == 5)
+           return false;
+    }
+    //cout&lt;&lt;&quot;测试&quot;&lt;&lt;endl;
+    int counts=0;
+    int flag = 0;
+
+    while(counts&lt;5)
+    {
+        int flag1 = 0;
+        for(int i=0;i&lt;process;i++)
+        {
+            for(int j=0;j&lt;resource;j++)
+            {
+                if(Process\[i\].Finish == false)
+                {
+                    if(Resource\[j\].available &lt; Process\[i\].Need\[j\])
+                    {
+                        flag1 = 1;
+                        break;
+                    }
+                }
+                else
+                {
+                    flag1 = 1;
+                    break;
+                }
+            }
+            if(flag1 == 0)
+            {
+                    safelist\[counts\]=i+1;
+                    counts++;
+                    flag = 1;
+                    for(int j=0;j&lt;resource;j++)
+                    {
+                        Process\[i\].Wa\[j\]=Process\[i\].Allocation\[j\]+Resource\[j\].available;
+                        Process\[i\].ZY\[j\] = Process\[i\].Wa\[j\];
+                        Resource\[j\].available = Resource\[j\].available + Process\[i\].Allocation\[j\];
+
+                    }
+                    Process\[i\].Finish = true;
+            }
+        }
+        if(flag == 0)
+        {
+            ReBack();
+            return false;
+        }
+    }
+    return true;
+}
+
+bool YinHangJia()  //银行家算法
+{
+    BackUp();
+    bool s=true;
+    s=InputRequest();
+    bool flag;
+    flag = IsSafe();
+    if(s == false)
+    {
+        ReBack();
+        cout&lt;&lt;&quot;该请求指令被拒绝，无法找到一个有效的安全序列\\n请重新输入！&quot;&lt;&lt;endl;
+        return false;
+    }
+    if(flag = true&amp;&amp;s!=false)
+        {
+            ShowYuFen();
+            return true;
+        }
+}
+
+int main()
+{
+    bool t=true;
+    init();
+    t=IsSafe();
+    ShowZiYuan();
+    if(t == false)
+        cout&lt;&lt;&quot;初始化的可获得值不满足条件找不到安全序列！&quot;&lt;&lt;endl;
+    else
+    {
+    ShowYuFen();
+    int k=0;
+    bool flag=true;
+    while(1)
+    {
+        for(int i=0;i&lt;process;i++)
+            if(Process\[i\].Finish == false)
+                {
+                    k++;
+                }
+        if(k!=process)
+            if(YinHangJia()==false)
+                YinHangJia();
+        else
+            break;
+    }
+    }
+    return 0;
+}
+```
+  windows下的结果： （旧站配图链接已移除） （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 设计一个n个并发进程共享m个系统资源的程序实现银行家算法。要求包含：    (1) 能显示当前系统资源的占用和剩余情况； (2) 进程提出资源请求，如何可以满足则分配，如果不可以满足则阻塞。 (3) 将银行家算法和随机算法进行比较。 银行家算法 在避免死锁的方法中，所施加的限制条件较弱，有可能获得令人满意的系统性能。在该方法中把系统的状态分为安全状态和不安全状态，只要能使系统始终都处于安全状态，便可以避免发生死锁。 银行家算法的基本思想是分配资源之前，判断系统是否是安全的；若是，才分配。它是最具有代表性的避免死锁的算法。 设进程process提出请求REQUEST [i]，则银行家算法按如下规则进行判断。 (1)如果REQUEST [cusneed] [i]&lt;= NEED[cusneed][i]，则转（2)；否则，出错。 (2)如果REQUEST [cusneed] [i]&lt;= AVAILABLE[i]，则转（3)；否则，等待。 (3)系统试探分配资源，修改相关数据： AVAILABLE[i]-=REQUEST[cusneed][i]; ALLOCATION[cusneed][i]+=REQUEST[cusneed][i]; NEED[cusneed][i]-=REQUEST[cusneed][i]; (4)系统执行安全性检查，如安全，则分配成立；否则试探险性分配作废，系统恢复原状，进程等待。 安全性检查算法 （1）设置两个工作向量Work=AVAILABLE;FINISH （2）从进程集合中找到一个满足下述条件的进程， FINISH==false; NEED&lt;=Work; 如找到，执行（3)；否则，执行（4)   （3）设进程获得资源，可顺利执行，直至完成，从而释放资源。 Work=Work+ALLOCATION; Finish=true; GOTO 2 流程图： <span class="oldimage">（旧站配图链接已移除）</span>   代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br><br>using namespace std;<br><br>#define process 5 //并发进程数<br>#define resource 3 //资源种数<br><br>//PCB模块结构<br>struct PCB{<br>    int Name;  //进程名<br>    char State;  //状态  R为就绪 N为没有就绪<br>    int Request\[resource\];  //对资源的申请量<br>    int Need\[resource\];  //资源的需求总量<br>    int Allocation\[resource\];  //对于资源的占有量<br>    int Max\[resource\]; //对资源的最大需求量<br>    int Wa\[resource\];  //Work+Allocation的需求量<br>    int ZY\[resource\]; //Work资源值<br>    bool Finish;  //能执行完标志<br>}Process\[process\],Process_back\[process\];<br>//Process_back\[process\] 作为预分配的备份数据 以便于恢复<br><br>struct Available{  //资源模块<br>    int available;  //资源数目<br>    int work;  //工作向量<br>}Resource\[resource\],Resource_back\[resource\];<br><br>//Resource_back\[resource\] 作为预分配的备份数据 以便于恢复<br><br>int a\[resource\]; //临时数组<br>int safelist\[process\];  //安全序列<br>int p_num=0;  //当前完成的进程数<br><br>void ShowZiYuan()  //绘制进程数据图<br>{<br>    cout&lt;&lt;"当前进程数据图："&lt;&lt;endl;<br>    cout&lt;&lt;"  进程名            Max            Allocation            Need            状态"&lt;&lt;endl;<br>    for(int i=0;i&lt;process;i++)<br>    {<br>        cout&lt;&lt;"Process"&lt;&lt;Process\[i\].Name;<br>        cout&lt;&lt;"           ";<br>        for(int j=0;j&lt;resource;j++)<br>            cout&lt;&lt;Process\[i\].Max\[j\]&lt;&lt;" ";<br>        cout&lt;&lt;"           ";<br>        for(int j=0;j&lt;resource;j++)<br>            cout&lt;&lt;Process\[i\].Allocation\[j\]&lt;&lt;" ";<br>        cout&lt;&lt;"              ";<br>        for(int j=0;j&lt;resource;j++)<br>            cout&lt;&lt;Process\[i\].Need\[j\]&lt;&lt;" ";<br>        cout&lt;&lt;"           ";<br>        cout&lt;&lt;Process\[i\].State&lt;&lt;endl;<br>    }<br>    cout&lt;&lt;endl;<br>}<br>void init()  //初始化所有数据<br>{<br>    int Maxs\[process\]\[resource\]={ {7,5,3},{3,2,2},{9,0,2},{2,2,2},{4,3,3}};<br>    int Allocations\[process\]\[resource\]={ {0,1,0},{2,0,0},{3,0,2},{2,1,1},{0,0,2}};<br>    for(int i=0;i&lt;process;i++)<br>    {<br>        Process\[i\].Name=i+1;<br>        Process\[i\].State='R';<br>        for(int j=0;j&lt;resource;j++)<br>            {<br>                Process\[i\].Request\[j\]=0;<br>                Process\[i\].Wa\[j\]=0;<br>                Process\[i\].ZY\[j\]=0;<br>            }<br>        Process\[i\].Finish=false;<br>        for(int j=0;j&lt;resource;j++)<br>        {<br>            Process\[i\].Max\[j\]=Maxs\[i\]\[j\];<br>            Process\[i\].Allocation\[j\]=Allocations\[i\]\[j\];<br>        }<br>        for(int j=0;j&lt;resource;j++)<br>            Process\[i\].Need\[j\]=Process\[i\].Max\[j\]-Process\[i\].Allocation\[j\];<br>    }<br>    Resource\[0\].available = 10;<br>    Resource\[1\].available = 12;<br>    Resource\[2\].available = 11;<br><br>}<br><br>void ShowSafeList()  //显示安全序列<br>{<br>    cout&lt;&lt;"安全序列为："&lt;&lt;endl;<br>    for(int i=0;i&lt;process-1;i++)<br>        cout&lt;&lt;safelist\[i\]&lt;&lt;"-&gt;";<br>    cout&lt;&lt;safelist\[process-1\]&lt;&lt;endl;<br>}<br><br>void ShowYuFen()  //绘制成功预分配图<br>{<br>    cout&lt;&lt;"成功预分配图"&lt;&lt;endl;<br>    cout&lt;&lt;"  进程名            Work            Need            Allocation            Work+Allocation            Finish"&lt;&lt;endl;<br>    for(int i=0;i&lt;process;i++)<br>    {<br>        cout&lt;&lt;"Process"&lt;&lt;Process\[i\].Name;<br>        cout&lt;&lt;"           ";<br>        if(i==0)<br>        {<br>            for(int j=0;j&lt;resource;j++)<br>                cout&lt;&lt;a\[j\]&lt;&lt;" ";<br>            cout&lt;&lt;"           ";<br>        }<br>        if(i&gt;0)<br>        {<br>            for(int j=0;j&lt;resource;j++)<br>                cout&lt;&lt;Process\[i\].ZY\[j\]&lt;&lt;" ";<br>            cout&lt;&lt;"           ";<br>        }<br>        for(int j=0;j&lt;resource;j++)<br>            cout&lt;&lt;Process\[i\].Need\[j\]&lt;&lt;" ";<br>        cout&lt;&lt;"           ";<br>        for(int j=0;j&lt;resource;j++)<br>            cout&lt;&lt;Process\[i\].Allocation\[j\]&lt;&lt;" ";<br>        cout&lt;&lt;"                ";<br>        for(int j=0;j&lt;resource;j++)<br>            cout&lt;&lt;Process\[i\].Wa\[j\]&lt;&lt;" ";<br>        cout&lt;&lt;"                 ";<br>        if(Process\[i\].Finish == 1)<br>           cout&lt;&lt;"true"&lt;&lt;endl;<br>        else<br>            cout&lt;&lt;"false"&lt;&lt;endl;<br>    }<br>    cout&lt;&lt;endl;<br>    ShowSafeList();<br>}<br><br>void BackUp()  //数据备份<br>{<br>    for(int i=0;i&lt;process;i++)<br>        Process_back\[i\]=Process\[i\];<br>    for(int i=0;i&lt;resource;i++)<br>        Resource_back\[i\]=Resource\[i\];<br><br>}<br><br>void ReBack()  //数据还原<br>{<br>    for(int i=0;i&lt;process;i++)<br>        Process\[i\]=Process_back\[i\];<br>    for(int i=0;i&lt;resource;i++)<br>        Resource\[i\]=Resource_back\[i\];<br>}<br><br><br>int num;<br>int aff\[resource\];<br><br>bool InputRequest()  //输入请求<br>{<br>    cout&lt;&lt;"输入进程号以及请求的资源数目：";<br>    cin&gt;&gt;num;<br>    for(int i=0;i&lt;resource;i++)<br>        cin&gt;&gt;aff\[i\];<br>    int flag = 0;<br>    for(int i=0;i&lt;resource;i++)<br>    {<br>        if(Process\[num-1\].Need\[i\]&lt;aff\[i\])<br>        {<br>            cout&lt;&lt;"超出需求上限，请求操作失败"&lt;&lt;endl;<br>            flag = 1;<br>            break;<br>        }<br>        if(Resource\[i\].available&lt;aff\[i\])<br>        {<br>            cout&lt;&lt;"超过当前可获得的资源，请求操作失败"&lt;&lt;endl;<br>            flag = 1;<br>            break;<br>        }<br>    }<br>    if(flag == 1)<br>    {<br>        ReBack();<br>        return false;<br>    }<br>    for(int i=0;i&lt;resource;i++)<br>    {<br>        Process\[num-1\].Need\[i\] -= aff\[i\];<br>        Process\[num-1\].Allocation\[i\] += aff\[i\];<br>        Resource\[i\].available -= aff\[i\];<br>    }<br>    //ShowZiYuan();<br>    for(int i=0;i&lt;process;i++)<br>        Process\[i\].Finish = false;<br>    return true;<br>}<br><br>bool IsSafe()  //安全性检测算法<br>{<br>    int t=0;<br>    //ShowZiYuan();<br>    for(int i=0;i&lt;resource;i++)<br>    {<br>        a\[i\]=Resource\[i\].available;<br>    }<br>    for(int i=0;i&lt;process;i++)<br>    {<br>        for(int j=0;j&lt;resource;j++)<br>           {<br>               if(Process\[i\].Need\[i\]&gt;Resource\[i\].available)<br>              {<br>                  t++;<br>                  break;<br>              }<br>           }<br>        if(t == 5)<br>           return false;<br>    }<br>    //cout&lt;&lt;"测试"&lt;&lt;endl;<br>    int counts=0;<br>    int flag = 0;<br><br>    while(counts&lt;5)<br>    {<br>        int flag1 = 0;<br>        for(int i=0;i&lt;process;i++)<br>        {<br>            for(int j=0;j&lt;resource;j++)<br>            {<br>                if(Process\[i\].Finish == false)<br>                {<br>                    if(Resource\[j\].available &lt; Process\[i\].Need\[j\])<br>                    {<br>                        flag1 = 1;<br>                        break;<br>                    }<br>                }<br>                else<br>                {<br>                    flag1 = 1;<br>                    break;<br>                }<br>            }<br>            if(flag1 == 0)<br>            {<br>                    safelist\[counts\]=i+1;<br>                    counts++;<br>                    flag = 1;<br>                    for(int j=0;j&lt;resource;j++)<br>                    {<br>                        Process\[i\].Wa\[j\]=Process\[i\].Allocation\[j\]+Resource\[j\].available;<br>                        Process\[i\].ZY\[j\] = Process\[i\].Wa\[j\];<br>                        Resource\[j\].available = Resource\[j\].available + Process\[i\].Allocation\[j\];<br><br>                    }<br>                    Process\[i\].Finish = true;<br>            }<br>        }<br>        if(flag == 0)<br>        {<br>            ReBack();<br>            return false;<br>        }<br>    }<br>    return true;<br>}<br><br>bool YinHangJia()  //银行家算法<br>{<br>    BackUp();<br>    bool s=true;<br>    s=InputRequest();<br>    bool flag;<br>    flag = IsSafe();<br>    if(s == false)<br>    {<br>        ReBack();<br>        cout&lt;&lt;"该请求指令被拒绝，无法找到一个有效的安全序列\\n请重新输入！"&lt;&lt;endl;<br>        return false;<br>    }<br>    if(flag = true&amp;&amp;s!=false)<br>        {<br>            ShowYuFen();<br>            return true;<br>        }<br>}<br><br>int main()<br>{<br>    bool t=true;<br>    init();<br>    t=IsSafe();<br>    ShowZiYuan();<br>    if(t == false)<br>        cout&lt;&lt;"初始化的可获得值不满足条件找不到安全序列！"&lt;&lt;endl;<br>    else<br>    {<br>    ShowYuFen();<br>    int k=0;<br>    bool flag=true;<br>    while(1)<br>    {<br>        for(int i=0;i&lt;process;i++)<br>            if(Process\[i\].Finish == false)<br>                {<br>                    k++;<br>                }<br>        if(k!=process)<br>            if(YinHangJia()==false)<br>                YinHangJia();<br>        else<br>            break;<br>    }<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>windows下的结果： <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%BD%91%E7%BB%9C">系统与网络</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=%E9%93%B6%E8%A1%8C%E5%AE%B6%E7%AE%97%E6%B3%95">银行家算法</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/12/fcfs-suan-fa-he-you-xian-ji-diao-du-suan-fa-c-shi-xian-1/index.html">FCFS算法和优先级调度算法C++实现 ↗</a><a href="../../../../2018/05/29/shi-yong-stl-shi-xian-shou-ci-shi-ying-suan-fa-1/index.html">使用STL实现首次适应算法 ↗</a><a href="../../../../2018/05/30/shi-yong-stl-shi-xian-zui-jia-shi-ying-suan-fa-1/index.html">使用STL实现最佳适应算法 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

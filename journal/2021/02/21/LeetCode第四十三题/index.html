@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.43 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/02/21/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%89%E9%A2%98/">
+<meta name="description" content="LeetCode No.43 · 编程、LeetCode、OJ。LeetCode第四十三题 ¶ 题目描述 给定两个以字符串形式表示的非负整数 num1 和 num2，返回 num1 和 num2 的乘积，它们的乘积也表示为字符串形式。 示例 1: 输入: num1 = &quot;2&quot;, num2 = &quot;3&quot; 输出: ">
+<meta property="og:title" content="LeetCode No.43 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.43 · 编程、LeetCode、OJ。LeetCode第四十三题 ¶ 题目描述 给定两个以字符串形式表示的非负整数 num1 和 num2，返回 num1 和 num2 的乘积，它们的乘积也表示为字符串形式。 示例 1: 输入: num1 = &quot;2&quot;, num2 = &quot;3&quot; 输出: ">
+<meta property="og:url" content="https://strivezs.com/2021/02/21/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%89%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.43 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.43 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.43 · 编程、LeetCode、OJ。LeetCode第四十三题 ¶ 题目描述 给定两个以字符串形式表示的非负整数 num1 和 num2，返回 num1 和 num2 的乘积，它们的乘积也表示为字符串形式。 示例 1: 输入: num1 = &quot;2&quot;, num2 = &quot;3&quot; 输出: ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/02/21/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%89%E9%A2%98/","name":"LeetCode No.43 · StriveZs 的研究手记","description":"LeetCode No.43 · 编程、LeetCode、OJ。LeetCode第四十三题 ¶ 题目描述 给定两个以字符串形式表示的非负整数 num1 和 num2，返回 num1 和 num2 的乘积，它们的乘积也表示为字符串形式。 示例 1: 输入: num1 = \"2\", num2 = \"3\" 输出: ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.43","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/02/21/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%89%E9%A2%98/","datePublished":"2021-02-21"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.02.21　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.43</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.43"># LeetCode No.43
+
+# LeetCode第四十三题
+## 题目描述
+给定两个以字符串形式表示的非负整数 num1 和 num2，返回 num1 和 num2 的乘积，它们的乘积也表示为字符串形式。
+```
+示例 1:
+
+输入: num1 = &quot;2&quot;, num2 = &quot;3&quot;
+输出: &quot;6&quot;
+示例 2:
+
+输入: num1 = &quot;123&quot;, num2 = &quot;456&quot;
+输出: &quot;56088&quot;
+说明：
+
+num1 和 num2 的长度小于110。
+num1 和 num2 只包含数字 0-9。
+num1 和 num2 均不以零开头，除非是数字 0 本身。
+不能使用任何标准库的大数类型（比如 BigInteger）或直接将输入转换为整数来处理。
+```
+
+## 代码
+本题是经典的大数乘法.  
+
+```
+class Solution(object):
+    def multiply(self, num1, num2):
+        &quot;&quot;&quot;
+        :type num1: str
+        :type num2: str
+        :rtype: str
+        核心思想：经典的大数乘法
+                核心就是循环 每次分别计算进位和计算余位，注意整数和字符串的转换
+        &quot;&quot;&quot;
+        num1_reverse = num1[::-1]
+        num2_reverse = num2[::-1]
+        result = [str(0) for i in range(1000)]
+        for i in range(len(num1_reverse)):
+            for j in range(len(num2_reverse)):
+                temp = int(num1_reverse[i]) * int(num2_reverse[j])
+                # 计算进位
+                result[i+j+1] = str(int(result[i+j+1]) + int((int(result[i+j]) + temp) / 10))
+                # 计算余位
+                result[i+j] = str((int(result[i+j]) + temp) % 10)
+
+        result = result[::-1]
+        #print(result)
+        str_res = &quot;&quot;
+        flag = True
+        for i in range(len(result)):
+            if flag:
+                if result[i] != &#x27;0&#x27;:
+                    flag = False
+                    str_res += result[i]
+            else:
+                str_res += result[i]
+        # 单独处理为0的情况
+        if flag:
+            return &quot;0&quot;
+        return str_res
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.multiply(&#x27;123&#x27;,&#x27;456&#x27;))
+```
+</textarea></div><article><h1>LeetCode第四十三题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给定两个以字符串形式表示的非负整数 num1 和 num2，返回 num1 和 num2 的乘积，它们的乘积也表示为字符串形式。</p>
+<figure><table><tr><td><pre>示例 1:<br><br>输入: num1 = "2", num2 = "3"<br>输出: "6"<br>示例 2:<br><br>输入: num1 = "123", num2 = "456"<br>输出: "56088"<br>说明：<br><br>num1 和 num2 的长度小于110。<br>num1 和 num2 只包含数字 0-9。<br>num1 和 num2 均不以零开头，除非是数字 0 本身。<br>不能使用任何标准库的大数类型（比如 BigInteger）或直接将输入转换为整数来处理。<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>本题是经典的大数乘法.</p>
+<figure><table><tr><td><pre>class Solution(object):<br>    def multiply(self, num1, num2):<br>        """<br>        :type num1: str<br>        :type num2: str<br>        :rtype: str<br>        核心思想：经典的大数乘法<br>                核心就是循环 每次分别计算进位和计算余位，注意整数和字符串的转换<br>        """<br>        num1_reverse = num1[::-1]<br>        num2_reverse = num2[::-1]<br>        result = [str(0) for i in range(1000)]<br>        for i in range(len(num1_reverse)):<br>            for j in range(len(num2_reverse)):<br>                temp = int(num1_reverse[i]) * int(num2_reverse[j])<br>                # 计算进位<br>                result[i+j+1] = str(int(result[i+j+1]) + int((int(result[i+j]) + temp) / 10))<br>                # 计算余位<br>                result[i+j] = str((int(result[i+j]) + temp) % 10)<br><br>        result = result[::-1]<br>        #print(result)<br>        str_res = ""<br>        flag = True<br>        for i in range(len(result)):<br>            if flag:<br>                if result[i] != '0':<br>                    flag = False<br>                    str_res += result[i]<br>            else:<br>                str_res += result[i]<br>        # 单独处理为0的情况<br>        if flag:<br>            return "0"<br>        return str_res<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.multiply('123','456'))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/03/01/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%9B%9B%E9%A2%98/index.html">LeetCode No.44 ↗</a><a href="../../../../2021/02/18/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.42 ↗</a><a href="../../../../2021/02/18/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%80%E9%A2%98/index.html">LeetCode No.41 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>使用遗传算法工具箱解决二元函数求极值问题 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/07/13/shi-yong-yi-chuan-suan-fa-gong-ju-xiang-jie-jue-er-yuan-han-shu-qiu-ji-zhi-wen-ti-1/">
+<meta name="description" content="使用遗传算法工具箱解决二元函数求极值问题 · MATLAB、遗传算法、优化算法。查看原文配图（旧图床）↗ 计算二元函数的最大值 二元函数为： 查看原文配图（旧图床）↗ 基础参数配置为： 种群大小 最大遗传代数 个体长度 代沟 交叉概率 变异概率 40 100 40（两个自变量每个长20） 0.95 0.7 0">
+<meta property="og:title" content="使用遗传算法工具箱解决二元函数求极值问题 · StriveZs 的研究手记">
+<meta property="og:description" content="使用遗传算法工具箱解决二元函数求极值问题 · MATLAB、遗传算法、优化算法。查看原文配图（旧图床）↗ 计算二元函数的最大值 二元函数为： 查看原文配图（旧图床）↗ 基础参数配置为： 种群大小 最大遗传代数 个体长度 代沟 交叉概率 变异概率 40 100 40（两个自变量每个长20） 0.95 0.7 0">
+<meta property="og:url" content="https://strivezs.com/2018/07/13/shi-yong-yi-chuan-suan-fa-gong-ju-xiang-jie-jue-er-yuan-han-shu-qiu-ji-zhi-wen-ti-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="使用遗传算法工具箱解决二元函数求极值问题 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="使用遗传算法工具箱解决二元函数求极值问题 · StriveZs 的研究手记">
+<meta name="twitter:description" content="使用遗传算法工具箱解决二元函数求极值问题 · MATLAB、遗传算法、优化算法。查看原文配图（旧图床）↗ 计算二元函数的最大值 二元函数为： 查看原文配图（旧图床）↗ 基础参数配置为： 种群大小 最大遗传代数 个体长度 代沟 交叉概率 变异概率 40 100 40（两个自变量每个长20） 0.95 0.7 0">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/07/13/shi-yong-yi-chuan-suan-fa-gong-ju-xiang-jie-jue-er-yuan-han-shu-qiu-ji-zhi-wen-ti-1/","name":"使用遗传算法工具箱解决二元函数求极值问题 · StriveZs 的研究手记","description":"使用遗传算法工具箱解决二元函数求极值问题 · MATLAB、遗传算法、优化算法。查看原文配图（旧图床）↗ 计算二元函数的最大值 二元函数为： 查看原文配图（旧图床）↗ 基础参数配置为： 种群大小 最大遗传代数 个体长度 代沟 交叉概率 变异概率 40 100 40（两个自变量每个长20） 0.95 0.7 0","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"使用遗传算法工具箱解决二元函数求极值问题","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/07/13/shi-yong-yi-chuan-suan-fa-gong-ju-xiang-jie-jue-er-yuan-han-shu-qiu-ji-zhi-wen-ti-1/","datePublished":"2018-07-13"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.07.13　 /　 MATLAB · 遗传算法 · 优化算法</div><h1>使用遗传算法工具箱解决二元函数求极值问题</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="使用遗传算法工具箱解决二元函数求极值问题"># 使用遗传算法工具箱解决二元函数求极值问题
+
+（旧站配图链接已移除） **计算二元函数的最大值** **二元函数为：（旧站配图链接已移除）** **基础参数配置为：**
+
+种群大小
+
+最大遗传代数
+
+个体长度
+
+代沟
+
+交叉概率
+
+变异概率
+
+40
+
+100
+
+40（两个自变量每个长20）
+
+0.95
+
+0.7
+
+0.01
+
+代码：
+```
+clc
+clear all
+close all
+%%画出函数图
+figure(1);  %设置为窗口1
+lbx = -2;  %自变量x的范围
+ubx = 2;
+lby = -2; %自变量y的范围
+uby = 2;
+%%画有两个变量的函数并且要根据范围去画，因此使用ezmesh
+ezmesh(&#x27;y\*sin(2\*pi\*x)+x\*cos(2\*pi\*y)&#x27;,\[lbx,ubx,lby,uby\],50);
+hold on;
+%%定义遗传算法参数
+Nind = 40;  %种群大小为40
+Lind = 20; %两个变量合在一起的基因长度为40  x为20  y为20
+MaxGen = 100; %遗传最大代数
+GGAP = 0.95; %代沟
+px = 0.7; %交叉概率
+pm = 0.01; %变异概率
+trace = zeros(3,MaxGen); %用来存储每一代中的最优结果
+FieldD = \[Lind Lind;lbx lby;ubx uby;1 1;0 0;1 1;1 1\];  %设置好FieldD参数,因为是两个变量所有x y要分开设置
+%%初始化
+Chrom = crtbp(Nind,Lind*2);  %随机生成初始种群
+gen = 0; %种群迭代计数器
+XY = bs2rv(Chrom,FieldD);  %生成的XY为一个Nind行 两列的数组 前一列是x的值，后一列是y的值
+x = XY(:,1);  %分别存储x和y的值
+y = XY(:,2);
+ObjV = y.\*sin(2\*pi\*x)+x.\*cos(2\*pi\*y);  %进行计算函数值  采用.*是进行矩阵计算
+while gen&lt;MaxGen
+    FitnV = ranking(-ObjV);  %进行适应度计算
+    SelCh = select(&#x27;sus&#x27;,Chrom,FitnV,GGAP); %通过轮盘赌算法并且根据适应度和代沟来选择留下的染色体
+    SelCh = recombin(&#x27;xovsp&#x27;,SelCh,px);  %选出来的染色体进行交叉;
+    SelCh = mut(SelCh,pm); %再进行变异
+    XY = bs2rv(SelCh,FieldD); %将子代转换为十进制
+    x = XY(:,1);
+    y = XY(:,2);
+    ObjVSel = y.\*sin(2\*pi\*x)+x.\*cos(2\*pi\*y); %计算子代的函数值
+    \[Chrom,ObjV\] = reins(Chrom,SelCh,1,1,ObjV,ObjVSel); %基于适应度的选择，将子代重新插入到父代中
+    XY = bs2rv(Chrom,FieldD); %重新计算，方便在写入trace时使用
+    gen = gen + 1; %迭代次数+1
+    \[Y,I\] = max(ObjV);
+    trace(1:2,gen) = XY(I,:);  %记录下来每次迭代最优的xy
+    trace(3,gen) = Y; %记录下来最优值
+end
+plot3(trace(1,:),trace(2,:),trace(3,:),&#x27;bo&#x27;); %在figure1画出每代的最优点
+grid on;
+plot3(XY(:,1),XY(:,2),ObjV,&#x27;bo&#x27;);  %画出最后一代的种群
+hold off
+%%画出进化图
+figure(2);
+plot(1:MaxGen,trace(3,:));
+grid on;
+xlabel(&#x27;遗传代数&#x27;);
+ylabel(&#x27;解的变化&#x27;);
+title(&#x27;进化过程&#x27;);
+bestZ = trace(3,end);
+bestX = trace(1,end);
+bestY = trace(2,end);
+fprintf(\[&#x27;最优解：\\nX=&#x27;,num2str(bestX),&#x27;\\nY=&#x27;,num2str(bestY),&#x27;\\n最大值为=&#x27;,num2str(bestZ)\]);
+```
+结果： （旧站配图链接已移除） （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> <strong>计算二元函数的最大值</strong> <strong>二元函数为：<span class="oldimage">（旧站配图链接已移除）</span></strong> <strong>基础参数配置为：</strong></p>
+<p>种群大小</p>
+<p>最大遗传代数</p>
+<p>个体长度</p>
+<p>代沟</p>
+<p>交叉概率</p>
+<p>变异概率</p>
+<p>40</p>
+<p>100</p>
+<p>40（两个自变量每个长20）</p>
+<p>0.95</p>
+<p>0.7</p>
+<p>0.01</p>
+<p>代码：</p>
+<figure><table><tr><td><pre>clc<br>clear all<br>close all<br>%%画出函数图<br>figure(1);  %设置为窗口1<br>lbx = -2;  %自变量x的范围<br>ubx = 2;<br>lby = -2; %自变量y的范围<br>uby = 2;<br>%%画有两个变量的函数并且要根据范围去画，因此使用ezmesh<br>ezmesh('y\*sin(2\*pi\*x)+x\*cos(2\*pi\*y)',\[lbx,ubx,lby,uby\],50);<br>hold on;<br>%%定义遗传算法参数<br>Nind = 40;  %种群大小为40<br>Lind = 20; %两个变量合在一起的基因长度为40  x为20  y为20<br>MaxGen = 100; %遗传最大代数<br>GGAP = 0.95; %代沟<br>px = 0.7; %交叉概率<br>pm = 0.01; %变异概率<br>trace = zeros(3,MaxGen); %用来存储每一代中的最优结果<br>FieldD = \[Lind Lind;lbx lby;ubx uby;1 1;0 0;1 1;1 1\];  %设置好FieldD参数,因为是两个变量所有x y要分开设置<br>%%初始化<br>Chrom = crtbp(Nind,Lind*2);  %随机生成初始种群<br>gen = 0; %种群迭代计数器<br>XY = bs2rv(Chrom,FieldD);  %生成的XY为一个Nind行 两列的数组 前一列是x的值，后一列是y的值<br>x = XY(:,1);  %分别存储x和y的值<br>y = XY(:,2);<br>ObjV = y.\*sin(2\*pi\*x)+x.\*cos(2\*pi\*y);  %进行计算函数值  采用.*是进行矩阵计算<br>while gen&lt;MaxGen<br>    FitnV = ranking(-ObjV);  %进行适应度计算<br>    SelCh = select('sus',Chrom,FitnV,GGAP); %通过轮盘赌算法并且根据适应度和代沟来选择留下的染色体<br>    SelCh = recombin('xovsp',SelCh,px);  %选出来的染色体进行交叉;<br>    SelCh = mut(SelCh,pm); %再进行变异<br>    XY = bs2rv(SelCh,FieldD); %将子代转换为十进制<br>    x = XY(:,1);<br>    y = XY(:,2);<br>    ObjVSel = y.\*sin(2\*pi\*x)+x.\*cos(2\*pi\*y); %计算子代的函数值<br>    \[Chrom,ObjV\] = reins(Chrom,SelCh,1,1,ObjV,ObjVSel); %基于适应度的选择，将子代重新插入到父代中<br>    XY = bs2rv(Chrom,FieldD); %重新计算，方便在写入trace时使用<br>    gen = gen + 1; %迭代次数+1<br>    \[Y,I\] = max(ObjV);<br>    trace(1:2,gen) = XY(I,:);  %记录下来每次迭代最优的xy<br>    trace(3,gen) = Y; %记录下来最优值<br>end<br>plot3(trace(1,:),trace(2,:),trace(3,:),'bo'); %在figure1画出每代的最优点<br>grid on;<br>plot3(XY(:,1),XY(:,2),ObjV,'bo');  %画出最后一代的种群<br>hold off<br>%%画出进化图<br>figure(2);<br>plot(1:MaxGen,trace(3,:));<br>grid on;<br>xlabel('遗传代数');<br>ylabel('解的变化');<br>title('进化过程');<br>bestZ = trace(3,end);<br>bestX = trace(1,end);<br>bestY = trace(2,end);<br>fprintf(\['最优解：\\nX=',num2str(bestX),'\\nY=',num2str(bestY),'\\n最大值为=',num2str(bestZ)\]);<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%95%B0%E5%AD%A6%E4%B8%8E%E4%BC%98%E5%8C%96">数学与优化</a><a href="../../../../archive.html?tag=MATLAB">MATLAB</a><a href="../../../../archive.html?tag=%E9%81%97%E4%BC%A0%E7%AE%97%E6%B3%95">遗传算法</a><a href="../../../../archive.html?tag=%E4%BC%98%E5%8C%96%E7%AE%97%E6%B3%95">优化算法</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/07/15/ji-yu-yi-chuan-suan-fa-he-fei-xian-xing-gui-hua-de-han-shu-xun-you-suan-fa-1/index.html">基于遗传算法和非线性规划的函数寻优算法 ↗</a><a href="../../../../2018/07/10/yong-yi-chuan-suan-fa-ga-qiu-yi-yuan-han-shu-zui-xiao-zhi-1/index.html">用遗传算法（GA）求一元函数最小值 ↗</a><a href="../../../../2018/07/11/gei-matlab-an-zhuang-yi-chuan-suan-fa-gong-ju-xiang-1/index.html">给MatLab安装遗传算法工具箱 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

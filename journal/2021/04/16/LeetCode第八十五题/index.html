@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.85 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/04/16/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%BA%94%E9%A2%98/">
+<meta name="description" content="LeetCode No.85 · 编程、LeetCode、OJ。LeetCode第八十五题—最大矩形 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 我是笨比我是笨比，这都没想到，只能看大佬的解法，在自己写。我太菜了！！！ 给定一个仅包含 0 和 1 、大小为 rows">
+<meta property="og:title" content="LeetCode No.85 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.85 · 编程、LeetCode、OJ。LeetCode第八十五题—最大矩形 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 我是笨比我是笨比，这都没想到，只能看大佬的解法，在自己写。我太菜了！！！ 给定一个仅包含 0 和 1 、大小为 rows">
+<meta property="og:url" content="https://strivezs.com/2021/04/16/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%BA%94%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.85 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.85 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.85 · 编程、LeetCode、OJ。LeetCode第八十五题—最大矩形 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 我是笨比我是笨比，这都没想到，只能看大佬的解法，在自己写。我太菜了！！！ 给定一个仅包含 0 和 1 、大小为 rows">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/04/16/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%BA%94%E9%A2%98/","name":"LeetCode No.85 · StriveZs 的研究手记","description":"LeetCode No.85 · 编程、LeetCode、OJ。LeetCode第八十五题—最大矩形 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 我是笨比我是笨比，这都没想到，只能看大佬的解法，在自己写。我太菜了！！！ 给定一个仅包含 0 和 1 、大小为 rows","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.85","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/04/16/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%BA%94%E9%A2%98/","datePublished":"2021-04-16"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.04.16　 /　 编程 · LeetCode · OJ · 栈</div><h1>LeetCode No.85</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.85"># LeetCode No.85
+
+# LeetCode第八十五题—最大矩形
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+我是笨比我是笨比，这都没想到，只能看大佬的解法，在自己写。我太菜了！！！
+
+给定一个仅包含 0 和 1 、大小为 rows x cols 的二维二进制矩阵，找出只包含 1 的最大矩形，并返回其面积。
+
+![figure.1](https://assets.leetcode.com/uploads/2020/09/14/maximal.jpg)
+ 
+```
+示例 1：
+
+输入：matrix = [[&quot;1&quot;,&quot;0&quot;,&quot;1&quot;,&quot;0&quot;,&quot;0&quot;],[&quot;1&quot;,&quot;0&quot;,&quot;1&quot;,&quot;1&quot;,&quot;1&quot;],[&quot;1&quot;,&quot;1&quot;,&quot;1&quot;,&quot;1&quot;,&quot;1&quot;],[&quot;1&quot;,&quot;0&quot;,&quot;0&quot;,&quot;1&quot;,&quot;0&quot;]]
+输出：6
+解释：最大矩形如上图所示。
+示例 2：
+
+输入：matrix = []
+输出：0
+示例 3：
+
+输入：matrix = [[&quot;0&quot;]]
+输出：0
+示例 4：
+
+输入：matrix = [[&quot;1&quot;]]
+输出：1
+示例 5：
+
+输入：matrix = [[&quot;0&quot;,&quot;0&quot;]]
+输出：0
+ 
+
+提示：
+
+rows == matrix.length
+cols == matrix[0].length
+0 &lt;= row, cols &lt;= 200
+matrix[i][j] 为 &#x27;0&#x27; 或 &#x27;1&#x27;
+```
+
+## 解法
+类似84题，这里将矩阵对每行进行统计，分别得到每行对应的高度，这样就可以求得最大矩阵，具体参考图例十分清楚.
+
+![figure.2](https://gitee.com/zyp521/upload_image/raw/master/DU5Jfz.png)
+
+希望能根据这道题的解法，以后举一反三。
+
+## 代码
+```
+class Solution(object):
+    def monotonicStack(self, heights):
+        &quot;&quot;&quot;
+        :argument  利用no.84题的解法
+        &quot;&quot;&quot;
+        # 处理height 前后分别添加0 方便单调栈处理
+        heights.insert(0, 0)
+        heights.append(0)
+        stack = [] # 单调增栈
+        maxLineArea = 0 # 最大行面积（这一行对应的面积）
+        for i in range(len(heights)):
+            while len(stack) != 0 and heights[stack[len(stack)-1]] &gt; heights[i]:
+                current = stack[len(stack)-1]
+                stack.pop()  # 出栈
+                left = stack[len(stack)-1]+1 # 获得左边界
+                right = i-1 # 获得右边界
+                maxLineArea = max(maxLineArea,(right-left+1)*heights[current])
+            stack.append(i)
+        return maxLineArea
+
+    def maximalRectangle(self, matrix):
+        &quot;&quot;&quot;
+        :type matrix: List[List[str]]
+        :rtype: int
+
+        核心思想：
+                考虑使用单调栈来编写
+                先将输入拆分成一些列的柱状图（每行拆一次），我们只需要计算每个柱状图中的最大面积，并找到全局最大值
+        &quot;&quot;&quot;
+
+        maxArea = 0 # 最大面积记录  面积要求是矩形才能计算
+        # 一行一行的访问
+        for i in range(len(matrix)):
+            heights = [] # 当前行对应的柱状图高度存储
+            for j in range(len(matrix[0])):
+                # 统计每一列对应的高度
+                num = 0 # 高度记录
+                for t in range(0,i+1):
+                    if matrix[i-t][j] == &#x27;1&#x27;:
+                        num += 1
+                    else:
+                        break
+                heights.append(num)
+            maxArea = max(maxArea,self.monotonicStack(heights)) # 调用单调栈处理
+        return maxArea
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.maximalRectangle(matrix = [[&quot;1&quot;,&quot;0&quot;,&quot;1&quot;,&quot;0&quot;,&quot;0&quot;],[&quot;1&quot;,&quot;0&quot;,&quot;1&quot;,&quot;1&quot;,&quot;1&quot;],[&quot;1&quot;,&quot;1&quot;,&quot;1&quot;,&quot;1&quot;,&quot;1&quot;],[&quot;1&quot;,&quot;0&quot;,&quot;0&quot;,&quot;1&quot;,&quot;0&quot;]]))
+```
+</textarea></div><article><h1>LeetCode第八十五题—最大矩形</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>我是笨比我是笨比，这都没想到，只能看大佬的解法，在自己写。我太菜了！！！</p>
+<p>给定一个仅包含 0 和 1 、大小为 rows x cols 的二维二进制矩阵，找出只包含 1 的最大矩形，并返回其面积。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2020/09/14/maximal.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：matrix = [["1","0","1","0","0"],["1","0","1","1","1"],["1","1","1","1","1"],["1","0","0","1","0"]]<br>输出：6<br>解释：最大矩形如上图所示。<br>示例 2：<br><br>输入：matrix = []<br>输出：0<br>示例 3：<br><br>输入：matrix = [["0"]]<br>输出：0<br>示例 4：<br><br>输入：matrix = [["1"]]<br>输出：1<br>示例 5：<br><br>输入：matrix = [["0","0"]]<br>输出：0<br> <br><br>提示：<br><br>rows == matrix.length<br>cols == matrix[0].length<br>0 &lt;= row, cols &lt;= 200<br>matrix[i][j] 为 '0' 或 '1'<br></pre></td></tr></table></figure>
+<h2><a>¶</a>解法</h2>
+<p>类似84题，这里将矩阵对每行进行统计，分别得到每行对应的高度，这样就可以求得最大矩阵，具体参考图例十分清楚.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/DU5Jfz.png" alt="figure.2"></p>
+<p>希望能根据这道题的解法，以后举一反三。</p>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def monotonicStack(self, heights):<br>        """<br>        :argument  利用no.84题的解法<br>        """<br>        # 处理height 前后分别添加0 方便单调栈处理<br>        heights.insert(0, 0)<br>        heights.append(0)<br>        stack = [] # 单调增栈<br>        maxLineArea = 0 # 最大行面积（这一行对应的面积）<br>        for i in range(len(heights)):<br>            while len(stack) != 0 and heights[stack[len(stack)-1]] &gt; heights[i]:<br>                current = stack[len(stack)-1]<br>                stack.pop()  # 出栈<br>                left = stack[len(stack)-1]+1 # 获得左边界<br>                right = i-1 # 获得右边界<br>                maxLineArea = max(maxLineArea,(right-left+1)*heights[current])<br>            stack.append(i)<br>        return maxLineArea<br><br>    def maximalRectangle(self, matrix):<br>        """<br>        :type matrix: List[List[str]]<br>        :rtype: int<br><br>        核心思想：<br>                考虑使用单调栈来编写<br>                先将输入拆分成一些列的柱状图（每行拆一次），我们只需要计算每个柱状图中的最大面积，并找到全局最大值<br>        """<br><br>        maxArea = 0 # 最大面积记录  面积要求是矩形才能计算<br>        # 一行一行的访问<br>        for i in range(len(matrix)):<br>            heights = [] # 当前行对应的柱状图高度存储<br>            for j in range(len(matrix[0])):<br>                # 统计每一列对应的高度<br>                num = 0 # 高度记录<br>                for t in range(0,i+1):<br>                    if matrix[i-t][j] == '1':<br>                        num += 1<br>                    else:<br>                        break<br>                heights.append(num)<br>            maxArea = max(maxArea,self.monotonicStack(heights)) # 调用单调栈处理<br>        return maxArea<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.maximalRectangle(matrix = [["1","0","1","0","0"],["1","0","1","1","1"],["1","1","1","1","1"],["1","0","0","1","0"]]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E6%A0%88">栈</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/04/15/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%9B%9B%E9%A2%98/index.html">LeetCode No.84 ↗</a><a href="../../../../2021/04/26/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E5%9B%9B%E9%A2%98/index.html">LeetCode No.94 ↗</a><a href="../../../../2021/04/01/LeetCode%E7%AC%AC%E4%B8%83%E5%8D%81%E4%B8%80%E9%A2%98/index.html">LeetCode No.71 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

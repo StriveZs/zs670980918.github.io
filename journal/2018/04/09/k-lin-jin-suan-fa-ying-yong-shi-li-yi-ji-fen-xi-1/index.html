@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>k-邻近算法应用实例以及分析 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/04/09/k-lin-jin-suan-fa-ying-yong-shi-li-yi-ji-fen-xi-1/">
+<meta name="description" content="k-邻近算法应用实例以及分析 · 机器学习、KNN。查看原文配图（旧图床）↗ 这里的实例是手写数字识别系统。 步骤： 收集数据：提供文本文件。 准备数据：编写函数img2vector（），将图像格式转换为分类器使用的向量格式 分析数据：在python命令提示符中检查数据，确保它符合要求 训练算法：此步骤不适用">
+<meta property="og:title" content="k-邻近算法应用实例以及分析 · StriveZs 的研究手记">
+<meta property="og:description" content="k-邻近算法应用实例以及分析 · 机器学习、KNN。查看原文配图（旧图床）↗ 这里的实例是手写数字识别系统。 步骤： 收集数据：提供文本文件。 准备数据：编写函数img2vector（），将图像格式转换为分类器使用的向量格式 分析数据：在python命令提示符中检查数据，确保它符合要求 训练算法：此步骤不适用">
+<meta property="og:url" content="https://strivezs.com/2018/04/09/k-lin-jin-suan-fa-ying-yong-shi-li-yi-ji-fen-xi-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="k-邻近算法应用实例以及分析 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="k-邻近算法应用实例以及分析 · StriveZs 的研究手记">
+<meta name="twitter:description" content="k-邻近算法应用实例以及分析 · 机器学习、KNN。查看原文配图（旧图床）↗ 这里的实例是手写数字识别系统。 步骤： 收集数据：提供文本文件。 准备数据：编写函数img2vector（），将图像格式转换为分类器使用的向量格式 分析数据：在python命令提示符中检查数据，确保它符合要求 训练算法：此步骤不适用">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/04/09/k-lin-jin-suan-fa-ying-yong-shi-li-yi-ji-fen-xi-1/","name":"k-邻近算法应用实例以及分析 · StriveZs 的研究手记","description":"k-邻近算法应用实例以及分析 · 机器学习、KNN。查看原文配图（旧图床）↗ 这里的实例是手写数字识别系统。 步骤： 收集数据：提供文本文件。 准备数据：编写函数img2vector（），将图像格式转换为分类器使用的向量格式 分析数据：在python命令提示符中检查数据，确保它符合要求 训练算法：此步骤不适用","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"k-邻近算法应用实例以及分析","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/04/09/k-lin-jin-suan-fa-ying-yong-shi-li-yi-ji-fen-xi-1/","datePublished":"2018-04-09"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.04.09　 /　 机器学习 · KNN</div><h1>k-邻近算法应用实例以及分析</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="k-邻近算法应用实例以及分析"># k-邻近算法应用实例以及分析
+
+（旧站配图链接已移除） 这里的实例是手写数字识别系统。 步骤：
+
+*   收集数据：提供文本文件。
+*   准备数据：编写函数img2vector（），将图像格式转换为分类器使用的向量格式
+*   分析数据：在python命令提示符中检查数据，确保它符合要求
+*   训练算法：此步骤不适用于k-邻近算法
+*   测试算法：编写函数使用提供的部分数据集作为测试样本，测试样本与费测试样本的区别在于测试样本是已经完成分类的数据，如果预测分类与实际分类类别不同，则标记为一个错误。
+*   使用算法：本实例中没有此步骤
+
+准备数据：将图像转换为测试向量 （旧站配图链接已移除） 文档内容：（这里已经将手写的数字转换为了01数字） （旧站配图链接已移除） 得到的向量就是一个一个array数组。   使用算法： （旧站配图链接已移除） 训练数据集文件名： （旧站配图链接已移除） 测试数据集文件名： （旧站配图链接已移除） 使用： （旧站配图链接已移除） 运行代码的结果： （旧站配图链接已移除） 上面测试文件的下载地址：https://download.csdn.net/download/qq_16184125/10332382 End！
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 这里的实例是手写数字识别系统。 步骤：</p>
+<ul>
+<li>收集数据：提供文本文件。</li>
+<li>准备数据：编写函数img2vector（），将图像格式转换为分类器使用的向量格式</li>
+<li>分析数据：在python命令提示符中检查数据，确保它符合要求</li>
+<li>训练算法：此步骤不适用于k-邻近算法</li>
+<li>测试算法：编写函数使用提供的部分数据集作为测试样本，测试样本与费测试样本的区别在于测试样本是已经完成分类的数据，如果预测分类与实际分类类别不同，则标记为一个错误。</li>
+<li>使用算法：本实例中没有此步骤</li>
+</ul>
+<p>准备数据：将图像转换为测试向量 <span class="oldimage">（旧站配图链接已移除）</span> 文档内容：（这里已经将手写的数字转换为了01数字） <span class="oldimage">（旧站配图链接已移除）</span> 得到的向量就是一个一个array数组。   使用算法： <span class="oldimage">（旧站配图链接已移除）</span> 训练数据集文件名： <span class="oldimage">（旧站配图链接已移除）</span> 测试数据集文件名： <span class="oldimage">（旧站配图链接已移除）</span> 使用： <span class="oldimage">（旧站配图链接已移除）</span> 运行代码的结果： <span class="oldimage">（旧站配图链接已移除）</span> 上面测试文件的下载地址：<a href="https://download.csdn.net/download/qq_16184125/10332382" rel="noreferrer">https://download.csdn.net/download/qq_16184125/10332382</a> End！</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a href="../../../../archive.html?tag=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a href="../../../../archive.html?tag=KNN">KNN</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/08/k-lin-jin-suan-fa-ying-yong-shi-li-1/index.html">k-邻近算法应用实例 ↗</a><a href="../../../../2018/04/07/ji-qi-xue-xi-zhi-k-lin-jin-suan-fa-1/index.html">机器学习之k-邻近算法 ↗</a><a href="../../../../2018/04/13/ji-qi-xue-xi-zhi-jue-ce-shu-yi-1/index.html">机器学习之决策树（一） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

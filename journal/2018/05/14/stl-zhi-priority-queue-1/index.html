@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>STL之priority_queue · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/14/stl-zhi-priority-queue-1/">
+<meta name="description" content="STL之priority_queue · C/C++、STL、priority-queue。查看原文配图（旧图床）↗ 优先级队列是一个拥有权值概念的单向队列，在这个队列中，所有元素是按优先级排 的。 优先队列容器也是一种从一端入队，另一端出对的队列。不同于一般队列的是，队列中最大的元素总是位于队首位置，因此，">
+<meta property="og:title" content="STL之priority_queue · StriveZs 的研究手记">
+<meta property="og:description" content="STL之priority_queue · C/C++、STL、priority-queue。查看原文配图（旧图床）↗ 优先级队列是一个拥有权值概念的单向队列，在这个队列中，所有元素是按优先级排 的。 优先队列容器也是一种从一端入队，另一端出对的队列。不同于一般队列的是，队列中最大的元素总是位于队首位置，因此，">
+<meta property="og:url" content="https://strivezs.com/2018/05/14/stl-zhi-priority-queue-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="STL之priority_queue · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="STL之priority_queue · StriveZs 的研究手记">
+<meta name="twitter:description" content="STL之priority_queue · C/C++、STL、priority-queue。查看原文配图（旧图床）↗ 优先级队列是一个拥有权值概念的单向队列，在这个队列中，所有元素是按优先级排 的。 优先队列容器也是一种从一端入队，另一端出对的队列。不同于一般队列的是，队列中最大的元素总是位于队首位置，因此，">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/14/stl-zhi-priority-queue-1/","name":"STL之priority_queue · StriveZs 的研究手记","description":"STL之priority_queue · C/C++、STL、priority-queue。查看原文配图（旧图床）↗ 优先级队列是一个拥有权值概念的单向队列，在这个队列中，所有元素是按优先级排 的。 优先队列容器也是一种从一端入队，另一端出对的队列。不同于一般队列的是，队列中最大的元素总是位于队首位置，因此，","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"STL之priority_queue","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/14/stl-zhi-priority-queue-1/","datePublished":"2018-05-14"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.14　 /　 C/C++ · STL · priority-queue</div><h1>STL之priority_queue</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="STL之priority_queue"># STL之priority_queue
+
+（旧站配图链接已移除） 优先级队列是一个拥有权值概念的单向队列，在这个队列中，所有元素是按优先级排 的。 优先队列容器也是一种从一端入队，另一端出对的队列。不同于一般队列的是，队列中最大的元素总是位于队首位置，因此，元素的出对并非按照先进先出的要求，将最先入队的元素出对，而是将当前队列中的最大元素出对。 C++ STL 优先队列的泛化，底层默认采用 vector 向量容器，使得队列容器的元素可做数组操作，从而应用堆算法找出当前队列最大元素，并将它调整到队首位置，确保最大元素出队。   priority\_queue函数列表 构造函数： priority\_queue&lt;类型&gt;c   //创建一个空的priority\_queue   数据访问与添加和删除: c.top()  //返回队列头部元素 c.push()  //在队列尾部添加元素 c.pop（）  //队列头部数据出队   其他操作： c.empty（）   //判断队列是否为空 c.size（）  //返回队列中数据的个数   有上面函数可以看出其实STL中许多成员函数都是相似的。 同样的priority\_queue队列包含在queue头文件中 代码：
+```
+#include&lt;iostream&gt;
+#include&lt;queue&gt;
+#include&lt;stdlib.h&gt;
+
+using namespace std;
+
+int main()
+{
+    priority_queue&lt;int&gt;test1; //创建一个优先级队列test1  使用vector作为容器
+    priority_queue&lt;int&gt;test2(test1);  //使用test1调用复制析构函数来初始化test2
+    cout&lt;&lt;&quot;随机输入五个数据：&quot;;
+    for(int i=0;i&lt;5;i++)  //向优先级队列添加5个数据
+    {
+        int t=rand()%20;
+        test1.push(t);
+        cout&lt;&lt;t&lt;&lt;&quot; &quot;;
+    }
+    cout&lt;&lt;endl;
+    cout&lt;&lt;&quot;当前队列的元素个数：&quot;&lt;&lt;test1.size()&lt;&lt;endl;
+    cout&lt;&lt;&quot;输出队列数据（通过pop（）方式弹出队列头）：&quot;;
+    for(int i=0;i&lt;5;i++)
+    {
+        int t = test1.top();  //先接受值然后在弹出 因为弹出没有返回值所以才先用top（）
+        test1.pop();
+        cout&lt;&lt;t&lt;&lt;&quot; &quot;;
+    }
+    cout&lt;&lt;endl;
+    cout&lt;&lt;&quot;由上面结果可以看出优先级队列会按照输入数据的大小进行排列！&quot;&lt;&lt;endl;
+    return 0;
+}
+```
+  实现： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 优先级队列是一个拥有权值概念的单向队列，在这个队列中，所有元素是按优先级排 的。 优先队列容器也是一种从一端入队，另一端出对的队列。不同于一般队列的是，队列中最大的元素总是位于队首位置，因此，元素的出对并非按照先进先出的要求，将最先入队的元素出对，而是将当前队列中的最大元素出对。 C++ STL 优先队列的泛化，底层默认采用 vector 向量容器，使得队列容器的元素可做数组操作，从而应用堆算法找出当前队列最大元素，并将它调整到队首位置，确保最大元素出队。   priority_queue函数列表 构造函数： priority_queue&lt;类型&gt;c   //创建一个空的priority_queue   数据访问与添加和删除: c.top()  //返回队列头部元素 c.push()  //在队列尾部添加元素 c.pop（）  //队列头部数据出队   其他操作： c.empty（）   //判断队列是否为空 c.size（）  //返回队列中数据的个数   有上面函数可以看出其实STL中许多成员函数都是相似的。 同样的priority_queue队列包含在queue头文件中 代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;queue&gt;<br>#include&lt;stdlib.h&gt;<br><br>using namespace std;<br><br>int main()<br>{<br>    priority_queue&lt;int&gt;test1; //创建一个优先级队列test1  使用vector作为容器<br>    priority_queue&lt;int&gt;test2(test1);  //使用test1调用复制析构函数来初始化test2<br>    cout&lt;&lt;"随机输入五个数据：";<br>    for(int i=0;i&lt;5;i++)  //向优先级队列添加5个数据<br>    {<br>        int t=rand()%20;<br>        test1.push(t);<br>        cout&lt;&lt;t&lt;&lt;" ";<br>    }<br>    cout&lt;&lt;endl;<br>    cout&lt;&lt;"当前队列的元素个数："&lt;&lt;test1.size()&lt;&lt;endl;<br>    cout&lt;&lt;"输出队列数据（通过pop（）方式弹出队列头）：";<br>    for(int i=0;i&lt;5;i++)<br>    {<br>        int t = test1.top();  //先接受值然后在弹出 因为弹出没有返回值所以才先用top（）<br>        test1.pop();<br>        cout&lt;&lt;t&lt;&lt;" ";<br>    }<br>    cout&lt;&lt;endl;<br>    cout&lt;&lt;"由上面结果可以看出优先级队列会按照输入数据的大小进行排列！"&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>实现： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=STL">STL</a><a href="../../../../archive.html?tag=priority-queue">priority-queue</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/13/stl-zhi-heap-1/index.html">STL之heap ↗</a><a href="../../../../2018/05/09/stl-zhi-stack-xue-xi-1/index.html">STL之Stack学习 ↗</a><a href="../../../../2018/05/20/stl-zhi-set-1/index.html">STL之set ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

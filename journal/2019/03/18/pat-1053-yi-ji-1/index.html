@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1053（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1053-yi-ji-1/">
+<meta name="description" content="Pat_1053（乙级） · PAT。1053 住房空置率 （20 分) 原文地址 在不打扰居民的前提下，统计住房空置率的一种方法是根据每户用电量的连续变化规律进行判断。判断方法如下： 在观察期内，若存在超过一半的日子用电量低于某给定的阈值 e，则该住房为“可能空置”； 若观察期超过某给定阈值 D 天，且满足">
+<meta property="og:title" content="Pat_1053（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1053（乙级） · PAT。1053 住房空置率 （20 分) 原文地址 在不打扰居民的前提下，统计住房空置率的一种方法是根据每户用电量的连续变化规律进行判断。判断方法如下： 在观察期内，若存在超过一半的日子用电量低于某给定的阈值 e，则该住房为“可能空置”； 若观察期超过某给定阈值 D 天，且满足">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1053-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1053（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1053（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1053（乙级） · PAT。1053 住房空置率 （20 分) 原文地址 在不打扰居民的前提下，统计住房空置率的一种方法是根据每户用电量的连续变化规律进行判断。判断方法如下： 在观察期内，若存在超过一半的日子用电量低于某给定的阈值 e，则该住房为“可能空置”； 若观察期超过某给定阈值 D 天，且满足">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1053-yi-ji-1/","name":"Pat_1053（乙级） · StriveZs 的研究手记","description":"Pat_1053（乙级） · PAT。1053 住房空置率 （20 分) 原文地址 在不打扰居民的前提下，统计住房空置率的一种方法是根据每户用电量的连续变化规律进行判断。判断方法如下： 在观察期内，若存在超过一半的日子用电量低于某给定的阈值 e，则该住房为“可能空置”； 若观察期超过某给定阈值 D 天，且满足","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1053（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1053-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1053（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1053（乙级）"># Pat_1053（乙级）
+
+1053 住房空置率 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805273284165632)
+
+在不打扰居民的前提下，统计住房空置率的一种方法是根据每户用电量的连续变化规律进行判断。判断方法如下：
+
+*   在观察期内，若存在超过一半的日子用电量低于某给定的阈值 e，则该住房为“可能空置”；
+*   若观察期超过某给定阈值 D 天，且满足上一个条件，则该住房为“空置”。
+
+现给定某居民区的住户用电量数据，请你统计“可能空置”的比率和“空置”比率，即以上两种状态的住房占居民区住房总套数的百分比。
+
+### 输入格式：
+
+输入第一行给出正整数 N（≤1000），为居民区住房总套数；正实数 e，即低电量阈值；正整数 D，即观察期阈值。随后 N 行，每行按以下格式给出一套住房的用电量数据： K E​1​​ E​2​​ ... E​K​​ 其中 K 为观察的天数，E​i​​ 为第 i 天的用电量。
+
+### 输出格式：
+
+在一行中输出“可能空置”的比率和“空置”比率的百分比值，其间以一个空格分隔，保留小数点后 1 位。
+
+### 输入样例：
+
+    5 0.5 10
+    6 0.3 0.4 0.5 0.2 0.8 0.6
+    10 0.0 0.1 0.2 0.3 0.0 0.8 0.6 0.7 0.0 0.5
+    5 0.4 0.3 0.5 0.1 0.7
+    11 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1
+    11 2 2 2 1 1 0.1 1 0.1 0.1 0.1 0.1
+    
+
+### 输出样例：
+
+    40.0% 20.0%
+    
+
+（样例解释：第2、3户为“可能空置”，第4户为“空置”，其他户不是空置。）
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;cstdio&gt;
+
+using namespace std;
+
+int main(){
+    int num;
+    float e,D,maybe\_num=0,must\_num=0;
+    cin&gt;&gt;num&gt;&gt;e&gt;&gt;D;
+    for(int i=0;i&lt;num;i++){
+        bool maybe\_flag = false,must\_flag = false;
+        int temp;
+        float t=0,sum=0;
+        cin&gt;&gt;temp;
+        for(int j=0;j&lt;temp;j++){
+            cin&gt;&gt;t;
+            if(t &lt; e){
+                sum++;
+            }
+        }
+        if(sum &gt; temp/2){
+            maybe_flag = true;
+        }
+        if(maybe_flag &amp;&amp; temp &gt; D){
+            must_flag = true;
+        }
+        if(must_flag){
+            must_num++;
+        }
+        else if(maybe_flag){
+            maybe_num++;
+        }
+    }
+    printf(&quot;%0.1f%% %0.1f%%\\n&quot;,(maybe\_num/num)\*100,(must\_num/num)\*100);
+    return 0;
+}
+```
+</textarea></div><article><p>1053 住房空置率 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805273284165632" rel="noreferrer">原文地址</a></p>
+<p>在不打扰居民的前提下，统计住房空置率的一种方法是根据每户用电量的连续变化规律进行判断。判断方法如下：</p>
+<ul>
+<li>在观察期内，若存在超过一半的日子用电量低于某给定的阈值 e，则该住房为“可能空置”；</li>
+<li>若观察期超过某给定阈值 D 天，且满足上一个条件，则该住房为“空置”。</li>
+</ul>
+<p>现给定某居民区的住户用电量数据，请你统计“可能空置”的比率和“空置”比率，即以上两种状态的住房占居民区住房总套数的百分比。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出正整数 N（≤1000），为居民区住房总套数；正实数 e，即低电量阈值；正整数 D，即观察期阈值。随后 N 行，每行按以下格式给出一套住房的用电量数据： K E​1​​ E​2​​ … E​K​​ 其中 K 为观察的天数，E​i​​ 为第 i 天的用电量。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出“可能空置”的比率和“空置”比率的百分比值，其间以一个空格分隔，保留小数点后 1 位。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>5 0.5 10
+6 0.3 0.4 0.5 0.2 0.8 0.6
+10 0.0 0.1 0.2 0.3 0.0 0.8 0.6 0.7 0.0 0.5
+5 0.4 0.3 0.5 0.1 0.7
+11 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1
+11 2 2 2 1 1 0.1 1 0.1 0.1 0.1 0.1
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>40.0% 20.0%
+</code></pre>
+<p>（样例解释：第2、3户为“可能空置”，第4户为“空置”，其他户不是空置。）</p>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;cstdio&gt;<br><br>using namespace std;<br><br>int main(){<br>    int num;<br>    float e,D,maybe\_num=0,must\_num=0;<br>    cin&gt;&gt;num&gt;&gt;e&gt;&gt;D;<br>    for(int i=0;i&lt;num;i++){<br>        bool maybe\_flag = false,must\_flag = false;<br>        int temp;<br>        float t=0,sum=0;<br>        cin&gt;&gt;temp;<br>        for(int j=0;j&lt;temp;j++){<br>            cin&gt;&gt;t;<br>            if(t &lt; e){<br>                sum++;<br>            }<br>        }<br>        if(sum &gt; temp/2){<br>            maybe_flag = true;<br>        }<br>        if(maybe_flag &amp;&amp; temp &gt; D){<br>            must_flag = true;<br>        }<br>        if(must_flag){<br>            must_num++;<br>        }<br>        else if(maybe_flag){<br>            maybe_num++;<br>        }<br>    }<br>    printf("%0.1f%% %0.1f%%\\n",(maybe\_num/num)\*100,(must\_num/num)\*100);<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1054-yi-ji-1/index.html">Pat_1054（乙级） ↗</a><a href="../../../../2019/03/18/pat-1052-yi-ji-1/index.html">Pat_1052（乙级） ↗</a><a href="../../../../2019/03/18/pat-1055-yi-ji-1/index.html">Pat_1055（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

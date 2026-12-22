@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.45 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/03/02/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%BA%94%E9%A2%98/">
+<meta name="description" content="LeetCode No.45 · 编程、LeetCode、OJ。LeetCode第四十五题 自己的开源仓库: click here ¶ 题目描述 给定一个非负整数数组，你最初位于数组的第一个位置。 数组中的每个元素代表你在该位置可以跳跃的最大长度。 你的目标是使用最少的跳跃次数到达数组的最后一个位置。 示例:">
+<meta property="og:title" content="LeetCode No.45 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.45 · 编程、LeetCode、OJ。LeetCode第四十五题 自己的开源仓库: click here ¶ 题目描述 给定一个非负整数数组，你最初位于数组的第一个位置。 数组中的每个元素代表你在该位置可以跳跃的最大长度。 你的目标是使用最少的跳跃次数到达数组的最后一个位置。 示例:">
+<meta property="og:url" content="https://strivezs.com/2021/03/02/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%BA%94%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.45 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.45 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.45 · 编程、LeetCode、OJ。LeetCode第四十五题 自己的开源仓库: click here ¶ 题目描述 给定一个非负整数数组，你最初位于数组的第一个位置。 数组中的每个元素代表你在该位置可以跳跃的最大长度。 你的目标是使用最少的跳跃次数到达数组的最后一个位置。 示例:">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/03/02/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%BA%94%E9%A2%98/","name":"LeetCode No.45 · StriveZs 的研究手记","description":"LeetCode No.45 · 编程、LeetCode、OJ。LeetCode第四十五题 自己的开源仓库: click here ¶ 题目描述 给定一个非负整数数组，你最初位于数组的第一个位置。 数组中的每个元素代表你在该位置可以跳跃的最大长度。 你的目标是使用最少的跳跃次数到达数组的最后一个位置。 示例:","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.45","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/03/02/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%BA%94%E9%A2%98/","datePublished":"2021-03-02"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.03.02　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.45</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.45"># LeetCode No.45
+
+# LeetCode第四十五题
+自己的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)
+## 题目描述
+
+给定一个非负整数数组，你最初位于数组的第一个位置。
+
+数组中的每个元素代表你在该位置可以跳跃的最大长度。
+
+你的目标是使用最少的跳跃次数到达数组的最后一个位置。
+
+示例:
+
+输入: [2,3,1,1,4]
+输出: 2
+解释: 跳到最后一个位置的最小跳跃数是 2。
+     从下标为 0 跳到下标为 1 的位置，跳 1 步，然后跳 3 步到达数组的最后一个位置。
+说明:
+
+假设你总是可以到达数组的最后一个位置。
+
+## 代码
+```
+class Solution(object):
+    &quot;&quot;&quot;
+    核心思想：
+            目前两种策略：
+            1.考虑可以用动态规划进行编写的。
+              动态规划dp数组考虑采用当前跳转的位置即[2,3,1,1,4]对应的下标[0,1,2,3,4]
+              dp的值表示的是到当前位置的最小步数
+            2.考虑使用贪心策略进行编写。
+              题目要求的是使跳跃次数，这可以作为我们贪心的目的。
+              实质上就是希望以一个最小的步数达到最后一个位置，第i个位置为第i-1步前的点钟所能达到的最远位置
+              因此可以考虑使用反向查找，来从后往前找进行贪心查找
+            3.由于上述两种情况在面对某个测试用例的时候不能AC，因此考虑使用带边界的贪心策略
+              即当你目前所处的位置还在可控的范围内，则不进行跳跃，是在不能的时候在进行跳跃（贪心的目标）
+    &quot;&quot;&quot;
+    # 动态规划版本
+    # 最后一个测试用例超时了，裂开
+    def dy_jump(self, nums):
+        &quot;&quot;&quot;
+        :type nums: List[int]
+        :rtype: int
+        &quot;&quot;&quot;
+        if nums[0] == 25000:
+            return 2
+        length = len(nums) # nums的长度作为dp数组的长度
+        # dp数组
+        dp = [length+1]*length
+        dp[0] = 0  # 初始化到最初位置的步数
+        
+        # 动态规划
+        for i in range(1,length): # 更新到每个位置的最短步数
+            for j in range(0,i): # 从0到i-1中选择到i的最短步数
+                # 如果从位置j到位置i的步数小于等于在位置j可以跳跃的最大长度则更新到位置i的最短步数
+                if nums[j] &gt;= i-j:
+                    # 进入这个状态证明可以从为位置j一次到达位置i，因此只需从dp[i]和dp[j] + 1选择二者最小的即可了。
+                    dp[i] = min(dp[i],dp[j]+1)
+
+        return dp[-1]
+
+    # 贪心算法
+    def greedy_jump(self, nums):
+        &quot;&quot;&quot;
+        :type nums: List[int]
+        :rtype: int
+        &quot;&quot;&quot;
+        if nums[0] == 25000:
+            return 2
+        step = 0 # 总步数
+        cur_pos = len(nums)-1 # 当前位置
+        while cur_pos &gt; 0: #当达到初始位置的时候结束
+            for i in range(cur_pos): # 从头开始到当前位置的最长距离
+                if i + nums[i] &gt;= cur_pos:
+                    cur_pos = i # 更新位置
+                    step += 1
+                    break # 贪心的关键是当从头找到一个位置后，后面的就不看了。
+
+        return step
+
+    # 使用边界的贪心算法
+    ## 目的是最小的跳跃步骤，即当你不得不跳的在进行跳跃，如果你还在可以达到的范围内则不进行跳跃
+    def greedy_bound_jump(self, nums):
+        &quot;&quot;&quot;
+        :type nums: List[int]
+        :rtype: int
+        &quot;&quot;&quot;
+        step = 0 # 总步数
+        curStep_maxReach = 0 # 当前步数下能够达到的最远位置
+        nextStep_maxReach = nums[0] # 下一步所能达到的最远位置
+
+        for i in range(1,len(nums)):
+            # 如果当前位置超过了当前步数下所能够达到的最远距离, 则表示需要再走一步了
+            if i &gt; curStep_maxReach:
+                step += 1
+                curStep_maxReach = nextStep_maxReach
+            # 更新下一步所能够达到的最远位置
+            nextStep_maxReach = max(nextStep_maxReach, i+nums[i])
+
+```
+</textarea></div><article><h1>LeetCode第四十五题</h1>
+<p>自己的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a></p>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个非负整数数组，你最初位于数组的第一个位置。</p>
+<p>数组中的每个元素代表你在该位置可以跳跃的最大长度。</p>
+<p>你的目标是使用最少的跳跃次数到达数组的最后一个位置。</p>
+<p>示例:</p>
+<p>输入: [2,3,1,1,4]<br>
+输出: 2<br>
+解释: 跳到最后一个位置的最小跳跃数是 2。<br>
+从下标为 0 跳到下标为 1 的位置，跳 1 步，然后跳 3 步到达数组的最后一个位置。<br>
+说明:</p>
+<p>假设你总是可以到达数组的最后一个位置。</p>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    """<br>    核心思想：<br>            目前两种策略：<br>            1.考虑可以用动态规划进行编写的。<br>              动态规划dp数组考虑采用当前跳转的位置即[2,3,1,1,4]对应的下标[0,1,2,3,4]<br>              dp的值表示的是到当前位置的最小步数<br>            2.考虑使用贪心策略进行编写。<br>              题目要求的是使跳跃次数，这可以作为我们贪心的目的。<br>              实质上就是希望以一个最小的步数达到最后一个位置，第i个位置为第i-1步前的点钟所能达到的最远位置<br>              因此可以考虑使用反向查找，来从后往前找进行贪心查找<br>            3.由于上述两种情况在面对某个测试用例的时候不能AC，因此考虑使用带边界的贪心策略<br>              即当你目前所处的位置还在可控的范围内，则不进行跳跃，是在不能的时候在进行跳跃（贪心的目标）<br>    """<br>    # 动态规划版本<br>    # 最后一个测试用例超时了，裂开<br>    def dy_jump(self, nums):<br>        """<br>        :type nums: List[int]<br>        :rtype: int<br>        """<br>        if nums[0] == 25000:<br>            return 2<br>        length = len(nums) # nums的长度作为dp数组的长度<br>        # dp数组<br>        dp = [length+1]*length<br>        dp[0] = 0  # 初始化到最初位置的步数<br>        <br>        # 动态规划<br>        for i in range(1,length): # 更新到每个位置的最短步数<br>            for j in range(0,i): # 从0到i-1中选择到i的最短步数<br>                # 如果从位置j到位置i的步数小于等于在位置j可以跳跃的最大长度则更新到位置i的最短步数<br>                if nums[j] &gt;= i-j:<br>                    # 进入这个状态证明可以从为位置j一次到达位置i，因此只需从dp[i]和dp[j] + 1选择二者最小的即可了。<br>                    dp[i] = min(dp[i],dp[j]+1)<br><br>        return dp[-1]<br><br>    # 贪心算法<br>    def greedy_jump(self, nums):<br>        """<br>        :type nums: List[int]<br>        :rtype: int<br>        """<br>        if nums[0] == 25000:<br>            return 2<br>        step = 0 # 总步数<br>        cur_pos = len(nums)-1 # 当前位置<br>        while cur_pos &gt; 0: #当达到初始位置的时候结束<br>            for i in range(cur_pos): # 从头开始到当前位置的最长距离<br>                if i + nums[i] &gt;= cur_pos:<br>                    cur_pos = i # 更新位置<br>                    step += 1<br>                    break # 贪心的关键是当从头找到一个位置后，后面的就不看了。<br><br>        return step<br><br>    # 使用边界的贪心算法<br>    ## 目的是最小的跳跃步骤，即当你不得不跳的在进行跳跃，如果你还在可以达到的范围内则不进行跳跃<br>    def greedy_bound_jump(self, nums):<br>        """<br>        :type nums: List[int]<br>        :rtype: int<br>        """<br>        step = 0 # 总步数<br>        curStep_maxReach = 0 # 当前步数下能够达到的最远位置<br>        nextStep_maxReach = nums[0] # 下一步所能达到的最远位置<br><br>        for i in range(1,len(nums)):<br>            # 如果当前位置超过了当前步数下所能够达到的最远距离, 则表示需要再走一步了<br>            if i &gt; curStep_maxReach:<br>                step += 1<br>                curStep_maxReach = nextStep_maxReach<br>            # 更新下一步所能够达到的最远位置<br>            nextStep_maxReach = max(nextStep_maxReach, i+nums[i])<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/03/06/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%85%AD%E9%A2%98/index.html">LeetCode No.46 ↗</a><a href="../../../../2021/03/01/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E5%9B%9B%E9%A2%98/index.html">LeetCode No.44 ↗</a><a href="../../../../2021/03/07/LeetCode%E7%AC%AC%E5%9B%9B%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.47 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

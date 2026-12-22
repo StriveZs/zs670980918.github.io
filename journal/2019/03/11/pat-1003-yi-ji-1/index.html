@@ -1,0 +1,163 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1003（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/11/pat-1003-yi-ji-1/">
+<meta name="description" content="Pat_1003（乙级） · PAT。1003 我要通过！ （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805323154440192 “ 答案正确 ”是自动判题系统给出的最令人欢喜的回复。本题属于 PAT ">
+<meta property="og:title" content="Pat_1003（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1003（乙级） · PAT。1003 我要通过！ （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805323154440192 “ 答案正确 ”是自动判题系统给出的最令人欢喜的回复。本题属于 PAT ">
+<meta property="og:url" content="https://strivezs.com/2019/03/11/pat-1003-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1003（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1003（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1003（乙级） · PAT。1003 我要通过！ （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805323154440192 “ 答案正确 ”是自动判题系统给出的最令人欢喜的回复。本题属于 PAT ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/11/pat-1003-yi-ji-1/","name":"Pat_1003（乙级） · StriveZs 的研究手记","description":"Pat_1003（乙级） · PAT。1003 我要通过！ （20 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805323154440192 “ 答案正确 ”是自动判题系统给出的最令人欢喜的回复。本题属于 PAT ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1003（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/11/pat-1003-yi-ji-1/","datePublished":"2019-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.11　 /　 PAT</div><h1>Pat_1003（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1003（乙级）"># Pat_1003（乙级）
+
+1003 我要通过！ （20 分）  地址：https://pintia.cn/problem-sets/994805260223102976/problems/994805323154440192
+
+“**答案正确**”是自动判题系统给出的最令人欢喜的回复。本题属于 PAT 的“**答案正确**”大派送 —— 只要读入的字符串满足下列条件，系统就输出“**答案正确**”，否则输出“**答案错误**”。 得到“**答案正确**”的条件是：
+
+1.  字符串中必须仅有 `P`、 `A`、 `T`这三种字符，不可以包含其它字符；
+2.  任意形如 `xPATx` 的字符串都可以获得“**答案正确**”，其中 `x` 或者是空字符串，或者是仅由字母 `A` 组成的字符串；
+3.  如果 `aPbTc` 是正确的，那么 `aPbATca` 也是正确的，其中 `a`、 `b`、 `c` 均或者是空字符串，或者是仅由字母 `A` 组成的字符串。
+
+现在就请你为 PAT 写一个自动裁判程序，判定哪些字符串是可以获得“**答案正确**”的。
+
+### 输入格式：
+
+每个测试输入包含 1 个测试用例。第 1 行给出一个正整数 n (&lt;10)，是需要检测的字符串个数。接下来每个字符串占一行，字符串长度不超过 100，且不包含空格。
+
+### 输出格式：
+
+每个字符串的检测结果占一行，如果该字符串可以获得“**答案正确**”，则输出 `YES`，否则输出 `NO`。
+
+### 输入样例：
+
+    8
+    PAT
+    PAAT
+    AAPATAA
+    AAPAATAAAA
+    xPATx
+    PT
+    Whatever
+    APAAATAA
+    
+
+### 输出样例：
+
+    YES
+    YES
+    YES
+    YES
+    NO
+    NO
+    NO
+    NO
+
+代码：
+```
+#include &lt;stdio.h&gt;
+#include &lt;iostream&gt;
+#include &lt;string.h&gt;
+#include &lt;string&gt;
+#include &lt;sstream&gt;
+
+using namespace std;
+
+int main(){
+    int n;
+    char c\[101\];
+    scanf(&quot;%d&quot;, &amp;n);
+    for(int i=0;i&lt;n;i++){
+        bool result = true;
+        int count1 = 0, count2 = 0, count3 = 0;
+        int countP = 0, countT = 0;
+        scanf(&quot;%s&quot;, c);
+        for(int j=0;j&lt;strlen(c);j++){
+            if(c\[j\] != &#x27;P&#x27; &amp;&amp; c\[j\] != &#x27;A&#x27; &amp;&amp; c\[j\] != &#x27;T&#x27;){
+                result = false;
+                break;
+            }
+            if(c\[j\] == &#x27;P&#x27;){
+                countP ++;
+                if(countP == 2){
+                    result = false;
+                    break;
+                }
+            }
+            if(c\[j\] == &#x27;T&#x27;){
+                countT ++;
+                if(countT == 2){
+                    result = false;
+                    break;
+                }
+            }
+        }
+        if(result){
+            string s = c;
+            count1 = s.find(&quot;P&quot;);
+            count2 = s.find(&quot;A&quot;);
+            count3 = s.find(&quot;T&quot;);
+            if(count1 == -1 || count2 == -1 || count3 == -1){
+                result = false;
+            }
+            else{
+                result = ((count1 * (count3 - count1 - 1)) == (strlen(c) - count3 - 1)) ? true : false;
+            }
+        }
+        if(result){
+            printf(&quot;YES\\n&quot;);
+        }
+        else{
+            printf(&quot;NO\\n&quot;);
+        }
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1003 我要通过！ （20 分）  地址：<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805323154440192" rel="noreferrer">https://pintia.cn/problem-sets/994805260223102976/problems/994805323154440192</a></p>
+<p>“<strong>答案正确</strong>”是自动判题系统给出的最令人欢喜的回复。本题属于 PAT 的“<strong>答案正确</strong>”大派送 —— 只要读入的字符串满足下列条件，系统就输出“<strong>答案正确</strong>”，否则输出“<strong>答案错误</strong>”。 得到“<strong>答案正确</strong>”的条件是：</p>
+<ol>
+<li>字符串中必须仅有 <code>P</code>、 <code>A</code>、 <code>T</code>这三种字符，不可以包含其它字符；</li>
+<li>任意形如 <code>xPATx</code> 的字符串都可以获得“<strong>答案正确</strong>”，其中 <code>x</code> 或者是空字符串，或者是仅由字母 <code>A</code> 组成的字符串；</li>
+<li>如果 <code>aPbTc</code> 是正确的，那么 <code>aPbATca</code> 也是正确的，其中 <code>a</code>、 <code>b</code>、 <code>c</code> 均或者是空字符串，或者是仅由字母 <code>A</code> 组成的字符串。</li>
+</ol>
+<p>现在就请你为 PAT 写一个自动裁判程序，判定哪些字符串是可以获得“<strong>答案正确</strong>”的。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>每个测试输入包含 1 个测试用例。第 1 行给出一个正整数 n (&lt;10)，是需要检测的字符串个数。接下来每个字符串占一行，字符串长度不超过 100，且不包含空格。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>每个字符串的检测结果占一行，如果该字符串可以获得“<strong>答案正确</strong>”，则输出 <code>YES</code>，否则输出 <code>NO</code>。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>8
+PAT
+PAAT
+AAPATAA
+AAPAATAAAA
+xPATx
+PT
+Whatever
+APAAATAA
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>YES
+YES
+YES
+YES
+NO
+NO
+NO
+NO
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include &lt;stdio.h&gt;<br>#include &lt;iostream&gt;<br>#include &lt;string.h&gt;<br>#include &lt;string&gt;<br>#include &lt;sstream&gt;<br><br>using namespace std;<br><br>int main(){<br>    int n;<br>    char c\[101\];<br>    scanf("%d", &amp;n);<br>    for(int i=0;i&lt;n;i++){<br>        bool result = true;<br>        int count1 = 0, count2 = 0, count3 = 0;<br>        int countP = 0, countT = 0;<br>        scanf("%s", c);<br>        for(int j=0;j&lt;strlen(c);j++){<br>            if(c\[j\] != 'P' &amp;&amp; c\[j\] != 'A' &amp;&amp; c\[j\] != 'T'){<br>                result = false;<br>                break;<br>            }<br>            if(c\[j\] == 'P'){<br>                countP ++;<br>                if(countP == 2){<br>                    result = false;<br>                    break;<br>                }<br>            }<br>            if(c\[j\] == 'T'){<br>                countT ++;<br>                if(countT == 2){<br>                    result = false;<br>                    break;<br>                }<br>            }<br>        }<br>        if(result){<br>            string s = c;<br>            count1 = s.find("P");<br>            count2 = s.find("A");<br>            count3 = s.find("T");<br>            if(count1 == -1 || count2 == -1 || count3 == -1){<br>                result = false;<br>            }<br>            else{<br>                result = ((count1 * (count3 - count1 - 1)) == (strlen(c) - count3 - 1)) ? true : false;<br>            }<br>        }<br>        if(result){<br>            printf("YES\\n");<br>        }<br>        else{<br>            printf("NO\\n");<br>        }<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/11/pat-1004-yi-ji-1/index.html">Pat_1004（乙级） ↗</a><a href="../../../../2019/03/11/pat-1002-yi-ji-1/index.html">Pat_1002（乙级） ↗</a><a href="../../../../2019/03/11/pat-1005-yi-ji-1/index.html">Pat_1005（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

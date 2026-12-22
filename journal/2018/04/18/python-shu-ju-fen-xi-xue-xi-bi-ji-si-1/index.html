@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Python数据分析学习笔记（四） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/04/18/python-shu-ju-fen-xi-xue-xi-bi-ji-si-1/">
+<meta name="description" content="Python数据分析学习笔记（四） · Python、数据分析。查看原文配图（旧图床）↗ 切片操作： 在每个维度上给出一个切片空间 查看原文配图（旧图床）↗ 第一个冒号是对于在第一个维度上覆盖了所有元素 查看原文配图（旧图床）↗ ndarray数组的运算： 数据与标量之间的运算作用于数组的每一个元素 比如： ">
+<meta property="og:title" content="Python数据分析学习笔记（四） · StriveZs 的研究手记">
+<meta property="og:description" content="Python数据分析学习笔记（四） · Python、数据分析。查看原文配图（旧图床）↗ 切片操作： 在每个维度上给出一个切片空间 查看原文配图（旧图床）↗ 第一个冒号是对于在第一个维度上覆盖了所有元素 查看原文配图（旧图床）↗ ndarray数组的运算： 数据与标量之间的运算作用于数组的每一个元素 比如： ">
+<meta property="og:url" content="https://strivezs.com/2018/04/18/python-shu-ju-fen-xi-xue-xi-bi-ji-si-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Python数据分析学习笔记（四） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python数据分析学习笔记（四） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Python数据分析学习笔记（四） · Python、数据分析。查看原文配图（旧图床）↗ 切片操作： 在每个维度上给出一个切片空间 查看原文配图（旧图床）↗ 第一个冒号是对于在第一个维度上覆盖了所有元素 查看原文配图（旧图床）↗ ndarray数组的运算： 数据与标量之间的运算作用于数组的每一个元素 比如： ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/04/18/python-shu-ju-fen-xi-xue-xi-bi-ji-si-1/","name":"Python数据分析学习笔记（四） · StriveZs 的研究手记","description":"Python数据分析学习笔记（四） · Python、数据分析。查看原文配图（旧图床）↗ 切片操作： 在每个维度上给出一个切片空间 查看原文配图（旧图床）↗ 第一个冒号是对于在第一个维度上覆盖了所有元素 查看原文配图（旧图床）↗ ndarray数组的运算： 数据与标量之间的运算作用于数组的每一个元素 比如： ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Python数据分析学习笔记（四）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/04/18/python-shu-ju-fen-xi-xue-xi-bi-ji-si-1/","datePublished":"2018-04-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.04.18　 /　 Python · 数据分析</div><h1>Python数据分析学习笔记（四）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Python数据分析学习笔记（四）"># Python数据分析学习笔记（四）
+
+（旧站配图链接已移除）   切片操作： 在每个维度上给出一个切片空间 （旧站配图链接已移除） 第一个冒号是对于在第一个维度上覆盖了所有元素 （旧站配图链接已移除） ndarray数组的运算：   数据与标量之间的运算作用于数组的每一个元素 比如： a和b都是ndarray数组 a\*\*2 + b\*\*3 = c  即为a和b中每一个元素进行平方和三次方运算相加 存储到c中 ndarray数组a  的平均值为：a.mean() （旧站配图链接已移除） numpy的一元函数： （旧站配图链接已移除） （旧站配图链接已移除） 示例： （旧站配图链接已移除） （旧站配图链接已移除） 运算后的元素是生成了另一组元素 如果想要修改a数组的值 那么需要将结果在赋值给a  a = np.rint（a）     numpy的二元函数： （旧站配图链接已移除） 示例： （旧站配图链接已移除） 整数和浮点数进行运算 运算的结果就是浮点数   End！ （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span>   切片操作： 在每个维度上给出一个切片空间 <span class="oldimage">（旧站配图链接已移除）</span> 第一个冒号是对于在第一个维度上覆盖了所有元素 <span class="oldimage">（旧站配图链接已移除）</span> ndarray数组的运算：   数据与标量之间的运算作用于数组的每一个元素 比如： a和b都是ndarray数组 a**2 + b**3 = c  即为a和b中每一个元素进行平方和三次方运算相加 存储到c中 ndarray数组a  的平均值为：a.mean() <span class="oldimage">（旧站配图链接已移除）</span> numpy的一元函数： <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span> 示例： <span class="oldimage">（旧站配图链接已移除）</span> <span class="oldimage">（旧站配图链接已移除）</span> 运算后的元素是生成了另一组元素 如果想要修改a数组的值 那么需要将结果在赋值给a  a = np.rint（a）     numpy的二元函数： <span class="oldimage">（旧站配图链接已移除）</span> 示例： <span class="oldimage">（旧站配图链接已移除）</span> 整数和浮点数进行运算 运算的结果就是浮点数   End！ <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90">数据分析</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/01/python-shu-ju-fen-xi-xue-xi-bi-ji-san-1/index.html">Python数据分析学习笔记（三） ↗</a><a href="../../../../2018/03/23/python-shu-ju-fen-xi-xue-xi-bi-ji-er-1/index.html">Python数据分析学习笔记（二） ↗</a><a href="../../../../2018/03/22/python-shu-ju-fen-fen-xi-xue-xi-bi-ji-yi-1/index.html">Python数据分析学习笔记（一） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

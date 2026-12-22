@@ -1,0 +1,149 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1027（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1027-yi-ji-1/">
+<meta name="description" content="Pat_1027（乙级） · PAT。1027 打印沙漏 （20 分） 原文地址 本题要求你写个程序把给定的符号打印成沙漏的形状。例如给定17个“*”，要求按下列格式打印 ***** *** * *** ***** 所谓“沙漏形状”，是指每行输出奇数个符号；各行符号中心对齐；相邻两行符号数差2；符号数先从大到">
+<meta property="og:title" content="Pat_1027（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1027（乙级） · PAT。1027 打印沙漏 （20 分） 原文地址 本题要求你写个程序把给定的符号打印成沙漏的形状。例如给定17个“*”，要求按下列格式打印 ***** *** * *** ***** 所谓“沙漏形状”，是指每行输出奇数个符号；各行符号中心对齐；相邻两行符号数差2；符号数先从大到">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1027-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1027（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1027（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1027（乙级） · PAT。1027 打印沙漏 （20 分） 原文地址 本题要求你写个程序把给定的符号打印成沙漏的形状。例如给定17个“*”，要求按下列格式打印 ***** *** * *** ***** 所谓“沙漏形状”，是指每行输出奇数个符号；各行符号中心对齐；相邻两行符号数差2；符号数先从大到">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1027-yi-ji-1/","name":"Pat_1027（乙级） · StriveZs 的研究手记","description":"Pat_1027（乙级） · PAT。1027 打印沙漏 （20 分） 原文地址 本题要求你写个程序把给定的符号打印成沙漏的形状。例如给定17个“*”，要求按下列格式打印 ***** *** * *** ***** 所谓“沙漏形状”，是指每行输出奇数个符号；各行符号中心对齐；相邻两行符号数差2；符号数先从大到","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1027（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1027-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1027（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1027（乙级）"># Pat_1027（乙级）
+
+1027 打印沙漏 （20 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805294251491328)
+
+本题要求你写个程序把给定的符号打印成沙漏的形状。例如给定17个“*”，要求按下列格式打印
+
+    *****
+     ***
+      *
+     ***
+    *****
+    
+
+所谓“沙漏形状”，是指每行输出奇数个符号；各行符号中心对齐；相邻两行符号数差2；符号数先从大到小顺序递减到1，再从小到大顺序递增；首尾符号数相等。 给定任意N个符号，不一定能正好组成一个沙漏。要求打印出的沙漏能用掉尽可能多的符号。
+
+### 输入格式:
+
+输入在一行给出1个正整数N（≤1000）和一个符号，中间以空格分隔。
+
+### 输出格式:
+
+首先打印出由给定符号组成的最大的沙漏形状，最后在一行中输出剩下没用掉的符号数。
+
+### 输入样例:
+
+    19 *
+    
+
+### 输出样例:
+
+    *****
+     ***
+      *
+     ***
+    *****
+    2
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+
+using namespace std;
+
+int main(){
+    int num,maxnum,sum=0,temp = 1;
+    char te;
+    cin&gt;&gt;num&gt;&gt;te;
+    if(num == 0){
+        cout&lt;&lt;num;
+    }
+    else{
+        num -= temp;
+        if(num == 0){
+            cout&lt;&lt;te&lt;&lt;endl;
+            cout&lt;&lt;num&lt;&lt;endl;
+            return 0;
+        }
+        while(num &gt; 0){
+            temp = temp + 2;
+            num -= 2*temp;
+        }
+        if(num &lt; 0){
+            num += temp*2;
+            temp -= 2;
+            sum = num;
+            num = 0;
+        }
+        //cout&lt;&lt;num&lt;&lt;&quot; &quot;&lt;&lt;temp&lt;&lt;endl;
+        if(num == 0){
+            maxnum = temp; //最大个数的*
+            string s1(temp,te);
+            int flag1 = 0;
+            cout&lt;&lt;s1&lt;&lt;endl;
+            if(temp &gt;= 3){
+            temp = temp - 2;
+            while(temp != maxnum){
+                int n = maxnum - temp;
+                string s1(temp,te);
+                string s2(n/2,&#x27; &#x27;);
+                cout&lt;&lt;s2+s1+s2&lt;&lt;endl;
+                if(flag1 == 0){
+                    temp = temp - 2;
+                    if(temp == 1){
+                        flag1 = 1;
+                    }
+                }
+                else{
+                    temp = temp + 2;
+                }
+            }
+            string s3(maxnum,te);
+            cout&lt;&lt;s3&lt;&lt;endl;
+            }
+        }
+        cout&lt;&lt;sum;
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1027 打印沙漏 （20 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805294251491328" rel="noreferrer">原文地址</a></p>
+<p>本题要求你写个程序把给定的符号打印成沙漏的形状。例如给定17个“*”，要求按下列格式打印</p>
+<pre><code>*****
+ ***
+  *
+ ***
+*****
+</code></pre>
+<p>所谓“沙漏形状”，是指每行输出奇数个符号；各行符号中心对齐；相邻两行符号数差2；符号数先从大到小顺序递减到1，再从小到大顺序递增；首尾符号数相等。 给定任意N个符号，不一定能正好组成一个沙漏。要求打印出的沙漏能用掉尽可能多的符号。</p>
+<h3><a>¶</a>输入格式:</h3>
+<p>输入在一行给出1个正整数N（≤1000）和一个符号，中间以空格分隔。</p>
+<h3><a>¶</a>输出格式:</h3>
+<p>首先打印出由给定符号组成的最大的沙漏形状，最后在一行中输出剩下没用掉的符号数。</p>
+<h3><a>¶</a>输入样例:</h3>
+<pre><code>19 *
+</code></pre>
+<h3><a>¶</a>输出样例:</h3>
+<pre><code>*****
+ ***
+  *
+ ***
+*****
+2
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br><br>using namespace std;<br><br>int main(){<br>    int num,maxnum,sum=0,temp = 1;<br>    char te;<br>    cin&gt;&gt;num&gt;&gt;te;<br>    if(num == 0){<br>        cout&lt;&lt;num;<br>    }<br>    else{<br>        num -= temp;<br>        if(num == 0){<br>            cout&lt;&lt;te&lt;&lt;endl;<br>            cout&lt;&lt;num&lt;&lt;endl;<br>            return 0;<br>        }<br>        while(num &gt; 0){<br>            temp = temp + 2;<br>            num -= 2*temp;<br>        }<br>        if(num &lt; 0){<br>            num += temp*2;<br>            temp -= 2;<br>            sum = num;<br>            num = 0;<br>        }<br>        //cout&lt;&lt;num&lt;&lt;" "&lt;&lt;temp&lt;&lt;endl;<br>        if(num == 0){<br>            maxnum = temp; //最大个数的*<br>            string s1(temp,te);<br>            int flag1 = 0;<br>            cout&lt;&lt;s1&lt;&lt;endl;<br>            if(temp &gt;= 3){<br>            temp = temp - 2;<br>            while(temp != maxnum){<br>                int n = maxnum - temp;<br>                string s1(temp,te);<br>                string s2(n/2,' ');<br>                cout&lt;&lt;s2+s1+s2&lt;&lt;endl;<br>                if(flag1 == 0){<br>                    temp = temp - 2;<br>                    if(temp == 1){<br>                        flag1 = 1;<br>                    }<br>                }<br>                else{<br>                    temp = temp + 2;<br>                }<br>            }<br>            string s3(maxnum,te);<br>            cout&lt;&lt;s3&lt;&lt;endl;<br>            }<br>        }<br>        cout&lt;&lt;sum;<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1028-yi-ji-1/index.html">Pat_1028（乙级） ↗</a><a href="../../../../2019/03/12/pat-1026-yi-ji-1/index.html">Pat_1026（乙级） ↗</a><a href="../../../../2019/03/12/pat-1029-yi-ji-1/index.html">Pat_1029（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

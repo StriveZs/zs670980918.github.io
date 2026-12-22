@@ -1,0 +1,143 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.6 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/01/13/LeetCode%E7%AC%AC%E5%85%AD%E9%A2%98/">
+<meta name="description" content="LeetCode No.6 · 编程、LeetCode、OJ。LeetCode第六题 本题的实质就是模拟，虽然AC了，但是空间复杂度有点高，时间复杂度的话就是O(len(s))主要是找不到一个合适的存储，我只能用numpy存储了，大小的话和numRow有关。 ¶ 题目描述 将一个给定字符串 s 根据给定的行数">
+<meta property="og:title" content="LeetCode No.6 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.6 · 编程、LeetCode、OJ。LeetCode第六题 本题的实质就是模拟，虽然AC了，但是空间复杂度有点高，时间复杂度的话就是O(len(s))主要是找不到一个合适的存储，我只能用numpy存储了，大小的话和numRow有关。 ¶ 题目描述 将一个给定字符串 s 根据给定的行数">
+<meta property="og:url" content="https://strivezs.com/2021/01/13/LeetCode%E7%AC%AC%E5%85%AD%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.6 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.6 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.6 · 编程、LeetCode、OJ。LeetCode第六题 本题的实质就是模拟，虽然AC了，但是空间复杂度有点高，时间复杂度的话就是O(len(s))主要是找不到一个合适的存储，我只能用numpy存储了，大小的话和numRow有关。 ¶ 题目描述 将一个给定字符串 s 根据给定的行数">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/01/13/LeetCode%E7%AC%AC%E5%85%AD%E9%A2%98/","name":"LeetCode No.6 · StriveZs 的研究手记","description":"LeetCode No.6 · 编程、LeetCode、OJ。LeetCode第六题 本题的实质就是模拟，虽然AC了，但是空间复杂度有点高，时间复杂度的话就是O(len(s))主要是找不到一个合适的存储，我只能用numpy存储了，大小的话和numRow有关。 ¶ 题目描述 将一个给定字符串 s 根据给定的行数","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.6","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/01/13/LeetCode%E7%AC%AC%E5%85%AD%E9%A2%98/","datePublished":"2021-01-13"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.01.13　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.6</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.6"># LeetCode No.6
+
+# LeetCode第六题
+本题的实质就是模拟，虽然AC了，但是空间复杂度有点高，时间复杂度的话就是O(len(s))主要是找不到一个合适的存储，我只能用numpy存储了，大小的话和numRow有关。  
+
+## 题目描述
+将一个给定字符串 s 根据给定的行数 numRows ，以从上往下、从左到右进行 Z 字形排列。
+
+比如输入字符串为 &quot;PAYPALISHIRING&quot; 行数为 3 时，排列如下：
+
+P   A   H   N
+A P L S I I G
+Y   I   R
+之后，你的输出需要从左往右逐行读取，产生出一个新的字符串，比如：&quot;PAHNAPLSIIGYIR&quot;。
+
+请你实现这个将字符串进行指定行数变换的函数：
+
+string convert(string s, int numRows);
+ 
+```
+示例 1：
+
+输入：s = &quot;PAYPALISHIRING&quot;, numRows = 3
+输出：&quot;PAHNAPLSIIGYIR&quot;
+示例 2：
+输入：s = &quot;PAYPALISHIRING&quot;, numRows = 4
+输出：&quot;PINALSIGYAHRPI&quot;
+解释：
+P     I    N
+A   L S  I G
+Y A   H R
+P     I
+示例 3：
+
+输入：s = &quot;A&quot;, numRows = 1
+输出：&quot;A&quot;
+ 
+
+提示：
+
+1 &lt;= s.length &lt;= 1000
+s 由英文字母（小写和大写）、&#x27;,&#x27; 和 &#x27;.&#x27; 组成
+1 &lt;= numRows &lt;= 1000
+```
+
+## 代码
+
+稍微给个原理图:  
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/O3gsTr.png)
+
+```
+import numpy as np
+
+class Solution(object):
+    def convert(self, s, numRows):
+        &quot;&quot;&quot;
+        :type s: str
+        :type numRows: int
+        :rtype: str
+        &quot;&quot;&quot;
+        
+        list_str = list(s)
+        length = len(s)
+        if numRows == 1:
+            return s
+        onePart = numRows + (numRows - 2) # 一个Z字形前半部分的字符个数
+        numPart = int(length / onePart) + 1 # 总共多少个part
+        #print(list_str)
+
+        storeChart = np.zeros((numRows,numPart*numRows-1),dtype=np.string_) # 用来存储Z字形变换后的字符
+        #print(storeChart)
+        row = 0
+        flag = False
+        for i in range(length):  # 时间复杂度为O(len(s))
+            if numRows == 2:  # 单独处理2这种情况
+                if i % onePart == 0:
+                    storeChart[i % onePart][row] = list_str[i]
+                elif i % onePart == 1:
+                    storeChart[i % onePart][row] = list_str[i]
+                    row += 1
+            elif i % onePart &lt; numRows:
+                if flag:
+                    row += 1
+                    flag = False
+                storeChart[i % onePart][row] = list_str[i]
+            elif i % onePart &gt;= numRows:
+                row += 1
+                flag = True
+                storeChart[onePart - i % onePart][row] = list_str[i]
+        #print(storeChart)
+        strList = storeChart.astype(np.str)
+        result = &#x27;&#x27;
+        for i in range(strList.shape[0]):
+            for j in range(strList.shape[1]):
+                if strList[i][j] != &#x27;&#x27;:
+                    result += str(strList[i][j])
+
+        return result
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.convert(&#x27;ABCD&#x27;,2))
+```
+</textarea></div><article><h1>LeetCode第六题</h1>
+<p>本题的实质就是模拟，虽然AC了，但是空间复杂度有点高，时间复杂度的话就是O(len(s))主要是找不到一个合适的存储，我只能用numpy存储了，大小的话和numRow有关。</p>
+<h2><a>¶</a>题目描述</h2>
+<p>将一个给定字符串 s 根据给定的行数 numRows ，以从上往下、从左到右进行 Z 字形排列。</p>
+<p>比如输入字符串为 “PAYPALISHIRING” 行数为 3 时，排列如下：</p>
+<p>P   A   H   N<br>
+A P L S I I G<br>
+Y   I   R<br>
+之后，你的输出需要从左往右逐行读取，产生出一个新的字符串，比如：“PAHNAPLSIIGYIR”。</p>
+<p>请你实现这个将字符串进行指定行数变换的函数：</p>
+<p>string convert(string s, int numRows);</p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：s = "PAYPALISHIRING", numRows = 3<br>输出："PAHNAPLSIIGYIR"<br>示例 2：<br>输入：s = "PAYPALISHIRING", numRows = 4<br>输出："PINALSIGYAHRPI"<br>解释：<br>P     I    N<br>A   L S  I G<br>Y A   H R<br>P     I<br>示例 3：<br><br>输入：s = "A", numRows = 1<br>输出："A"<br> <br><br>提示：<br><br>1 &lt;= s.length &lt;= 1000<br>s 由英文字母（小写和大写）、',' 和 '.' 组成<br>1 &lt;= numRows &lt;= 1000<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<p>稍微给个原理图:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/O3gsTr.png" alt="figure.1"></p>
+<figure><table><tr><td><pre>import numpy as np<br><br>class Solution(object):<br>    def convert(self, s, numRows):<br>        """<br>        :type s: str<br>        :type numRows: int<br>        :rtype: str<br>        """<br>        <br>        list_str = list(s)<br>        length = len(s)<br>        if numRows == 1:<br>            return s<br>        onePart = numRows + (numRows - 2) # 一个Z字形前半部分的字符个数<br>        numPart = int(length / onePart) + 1 # 总共多少个part<br>        #print(list_str)<br><br>        storeChart = np.zeros((numRows,numPart*numRows-1),dtype=np.string_) # 用来存储Z字形变换后的字符<br>        #print(storeChart)<br>        row = 0<br>        flag = False<br>        for i in range(length):  # 时间复杂度为O(len(s))<br>            if numRows == 2:  # 单独处理2这种情况<br>                if i % onePart == 0:<br>                    storeChart[i % onePart][row] = list_str[i]<br>                elif i % onePart == 1:<br>                    storeChart[i % onePart][row] = list_str[i]<br>                    row += 1<br>            elif i % onePart &lt; numRows:<br>                if flag:<br>                    row += 1<br>                    flag = False<br>                storeChart[i % onePart][row] = list_str[i]<br>            elif i % onePart &gt;= numRows:<br>                row += 1<br>                flag = True<br>                storeChart[onePart - i % onePart][row] = list_str[i]<br>        #print(storeChart)<br>        strList = storeChart.astype(np.str)<br>        result = ''<br>        for i in range(strList.shape[0]):<br>            for j in range(strList.shape[1]):<br>                if strList[i][j] != '':<br>                    result += str(strList[i][j])<br><br>        return result<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.convert('ABCD',2))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/01/14/LeetCode%E7%AC%AC%E4%B8%83%E9%A2%98/index.html">LeetCode No.7 ↗</a><a href="../../../../2021/01/11/LeetCode%E7%AC%AC%E4%BA%94%E9%A2%98/index.html">LeetCode No.5 ↗</a><a href="../../../../2021/01/15/LeetCode%E7%AC%AC%E5%85%AB%E9%A2%98/index.html">LeetCode No.8 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

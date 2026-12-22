@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1089（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1089-yi-ji-1/">
+<meta name="description" content="Pat_1089（乙级） · tag。1089 狼人杀-简单版 （20 分) 原文地址 以下文字摘自《灵机一动·好玩的数学》：“狼人杀”游戏分为狼人、好人两大阵营。在一局“狼人杀”游戏中，1 号玩家说：“2 号是狼人”，2 号玩家说：“3 号是好人”，3 号玩家说：“4 号是狼人”，4 号玩家说：“5 号是好">
+<meta property="og:title" content="Pat_1089（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1089（乙级） · tag。1089 狼人杀-简单版 （20 分) 原文地址 以下文字摘自《灵机一动·好玩的数学》：“狼人杀”游戏分为狼人、好人两大阵营。在一局“狼人杀”游戏中，1 号玩家说：“2 号是狼人”，2 号玩家说：“3 号是好人”，3 号玩家说：“4 号是狼人”，4 号玩家说：“5 号是好">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1089-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1089（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1089（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1089（乙级） · tag。1089 狼人杀-简单版 （20 分) 原文地址 以下文字摘自《灵机一动·好玩的数学》：“狼人杀”游戏分为狼人、好人两大阵营。在一局“狼人杀”游戏中，1 号玩家说：“2 号是狼人”，2 号玩家说：“3 号是好人”，3 号玩家说：“4 号是狼人”，4 号玩家说：“5 号是好">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1089-yi-ji-1/","name":"Pat_1089（乙级） · StriveZs 的研究手记","description":"Pat_1089（乙级） · tag。1089 狼人杀-简单版 （20 分) 原文地址 以下文字摘自《灵机一动·好玩的数学》：“狼人杀”游戏分为狼人、好人两大阵营。在一局“狼人杀”游戏中，1 号玩家说：“2 号是狼人”，2 号玩家说：“3 号是好人”，3 号玩家说：“4 号是狼人”，4 号玩家说：“5 号是好","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1089（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1089-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 tag</div><h1>Pat_1089（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1089（乙级）"># Pat_1089（乙级）
+
+1089 狼人杀-简单版 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/1038429385296453632)
+
+以下文字摘自《灵机一动·好玩的数学》：“狼人杀”游戏分为狼人、好人两大阵营。在一局“狼人杀”游戏中，1 号玩家说：“2 号是狼人”，2 号玩家说：“3 号是好人”，3 号玩家说：“4 号是狼人”，4 号玩家说：“5 号是好人”，5 号玩家说：“4 号是好人”。已知这 5 名玩家中有 2 人扮演狼人角色，有 2 人说的不是实话，有狼人撒谎但并不是所有狼人都在撒谎。扮演狼人角色的是哪两号玩家？ 本题是这个问题的升级版：已知 N 名玩家中有 2 人扮演狼人角色，有 2 人说的不是实话，有狼人撒谎但并不是所有狼人都在撒谎。要求你找出扮演狼人角色的是哪几号玩家？
+
+### 输入格式：
+
+输入在第一行中给出一个正整数 N（5≤N≤100）。随后 N 行，第 i 行给出第 i 号玩家说的话（1≤i≤N），即一个玩家编号，用正号表示好人，负号表示狼人。
+
+### 输出格式：
+
+如果有解，在一行中按递增顺序输出 2 个狼人的编号，其间以空格分隔，行首尾不得有多余空格。如果解不唯一，则输出最小序列解 —— 即对于两个序列 A=a\[1\],...,a\[M\] 和 B=b\[1\],...,b\[M\]，若存在 0≤k&lt;M 使得 a\[i\]=b\[i\] （i≤k），且 a\[k+1\]&lt;b\[k+1\]，则称序列 A 小于序列 B。若无解则输出 `No Solution。
+
+### 输入样例 1：
+
+    5
+    -2
+    +3
+    -4
+    +5
+    +4
+    
+
+### 输出样例 1：
+
+    1 4
+    
+
+### 输入样例 2：
+
+    6
+    +6
+    +3
+    +1
+    -5
+    -2
+    +4
+    
+
+### 输出样例 2（解不唯一）：
+
+    1 5
+    
+
+### 输入样例 3：
+
+    5
+    -2
+    -3
+    -4
+    -5
+    -1
+    
+
+### 输出样例 3：
+
+    No Solution
+
+代码：
+
+```
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;cmath&gt;
+/*每个人说的数字保存在v数组中，i从1～n、j从i+1～n遍历，分别假设i和j是狼人，a数组表示该人是狼人还是好人，等于1表示是好人，
+等于-1表示是狼人。k从1～n分别判断k所说的话是真是假，k说的话和真实情况不同（即v\[k\] * a\[abs(v\[k\])\] &lt; 0）则表示k在说谎，
+则将k放在lie数组中；遍历完成后判断lie数组，如果说谎人数等于2并且这两个说谎的人一个是好人一个是狼人（即a\[lie\[0\]\] + a\[lie\[1\]\] == 0）
+表示满足题意，此时输出i和j并return，否则最后的时候输出No Solution～*/
+
+using namespace std;
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; v(n+1);
+    for (int i = 1; i &lt;= n; i++) cin &gt;&gt; v\[i\];
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = i + 1; j &lt;= n; j++) {
+            vector&lt;int&gt; lie, a(n + 1, 1);
+            a\[i\] = a\[j\] = -1;
+            for (int k = 1; k &lt;= n; k++)
+                if (v\[k\] * a\[abs(v\[k\])\] &lt; 0) lie.push_back(k);
+            if (lie.size() == 2 &amp;&amp; a\[lie\[0\]\] + a\[lie\[1\]\] == 0) {
+                cout &lt;&lt; i &lt;&lt; &quot; &quot; &lt;&lt; j;
+                return 0;
+            }
+        }
+    }
+    cout &lt;&lt; &quot;No Solution&quot;;
+    return 0;
+}
+```
+</textarea></div><article><p>1089 狼人杀-简单版 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/1038429385296453632" rel="noreferrer">原文地址</a></p>
+<p>以下文字摘自《灵机一动·好玩的数学》：“狼人杀”游戏分为狼人、好人两大阵营。在一局“狼人杀”游戏中，1 号玩家说：“2 号是狼人”，2 号玩家说：“3 号是好人”，3 号玩家说：“4 号是狼人”，4 号玩家说：“5 号是好人”，5 号玩家说：“4 号是好人”。已知这 5 名玩家中有 2 人扮演狼人角色，有 2 人说的不是实话，有狼人撒谎但并不是所有狼人都在撒谎。扮演狼人角色的是哪两号玩家？ 本题是这个问题的升级版：已知 N 名玩家中有 2 人扮演狼人角色，有 2 人说的不是实话，有狼人撒谎但并不是所有狼人都在撒谎。要求你找出扮演狼人角色的是哪几号玩家？</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在第一行中给出一个正整数 N（5≤N≤100）。随后 N 行，第 i 行给出第 i 号玩家说的话（1≤i≤N），即一个玩家编号，用正号表示好人，负号表示狼人。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>如果有解，在一行中按递增顺序输出 2 个狼人的编号，其间以空格分隔，行首尾不得有多余空格。如果解不唯一，则输出最小序列解 —— 即对于两个序列 A=a[1],…,a[M] 和 B=b[1],…,b[M]，若存在 0≤k&lt;M 使得 a[i]=b[i] （i≤k），且 a[k+1]&lt;b[k+1]，则称序列 A 小于序列 B。若无解则输出 `No Solution。</p>
+<h3><a>¶</a>输入样例 1：</h3>
+<pre><code>5
+-2
++3
+-4
++5
++4
+</code></pre>
+<h3><a>¶</a>输出样例 1：</h3>
+<pre><code>1 4
+</code></pre>
+<h3><a>¶</a>输入样例 2：</h3>
+<pre><code>6
++6
++3
++1
+-5
+-2
++4
+</code></pre>
+<h3><a>¶</a>输出样例 2（解不唯一）：</h3>
+<pre><code>1 5
+</code></pre>
+<h3><a>¶</a>输入样例 3：</h3>
+<pre><code>5
+-2
+-3
+-4
+-5
+-1
+</code></pre>
+<h3><a>¶</a>输出样例 3：</h3>
+<pre><code>No Solution
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include &lt;iostream&gt;<br>#include &lt;vector&gt;<br>#include &lt;cmath&gt;<br>/*每个人说的数字保存在v数组中，i从1～n、j从i+1～n遍历，分别假设i和j是狼人，a数组表示该人是狼人还是好人，等于1表示是好人，<br>等于-1表示是狼人。k从1～n分别判断k所说的话是真是假，k说的话和真实情况不同（即v\[k\] * a\[abs(v\[k\])\] &lt; 0）则表示k在说谎，<br>则将k放在lie数组中；遍历完成后判断lie数组，如果说谎人数等于2并且这两个说谎的人一个是好人一个是狼人（即a\[lie\[0\]\] + a\[lie\[1\]\] == 0）<br>表示满足题意，此时输出i和j并return，否则最后的时候输出No Solution～*/<br><br>using namespace std;<br>int main() {<br>    int n;<br>    cin &gt;&gt; n;<br>    vector&lt;int&gt; v(n+1);<br>    for (int i = 1; i &lt;= n; i++) cin &gt;&gt; v\[i\];<br>    for (int i = 1; i &lt;= n; i++) {<br>        for (int j = i + 1; j &lt;= n; j++) {<br>            vector&lt;int&gt; lie, a(n + 1, 1);<br>            a\[i\] = a\[j\] = -1;<br>            for (int k = 1; k &lt;= n; k++)<br>                if (v\[k\] * a\[abs(v\[k\])\] &lt; 0) lie.push_back(k);<br>            if (lie.size() == 2 &amp;&amp; a\[lie\[0\]\] + a\[lie\[1\]\] == 0) {<br>                cout &lt;&lt; i &lt;&lt; " " &lt;&lt; j;<br>                return 0;<br>            }<br>        }<br>    }<br>    cout &lt;&lt; "No Solution";<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=tag">tag</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1087-yi-ji-1/index.html">Pat_1087（乙级） ↗</a><a href="../../../../2019/03/18/pat-1090-yi-ji-1/index.html">Pat_1090（乙级） ↗</a><a href="../../../../2019/03/18/pat-1088-yi-ji-1/index.html">Pat_1088（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

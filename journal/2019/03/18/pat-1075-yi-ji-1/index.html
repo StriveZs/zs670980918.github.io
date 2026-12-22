@@ -1,0 +1,268 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1075（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1075-yi-ji-1/">
+<meta name="description" content="Pat_1075（乙级） · PAT。1075 链表元素分类 （25 分) 原文地址 给定一个单链表，请编写程序将链表元素进行分类排列，使得所有负值元素都排在非负值元素的前面，而 [0, K] 区间内的元素都排在大于 K 的元素前面。但每一类内部元素的顺序是不能改变的。例如：给定链表为 18→7→-4→0→5">
+<meta property="og:title" content="Pat_1075（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1075（乙级） · PAT。1075 链表元素分类 （25 分) 原文地址 给定一个单链表，请编写程序将链表元素进行分类排列，使得所有负值元素都排在非负值元素的前面，而 [0, K] 区间内的元素都排在大于 K 的元素前面。但每一类内部元素的顺序是不能改变的。例如：给定链表为 18→7→-4→0→5">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1075-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1075（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1075（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1075（乙级） · PAT。1075 链表元素分类 （25 分) 原文地址 给定一个单链表，请编写程序将链表元素进行分类排列，使得所有负值元素都排在非负值元素的前面，而 [0, K] 区间内的元素都排在大于 K 的元素前面。但每一类内部元素的顺序是不能改变的。例如：给定链表为 18→7→-4→0→5">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1075-yi-ji-1/","name":"Pat_1075（乙级） · StriveZs 的研究手记","description":"Pat_1075（乙级） · PAT。1075 链表元素分类 （25 分) 原文地址 给定一个单链表，请编写程序将链表元素进行分类排列，使得所有负值元素都排在非负值元素的前面，而 [0, K] 区间内的元素都排在大于 K 的元素前面。但每一类内部元素的顺序是不能改变的。例如：给定链表为 18→7→-4→0→5","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1075（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1075-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1075（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1075（乙级）"># Pat_1075（乙级）
+
+1075 链表元素分类 （25 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805262953594880)
+
+给定一个单链表，请编写程序将链表元素进行分类排列，使得所有负值元素都排在非负值元素的前面，而 \[0, K\] 区间内的元素都排在大于 K 的元素前面。但每一类内部元素的顺序是不能改变的。例如：给定链表为 18→7→-4→0→5→-6→10→11→-2，K 为 10，则输出应该为 -4→-6→-2→7→0→5→10→18→11。
+
+### 输入格式：
+
+每个输入包含一个测试用例。每个测试用例第 1 行给出：第 1 个结点的地址；结点总个数，即正整数N (≤10​5​​)；以及正整数K (≤10​3​​)。结点的地址是 5 位非负整数，NULL 地址用 −1 表示。 接下来有 N 行，每行格式为：
+
+    Address Data Next
+    
+
+其中 `Address` 是结点地址；`Data` 是该结点保存的数据，为 \[−10​5​​,10​5​​\] 区间内的整数；`Next` 是下一结点的地址。题目保证给出的链表不为空。
+
+### 输出格式：
+
+对每个测试用例，按链表从头到尾的顺序输出重排后的结果链表，其上每个结点占一行，格式与输入相同。
+
+### 输入样例：
+
+    00100 9 10
+    23333 10 27777
+    00000 0 99999
+    00100 18 12309
+    68237 -6 23333
+    33218 -4 00000
+    48652 -2 -1
+    99999 5 68237
+    27777 11 48652
+    12309 7 33218
+    
+
+### 输出样例：
+
+    33218 -4 68237
+    68237 -6 48652
+    48652 -2 12309
+    12309 7 00000
+    00000 0 99999
+    99999 5 23333
+    23333 10 00100
+    00100 18 27777
+    27777 11 -1
+
+代码（两个测试点通过不了的版本）：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+#include&lt;algorithm&gt;
+#include&lt;vector&gt;
+
+using namespace std;
+
+struct Node{
+    string Address;
+    int Data;
+    string Next;
+};
+
+void sorted(Node nodes\[\],int num){
+    string s1,s2;
+    int t;
+    for(int i=0;i&lt;num-1;i++){
+        for(int j = i+1;j&lt;num;j++){
+            if(nodes\[i\].Next == nodes\[j\].Address){
+                swap(nodes\[j\],nodes\[i+1\]);
+            }
+        }
+    }
+}
+
+int main(){
+    vector&lt;Node&gt; que1; //小于0
+    vector&lt;Node&gt; que2; //大于等于0 小于等于K
+    vector&lt;Node&gt; que3; //大于K
+    vector&lt;Node&gt;::iterator pos;
+    string start;
+    int num,K;
+    cin&gt;&gt;start&gt;&gt;num&gt;&gt;K;
+    Node nodes\[num\];
+    for(int i=0;i&lt;num;i++){
+        cin&gt;&gt;nodes\[i\].Address&gt;&gt;nodes\[i\].Data&gt;&gt;nodes\[i\].Next;
+        if(nodes\[i\].Address == start &amp;&amp; i != 0){
+            swap(nodes\[0\],nodes\[i\]);
+        }
+    }
+    sorted(nodes,num);
+    /*cout&lt;&lt;endl;
+    for(int i=0;i&lt;num;i++){
+        cout&lt;&lt;nodes\[i\].Address&lt;&lt;&quot; &quot;&lt;&lt;nodes\[i\].Data&lt;&lt;&quot; &quot;&lt;&lt;nodes\[i\].Next&lt;&lt;endl;
+    }
+    cout&lt;&lt;endl;*/
+    for(int i=0;i&lt;num;i++){
+        if(nodes\[i\].Data &lt; 0){
+            que1.push_back(nodes\[i\]);
+        }
+        else if(nodes\[i\].Data &gt;= 0 &amp;&amp; nodes\[i\].Data &lt;= K){
+            que2.push_back(nodes\[i\]);
+        }
+        else{
+            que3.push_back(nodes\[i\]);
+        }
+    }
+    if(!que1.empty()){
+        for(pos=que1.begin();pos != que1.end();pos++){
+            if(pos != que1.end()-1){
+                cout&lt;&lt;(\*pos).Address&lt;&lt;&quot; &quot;&lt;&lt;(\*pos).Data&lt;&lt;&quot; &quot;&lt;&lt;(*(pos+1)).Address&lt;&lt;endl;
+            }
+            else{
+                cout&lt;&lt;(\*pos).Address&lt;&lt;&quot; &quot;&lt;&lt;(\*pos).Data&lt;&lt;&quot; &quot;;
+            }
+        }
+        if(!que2.empty()){
+            cout&lt;&lt;(*que2.begin()).Address&lt;&lt;endl;
+        }
+        else if(!que3.empty()){
+            cout&lt;&lt;(*que3.begin()).Address&lt;&lt;endl;
+        }
+        else{
+            cout&lt;&lt;&quot;-1&quot;&lt;&lt;endl;
+        }
+    }
+    if(!que2.empty()){
+        for(pos=que2.begin();pos != que2.end();pos++){
+            if(pos != que2.end()-1){
+                cout&lt;&lt;(\*pos).Address&lt;&lt;&quot; &quot;&lt;&lt;(\*pos).Data&lt;&lt;&quot; &quot;&lt;&lt;(*(pos+1)).Address&lt;&lt;endl;
+            }
+            else{
+                cout&lt;&lt;(\*pos).Address&lt;&lt;&quot; &quot;&lt;&lt;(\*pos).Data&lt;&lt;&quot; &quot;;
+            }
+        }
+        if(!que3.empty()){
+            cout&lt;&lt;(*que3.begin()).Address&lt;&lt;endl;
+        }
+        else{
+            cout&lt;&lt;&quot;-1&quot;&lt;&lt;endl;
+        }
+    }
+    if(!que3.empty()){
+        for(pos=que3.begin();pos != que3.end();pos++){
+            if(pos != que3.end()-1){
+                cout&lt;&lt;(\*pos).Address&lt;&lt;&quot; &quot;&lt;&lt;(\*pos).Data&lt;&lt;&quot; &quot;&lt;&lt;(*(pos+1)).Address&lt;&lt;endl;
+            }
+            else{
+                cout&lt;&lt;(\*pos).Address&lt;&lt;&quot; &quot;&lt;&lt;(\*pos).Data&lt;&lt;&quot; &quot;;
+            }
+        }
+        cout&lt;&lt;&quot;-1&quot;&lt;&lt;endl;
+    }
+    return 0;
+}
+```
+改正后版本：
+```
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+const int maxn = 1e6 + 10;
+int st, N, K;
+
+struct Node{
+    int address;
+    int val;
+    int nx;
+};
+
+Node n;
+vector&lt;Node&gt; l;
+vector&lt;Node&gt; ans;
+Node add\[maxn\];
+
+int main() {
+    scanf(&quot;%d%d%d&quot;, &amp;st, &amp;N, &amp;K);
+    for(int i = 0; i &lt; N; i ++) {
+        scanf(&quot;%d%d%d&quot;, &amp;n.address, &amp;n.val, &amp;n.nx);
+        add\[n.address\] = n;
+    }
+
+    int first = st;
+    while(first != -1) {
+        l.push_back(add\[first\]);
+        first = add\[first\].nx;
+    }
+
+    int sz = l.size();
+    for(int i = 0; i &lt; sz; i ++) {
+        if(l\[i\].val &lt; 0)
+            ans.push_back(l\[i\]);
+    }
+    for(int i = 0; i &lt; sz; i ++) {
+        if(l\[i\].val &gt;= 0 &amp;&amp; l\[i\].val &lt;= K)
+            ans.push_back(l\[i\]);
+    }
+    for(int i = 0; i &lt; sz; i ++) {
+        if(l\[i\].val &gt; K)
+            ans.push_back(l\[i\]);
+    }
+
+    for(int i = 0; i &lt; sz; i ++) {
+        ans\[i\].nx = ans\[i + 1\].address;
+        if(i != sz - 1)
+            printf(&quot;%05d %d %05d\\n&quot;, ans\[i\].address, ans\[i\].val, ans\[i\].nx);
+        else
+            printf(&quot;%05d %d -1\\n&quot;, ans\[i\].address, ans\[i\].val);
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1075 链表元素分类 （25 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805262953594880" rel="noreferrer">原文地址</a></p>
+<p>给定一个单链表，请编写程序将链表元素进行分类排列，使得所有负值元素都排在非负值元素的前面，而 [0, K] 区间内的元素都排在大于 K 的元素前面。但每一类内部元素的顺序是不能改变的。例如：给定链表为 18→7→-4→0→5→-6→10→11→-2，K 为 10，则输出应该为 -4→-6→-2→7→0→5→10→18→11。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>每个输入包含一个测试用例。每个测试用例第 1 行给出：第 1 个结点的地址；结点总个数，即正整数N (≤10​5​​)；以及正整数K (≤10​3​​)。结点的地址是 5 位非负整数，NULL 地址用 −1 表示。 接下来有 N 行，每行格式为：</p>
+<pre><code>Address Data Next
+</code></pre>
+<p>其中 <code>Address</code> 是结点地址；<code>Data</code> 是该结点保存的数据，为 [−10​5​​,10​5​​] 区间内的整数；<code>Next</code> 是下一结点的地址。题目保证给出的链表不为空。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>对每个测试用例，按链表从头到尾的顺序输出重排后的结果链表，其上每个结点占一行，格式与输入相同。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>00100 9 10
+23333 10 27777
+00000 0 99999
+00100 18 12309
+68237 -6 23333
+33218 -4 00000
+48652 -2 -1
+99999 5 68237
+27777 11 48652
+12309 7 33218
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>33218 -4 68237
+68237 -6 48652
+48652 -2 12309
+12309 7 00000
+00000 0 99999
+99999 5 23333
+23333 10 00100
+00100 18 27777
+27777 11 -1
+</code></pre>
+<p>代码（两个测试点通过不了的版本）：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br>#include&lt;algorithm&gt;<br>#include&lt;vector&gt;<br><br>using namespace std;<br><br>struct Node{<br>    string Address;<br>    int Data;<br>    string Next;<br>};<br><br>void sorted(Node nodes\[\],int num){<br>    string s1,s2;<br>    int t;<br>    for(int i=0;i&lt;num-1;i++){<br>        for(int j = i+1;j&lt;num;j++){<br>            if(nodes\[i\].Next == nodes\[j\].Address){<br>                swap(nodes\[j\],nodes\[i+1\]);<br>            }<br>        }<br>    }<br>}<br><br>int main(){<br>    vector&lt;Node&gt; que1; //小于0<br>    vector&lt;Node&gt; que2; //大于等于0 小于等于K<br>    vector&lt;Node&gt; que3; //大于K<br>    vector&lt;Node&gt;::iterator pos;<br>    string start;<br>    int num,K;<br>    cin&gt;&gt;start&gt;&gt;num&gt;&gt;K;<br>    Node nodes\[num\];<br>    for(int i=0;i&lt;num;i++){<br>        cin&gt;&gt;nodes\[i\].Address&gt;&gt;nodes\[i\].Data&gt;&gt;nodes\[i\].Next;<br>        if(nodes\[i\].Address == start &amp;&amp; i != 0){<br>            swap(nodes\[0\],nodes\[i\]);<br>        }<br>    }<br>    sorted(nodes,num);<br>    /*cout&lt;&lt;endl;<br>    for(int i=0;i&lt;num;i++){<br>        cout&lt;&lt;nodes\[i\].Address&lt;&lt;" "&lt;&lt;nodes\[i\].Data&lt;&lt;" "&lt;&lt;nodes\[i\].Next&lt;&lt;endl;<br>    }<br>    cout&lt;&lt;endl;*/<br>    for(int i=0;i&lt;num;i++){<br>        if(nodes\[i\].Data &lt; 0){<br>            que1.push_back(nodes\[i\]);<br>        }<br>        else if(nodes\[i\].Data &gt;= 0 &amp;&amp; nodes\[i\].Data &lt;= K){<br>            que2.push_back(nodes\[i\]);<br>        }<br>        else{<br>            que3.push_back(nodes\[i\]);<br>        }<br>    }<br>    if(!que1.empty()){<br>        for(pos=que1.begin();pos != que1.end();pos++){<br>            if(pos != que1.end()-1){<br>                cout&lt;&lt;(\*pos).Address&lt;&lt;" "&lt;&lt;(\*pos).Data&lt;&lt;" "&lt;&lt;(*(pos+1)).Address&lt;&lt;endl;<br>            }<br>            else{<br>                cout&lt;&lt;(\*pos).Address&lt;&lt;" "&lt;&lt;(\*pos).Data&lt;&lt;" ";<br>            }<br>        }<br>        if(!que2.empty()){<br>            cout&lt;&lt;(*que2.begin()).Address&lt;&lt;endl;<br>        }<br>        else if(!que3.empty()){<br>            cout&lt;&lt;(*que3.begin()).Address&lt;&lt;endl;<br>        }<br>        else{<br>            cout&lt;&lt;"-1"&lt;&lt;endl;<br>        }<br>    }<br>    if(!que2.empty()){<br>        for(pos=que2.begin();pos != que2.end();pos++){<br>            if(pos != que2.end()-1){<br>                cout&lt;&lt;(\*pos).Address&lt;&lt;" "&lt;&lt;(\*pos).Data&lt;&lt;" "&lt;&lt;(*(pos+1)).Address&lt;&lt;endl;<br>            }<br>            else{<br>                cout&lt;&lt;(\*pos).Address&lt;&lt;" "&lt;&lt;(\*pos).Data&lt;&lt;" ";<br>            }<br>        }<br>        if(!que3.empty()){<br>            cout&lt;&lt;(*que3.begin()).Address&lt;&lt;endl;<br>        }<br>        else{<br>            cout&lt;&lt;"-1"&lt;&lt;endl;<br>        }<br>    }<br>    if(!que3.empty()){<br>        for(pos=que3.begin();pos != que3.end();pos++){<br>            if(pos != que3.end()-1){<br>                cout&lt;&lt;(\*pos).Address&lt;&lt;" "&lt;&lt;(\*pos).Data&lt;&lt;" "&lt;&lt;(*(pos+1)).Address&lt;&lt;endl;<br>            }<br>            else{<br>                cout&lt;&lt;(\*pos).Address&lt;&lt;" "&lt;&lt;(\*pos).Data&lt;&lt;" ";<br>            }<br>        }<br>        cout&lt;&lt;"-1"&lt;&lt;endl;<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>改正后版本：</p>
+<figure><table><tr><td><pre>#include &lt;bits/stdc++.h&gt;<br>using namespace std;<br><br>const int maxn = 1e6 + 10;<br>int st, N, K;<br><br>struct Node{<br>    int address;<br>    int val;<br>    int nx;<br>};<br><br>Node n;<br>vector&lt;Node&gt; l;<br>vector&lt;Node&gt; ans;<br>Node add\[maxn\];<br><br>int main() {<br>    scanf("%d%d%d", &amp;st, &amp;N, &amp;K);<br>    for(int i = 0; i &lt; N; i ++) {<br>        scanf("%d%d%d", &amp;n.address, &amp;n.val, &amp;n.nx);<br>        add\[n.address\] = n;<br>    }<br><br>    int first = st;<br>    while(first != -1) {<br>        l.push_back(add\[first\]);<br>        first = add\[first\].nx;<br>    }<br><br>    int sz = l.size();<br>    for(int i = 0; i &lt; sz; i ++) {<br>        if(l\[i\].val &lt; 0)<br>            ans.push_back(l\[i\]);<br>    }<br>    for(int i = 0; i &lt; sz; i ++) {<br>        if(l\[i\].val &gt;= 0 &amp;&amp; l\[i\].val &lt;= K)<br>            ans.push_back(l\[i\]);<br>    }<br>    for(int i = 0; i &lt; sz; i ++) {<br>        if(l\[i\].val &gt; K)<br>            ans.push_back(l\[i\]);<br>    }<br><br>    for(int i = 0; i &lt; sz; i ++) {<br>        ans\[i\].nx = ans\[i + 1\].address;<br>        if(i != sz - 1)<br>            printf("%05d %d %05d\\n", ans\[i\].address, ans\[i\].val, ans\[i\].nx);<br>        else<br>            printf("%05d %d -1\\n", ans\[i\].address, ans\[i\].val);<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1076-yi-ji-1/index.html">Pat_1076（乙级） ↗</a><a href="../../../../2019/03/18/pat-1074-yi-ji-1/index.html">Pat_1074（乙级） ↗</a><a href="../../../../2019/03/18/pat-1077-yi-ji-1/index.html">Pat_1077（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.131 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/06/13/LeetCode%E7%AC%AC131%E9%A2%98/">
+<meta name="description" content="LeetCode No.131 · 编程、LeetCode、OJ。LeetCode第131题—分隔回文串 昨天端午鸽了塞 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个字符串 s，请你将 s 分割成一些子串，使每个子串都是 回文串 。返回 s 所有可能的分割方">
+<meta property="og:title" content="LeetCode No.131 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.131 · 编程、LeetCode、OJ。LeetCode第131题—分隔回文串 昨天端午鸽了塞 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个字符串 s，请你将 s 分割成一些子串，使每个子串都是 回文串 。返回 s 所有可能的分割方">
+<meta property="og:url" content="https://strivezs.com/2021/06/13/LeetCode%E7%AC%AC131%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.131 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.131 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.131 · 编程、LeetCode、OJ。LeetCode第131题—分隔回文串 昨天端午鸽了塞 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个字符串 s，请你将 s 分割成一些子串，使每个子串都是 回文串 。返回 s 所有可能的分割方">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/06/13/LeetCode%E7%AC%AC131%E9%A2%98/","name":"LeetCode No.131 · StriveZs 的研究手记","description":"LeetCode No.131 · 编程、LeetCode、OJ。LeetCode第131题—分隔回文串 昨天端午鸽了塞 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给你一个字符串 s，请你将 s 分割成一些子串，使每个子串都是 回文串 。返回 s 所有可能的分割方","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.131","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/06/13/LeetCode%E7%AC%AC131%E9%A2%98/","datePublished":"2021-06-13"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.06.13　 /　 编程 · LeetCode · OJ · 回溯</div><h1>LeetCode No.131</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.131"># LeetCode No.131
+
+# LeetCode第131题—分隔回文串
+
+昨天端午鸽了塞
+
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给你一个字符串 s，请你将 s 分割成一些子串，使每个子串都是 回文串 。返回 s 所有可能的分割方案。
+
+回文串 是正着读和反着读都一样的字符串。
+
+```
+示例 1：
+
+输入：s = &quot;aab&quot;
+输出：[[&quot;a&quot;,&quot;a&quot;,&quot;b&quot;],[&quot;aa&quot;,&quot;b&quot;]]
+示例 2：
+
+输入：s = &quot;a&quot;
+输出：[[&quot;a&quot;]]
+ 
+提示：
+
+1 &lt;= s.length &lt;= 16
+s 仅由小写英文字母组成
+```
+
+## 代码
+```
+import copy
+class Solution(object):
+    res = []
+    # fixme:判断是否是回文串
+    def isPalindrome(self, s):
+        if s == s[::-1]:
+            return True
+        return False
+
+    def partition(self, s):
+        &quot;&quot;&quot;
+        最终的结果，每个字符单独拿出来肯定是一个回文串, 因此不存在空字符串结果的情况，除非输入就是空串
+        算法考虑的话，有两种方法:
+            1. 动态规划
+            2. 回溯法
+        :type s: str
+        :rtype: List[List[str]]
+        &quot;&quot;&quot;
+        self.res = []
+        # 回溯法
+        def backtrack(s, path):
+            if len(s) == 0:
+                tt = copy.copy(path) # 如果直接用self.res.append(path)的话，由于是浅拷贝，后面再path.remove的话，res中的结果也会被修改
+                self.res.append(tt)
+            for i in range(1, len(s) + 1):  # 注意起始和结束位置
+                if self.isPalindrome(s[:i]):
+                    path.append(s[:i])
+                    backtrack(s[i:], path)
+                    path.remove(s[:i])
+        backtrack(s,[])
+        return self.res
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.partition(&quot;a&quot;))
+```
+
+### 更加推荐的写法
+```
+class Solution(object):
+    # fixme:判断是否是回文串
+    def isPalindrome(self, s):
+        if s == s[::-1]:
+            return True
+        return False
+
+    def partition(self, s):
+        &quot;&quot;&quot;
+        最终的结果，每个字符单独拿出来肯定是一个回文串, 因此不存在空字符串结果的情况，除非输入就是空串
+        算法考虑的话，有两种方法:
+            1. 动态规划
+            2. 回溯法
+        :type s: str
+        :rtype: List[List[str]]
+        &quot;&quot;&quot;
+        res = []
+        # 回溯法
+        def backtrack(s, res, path):
+            if not s:
+                res.append(path)
+                return
+            for i in range(1, len(s) + 1):  # 注意起始和结束位置
+                if self.isPalindrome(s[:i]):
+                    backtrack(s[i:], res, path + [s[:i]])
+        backtrack(s,res,[])
+        return res
+```
+</textarea></div><article><h1>LeetCode第131题—分隔回文串</h1>
+<p>昨天端午鸽了塞</p>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给你一个字符串 s，请你将 s 分割成一些子串，使每个子串都是 回文串 。返回 s 所有可能的分割方案。</p>
+<p>回文串 是正着读和反着读都一样的字符串。</p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：s = "aab"<br>输出：[["a","a","b"],["aa","b"]]<br>示例 2：<br><br>输入：s = "a"<br>输出：[["a"]]<br> <br>提示：<br><br>1 &lt;= s.length &lt;= 16<br>s 仅由小写英文字母组成<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>import copy<br>class Solution(object):<br>    res = []<br>    # fixme:判断是否是回文串<br>    def isPalindrome(self, s):<br>        if s == s[::-1]:<br>            return True<br>        return False<br><br>    def partition(self, s):<br>        """<br>        最终的结果，每个字符单独拿出来肯定是一个回文串, 因此不存在空字符串结果的情况，除非输入就是空串<br>        算法考虑的话，有两种方法:<br>            1. 动态规划<br>            2. 回溯法<br>        :type s: str<br>        :rtype: List[List[str]]<br>        """<br>        self.res = []<br>        # 回溯法<br>        def backtrack(s, path):<br>            if len(s) == 0:<br>                tt = copy.copy(path) # 如果直接用self.res.append(path)的话，由于是浅拷贝，后面再path.remove的话，res中的结果也会被修改<br>                self.res.append(tt)<br>            for i in range(1, len(s) + 1):  # 注意起始和结束位置<br>                if self.isPalindrome(s[:i]):<br>                    path.append(s[:i])<br>                    backtrack(s[i:], path)<br>                    path.remove(s[:i])<br>        backtrack(s,[])<br>        return self.res<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.partition("a"))<br></pre></td></tr></table></figure>
+<h3><a>¶</a>更加推荐的写法</h3>
+<figure><table><tr><td><pre>class Solution(object):<br>    # fixme:判断是否是回文串<br>    def isPalindrome(self, s):<br>        if s == s[::-1]:<br>            return True<br>        return False<br><br>    def partition(self, s):<br>        """<br>        最终的结果，每个字符单独拿出来肯定是一个回文串, 因此不存在空字符串结果的情况，除非输入就是空串<br>        算法考虑的话，有两种方法:<br>            1. 动态规划<br>            2. 回溯法<br>        :type s: str<br>        :rtype: List[List[str]]<br>        """<br>        res = []<br>        # 回溯法<br>        def backtrack(s, res, path):<br>            if not s:<br>                res.append(path)<br>                return<br>            for i in range(1, len(s) + 1):  # 注意起始和结束位置<br>                if self.isPalindrome(s[:i]):<br>                    backtrack(s[i:], res, path + [s[:i]])<br>        backtrack(s,res,[])<br>        return res<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E5%9B%9E%E6%BA%AF">回溯</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/07/07/LeetCode%E7%AC%AC140%E9%A2%98/index.html">LeetCode No.140 ↗</a><a href="../../../../2021/04/25/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E4%B8%89%E9%A2%98/index.html">LeetCode No.93 ↗</a><a href="../../../../2021/04/22/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E9%A2%98/index.html">LeetCode No.90 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

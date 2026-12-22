@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1042（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1042-yi-ji-1/">
+<meta name="description" content="Pat_1042（乙级） · PAT。1042 字符统计 （20 分） 原文地址 请编写程序，找出一段给定文字中出现最频繁的那个英文字母。 ¶ 输入格式： 输入在一行中给出一个长度不超过 1000 的字符串。字符串由 ASCII 码表中任意可见字符及空格组成，至少包含 1 个英文字母，以回车结束（回车不算在内">
+<meta property="og:title" content="Pat_1042（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1042（乙级） · PAT。1042 字符统计 （20 分） 原文地址 请编写程序，找出一段给定文字中出现最频繁的那个英文字母。 ¶ 输入格式： 输入在一行中给出一个长度不超过 1000 的字符串。字符串由 ASCII 码表中任意可见字符及空格组成，至少包含 1 个英文字母，以回车结束（回车不算在内">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1042-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1042（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1042（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1042（乙级） · PAT。1042 字符统计 （20 分） 原文地址 请编写程序，找出一段给定文字中出现最频繁的那个英文字母。 ¶ 输入格式： 输入在一行中给出一个长度不超过 1000 的字符串。字符串由 ASCII 码表中任意可见字符及空格组成，至少包含 1 个英文字母，以回车结束（回车不算在内">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1042-yi-ji-1/","name":"Pat_1042（乙级） · StriveZs 的研究手记","description":"Pat_1042（乙级） · PAT。1042 字符统计 （20 分） 原文地址 请编写程序，找出一段给定文字中出现最频繁的那个英文字母。 ¶ 输入格式： 输入在一行中给出一个长度不超过 1000 的字符串。字符串由 ASCII 码表中任意可见字符及空格组成，至少包含 1 个英文字母，以回车结束（回车不算在内","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1042（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1042-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1042（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1042（乙级）"># Pat_1042（乙级）
+
+1042 字符统计 （20 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805280817135616)
+
+请编写程序，找出一段给定文字中出现最频繁的那个英文字母。
+
+### 输入格式：
+
+输入在一行中给出一个长度不超过 1000 的字符串。字符串由 ASCII 码表中任意可见字符及空格组成，至少包含 1 个英文字母，以回车结束（回车不算在内）。
+
+### 输出格式：
+
+在一行中输出出现频率最高的那个英文字母及其出现次数，其间以空格分隔。如果有并列，则输出按字母序最小的那个字母。统计时不区分大小写，输出小写字母。
+
+### 输入样例：
+
+    This is a simple TEST.  There ARE numbers and other symbols 1&amp;2&amp;3...........
+    
+
+### 输出样例：
+
+    e 7
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+#include&lt;map&gt;
+#include&lt;vector&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+
+typedef pair&lt;char, int&gt; PAIR;
+
+ostream&amp; operator&lt;&lt;(ostream&amp; out, const PAIR&amp; p) {
+  return out &lt;&lt; p.first &lt;&lt; &quot; &quot; &lt;&lt; p.second;
+}
+
+bool cmp\_by\_value(const PAIR&amp; t1,const PAIR&amp; t2){
+    if(t1.second == t2.second){
+        return t1.first &lt; t2.first;
+    }
+    else{
+        return t1.second &gt; t2.second;
+    }
+
+}
+
+int main(){
+    map&lt;char,int&gt; dir;
+    string s1;
+    getline(cin,s1);
+    transform(s1.begin(),s1.end(),s1.begin(),::tolower);
+    //cout&lt;&lt;s1&lt;&lt;endl;
+    for(int i=0;i&lt;s1.length();i++){
+        if(s1\[i\]&gt;=&#x27;a&#x27; &amp;&amp; s1\[i\]&lt;=&#x27;z&#x27;){
+            if(dir.count(s1\[i\]) == 0){
+                dir\[s1\[i\]\] = 1;
+            }
+            else{
+                dir\[s1\[i\]\] +=1 ;
+            }
+        }
+    }
+    vector&lt;PAIR&gt; dir_vec(dir.begin(),dir.end());
+    vector&lt;PAIR&gt;::iterator pos;
+    sort(dir\_vec.begin(),dir\_vec.end(),cmp\_by\_value);
+    cout&lt;&lt;*dir_vec.begin()&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1042 字符统计 （20 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805280817135616" rel="noreferrer">原文地址</a></p>
+<p>请编写程序，找出一段给定文字中出现最频繁的那个英文字母。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在一行中给出一个长度不超过 1000 的字符串。字符串由 ASCII 码表中任意可见字符及空格组成，至少包含 1 个英文字母，以回车结束（回车不算在内）。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出出现频率最高的那个英文字母及其出现次数，其间以空格分隔。如果有并列，则输出按字母序最小的那个字母。统计时不区分大小写，输出小写字母。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>This is a simple TEST.  There ARE numbers and other symbols 1&amp;2&amp;3...........
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>e 7
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br>#include&lt;map&gt;<br>#include&lt;vector&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br><br>typedef pair&lt;char, int&gt; PAIR;<br><br>ostream&amp; operator&lt;&lt;(ostream&amp; out, const PAIR&amp; p) {<br>  return out &lt;&lt; p.first &lt;&lt; " " &lt;&lt; p.second;<br>}<br><br>bool cmp\_by\_value(const PAIR&amp; t1,const PAIR&amp; t2){<br>    if(t1.second == t2.second){<br>        return t1.first &lt; t2.first;<br>    }<br>    else{<br>        return t1.second &gt; t2.second;<br>    }<br><br>}<br><br>int main(){<br>    map&lt;char,int&gt; dir;<br>    string s1;<br>    getline(cin,s1);<br>    transform(s1.begin(),s1.end(),s1.begin(),::tolower);<br>    //cout&lt;&lt;s1&lt;&lt;endl;<br>    for(int i=0;i&lt;s1.length();i++){<br>        if(s1\[i\]&gt;='a' &amp;&amp; s1\[i\]&lt;='z'){<br>            if(dir.count(s1\[i\]) == 0){<br>                dir\[s1\[i\]\] = 1;<br>            }<br>            else{<br>                dir\[s1\[i\]\] +=1 ;<br>            }<br>        }<br>    }<br>    vector&lt;PAIR&gt; dir_vec(dir.begin(),dir.end());<br>    vector&lt;PAIR&gt;::iterator pos;<br>    sort(dir\_vec.begin(),dir\_vec.end(),cmp\_by\_value);<br>    cout&lt;&lt;*dir_vec.begin()&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1043-yi-ji-1/index.html">Pat_1043（乙级） ↗</a><a href="../../../../2019/03/12/pat-1041-yi-ji-1/index.html">Pat_1041（乙级） ↗</a><a href="../../../../2019/03/12/pat-1044-yi-ji-1/index.html">Pat_1044（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

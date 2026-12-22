@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>环境配置：NVIDIA+Anaconda+PyTorch+PyCharm · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/03/18/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%EF%BC%9ANVIDIA%2BAnaconda%2BPyTorch%2BPyCharm/">
+<meta name="description" content="环境配置：NVIDIA+Anaconda+PyTorch+PyCharm · PyCharm、PyTorch、NVIDIA。环境配置：NVIDIA+Anaconda+PyTorch+PyCharm ¶ 步骤 ¶ 配置英伟达显卡 ¶ 安装CUDA 首先打开自己的英伟达控制面板查看自己的系统信息，如下图所示：我的">
+<meta property="og:title" content="环境配置：NVIDIA+Anaconda+PyTorch+PyCharm · StriveZs 的研究手记">
+<meta property="og:description" content="环境配置：NVIDIA+Anaconda+PyTorch+PyCharm · PyCharm、PyTorch、NVIDIA。环境配置：NVIDIA+Anaconda+PyTorch+PyCharm ¶ 步骤 ¶ 配置英伟达显卡 ¶ 安装CUDA 首先打开自己的英伟达控制面板查看自己的系统信息，如下图所示：我的">
+<meta property="og:url" content="https://strivezs.com/2020/03/18/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%EF%BC%9ANVIDIA%2BAnaconda%2BPyTorch%2BPyCharm/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="环境配置：NVIDIA+Anaconda+PyTorch+PyCharm · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="环境配置：NVIDIA+Anaconda+PyTorch+PyCharm · StriveZs 的研究手记">
+<meta name="twitter:description" content="环境配置：NVIDIA+Anaconda+PyTorch+PyCharm · PyCharm、PyTorch、NVIDIA。环境配置：NVIDIA+Anaconda+PyTorch+PyCharm ¶ 步骤 ¶ 配置英伟达显卡 ¶ 安装CUDA 首先打开自己的英伟达控制面板查看自己的系统信息，如下图所示：我的">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/03/18/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%EF%BC%9ANVIDIA%2BAnaconda%2BPyTorch%2BPyCharm/","name":"环境配置：NVIDIA+Anaconda+PyTorch+PyCharm · StriveZs 的研究手记","description":"环境配置：NVIDIA+Anaconda+PyTorch+PyCharm · PyCharm、PyTorch、NVIDIA。环境配置：NVIDIA+Anaconda+PyTorch+PyCharm ¶ 步骤 ¶ 配置英伟达显卡 ¶ 安装CUDA 首先打开自己的英伟达控制面板查看自己的系统信息，如下图所示：我的","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"环境配置：NVIDIA+Anaconda+PyTorch+PyCharm","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/03/18/%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE%EF%BC%9ANVIDIA%2BAnaconda%2BPyTorch%2BPyCharm/","datePublished":"2020-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.03.18　 /　 PyCharm · PyTorch · NVIDIA · CUDA</div><h1>环境配置：NVIDIA+Anaconda+PyTorch+PyCharm</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="环境配置：NVIDIA+Anaconda+PyTorch+PyCharm"># 环境配置：NVIDIA+Anaconda+PyTorch+PyCharm
+## 步骤
+### 配置英伟达显卡
+#### 安装CUDA
+- 首先打开自己的英伟达控制面板查看自己的系统信息，如下图所示：我的是CUDA10.2.95因此需要去英伟达官网下载对应版本的CUDA，下载地址：[click here](https://developer.nvidia.com/cuda-downloads?target_os=Windows&amp;target_arch=x86_64&amp;target_version=10&amp;target_type=exenetwork)
+
+![figure.3](https://gitee.com/zyp521/upload_image/raw/master/rr74XI.png)
+
+![figure.0](https://gitee.com/zyp521/upload_image/raw/master/r1wfSH.png)
+- 进行安装，基本上就是傻瓜式下一步没什么，等待安装完成即可
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/QNrK0e.png)
+
+#### 安装Cudnn
+- 首先去英伟达官网下载cudnn(这里需要登录下载)。具体下载链接：[click here](https://developer.nvidia.com/cudnn)
+- 下载完成之后解压得到一个文件夹(蜜汁感动竟然是压缩包不用安装), 将文件夹中的内容放到在C盘路径为**C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v10.2\**的对应文件夹中，直接复制进去就好了
+
+![figure.2](https://gitee.com/zyp521/upload_image/raw/master/PRdOlQ.png)
+
+### 配置PyTorch
+- 这里我使用的是anaconda来进行包的管理，具体anaconda下载地址： [click here](https://www.anaconda.com/)
+- PyTorch安装，**切记这里需要安装和cuda对应版本的PyTorch！**
+- 首先去PyTorch官网找到安装命令，如下图：
+
+![figure.4](https://gitee.com/zyp521/upload_image/raw/master/AxTd0k.png)
+
+- 然后在Anaconda中输入该命令即可：
+
+![figure.5](https://gitee.com/zyp521/upload_image/raw/master/PnvbJp.png)
+
+- 安装完成
+
+![figure.6](https://gitee.com/zyp521/upload_image/raw/master/dUyIVX.png)
+
+## 验证
+### 版本验证
+- 在命令行中输入
+```
+nvcc -V
+```
+会观察到如下版本信息：
+
+![figure.7](https://gitee.com/zyp521/upload_image/raw/master/4ARnMy.png)
+
+### PyCharm验证能够使用CUDA
+
+```
+import torch
+
+print(torch.__version__)
+print(torch.version.cuda)
+print(torch.cuda.is_available())
+```
+
+如果输出结果为True，则表示cuda可以使用了。（建议不用最新版的NVIDIA驱动，否则CUDA版本也会升级 PyTorch不一定会有对应版本 没有对应版本不能正常使用。）
+</textarea></div><article><h1>环境配置：NVIDIA+Anaconda+PyTorch+PyCharm</h1>
+<h2><a>¶</a>步骤</h2>
+<h3><a>¶</a>配置英伟达显卡</h3>
+<h4><a>¶</a>安装CUDA</h4>
+<ul>
+<li>首先打开自己的英伟达控制面板查看自己的系统信息，如下图所示：我的是CUDA10.2.95因此需要去英伟达官网下载对应版本的CUDA，下载地址：<a href="https://developer.nvidia.com/cuda-downloads?target_os=Windows&amp;target_arch=x86_64&amp;target_version=10&amp;target_type=exenetwork" rel="noreferrer">click here</a></li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/rr74XI.png" alt="figure.3"></p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/r1wfSH.png" alt="figure.0"></p>
+<ul>
+<li>进行安装，基本上就是傻瓜式下一步没什么，等待安装完成即可</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/QNrK0e.png" alt="figure.1"></p>
+<h4><a>¶</a>安装Cudnn</h4>
+<ul>
+<li>首先去英伟达官网下载cudnn(这里需要登录下载)。具体下载链接：<a href="https://developer.nvidia.com/cudnn" rel="noreferrer">click here</a></li>
+<li>下载完成之后解压得到一个文件夹(蜜汁感动竟然是压缩包不用安装), 将文件夹中的内容放到在C盘路径为**C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v10.2**的对应文件夹中，直接复制进去就好了</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/PRdOlQ.png" alt="figure.2"></p>
+<h3><a>¶</a>配置PyTorch</h3>
+<ul>
+<li>这里我使用的是anaconda来进行包的管理，具体anaconda下载地址： <a href="https://www.anaconda.com/" rel="noreferrer">click here</a></li>
+<li>PyTorch安装，<strong>切记这里需要安装和cuda对应版本的PyTorch！</strong></li>
+<li>首先去PyTorch官网找到安装命令，如下图：</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/AxTd0k.png" alt="figure.4"></p>
+<ul>
+<li>然后在Anaconda中输入该命令即可：</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/PnvbJp.png" alt="figure.5"></p>
+<ul>
+<li>安装完成</li>
+</ul>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/dUyIVX.png" alt="figure.6"></p>
+<h2><a>¶</a>验证</h2>
+<h3><a>¶</a>版本验证</h3>
+<ul>
+<li>在命令行中输入</li>
+</ul>
+<figure><table><tr><td><pre>nvcc -V<br></pre></td></tr></table></figure>
+<p>会观察到如下版本信息：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/4ARnMy.png" alt="figure.7"></p>
+<h3><a>¶</a>PyCharm验证能够使用CUDA</h3>
+<figure><table><tr><td><pre>import torch<br><br>print(torch.__version__)<br>print(torch.version.cuda)<br>print(torch.cuda.is_available())<br></pre></td></tr></table></figure>
+<p>如果输出结果为True，则表示cuda可以使用了。（建议不用最新版的NVIDIA驱动，否则CUDA版本也会升级 PyTorch不一定会有对应版本 没有对应版本不能正常使用。）</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a href="../../../../archive.html?tag=PyCharm">PyCharm</a><a href="../../../../archive.html?tag=PyTorch">PyTorch</a><a href="../../../../archive.html?tag=NVIDIA">NVIDIA</a><a href="../../../../archive.html?tag=CUDA">CUDA</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2020/06/21/PyTorch%E4%B8%ADnn.Linear%28%29%E7%90%86%E8%A7%A3/index.html">PyTorch中nn.Linear()理解 ↗</a><a href="../../../../2020/09/27/%E4%BD%BF%E7%94%A8Google%20Colaboratory%E8%B7%91%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/index.html">使用Google Colaboratory跑深度学习 ↗</a><a href="../../../../2021/07/02/TensorFlow-%E9%9D%99%E6%80%81%E5%9B%BE%E5%92%8CPyTorch-%E5%8A%A8%E6%80%81%E5%9B%BE%E5%8C%BA%E5%88%AB/index.html">TensorFlow-静态图和PyTorch-动态图区别 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,144 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1002（甲级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/25/pat-1002-jia-ji-1/">
+<meta name="description" content="Pat_1002（甲级） · PAT。1002 A+B for Polynomials （25 分) 原文地址 This time, you are supposed to find A+B where A and B are two polynomials. ¶ Input Specification: E">
+<meta property="og:title" content="Pat_1002（甲级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1002（甲级） · PAT。1002 A+B for Polynomials （25 分) 原文地址 This time, you are supposed to find A+B where A and B are two polynomials. ¶ Input Specification: E">
+<meta property="og:url" content="https://strivezs.com/2019/03/25/pat-1002-jia-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1002（甲级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1002（甲级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1002（甲级） · PAT。1002 A+B for Polynomials （25 分) 原文地址 This time, you are supposed to find A+B where A and B are two polynomials. ¶ Input Specification: E">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/25/pat-1002-jia-ji-1/","name":"Pat_1002（甲级） · StriveZs 的研究手记","description":"Pat_1002（甲级） · PAT。1002 A+B for Polynomials （25 分) 原文地址 This time, you are supposed to find A+B where A and B are two polynomials. ¶ Input Specification: E","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1002（甲级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/25/pat-1002-jia-ji-1/","datePublished":"2019-03-25"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.25　 /　 PAT</div><h1>Pat_1002（甲级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1002（甲级）"># Pat_1002（甲级）
+
+1002 A+B for Polynomials （25 分) [原文地址](https://pintia.cn/problem-sets/994805342720868352/problems/994805526272000000)
+
+This time, you are supposed to find A+B where A and B are two polynomials.
+
+### Input Specification:
+
+Each input file contains one test case. Each case occupies 2 lines, and each line contains the information of a polynomial: K N​1​​ a​N​1​​​​ N​2​​ a​N​2​​​​ ... N​K​​ a​N​K​​​​ where K is the number of nonzero terms in the polynomial, N​i​​ and a​N​i​​​​ (i=1,2,⋯,K) are the exponents and coefficients, respectively. It is given that 1≤K≤10，0≤N​K​​&lt;⋯&lt;N​2​​&lt;N​1​​≤1000.
+
+### Output Specification:
+
+For each test case you should output the sum of A and B in one line, with the same format as the input. Notice that there must be NO extra space at the end of each line. Please be accurate to 1 decimal place.
+
+### Sample Input:
+
+    2 1 2.4 0 3.2
+    2 2 1.5 1 0.5
+    
+
+### Sample Output:
+
+    3 2 1.5 1 2.9 0 3.2
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;map&gt;
+#include&lt;cstdio&gt;
+#include&lt;vector&gt;
+#include&lt;algorithm&gt;
+
+//这里面不需要输出系数为0的
+using namespace std;
+
+struct Plot{
+    int exponents; //指数
+    float coefficients; //系数
+};
+
+bool cmp(Plot a,Plot b){
+    return a.exponents &gt; b.exponents;
+}
+
+int main(){
+    vector&lt;Plot&gt; list1;
+    vector&lt;Plot&gt;::iterator poss;
+    map&lt;int,float&gt; Ploy;
+    map&lt;int,float&gt;::iterator pos;
+    int K1,K2,sum=0;
+    cin&gt;&gt;K1;
+    for(int i=0;i&lt;K1;i++){
+        int t1;
+        float t2;
+        cin&gt;&gt;t1&gt;&gt;t2;
+        if(Ploy.count(t1) == 0){
+            Ploy\[t1\] = t2;
+        }
+        else{
+            Ploy\[t1\] += t2;
+        }
+    }
+    cin&gt;&gt;K2;
+    for(int i=0;i&lt;K2;i++){
+        int t1;
+        float t2;
+        cin&gt;&gt;t1&gt;&gt;t2;
+        if(Ploy.count(t1) == 0){
+            Ploy\[t1\] = t2;
+        }
+        else{
+            Ploy\[t1\] += t2;
+        }
+    }
+    for(pos=Ploy.begin();pos!=Ploy.end();pos++){
+        if((*pos).second != 0){
+            Plot tt;
+            tt.exponents = (*pos).first;
+            tt.coefficients = (*pos).second;
+            sum++;
+            list1.push_back(tt);
+        }
+    }
+    sort(list1.begin(),list1.end(),cmp);
+    cout&lt;&lt;sum;
+    for(poss=list1.begin();poss!=list1.end();poss++){
+        printf(&quot; %d %.1f&quot;,(\*poss).exponents,(\*poss).coefficients);
+    }
+    /*
+    if(sum != 1 &amp;&amp; sum != 0){
+        pos = --Ploy.end();
+        for(;pos!=Ploy.begin();pos--){
+            printf(&quot; %d %.1f&quot;,(\*pos).first,(\*pos).second);
+        }
+        pos = Ploy.begin();
+        printf(&quot; %d %.1f&quot;,(\*pos).first,(\*pos).second);
+        cout&lt;&lt;endl;
+    }
+    else if(sum == 1){
+        pos = Ploy.begin();
+        printf(&quot; %d %.1f&quot;,(\*pos).first,(\*pos).second);
+        cout&lt;&lt;endl;
+    }*/
+    return 0;
+}
+```
+</textarea></div><article><p>1002 A+B for Polynomials （25 分) <a href="https://pintia.cn/problem-sets/994805342720868352/problems/994805526272000000" rel="noreferrer">原文地址</a></p>
+<p>This time, you are supposed to find A+B where A and B are two polynomials.</p>
+<h3><a>¶</a>Input Specification:</h3>
+<p>Each input file contains one test case. Each case occupies 2 lines, and each line contains the information of a polynomial: K N​1​​ a​N​1​​​​ N​2​​ a​N​2​​​​ … N​K​​ a​N​K​​​​ where K is the number of nonzero terms in the polynomial, N​i​​ and a​N​i​​​​ (i=1,2,⋯,K) are the exponents and coefficients, respectively. It is given that 1≤K≤10，0≤N​K​​&lt;⋯&lt;N​2​​&lt;N​1​​≤1000.</p>
+<h3><a>¶</a>Output Specification:</h3>
+<p>For each test case you should output the sum of A and B in one line, with the same format as the input. Notice that there must be NO extra space at the end of each line. Please be accurate to 1 decimal place.</p>
+<h3><a>¶</a>Sample Input:</h3>
+<pre><code>2 1 2.4 0 3.2
+2 2 1.5 1 0.5
+</code></pre>
+<h3><a>¶</a>Sample Output:</h3>
+<pre><code>3 2 1.5 1 2.9 0 3.2
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;map&gt;<br>#include&lt;cstdio&gt;<br>#include&lt;vector&gt;<br>#include&lt;algorithm&gt;<br><br>//这里面不需要输出系数为0的<br>using namespace std;<br><br>struct Plot{<br>    int exponents; //指数<br>    float coefficients; //系数<br>};<br><br>bool cmp(Plot a,Plot b){<br>    return a.exponents &gt; b.exponents;<br>}<br><br>int main(){<br>    vector&lt;Plot&gt; list1;<br>    vector&lt;Plot&gt;::iterator poss;<br>    map&lt;int,float&gt; Ploy;<br>    map&lt;int,float&gt;::iterator pos;<br>    int K1,K2,sum=0;<br>    cin&gt;&gt;K1;<br>    for(int i=0;i&lt;K1;i++){<br>        int t1;<br>        float t2;<br>        cin&gt;&gt;t1&gt;&gt;t2;<br>        if(Ploy.count(t1) == 0){<br>            Ploy\[t1\] = t2;<br>        }<br>        else{<br>            Ploy\[t1\] += t2;<br>        }<br>    }<br>    cin&gt;&gt;K2;<br>    for(int i=0;i&lt;K2;i++){<br>        int t1;<br>        float t2;<br>        cin&gt;&gt;t1&gt;&gt;t2;<br>        if(Ploy.count(t1) == 0){<br>            Ploy\[t1\] = t2;<br>        }<br>        else{<br>            Ploy\[t1\] += t2;<br>        }<br>    }<br>    for(pos=Ploy.begin();pos!=Ploy.end();pos++){<br>        if((*pos).second != 0){<br>            Plot tt;<br>            tt.exponents = (*pos).first;<br>            tt.coefficients = (*pos).second;<br>            sum++;<br>            list1.push_back(tt);<br>        }<br>    }<br>    sort(list1.begin(),list1.end(),cmp);<br>    cout&lt;&lt;sum;<br>    for(poss=list1.begin();poss!=list1.end();poss++){<br>        printf(" %d %.1f",(\*poss).exponents,(\*poss).coefficients);<br>    }<br>    /*<br>    if(sum != 1 &amp;&amp; sum != 0){<br>        pos = --Ploy.end();<br>        for(;pos!=Ploy.begin();pos--){<br>            printf(" %d %.1f",(\*pos).first,(\*pos).second);<br>        }<br>        pos = Ploy.begin();<br>        printf(" %d %.1f",(\*pos).first,(\*pos).second);<br>        cout&lt;&lt;endl;<br>    }<br>    else if(sum == 1){<br>        pos = Ploy.begin();<br>        printf(" %d %.1f",(\*pos).first,(\*pos).second);<br>        cout&lt;&lt;endl;<br>    }*/<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/25/pat-1001-jia-ji-1/index.html">Pat_1001（甲级） ↗</a><a href="../../../../2019/03/18/pat-1095-yi-ji-1/index.html">Pat_1095（乙级） ↗</a><a href="../../../../2019/03/18/pat-1094-yi-ji-1/index.html">Pat_1094（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

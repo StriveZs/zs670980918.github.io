@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.29 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B9%9D%E9%A2%98/">
+<meta name="description" content="LeetCode No.29 · 编程、LeetCode、OJ。LeetCode第二十九题 ¶ 题目描述 给定两个整数，被除数 dividend 和除数 divisor。将两数相除，要求不使用乘法、除法和 mod 运算符。 返回被除数 dividend 除以除数 divisor 得到的商。 整数除法的结果应当">
+<meta property="og:title" content="LeetCode No.29 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.29 · 编程、LeetCode、OJ。LeetCode第二十九题 ¶ 题目描述 给定两个整数，被除数 dividend 和除数 divisor。将两数相除，要求不使用乘法、除法和 mod 运算符。 返回被除数 dividend 除以除数 divisor 得到的商。 整数除法的结果应当">
+<meta property="og:url" content="https://strivezs.com/2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B9%9D%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.29 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.29 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.29 · 编程、LeetCode、OJ。LeetCode第二十九题 ¶ 题目描述 给定两个整数，被除数 dividend 和除数 divisor。将两数相除，要求不使用乘法、除法和 mod 运算符。 返回被除数 dividend 除以除数 divisor 得到的商。 整数除法的结果应当">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B9%9D%E9%A2%98/","name":"LeetCode No.29 · StriveZs 的研究手记","description":"LeetCode No.29 · 编程、LeetCode、OJ。LeetCode第二十九题 ¶ 题目描述 给定两个整数，被除数 dividend 和除数 divisor。将两数相除，要求不使用乘法、除法和 mod 运算符。 返回被除数 dividend 除以除数 divisor 得到的商。 整数除法的结果应当","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.29","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B9%9D%E9%A2%98/","datePublished":"2021-02-01"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.02.01　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.29</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.29"># LeetCode No.29
+
+# LeetCode第二十九题
+## 题目描述
+给定两个整数，被除数 dividend 和除数 divisor。将两数相除，要求不使用乘法、除法和 mod 运算符。
+
+返回被除数 dividend 除以除数 divisor 得到的商。
+
+整数除法的结果应当截去（truncate）其小数部分，例如：truncate(8.345) = 8 以及 truncate(-2.7335) = -2
+
+ 
+```
+示例 1:
+
+输入: dividend = 10, divisor = 3
+输出: 3
+解释: 10/3 = truncate(3.33333..) = truncate(3) = 3
+示例 2:
+
+输入: dividend = 7, divisor = -3
+输出: -2
+解释: 7/-3 = truncate(-2.33333..) = -2
+ 
+
+提示：
+
+被除数和除数均为 32 位有符号整数。
+除数不为 0。
+假设我们的环境只能存储 32 位有符号整数，其数值范围是 [−231,  231 − 1]。本题中，如果除法结果溢出，则返回 231 − 1。
+```
+## 代码
+```
+class Solution(object):
+    def divide(self, dividend, divisor):
+        &quot;&quot;&quot;
+        :type dividend: int
+        :type divisor: int
+        :rtype: int
+        &quot;&quot;&quot;
+        i, a, b = 0, abs(dividend), abs(divisor)
+        # 被除数小于除数的情况直接返回0
+        if a == 0 or a &lt; b:
+            return 0
+
+        while b &lt;= a:
+            b = b &lt;&lt; 1  # 位运算 位左移1位
+            i = i + 1  # i为2幂
+        else:
+            res = (1 &lt;&lt; (i - 1)) + self.divide(a - (b &gt;&gt; 1), abs(divisor)) # 用减法来得到商
+            if (dividend ^ divisor) &lt; 0: # 负结果判断
+                res = -res
+            return min(res, (1 &lt;&lt; 31) - 1) # 去掉溢出情况
+
+```
+</textarea></div><article><h1>LeetCode第二十九题</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>给定两个整数，被除数 dividend 和除数 divisor。将两数相除，要求不使用乘法、除法和 mod 运算符。</p>
+<p>返回被除数 dividend 除以除数 divisor 得到的商。</p>
+<p>整数除法的结果应当截去（truncate）其小数部分，例如：truncate(8.345) = 8 以及 truncate(-2.7335) = -2</p>
+<p></p>
+<figure><table><tr><td><pre>示例 1:<br><br>输入: dividend = 10, divisor = 3<br>输出: 3<br>解释: 10/3 = truncate(3.33333..) = truncate(3) = 3<br>示例 2:<br><br>输入: dividend = 7, divisor = -3<br>输出: -2<br>解释: 7/-3 = truncate(-2.33333..) = -2<br> <br><br>提示：<br><br>被除数和除数均为 32 位有符号整数。<br>除数不为 0。<br>假设我们的环境只能存储 32 位有符号整数，其数值范围是 [−231,  231 − 1]。本题中，如果除法结果溢出，则返回 231 − 1。<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def divide(self, dividend, divisor):<br>        """<br>        :type dividend: int<br>        :type divisor: int<br>        :rtype: int<br>        """<br>        i, a, b = 0, abs(dividend), abs(divisor)<br>        # 被除数小于除数的情况直接返回0<br>        if a == 0 or a &lt; b:<br>            return 0<br><br>        while b &lt;= a:<br>            b = b &lt;&lt; 1  # 位运算 位左移1位<br>            i = i + 1  # i为2幂<br>        else:<br>            res = (1 &lt;&lt; (i - 1)) + self.divide(a - (b &gt;&gt; 1), abs(divisor)) # 用减法来得到商<br>            if (dividend ^ divisor) &lt; 0: # 负结果判断<br>                res = -res<br>            return min(res, (1 &lt;&lt; 31) - 1) # 去掉溢出情况<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/02/02/LeetCode%E7%AC%AC%E4%B8%89%E5%8D%81%E9%A2%98/index.html">LeetCode No.30 ↗</a><a href="../../../../2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AB%E9%A2%98/index.html">LeetCode No.28 ↗</a><a href="../../../../2021/02/01/LeetCode%E7%AC%AC%E4%BA%8C%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.27 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

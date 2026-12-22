@@ -1,0 +1,299 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>生产者消费者问题C++实现 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/04/24/sheng-chan-zhe-xiao-fei-zhe-wen-ti-c-shi-xian-1/">
+<meta name="description" content="生产者消费者问题C++实现 · C/C++、Producer&amp;Comsumer。查看原文配图（旧图床）↗ 生产者消费者问题 是同步互斥的经典问题。 目的就是验证用信号量机制实现进程互斥的方法，验证用信号量机制实现进程同步的方法。 了解经典同步问题“生产者和消费者” 生产者与消费者可以通过一个环形缓冲池联系起来">
+<meta property="og:title" content="生产者消费者问题C++实现 · StriveZs 的研究手记">
+<meta property="og:description" content="生产者消费者问题C++实现 · C/C++、Producer&amp;Comsumer。查看原文配图（旧图床）↗ 生产者消费者问题 是同步互斥的经典问题。 目的就是验证用信号量机制实现进程互斥的方法，验证用信号量机制实现进程同步的方法。 了解经典同步问题“生产者和消费者” 生产者与消费者可以通过一个环形缓冲池联系起来">
+<meta property="og:url" content="https://strivezs.com/2018/04/24/sheng-chan-zhe-xiao-fei-zhe-wen-ti-c-shi-xian-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="生产者消费者问题C++实现 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="生产者消费者问题C++实现 · StriveZs 的研究手记">
+<meta name="twitter:description" content="生产者消费者问题C++实现 · C/C++、Producer&amp;Comsumer。查看原文配图（旧图床）↗ 生产者消费者问题 是同步互斥的经典问题。 目的就是验证用信号量机制实现进程互斥的方法，验证用信号量机制实现进程同步的方法。 了解经典同步问题“生产者和消费者” 生产者与消费者可以通过一个环形缓冲池联系起来">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/04/24/sheng-chan-zhe-xiao-fei-zhe-wen-ti-c-shi-xian-1/","name":"生产者消费者问题C++实现 · StriveZs 的研究手记","description":"生产者消费者问题C++实现 · C/C++、Producer&Comsumer。查看原文配图（旧图床）↗ 生产者消费者问题 是同步互斥的经典问题。 目的就是验证用信号量机制实现进程互斥的方法，验证用信号量机制实现进程同步的方法。 了解经典同步问题“生产者和消费者” 生产者与消费者可以通过一个环形缓冲池联系起来","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"生产者消费者问题C++实现","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/04/24/sheng-chan-zhe-xiao-fei-zhe-wen-ti-c-shi-xian-1/","datePublished":"2018-04-24"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.04.24　 /　 C/C++ · Producer&amp;Comsumer</div><h1>生产者消费者问题C++实现</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="生产者消费者问题C++实现"># 生产者消费者问题C++实现
+
+（旧站配图链接已移除） 生产者消费者问题 是同步互斥的经典问题。 目的就是验证用信号量机制实现进程互斥的方法，验证用信号量机制实现进程同步的方法。 了解经典同步问题“生产者和消费者” 生产者与消费者可以通过一个环形缓冲池联系起来，环形缓冲池由几个大小相等的缓冲块组成，每个缓冲块容纳一个产品。每个生产者可不断地每次往缓冲池中送一个生产产品，而每个消费者则可不断地每次从缓冲池中取出一个产品。指针in和指针out分别指出当前的第一个空缓冲块和第一个满缓冲块。   首先是在Windows下编写的生产着消费者代码：
+```
+#include &lt;stdio.h&gt;
+#include &lt;pthread.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;windows.h&gt;
+#include &lt;semaphore.h&gt;
+#include &lt;unistd.h&gt;
+using namespace std;
+
+#define n 10
+#define True 1
+#define False 0
+#define producers 2
+#define customers 4
+
+typedef int semaphore;
+int buffer\[n\]={0};  //创建缓冲区
+semaphore emptys=n,fulls=0; //空和满信号量
+pthread\_mutex\_t mutex; //创建互斥信号量
+
+//P操作
+int wait(semaphore &amp;mutex1)
+{
+    mutex1--;
+    if(mutex1&lt;0)
+        return False;
+    else
+        return True;
+}
+//V操作
+int signal(semaphore &amp;mutex1)
+{
+    mutex1++;
+    if(mutex1&lt;=0)
+        return False;
+    else
+        return True;
+}
+//打印缓冲区  在测试时自行选择是否出去
+void print()
+{
+    int i;
+    for(i=0;i&lt;n;i++)
+        printf(&quot;%d &quot;,buffer\[i\]);
+    printf(&quot;\\n&quot;);
+}
+//生产者
+int in=0;
+void \*producer(void \*b)
+{
+    while(True)
+    {
+
+        if(wait(emptys))
+        {
+        //创建一个产品和名称
+        pthread\_mutex\_lock(&amp;mutex);  //互斥
+        printf(&quot;厂家生产一盒牛奶产品，编号为: product%d\\n&quot;,in+1);
+        buffer\[in\]= 1;
+        in=(in+1)%n;
+        pthread\_mutex\_unlock(&amp;mutex);
+        signal(fulls);
+        Sleep(1000);  //设置生产延迟
+        }
+        else
+        {
+            printf(&quot;&lt;!!!!&gt;库存已经满了&lt;!!!!&gt;\\n&quot;);
+        }
+
+    }
+}
+
+//消费者
+int out=0;
+void \*consumer(void \*b)
+{
+    while(True)
+    {
+
+        if(!wait(fulls))
+        {
+            pthread\_mutex\_lock(&amp;mutex);
+            if(buffer\[out\] == 1)
+            {
+                printf(&quot;                                      顾客购买了一盒牛奶，产品编号为： product%d\\n&quot;,out+1);
+                buffer\[out\]= 0;
+            }
+            out=(out+1)%n;
+            pthread\_mutex\_unlock(&amp;mutex);
+            signal(emptys);
+            Sleep(1000);  //设置消费延迟
+        }
+        else
+        {
+            printf(&quot;&lt;!!!!&gt;生产池已经为空&lt;!!!!&gt;\\n&quot;);
+        }
+
+    }
+}
+int main()
+{
+    printf(&quot;&lt;-------------------------------------------开始生产--------------------------------------------&gt;\\n&quot;);
+    //初始化信号量
+    pthread\_mutex\_init(&amp;mutex,NULL);
+
+    //线程初始化
+    int i;
+    void *a;
+    pthread\_t thread\_pro\[producers\];  //创建生产者线程组
+    pthread\_t thread\_cons\[customers\];  //创建消费者线程组
+    for(i=0;i&lt;n;i++)
+    {
+        if(i&lt;producers)
+        {
+            pthread\_create(&amp;thread\_pro\[i\],NULL,producer,NULL);
+
+        }#include &lt;pthread.h&gt;
+        if(i&lt;customers)
+            pthread\_create(&amp;thread\_cons\[i\],NULL,consumer,NULL);
+    }
+    for(i=0;i&lt;n;i++)
+    {
+        if(i&lt;producers)
+        {
+            pthread\_join(thread\_pro\[i\],&amp;a);
+
+        }
+        if(i&lt;customers)
+            pthread\_join(thread\_cons\[i\],&amp;a);
+    }
+    return 0;
+}
+```
+  我采用了多线程多个生产者消费者来进行 运行结果： （旧站配图链接已移除）   这里还有在linux下运行的代码：
+```
+#include &lt;stdio.h&gt;
+#include &lt;pthread.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;semaphore.h&gt;
+#include &lt;unistd.h&gt;
+using namespace std;
+
+#define n 10
+#define True 1
+#define False 0
+#define producers 2
+#define customers 4
+
+typedef int semaphore;
+int buffer\[n\]={0};  //创建缓冲区
+semaphore emptys=n,fulls=0; //空和满信号量
+pthread\_mutex\_t mutex; //创建互斥信号量
+
+//P操作
+int wait(semaphore &amp;mutex1)
+{
+    mutex1--;
+    if(mutex1&lt;0)
+        return False;
+    else
+        return True;
+}
+//V操作
+int signal(semaphore &amp;mutex1)
+{
+    mutex1++;
+    if(mutex1&lt;=0)
+        return False;
+    else
+        return True;
+}
+//打印缓冲区  在测试时自行选择是否出去
+void print()
+{
+    int i;
+    for(i=0;i&lt;n;i++)
+        printf(&quot;%d &quot;,buffer\[i\]);
+    printf(&quot;\\n&quot;);
+}
+//生产者
+int in=0;
+void \*producer(void \*b)
+{
+    while(True)
+    {
+
+        if(wait(emptys))
+        {
+        //创建一个产品和名称
+        pthread\_mutex\_lock(&amp;mutex);  //互斥
+        printf(&quot;The manufacturer produces a carton of milk products, numbered: product%d\\n&quot;,in+1);
+        buffer\[in\]= 1;
+        in=(in+1)%n;
+        pthread\_mutex\_unlock(&amp;mutex);
+        signal(fulls);
+        sleep(1000);  //设置生产延迟
+        }
+        else
+        {
+            printf(&quot;&lt;!!!!&gt;The inventory is full. &lt;!!!!&gt;\\n&quot;);
+        }
+
+    }
+}
+
+//消费者
+int out=0;
+void \*consumer(void \*b)
+{
+    while(True)
+    {
+
+        if(!wait(fulls))
+        {
+            pthread\_mutex\_lock(&amp;mutex);
+            if(buffer\[out\] == 1)
+            {
+                printf(&quot;                                      The customer bought a carton of milk, the product number is： product%d\\n&quot;,out+1);
+                buffer\[out\]= 0;
+            }
+            out=(out+1)%n;
+            pthread\_mutex\_unlock(&amp;mutex);
+            signal(emptys);
+            sleep(1000);  //设置消费延迟
+        }
+        else
+        {
+            printf(&quot;&lt;!!!!&gt;Production pool is empty &lt;!!!!&gt;\\n&quot;);
+        }
+
+    }
+}
+int main()
+{
+    printf(&quot;&lt;-------------------------------------------开始生产--------------------------------------------&gt;\\n&quot;);
+    //初始化信号量
+    pthread\_mutex\_init(&amp;mutex,NULL);
+
+    //线程初始化
+    int i;
+    void *a;
+    pthread\_t thread\_pro\[producers\];  //创建生产者线程组
+    pthread\_t thread\_cons\[customers\];  //创建消费者线程组
+    for(i=0;i&lt;n;i++)
+    {
+        if(i&lt;producers)
+        {
+            pthread\_create(&amp;thread\_pro\[i\],NULL,producer,NULL);
+
+        }
+        if(i&lt;customers)
+            pthread\_create(&amp;thread\_cons\[i\],NULL,consumer,NULL);
+    }
+    for(i=0;i&lt;n;i++)
+    {
+        if(i&lt;producers)
+        {
+            pthread\_join(thread\_pro\[i\],&amp;a);
+
+        }
+        if(i&lt;customers)
+            pthread\_join(thread\_cons\[i\],&amp;a);
+    }
+    return 0;
+}
+```
+  下面是在linux下运行的步骤：（有些需要注意的问题在之前的博文中也提到过了）   对代码文件进行编译： （旧站配图链接已移除） 首先打开命令界面，输入 g++ a.cpp –o b –lpthread 即可编译成功生成可执行文件。 （旧站配图链接已移除） 运行文件： 在命令行输入： ./b 即可运行文件 需要注意的是： 输出为中文的话可能会出现乱码因此改为了英文。 结果： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 生产者消费者问题 是同步互斥的经典问题。 目的就是验证用信号量机制实现进程互斥的方法，验证用信号量机制实现进程同步的方法。 了解经典同步问题“生产者和消费者” 生产者与消费者可以通过一个环形缓冲池联系起来，环形缓冲池由几个大小相等的缓冲块组成，每个缓冲块容纳一个产品。每个生产者可不断地每次往缓冲池中送一个生产产品，而每个消费者则可不断地每次从缓冲池中取出一个产品。指针in和指针out分别指出当前的第一个空缓冲块和第一个满缓冲块。   首先是在Windows下编写的生产着消费者代码：</p>
+<figure><table><tr><td><pre>#include &lt;stdio.h&gt;<br>#include &lt;pthread.h&gt;<br>#include &lt;stdlib.h&gt;<br>#include &lt;windows.h&gt;<br>#include &lt;semaphore.h&gt;<br>#include &lt;unistd.h&gt;<br>using namespace std;<br><br>#define n 10<br>#define True 1<br>#define False 0<br>#define producers 2<br>#define customers 4<br><br>typedef int semaphore;<br>int buffer\[n\]={0};  //创建缓冲区<br>semaphore emptys=n,fulls=0; //空和满信号量<br>pthread\_mutex\_t mutex; //创建互斥信号量<br><br>//P操作<br>int wait(semaphore &amp;mutex1)<br>{<br>    mutex1--;<br>    if(mutex1&lt;0)<br>        return False;<br>    else<br>        return True;<br>}<br>//V操作<br>int signal(semaphore &amp;mutex1)<br>{<br>    mutex1++;<br>    if(mutex1&lt;=0)<br>        return False;<br>    else<br>        return True;<br>}<br>//打印缓冲区  在测试时自行选择是否出去<br>void print()<br>{<br>    int i;<br>    for(i=0;i&lt;n;i++)<br>        printf("%d ",buffer\[i\]);<br>    printf("\\n");<br>}<br>//生产者<br>int in=0;<br>void \*producer(void \*b)<br>{<br>    while(True)<br>    {<br><br>        if(wait(emptys))<br>        {<br>        //创建一个产品和名称<br>        pthread\_mutex\_lock(&amp;mutex);  //互斥<br>        printf("厂家生产一盒牛奶产品，编号为: product%d\\n",in+1);<br>        buffer\[in\]= 1;<br>        in=(in+1)%n;<br>        pthread\_mutex\_unlock(&amp;mutex);<br>        signal(fulls);<br>        Sleep(1000);  //设置生产延迟<br>        }<br>        else<br>        {<br>            printf("&lt;!!!!&gt;库存已经满了&lt;!!!!&gt;\\n");<br>        }<br><br>    }<br>}<br><br>//消费者<br>int out=0;<br>void \*consumer(void \*b)<br>{<br>    while(True)<br>    {<br><br>        if(!wait(fulls))<br>        {<br>            pthread\_mutex\_lock(&amp;mutex);<br>            if(buffer\[out\] == 1)<br>            {<br>                printf("                                      顾客购买了一盒牛奶，产品编号为： product%d\\n",out+1);<br>                buffer\[out\]= 0;<br>            }<br>            out=(out+1)%n;<br>            pthread\_mutex\_unlock(&amp;mutex);<br>            signal(emptys);<br>            Sleep(1000);  //设置消费延迟<br>        }<br>        else<br>        {<br>            printf("&lt;!!!!&gt;生产池已经为空&lt;!!!!&gt;\\n");<br>        }<br><br>    }<br>}<br>int main()<br>{<br>    printf("&lt;-------------------------------------------开始生产--------------------------------------------&gt;\\n");<br>    //初始化信号量<br>    pthread\_mutex\_init(&amp;mutex,NULL);<br><br>    //线程初始化<br>    int i;<br>    void *a;<br>    pthread\_t thread\_pro\[producers\];  //创建生产者线程组<br>    pthread\_t thread\_cons\[customers\];  //创建消费者线程组<br>    for(i=0;i&lt;n;i++)<br>    {<br>        if(i&lt;producers)<br>        {<br>            pthread\_create(&amp;thread\_pro\[i\],NULL,producer,NULL);<br><br>        }#include &lt;pthread.h&gt;<br>        if(i&lt;customers)<br>            pthread\_create(&amp;thread\_cons\[i\],NULL,consumer,NULL);<br>    }<br>    for(i=0;i&lt;n;i++)<br>    {<br>        if(i&lt;producers)<br>        {<br>            pthread\_join(thread\_pro\[i\],&amp;a);<br><br>        }<br>        if(i&lt;customers)<br>            pthread\_join(thread\_cons\[i\],&amp;a);<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>我采用了多线程多个生产者消费者来进行 运行结果： <span class="oldimage">（旧站配图链接已移除）</span>   这里还有在linux下运行的代码：</p>
+<figure><table><tr><td><pre>#include &lt;stdio.h&gt;<br>#include &lt;pthread.h&gt;<br>#include &lt;stdlib.h&gt;<br>#include &lt;semaphore.h&gt;<br>#include &lt;unistd.h&gt;<br>using namespace std;<br><br>#define n 10<br>#define True 1<br>#define False 0<br>#define producers 2<br>#define customers 4<br><br>typedef int semaphore;<br>int buffer\[n\]={0};  //创建缓冲区<br>semaphore emptys=n,fulls=0; //空和满信号量<br>pthread\_mutex\_t mutex; //创建互斥信号量<br><br>//P操作<br>int wait(semaphore &amp;mutex1)<br>{<br>    mutex1--;<br>    if(mutex1&lt;0)<br>        return False;<br>    else<br>        return True;<br>}<br>//V操作<br>int signal(semaphore &amp;mutex1)<br>{<br>    mutex1++;<br>    if(mutex1&lt;=0)<br>        return False;<br>    else<br>        return True;<br>}<br>//打印缓冲区  在测试时自行选择是否出去<br>void print()<br>{<br>    int i;<br>    for(i=0;i&lt;n;i++)<br>        printf("%d ",buffer\[i\]);<br>    printf("\\n");<br>}<br>//生产者<br>int in=0;<br>void \*producer(void \*b)<br>{<br>    while(True)<br>    {<br><br>        if(wait(emptys))<br>        {<br>        //创建一个产品和名称<br>        pthread\_mutex\_lock(&amp;mutex);  //互斥<br>        printf("The manufacturer produces a carton of milk products, numbered: product%d\\n",in+1);<br>        buffer\[in\]= 1;<br>        in=(in+1)%n;<br>        pthread\_mutex\_unlock(&amp;mutex);<br>        signal(fulls);<br>        sleep(1000);  //设置生产延迟<br>        }<br>        else<br>        {<br>            printf("&lt;!!!!&gt;The inventory is full. &lt;!!!!&gt;\\n");<br>        }<br><br>    }<br>}<br><br>//消费者<br>int out=0;<br>void \*consumer(void \*b)<br>{<br>    while(True)<br>    {<br><br>        if(!wait(fulls))<br>        {<br>            pthread\_mutex\_lock(&amp;mutex);<br>            if(buffer\[out\] == 1)<br>            {<br>                printf("                                      The customer bought a carton of milk, the product number is： product%d\\n",out+1);<br>                buffer\[out\]= 0;<br>            }<br>            out=(out+1)%n;<br>            pthread\_mutex\_unlock(&amp;mutex);<br>            signal(emptys);<br>            sleep(1000);  //设置消费延迟<br>        }<br>        else<br>        {<br>            printf("&lt;!!!!&gt;Production pool is empty &lt;!!!!&gt;\\n");<br>        }<br><br>    }<br>}<br>int main()<br>{<br>    printf("&lt;-------------------------------------------开始生产--------------------------------------------&gt;\\n");<br>    //初始化信号量<br>    pthread\_mutex\_init(&amp;mutex,NULL);<br><br>    //线程初始化<br>    int i;<br>    void *a;<br>    pthread\_t thread\_pro\[producers\];  //创建生产者线程组<br>    pthread\_t thread\_cons\[customers\];  //创建消费者线程组<br>    for(i=0;i&lt;n;i++)<br>    {<br>        if(i&lt;producers)<br>        {<br>            pthread\_create(&amp;thread\_pro\[i\],NULL,producer,NULL);<br><br>        }<br>        if(i&lt;customers)<br>            pthread\_create(&amp;thread\_cons\[i\],NULL,consumer,NULL);<br>    }<br>    for(i=0;i&lt;n;i++)<br>    {<br>        if(i&lt;producers)<br>        {<br>            pthread\_join(thread\_pro\[i\],&amp;a);<br><br>        }<br>        if(i&lt;customers)<br>            pthread\_join(thread\_cons\[i\],&amp;a);<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>下面是在linux下运行的步骤：（有些需要注意的问题在之前的博文中也提到过了）   对代码文件进行编译： <span class="oldimage">（旧站配图链接已移除）</span> 首先打开命令界面，输入 g++ a.cpp –o b –lpthread 即可编译成功生成可执行文件。 <span class="oldimage">（旧站配图链接已移除）</span> 运行文件： 在命令行输入： ./b 即可运行文件 需要注意的是： 输出为中文的话可能会出现乱码因此改为了英文。 结果： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%BD%91%E7%BB%9C">系统与网络</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=Producer%26Comsumer">Producer&amp;Comsumer</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/11/c-yu-yan-shi-yong-duo-xian-cheng-fen-xi-he-li-zi-1/index.html">C语言使用多线程分析和例子 ↗</a><a href="../../../../2018/05/12/fcfs-suan-fa-he-you-xian-ji-diao-du-suan-fa-c-shi-xian-1/index.html">FCFS算法和优先级调度算法C++实现 ↗</a><a href="../../../../2018/05/19/c-shi-xian-yin-xing-jia-suan-fa-1/index.html">C++实现银行家算法 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

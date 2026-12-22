@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.91 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/04/23/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E4%B8%80%E9%A2%98/">
+<meta name="description" content="LeetCode No.91 · 编程、LeetCode、OJ。LeetCode第九十一题—解码方法 ¶ 题目描述 一条包含字母 A-Z 的消息通过以下映射进行了 编码 ： ‘A’ -&gt; 1 ‘B’ -&gt; 2 … ‘Z’ -&gt; 26 要 解码 已编码的消息，所有数字必须基于上述映射的方法，反向映射回字母（可能">
+<meta property="og:title" content="LeetCode No.91 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.91 · 编程、LeetCode、OJ。LeetCode第九十一题—解码方法 ¶ 题目描述 一条包含字母 A-Z 的消息通过以下映射进行了 编码 ： ‘A’ -&gt; 1 ‘B’ -&gt; 2 … ‘Z’ -&gt; 26 要 解码 已编码的消息，所有数字必须基于上述映射的方法，反向映射回字母（可能">
+<meta property="og:url" content="https://strivezs.com/2021/04/23/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E4%B8%80%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.91 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.91 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.91 · 编程、LeetCode、OJ。LeetCode第九十一题—解码方法 ¶ 题目描述 一条包含字母 A-Z 的消息通过以下映射进行了 编码 ： ‘A’ -&gt; 1 ‘B’ -&gt; 2 … ‘Z’ -&gt; 26 要 解码 已编码的消息，所有数字必须基于上述映射的方法，反向映射回字母（可能">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/04/23/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E4%B8%80%E9%A2%98/","name":"LeetCode No.91 · StriveZs 的研究手记","description":"LeetCode No.91 · 编程、LeetCode、OJ。LeetCode第九十一题—解码方法 ¶ 题目描述 一条包含字母 A-Z 的消息通过以下映射进行了 编码 ： ‘A’ -> 1 ‘B’ -> 2 … ‘Z’ -> 26 要 解码 已编码的消息，所有数字必须基于上述映射的方法，反向映射回字母（可能","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.91","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/04/23/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E4%B8%80%E9%A2%98/","datePublished":"2021-04-23"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.04.23　 /　 编程 · LeetCode · OJ · 动态规划</div><h1>LeetCode No.91</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.91"># LeetCode No.91
+
+# LeetCode第九十一题—解码方法
+## 题目描述
+一条包含字母 A-Z 的消息通过以下映射进行了 编码 ：
+
+&#x27;A&#x27; -&gt; 1
+&#x27;B&#x27; -&gt; 2
+...
+&#x27;Z&#x27; -&gt; 26
+要 解码 已编码的消息，所有数字必须基于上述映射的方法，反向映射回字母（可能有多种方法）。例如，&quot;11106&quot; 可以映射为：
+
+&quot;AAJF&quot; ，将消息分组为 (1 1 10 6)
+&quot;KJF&quot; ，将消息分组为 (11 10 6)
+注意，消息不能分组为  (1 11 06) ，因为 &quot;06&quot; 不能映射为 &quot;F&quot; ，这是由于 &quot;6&quot; 和 &quot;06&quot; 在映射中并不等价。
+
+给你一个只含数字的 非空 字符串 s ，请计算并返回 解码 方法的 总数 。
+
+题目数据保证答案肯定是一个 32 位 的整数。
+
+```
+
+示例 1：
+
+输入：s = &quot;12&quot;
+输出：2
+解释：它可以解码为 &quot;AB&quot;（1 2）或者 &quot;L&quot;（12）。
+示例 2：
+
+输入：s = &quot;226&quot;
+输出：3
+解释：它可以解码为 &quot;BZ&quot; (2 26), &quot;VF&quot; (22 6), 或者 &quot;BBF&quot; (2 2 6) 。
+示例 3：
+
+输入：s = &quot;0&quot;
+输出：0
+解释：没有字符映射到以 0 开头的数字。
+含有 0 的有效映射是 &#x27;J&#x27; -&gt; &quot;10&quot; 和 &#x27;T&#x27;-&gt; &quot;20&quot; 。
+由于没有字符，因此没有有效的方法对此进行解码，因为所有数字都需要映射。
+示例 4：
+
+输入：s = &quot;06&quot;
+输出：0
+解释：&quot;06&quot; 不能映射到 &quot;F&quot; ，因为字符串含有前导 0（&quot;6&quot; 和 &quot;06&quot; 在映射中并不等价）。
+ 
+
+提示：
+
+1 &lt;= s.length &lt;= 100
+s 只包含数字，并且可能包含前导零。
+```
+
+## 代码
+```
+class Solution(object):
+    def numDecodings(self, s):
+        &quot;&quot;&quot;
+        :type s: str
+        :rtype: int
+
+        核心思想：动态规划
+                s[i]只包含数字，其可能为0
+
+                第一步：定义dp数组
+                    dp[i]表示前i个数字解码的个数，结果直接返回dp[-1]
+                第二步：确定状态转移方程
+                    状态转移方程表示了大规模的问题如何由小规模问题转换而来
+                    即如何用dp[i-1]...dp[0]来得到dp[i]
+
+                    本题分析：对于两个字符来说，只存在被解码成0种、1种、2种的情况，所以需要分别讨论上述情况是如何得到的
+                    具体讨论如下:
+                        ① s[i]不在合法集合中即s[i]为0，这是来考察si[i-1]+s[i]=[i-1:i+1]的
+                            - 对于0s[i]这种情况，必然不在合法集合中，直接返回0
+                            - 但是对于s[i]0这种情况，是存在合法情况的，如10 20
+                        ② s[i]在合法集合中，考察si[i-1]+s[i]=[i-1:i+1]的
+                            - s[i-1:i+1]不在合法集合中，即大于26或者小于1的情况，无法解码
+                            - s[i-1:i+1]在合法集合中，即在1-26之间，但是需要注意这种情况是可以进行拆分解码的
+                            拆分之后会影响后面的解码情况的
+        &quot;&quot;&quot;
+        if s[0] == &#x27;0&#x27;:
+            return 0
+        length = len(s)
+        if length == 1:
+            return 1
+        # 生成数组
+        legal = set(str(i) for i in range(1,27))
+        dp = [0] * length # 初始化dp数组
+        dp[0] = 1 # 设置s[0]对应的解码为1
+        if s[1] not in legal:  # s[1]为0
+            dp[1] = 1 if s[: 2] in legal else 0
+        else:
+            dp[1] = 2 if s[: 2] in legal else 1
+        for i in range(2,length):
+            # 处理剩下的情况  13023
+            ## 合法情况
+            if s[i] in legal:
+                if s[i-1:i+1] in legal:
+                    dp[i] = dp[i-1] + dp[i-2]
+                else:
+                    dp[i] = dp[i-1]
+            else:
+                if s[i-1:i+1] in legal:
+                    dp[i] = dp[i-2]
+                else:
+                    return 0
+        return dp[-1]
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.numDecodings(&quot;12&quot;))
+```
+</textarea></div><article><h1>LeetCode第九十一题—解码方法</h1>
+<h2><a>¶</a>题目描述</h2>
+<p>一条包含字母 A-Z 的消息通过以下映射进行了 编码 ：</p>
+<p>‘A’ -&gt; 1<br>
+‘B’ -&gt; 2<br>
+…<br>
+‘Z’ -&gt; 26<br>
+要 解码 已编码的消息，所有数字必须基于上述映射的方法，反向映射回字母（可能有多种方法）。例如，“11106” 可以映射为：</p>
+<p>“AAJF” ，将消息分组为 (1 1 10 6)<br>
+“KJF” ，将消息分组为 (11 10 6)<br>
+注意，消息不能分组为  (1 11 06) ，因为 “06” 不能映射为 “F” ，这是由于 “6” 和 “06” 在映射中并不等价。</p>
+<p>给你一个只含数字的 非空 字符串 s ，请计算并返回 解码 方法的 总数 。</p>
+<p>题目数据保证答案肯定是一个 32 位 的整数。</p>
+<figure><table><tr><td><pre><br>示例 1：<br><br>输入：s = "12"<br>输出：2<br>解释：它可以解码为 "AB"（1 2）或者 "L"（12）。<br>示例 2：<br><br>输入：s = "226"<br>输出：3<br>解释：它可以解码为 "BZ" (2 26), "VF" (22 6), 或者 "BBF" (2 2 6) 。<br>示例 3：<br><br>输入：s = "0"<br>输出：0<br>解释：没有字符映射到以 0 开头的数字。<br>含有 0 的有效映射是 'J' -&gt; "10" 和 'T'-&gt; "20" 。<br>由于没有字符，因此没有有效的方法对此进行解码，因为所有数字都需要映射。<br>示例 4：<br><br>输入：s = "06"<br>输出：0<br>解释："06" 不能映射到 "F" ，因为字符串含有前导 0（"6" 和 "06" 在映射中并不等价）。<br> <br><br>提示：<br><br>1 &lt;= s.length &lt;= 100<br>s 只包含数字，并且可能包含前导零。<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    def numDecodings(self, s):<br>        """<br>        :type s: str<br>        :rtype: int<br><br>        核心思想：动态规划<br>                s[i]只包含数字，其可能为0<br><br>                第一步：定义dp数组<br>                    dp[i]表示前i个数字解码的个数，结果直接返回dp[-1]<br>                第二步：确定状态转移方程<br>                    状态转移方程表示了大规模的问题如何由小规模问题转换而来<br>                    即如何用dp[i-1]...dp[0]来得到dp[i]<br><br>                    本题分析：对于两个字符来说，只存在被解码成0种、1种、2种的情况，所以需要分别讨论上述情况是如何得到的<br>                    具体讨论如下:<br>                        ① s[i]不在合法集合中即s[i]为0，这是来考察si[i-1]+s[i]=[i-1:i+1]的<br>                            - 对于0s[i]这种情况，必然不在合法集合中，直接返回0<br>                            - 但是对于s[i]0这种情况，是存在合法情况的，如10 20<br>                        ② s[i]在合法集合中，考察si[i-1]+s[i]=[i-1:i+1]的<br>                            - s[i-1:i+1]不在合法集合中，即大于26或者小于1的情况，无法解码<br>                            - s[i-1:i+1]在合法集合中，即在1-26之间，但是需要注意这种情况是可以进行拆分解码的<br>                            拆分之后会影响后面的解码情况的<br>        """<br>        if s[0] == '0':<br>            return 0<br>        length = len(s)<br>        if length == 1:<br>            return 1<br>        # 生成数组<br>        legal = set(str(i) for i in range(1,27))<br>        dp = [0] * length # 初始化dp数组<br>        dp[0] = 1 # 设置s[0]对应的解码为1<br>        if s[1] not in legal:  # s[1]为0<br>            dp[1] = 1 if s[: 2] in legal else 0<br>        else:<br>            dp[1] = 2 if s[: 2] in legal else 1<br>        for i in range(2,length):<br>            # 处理剩下的情况  13023<br>            ## 合法情况<br>            if s[i] in legal:<br>                if s[i-1:i+1] in legal:<br>                    dp[i] = dp[i-1] + dp[i-2]<br>                else:<br>                    dp[i] = dp[i-1]<br>            else:<br>                if s[i-1:i+1] in legal:<br>                    dp[i] = dp[i-2]<br>                else:<br>                    return 0<br>        return dp[-1]<br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.numDecodings("12"))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92">动态规划</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/04/18/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.87 ↗</a><a href="../../../../2021/04/28/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E5%85%AD%E9%A2%98/index.html">LeetCode No.96 ↗</a><a href="../../../../2021/05/03/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E4%B8%83%E9%A2%98/index.html">LeetCode No.97 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

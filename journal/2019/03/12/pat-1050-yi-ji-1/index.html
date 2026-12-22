@@ -1,0 +1,190 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1050（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1050-yi-ji-1/">
+<meta name="description" content="Pat_1050（乙级） · PAT。1050 螺旋矩阵 （25 分） 原文地址 本题要求将给定的 N 个正整数按非递增的顺序，填入“螺旋矩阵”。所谓“螺旋矩阵”，是指从左上角第 1 个格子开始，按顺时针螺旋方向填充。要求矩阵的规模为 m 行 n 列，满足条件：m×n 等于 N；m≥n；且 m−n 取所有可能">
+<meta property="og:title" content="Pat_1050（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1050（乙级） · PAT。1050 螺旋矩阵 （25 分） 原文地址 本题要求将给定的 N 个正整数按非递增的顺序，填入“螺旋矩阵”。所谓“螺旋矩阵”，是指从左上角第 1 个格子开始，按顺时针螺旋方向填充。要求矩阵的规模为 m 行 n 列，满足条件：m×n 等于 N；m≥n；且 m−n 取所有可能">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1050-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1050（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1050（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1050（乙级） · PAT。1050 螺旋矩阵 （25 分） 原文地址 本题要求将给定的 N 个正整数按非递增的顺序，填入“螺旋矩阵”。所谓“螺旋矩阵”，是指从左上角第 1 个格子开始，按顺时针螺旋方向填充。要求矩阵的规模为 m 行 n 列，满足条件：m×n 等于 N；m≥n；且 m−n 取所有可能">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1050-yi-ji-1/","name":"Pat_1050（乙级） · StriveZs 的研究手记","description":"Pat_1050（乙级） · PAT。1050 螺旋矩阵 （25 分） 原文地址 本题要求将给定的 N 个正整数按非递增的顺序，填入“螺旋矩阵”。所谓“螺旋矩阵”，是指从左上角第 1 个格子开始，按顺时针螺旋方向填充。要求矩阵的规模为 m 行 n 列，满足条件：m×n 等于 N；m≥n；且 m−n 取所有可能","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1050（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1050-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1050（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1050（乙级）"># Pat_1050（乙级）
+
+1050 螺旋矩阵 （25 分）[原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805275146436608)
+
+本题要求将给定的 N 个正整数按非递增的顺序，填入“螺旋矩阵”。所谓“螺旋矩阵”，是指从左上角第 1 个格子开始，按顺时针螺旋方向填充。要求矩阵的规模为 m 行 n 列，满足条件：m×n 等于 N；m≥n；且 m−n 取所有可能值中的最小值。
+
+### 输入格式：
+
+输入在第 1 行中给出一个正整数 N，第 2 行给出 N 个待填充的正整数。所有数字不超过 10​4​​，相邻数字以空格分隔。
+
+### 输出格式：
+
+输出螺旋矩阵。每行 n 个数字，共 m 行。相邻数字以 1 个空格分隔，行末不得有多余空格。
+
+### 输入样例：
+
+    12
+    37 76 20 98 76 42 53 95 60 81 58 93
+    
+
+### 输出样例：
+
+    98 95 93
+    42 37 81
+    53 20 76
+    58 60 76
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;math.h&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+
+bool cmp(int a,int b){
+    return a &gt; b;
+}
+int main(){
+    int m,n,num,t;
+    cin&gt;&gt;num;
+    int list1\[num\];
+    for(int i=0;i&lt;num;i++){
+        cin&gt;&gt;list1\[i\];
+    }
+    sort(list1,list1+num,cmp);
+    /*for(int i=0;i&lt;num;i++){
+        cout&lt;&lt;list1\[i\]&lt;&lt;&quot; &quot;;
+    }
+    cout&lt;&lt;endl;*/
+    n = floor(sqrt(num));
+    m = int(num / n);
+    while(n*m != num){
+        n--;
+        m = int(num / n);
+    }
+    if(n &gt; m){
+        t = n;
+        n = m;
+        m = t;
+    }
+    int result\[m\]\[n\];
+    for(int i=0;i&lt;m;i++){
+        for(int j=0;j&lt;n;j++){
+            result\[i\]\[j\] = 0;
+        }
+    }
+    int heng,zong,index=0,dire=0; //dire为方向 0向右移动  1向下移动  2向左移动 3向上移动
+    heng = 0;
+    zong = 0;
+    while(index &lt; num){
+        result\[heng\]\[zong\] = list1\[index\];
+        //cout&lt;&lt;heng&lt;&lt;&quot; &quot;&lt;&lt;zong&lt;&lt;endl;
+        if(dire == 0){ //向右
+            if(zong &lt; n-1){
+                if(result\[heng\]\[zong+1\] == 0){
+                    zong++;
+                }
+                else{
+                    dire = 1;
+                    heng++;
+                }
+            }
+            else{
+                dire = 1;
+                heng++;
+            }
+        }
+        else if(dire == 1){
+            if(heng &lt; m-1){ //向下
+                if(result\[heng+1\]\[zong\] == 0){
+                    heng++;
+                }
+                else{
+                    dire = 2;
+                    zong--;
+                }
+            }
+            else{
+                dire = 2;
+                zong--;
+            }
+        }
+        else if(dire == 2){
+            if(zong &gt; 0){ //向左
+                if(result\[heng\]\[zong-1\] == 0){
+                    zong--;
+                }
+                else{
+                    dire = 3;
+                    heng--;
+                }
+            }
+            else{
+                dire = 3;
+                heng--;
+            }
+        }
+        else if(dire == 3){
+            if(heng &gt; 0){ //向上
+                if(result\[heng-1\]\[zong\] == 0){
+                    heng--;
+                }
+                else{
+                    dire = 0;
+                    zong++;
+                }
+            }
+            else{
+                dire = 0;
+                zong++;
+            }
+        }
+        index++;
+    }
+    for(int i=0;i&lt;m;i++){
+        for(int j=0;j&lt;n;j++){
+            if(j == 0){
+                cout&lt;&lt;result\[i\]\[j\];
+            }
+            else{
+                cout&lt;&lt;&quot; &quot;&lt;&lt;result\[i\]\[j\];
+            }
+        }
+        cout&lt;&lt;endl;
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1050 螺旋矩阵 （25 分）<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805275146436608" rel="noreferrer">原文地址</a></p>
+<p>本题要求将给定的 N 个正整数按非递增的顺序，填入“螺旋矩阵”。所谓“螺旋矩阵”，是指从左上角第 1 个格子开始，按顺时针螺旋方向填充。要求矩阵的规模为 m 行 n 列，满足条件：m×n 等于 N；m≥n；且 m−n 取所有可能值中的最小值。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在第 1 行中给出一个正整数 N，第 2 行给出 N 个待填充的正整数。所有数字不超过 10​4​​，相邻数字以空格分隔。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>输出螺旋矩阵。每行 n 个数字，共 m 行。相邻数字以 1 个空格分隔，行末不得有多余空格。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>12
+37 76 20 98 76 42 53 95 60 81 58 93
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>98 95 93
+42 37 81
+53 20 76
+58 60 76
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;math.h&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br><br>bool cmp(int a,int b){<br>    return a &gt; b;<br>}<br>int main(){<br>    int m,n,num,t;<br>    cin&gt;&gt;num;<br>    int list1\[num\];<br>    for(int i=0;i&lt;num;i++){<br>        cin&gt;&gt;list1\[i\];<br>    }<br>    sort(list1,list1+num,cmp);<br>    /*for(int i=0;i&lt;num;i++){<br>        cout&lt;&lt;list1\[i\]&lt;&lt;" ";<br>    }<br>    cout&lt;&lt;endl;*/<br>    n = floor(sqrt(num));<br>    m = int(num / n);<br>    while(n*m != num){<br>        n--;<br>        m = int(num / n);<br>    }<br>    if(n &gt; m){<br>        t = n;<br>        n = m;<br>        m = t;<br>    }<br>    int result\[m\]\[n\];<br>    for(int i=0;i&lt;m;i++){<br>        for(int j=0;j&lt;n;j++){<br>            result\[i\]\[j\] = 0;<br>        }<br>    }<br>    int heng,zong,index=0,dire=0; //dire为方向 0向右移动  1向下移动  2向左移动 3向上移动<br>    heng = 0;<br>    zong = 0;<br>    while(index &lt; num){<br>        result\[heng\]\[zong\] = list1\[index\];<br>        //cout&lt;&lt;heng&lt;&lt;" "&lt;&lt;zong&lt;&lt;endl;<br>        if(dire == 0){ //向右<br>            if(zong &lt; n-1){<br>                if(result\[heng\]\[zong+1\] == 0){<br>                    zong++;<br>                }<br>                else{<br>                    dire = 1;<br>                    heng++;<br>                }<br>            }<br>            else{<br>                dire = 1;<br>                heng++;<br>            }<br>        }<br>        else if(dire == 1){<br>            if(heng &lt; m-1){ //向下<br>                if(result\[heng+1\]\[zong\] == 0){<br>                    heng++;<br>                }<br>                else{<br>                    dire = 2;<br>                    zong--;<br>                }<br>            }<br>            else{<br>                dire = 2;<br>                zong--;<br>            }<br>        }<br>        else if(dire == 2){<br>            if(zong &gt; 0){ //向左<br>                if(result\[heng\]\[zong-1\] == 0){<br>                    zong--;<br>                }<br>                else{<br>                    dire = 3;<br>                    heng--;<br>                }<br>            }<br>            else{<br>                dire = 3;<br>                heng--;<br>            }<br>        }<br>        else if(dire == 3){<br>            if(heng &gt; 0){ //向上<br>                if(result\[heng-1\]\[zong\] == 0){<br>                    heng--;<br>                }<br>                else{<br>                    dire = 0;<br>                    zong++;<br>                }<br>            }<br>            else{<br>                dire = 0;<br>                zong++;<br>            }<br>        }<br>        index++;<br>    }<br>    for(int i=0;i&lt;m;i++){<br>        for(int j=0;j&lt;n;j++){<br>            if(j == 0){<br>                cout&lt;&lt;result\[i\]\[j\];<br>            }<br>            else{<br>                cout&lt;&lt;" "&lt;&lt;result\[i\]\[j\];<br>            }<br>        }<br>        cout&lt;&lt;endl;<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1051-yi-ji-1/index.html">Pat_1051（乙级） ↗</a><a href="../../../../2019/03/12/pat-1049-yi-ji-1/index.html">Pat_1049（乙级） ↗</a><a href="../../../../2019/03/18/pat-1052-yi-ji-1/index.html">Pat_1052（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

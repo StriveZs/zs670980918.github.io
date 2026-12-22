@@ -1,0 +1,4 @@
+<div class="tool-actions"><label class="file">打开 .bib<input type="file" id="bib-file" accept=".bib,.txt"></label><button id="bib-demo">载入示例</button><select id="sort" aria-label="排序"><option value="year">年份从新到旧</option><option value="key">引用键 A–Z</option><option value="original">保持原顺序</option></select><label><input type="checkbox" id="dedup" checked> 合并重复文献</label><button class="primary" id="tidy">整理文献 →</button></div>
+<div class="duo"><label>原始 BibTeX<textarea rows="18" spellcheck="false" id="raw" placeholder="粘贴 @article、@inproceedings 等文献条目…"></textarea></label><label>整理结果<textarea readonly rows="18" id="clean"></textarea></label></div>
+<p id="bib-status" role="status"></p><div class="tool-actions"><button id="bib-copy">复制结果</button><button id="bib-save">下载 .bib ↓</button></div>
+<p class="muted">优先按 DOI 去重，双方都没有 DOI 时按标题和年份匹配。保留首条，补齐缺失字段。重名引用键会添加后缀，使用前请检查正文中的引用。宏和交叉引用请在原始文献库中处理。</p>

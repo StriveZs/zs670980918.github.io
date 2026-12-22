@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>PyQt5学习笔记（二） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/03/10/pyqt5-xue-xi-bi-ji-er-1/">
+<meta name="description" content="PyQt5学习笔记（二） · Python、PyQt5。查看原文配图（旧图床）↗ ¶ PyQt简介： ¶ PyQt 实现了一个Python模块集。它有超过300类，将近6000个函数和方法。它是一个多平台的工具包，可以运行在所有主要操作系统上，包括UNIX，Windows和Mac。 PyQt采用双许可证，开发">
+<meta property="og:title" content="PyQt5学习笔记（二） · StriveZs 的研究手记">
+<meta property="og:description" content="PyQt5学习笔记（二） · Python、PyQt5。查看原文配图（旧图床）↗ ¶ PyQt简介： ¶ PyQt 实现了一个Python模块集。它有超过300类，将近6000个函数和方法。它是一个多平台的工具包，可以运行在所有主要操作系统上，包括UNIX，Windows和Mac。 PyQt采用双许可证，开发">
+<meta property="og:url" content="https://strivezs.com/2018/03/10/pyqt5-xue-xi-bi-ji-er-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="PyQt5学习笔记（二） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PyQt5学习笔记（二） · StriveZs 的研究手记">
+<meta name="twitter:description" content="PyQt5学习笔记（二） · Python、PyQt5。查看原文配图（旧图床）↗ ¶ PyQt简介： ¶ PyQt 实现了一个Python模块集。它有超过300类，将近6000个函数和方法。它是一个多平台的工具包，可以运行在所有主要操作系统上，包括UNIX，Windows和Mac。 PyQt采用双许可证，开发">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/03/10/pyqt5-xue-xi-bi-ji-er-1/","name":"PyQt5学习笔记（二） · StriveZs 的研究手记","description":"PyQt5学习笔记（二） · Python、PyQt5。查看原文配图（旧图床）↗ ¶ PyQt简介： ¶ PyQt 实现了一个Python模块集。它有超过300类，将近6000个函数和方法。它是一个多平台的工具包，可以运行在所有主要操作系统上，包括UNIX，Windows和Mac。 PyQt采用双许可证，开发","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"PyQt5学习笔记（二）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/03/10/pyqt5-xue-xi-bi-ji-er-1/","datePublished":"2018-03-10"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.03.10　 /　 Python · PyQt5</div><h1>PyQt5学习笔记（二）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="PyQt5学习笔记（二）"># PyQt5学习笔记（二）
+
+（旧站配图链接已移除）
+
+### PyQt简介：
+
+### **PyQt**实现了一个Python模块集。它有超过300类，将近6000个函数和方法。它是一个多平台的工具包，可以运行在所有主要操作系统上，包括UNIX，Windows和Mac。 **PyQt采用双许可证，开发人员可以选择GPL和商业许可。在此之前，GPL的版本只能用在Unix上，从PyQt的版本4开始，GPL许可证可用于所有支持的平台。**
+
+依旧是基础知识，一些基础的内容，相关的控件的使用。 3333……(￣ノへ￣、)
+
+～(￣▽￣～)(～￣▽￣)～
+
+（旧站配图链接已移除）
+
+**显示一个按钮的提示语：首先设置一个用于显示工具提示的字体。** 我们使用10px滑体字体 **QToolTip.setFont(QFont(&#x27;SanSerif&#x27;,10))** 设置字体的文本格式： **self.setToolTip(&#x27;This is a &lt;b&gt;QWidget&lt;/b&gt;widget&#x27;)** 将提示语绑定到按钮上 并且设置提示内容 **btn .setToolTip(&#x27;This is a &lt;b&gt;QPushButton&lt;/b&gt; widget&#x27;)** 效果图**：（旧站配图链接已移除）** **qbtn.clicked.connect(QCoreApplication.instance().quit)** 使用MessageBox 来进行消息提示 重新定义了窗口的点X之后的事件： **def closeEvent(self, QCloseEvent)** 将reply 绑定上messagebox 并且设置信息提示语和yes | no按钮 reply用来接收返回的信息 **reply = QMessageBox.question(self,&#x27;Message&#x27;,&quot;Are you sure to quit?&quot;,QMessageBox.Yes | QMessageBox.No,QMessageBox.No)** 处理返回值，如果单击Yes按钮,关闭小部件并终止应用程序。 否则我们忽略关闭事件**。** **if reply == QMessageBox.Yes:** ** QCloseEvent.accept()** ** else:** ** QCloseEvent.ignore()** **event.accpet()  ** **窗口关闭** **event.ignore()   ** **不需要做出反应** 将窗口显示到屏幕中间： **def center(self):** ** qr = self.frameGeometry()  #获得窗口** ** cp = QDesktopWidget().availableGeometry().center()  #获得屏幕中心店** ** qr.moveCenter(cp)** ** self.move(qr.topLeft())** 创建标签并且设置位置： **lbll = QLabel(&#x27;Zetcode&#x27;,self)** ** lbll.move(15,10)** 一般使用部件名称.move() 来控制部件的位置
+
+**End！** （旧站配图链接已移除） 代码记录（二）（旧站附件链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span></p>
+<h3><a>¶</a>PyQt简介：</h3>
+<h3><a>¶</a><strong>PyQt</strong>实现了一个Python模块集。它有超过300类，将近6000个函数和方法。它是一个多平台的工具包，可以运行在所有主要操作系统上，包括UNIX，Windows和Mac。 <strong>PyQt采用双许可证，开发人员可以选择GPL和商业许可。在此之前，GPL的版本只能用在Unix上，从PyQt的版本4开始，GPL许可证可用于所有支持的平台。</strong></h3>
+<p>依旧是基础知识，一些基础的内容，相关的控件的使用。 3333……(￣ノへ￣、)</p>
+<p>～(￣▽￣～)(～￣▽￣)～</p>
+<p><span class="oldimage">（旧站配图链接已移除）</span></p>
+<p><strong>显示一个按钮的提示语：首先设置一个用于显示工具提示的字体。</strong> 我们使用10px滑体字体 <strong>QToolTip.setFont(QFont(‘SanSerif’,10))</strong> 设置字体的文本格式： <strong>self.setToolTip(‘This is a <b>QWidget</b>widget’)</strong> 将提示语绑定到按钮上 并且设置提示内容 <strong>btn .setToolTip(‘This is a <b>QPushButton</b> widget’)</strong> 效果图**：<span class="oldimage">（旧站配图链接已移除）</span>** <strong>qbtn.clicked.connect(QCoreApplication.instance().quit)</strong> 使用MessageBox 来进行消息提示 重新定义了窗口的点X之后的事件： <strong>def closeEvent(self, QCloseEvent)</strong> 将reply 绑定上messagebox 并且设置信息提示语和yes | no按钮 reply用来接收返回的信息 <strong>reply = QMessageBox.question(self,‘Message’,“Are you sure to quit?”,QMessageBox.Yes | <a href="http://QMessageBox.No" rel="noreferrer">QMessageBox.No</a>,<a href="http://QMessageBox.No" rel="noreferrer">QMessageBox.No</a>)</strong> 处理返回值，如果单击Yes按钮,关闭小部件并终止应用程序。 否则我们忽略关闭事件**。** <strong>if reply == QMessageBox.Yes:</strong> ** QCloseEvent.accept()** ** else:** ** QCloseEvent.ignore()** <strong>event.accpet()  ** <strong>窗口关闭</strong> <strong>event.ignore()   ** <strong>不需要做出反应</strong> 将窗口显示到屏幕中间： <strong>def center(self):</strong> ** qr = self.frameGeometry()  #获得窗口</strong> ** cp = QDesktopWidget().availableGeometry().center()  #获得屏幕中心店</strong> ** qr.moveCenter(cp)** ** self.move(qr.topLeft())** 创建标签并且设置位置： <strong>lbll = QLabel(‘Zetcode’,self)</strong> ** lbll.move(15,10)** 一般使用部件名称.move() 来控制部件的位置</p>
+<p><strong>End！</strong> <span class="oldimage">（旧站配图链接已移除）</span> 代码记录（二）（旧站附件链接已移除）</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=PyQt5">PyQt5</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/03/08/pyqt5-xue-xi-bi-ji-yi-1/index.html">PyQt5 学习笔记（一） ↗</a><a href="../../../../2018/03/12/pyqt5-xue-xi-bi-ji-san-1/index.html">PyQt5学习笔记（三） ↗</a><a href="../../../../2018/03/18/pyqt5-xue-xi-bi-ji-si-1/index.html">PyQt5学习笔记（四） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

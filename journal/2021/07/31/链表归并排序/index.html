@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>链表归并排序 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/07/31/%E9%93%BE%E8%A1%A8%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/">
+<meta name="description" content="链表归并排序 · 算法、链表、归并排序。链表归并排序 用一张图来说明归并排序: ¶ 代码 # Definition for singly-linked list. class ListNode(object): def __init__(self, val=0, next=None): self.val = ">
+<meta property="og:title" content="链表归并排序 · StriveZs 的研究手记">
+<meta property="og:description" content="链表归并排序 · 算法、链表、归并排序。链表归并排序 用一张图来说明归并排序: ¶ 代码 # Definition for singly-linked list. class ListNode(object): def __init__(self, val=0, next=None): self.val = ">
+<meta property="og:url" content="https://strivezs.com/2021/07/31/%E9%93%BE%E8%A1%A8%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="链表归并排序 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="链表归并排序 · StriveZs 的研究手记">
+<meta name="twitter:description" content="链表归并排序 · 算法、链表、归并排序。链表归并排序 用一张图来说明归并排序: ¶ 代码 # Definition for singly-linked list. class ListNode(object): def __init__(self, val=0, next=None): self.val = ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/07/31/%E9%93%BE%E8%A1%A8%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/","name":"链表归并排序 · StriveZs 的研究手记","description":"链表归并排序 · 算法、链表、归并排序。链表归并排序 用一张图来说明归并排序: ¶ 代码 # Definition for singly-linked list. class ListNode(object): def __init__(self, val=0, next=None): self.val = ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"链表归并排序","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/07/31/%E9%93%BE%E8%A1%A8%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F/","datePublished":"2021-07-31"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.07.31　 /　 算法 · 链表 · 归并排序 · 排序</div><h1>链表归并排序</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="链表归并排序"># 链表归并排序
+用一张图来说明归并排序:
+
+![figure.3](https://gitee.com/zyp521/upload_image/raw/master/wWJB4K.jpg)
+
+## 代码
+```
+# Definition for singly-linked list.
+class ListNode(object):
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+class Solution(object):
+    # fixme: 归并排序(自底向上合并链表)
+    def merge(self, node1, node2):
+        dummy = ListNode()
+        pre = dummy
+        while node1 is not None and node2 is not None:
+            if node1.val &lt;= node2.val:
+                pre.next = node1
+                pre = pre.next
+                node1 = node1.next
+            else:
+                pre.next = node2
+                pre = pre.next
+                node2 = node2.next
+        if node1 is not None:
+            pre.next = node1
+        if node2 is not None:
+            pre.next = node2
+        return dummy.next
+
+    # fixme: 归并排序(自顶向下划分链表)
+    def merge_sort(self, head):
+        if head is None or head.next is None:
+            return head
+        # 快慢指针寻找中间节点
+        slow = head
+        fast = head
+        while fast.next is not None and fast.next.next is not None:
+            slow = slow.next
+            fast = fast.next.next
+        # 找到中间节点之后断开链表
+        new_head = slow.next
+        slow.next = None
+        # 递归断开所有的节点
+        slow = self.merge_sort(head)
+        fast  =self.merge_sort(new_head)
+
+        # 合并
+        return self.merge(slow, fast)
+
+    def sortList(self, head):
+        &quot;&quot;&quot;
+        参考大佬的题解考虑使用归并排序
+        对于数组的归并排序来说，可以直接根据数组的长度来找到中间值，对于链表来说，我们可以通过快慢指针来找到中间节点
+        然后采用递归的方法将链表层层断开，排序后
+        最后再合并
+        :type head: ListNode
+        :rtype: ListNode
+        &quot;&quot;&quot;
+        return self.merge_sort(head)
+```
+</textarea></div><article><h1>链表归并排序</h1>
+<p>用一张图来说明归并排序:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/wWJB4K.jpg" alt="figure.3"></p>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre># Definition for singly-linked list.<br>class ListNode(object):<br>    def __init__(self, val=0, next=None):<br>        self.val = val<br>        self.next = next<br>class Solution(object):<br>    # fixme: 归并排序(自底向上合并链表)<br>    def merge(self, node1, node2):<br>        dummy = ListNode()<br>        pre = dummy<br>        while node1 is not None and node2 is not None:<br>            if node1.val &lt;= node2.val:<br>                pre.next = node1<br>                pre = pre.next<br>                node1 = node1.next<br>            else:<br>                pre.next = node2<br>                pre = pre.next<br>                node2 = node2.next<br>        if node1 is not None:<br>            pre.next = node1<br>        if node2 is not None:<br>            pre.next = node2<br>        return dummy.next<br><br>    # fixme: 归并排序(自顶向下划分链表)<br>    def merge_sort(self, head):<br>        if head is None or head.next is None:<br>            return head<br>        # 快慢指针寻找中间节点<br>        slow = head<br>        fast = head<br>        while fast.next is not None and fast.next.next is not None:<br>            slow = slow.next<br>            fast = fast.next.next<br>        # 找到中间节点之后断开链表<br>        new_head = slow.next<br>        slow.next = None<br>        # 递归断开所有的节点<br>        slow = self.merge_sort(head)<br>        fast  =self.merge_sort(new_head)<br><br>        # 合并<br>        return self.merge(slow, fast)<br><br>    def sortList(self, head):<br>        """<br>        参考大佬的题解考虑使用归并排序<br>        对于数组的归并排序来说，可以直接根据数组的长度来找到中间值，对于链表来说，我们可以通过快慢指针来找到中间节点<br>        然后采用递归的方法将链表层层断开，排序后<br>        最后再合并<br>        :type head: ListNode<br>        :rtype: ListNode<br>        """<br>        return self.merge_sort(head)<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E4%B8%8E%E7%BB%93%E6%9E%84">算法与结构</a><a href="../../../../archive.html?tag=%E7%AE%97%E6%B3%95">算法</a><a href="../../../../archive.html?tag=%E9%93%BE%E8%A1%A8">链表</a><a href="../../../../archive.html?tag=%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F">归并排序</a><a href="../../../../archive.html?tag=%E6%8E%92%E5%BA%8F">排序</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/07/31/%E9%93%BE%E8%A1%A8%E6%8F%92%E5%85%A5%E6%8E%92%E5%BA%8F/index.html">链表插入排序 ↗</a><a href="../../../../2019/02/04/c-sort-de-yong-fa-1/index.html">C++ sort的用法 ↗</a><a href="../../../../2021/03/01/%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92/index.html">动态规划 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,256 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>进程同步之生产者消费者问题 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/06/12/jin-cheng-tong-bu-zhi-sheng-chan-zhe-xiao-fei-zhe-wen-ti-1/">
+<meta name="description" content="进程同步之生产者消费者问题 · 操作系统、Procuder&amp;Comsumer。查看原文配图（旧图床）↗ 主要介绍的是使用记录性信号量来实现生产者消费者问题。 在介绍生产者消费者问题之前先介绍一些记录型信号量： 采取的是让权等待策略，wait（）和signal（）分别用p（）和v（）来表示 其中包含了一个用于表">
+<meta property="og:title" content="进程同步之生产者消费者问题 · StriveZs 的研究手记">
+<meta property="og:description" content="进程同步之生产者消费者问题 · 操作系统、Procuder&amp;Comsumer。查看原文配图（旧图床）↗ 主要介绍的是使用记录性信号量来实现生产者消费者问题。 在介绍生产者消费者问题之前先介绍一些记录型信号量： 采取的是让权等待策略，wait（）和signal（）分别用p（）和v（）来表示 其中包含了一个用于表">
+<meta property="og:url" content="https://strivezs.com/2018/06/12/jin-cheng-tong-bu-zhi-sheng-chan-zhe-xiao-fei-zhe-wen-ti-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="进程同步之生产者消费者问题 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="进程同步之生产者消费者问题 · StriveZs 的研究手记">
+<meta name="twitter:description" content="进程同步之生产者消费者问题 · 操作系统、Procuder&amp;Comsumer。查看原文配图（旧图床）↗ 主要介绍的是使用记录性信号量来实现生产者消费者问题。 在介绍生产者消费者问题之前先介绍一些记录型信号量： 采取的是让权等待策略，wait（）和signal（）分别用p（）和v（）来表示 其中包含了一个用于表">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/06/12/jin-cheng-tong-bu-zhi-sheng-chan-zhe-xiao-fei-zhe-wen-ti-1/","name":"进程同步之生产者消费者问题 · StriveZs 的研究手记","description":"进程同步之生产者消费者问题 · 操作系统、Procuder&Comsumer。查看原文配图（旧图床）↗ 主要介绍的是使用记录性信号量来实现生产者消费者问题。 在介绍生产者消费者问题之前先介绍一些记录型信号量： 采取的是让权等待策略，wait（）和signal（）分别用p（）和v（）来表示 其中包含了一个用于表","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"进程同步之生产者消费者问题","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/06/12/jin-cheng-tong-bu-zhi-sheng-chan-zhe-xiao-fei-zhe-wen-ti-1/","datePublished":"2018-06-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.06.12　 /　 操作系统 · Procuder&amp;Comsumer</div><h1>进程同步之生产者消费者问题</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="进程同步之生产者消费者问题"># 进程同步之生产者消费者问题
+
+（旧站配图链接已移除） 主要介绍的是使用记录性信号量来实现生产者消费者问题。 在介绍生产者消费者问题之前先介绍一些记录型信号量：   采取的是让权等待策略，wait（）和signal（）分别用p（）和v（）来表示 其中包含了一个用于表示资源数目的整型变量value，还包含了一个进程链表指针list。 结构体代码：
+```
+typedef struct{
+
+    int value;
+
+    struct process\_control\_block *list;
+
+}
+
+  相应的p和v操作的伪代码：
+
+wait(semaphore *S)
+
+{
+
+    S-&gt;value--;
+
+    if(S-&gt;value&lt;0)
+
+        block(S-&gt;list);  //如果资源数小于0,则调用阻塞进程将该进程阻塞
+
+}
+
+
+
+signal(semaphore *S)
+
+{
+
+    S-&gt;value++;
+
+    if(S-&gt;value&lt;=0)
+
+        wakeup(S-&gt;list); //如果有阻塞进程则将它唤醒，将进程转为就绪状态
+
+}
+```
+  使用PV操作实现互斥操作： Semaphore mutex=1； P（mutex） 操作； V（mutex） 一般在互斥操作中PV是成对出现的。 而在同步操作中PV操作一般是出现在不同的进程中。   使用记录性信号量来实现消费者生产者问题： 有三种情况：
+
+*   一个生产者、一个消费者、缓冲区只有一个容量
+*   一个生产者、一个消费者、缓冲区有多个空间
+*   多个生产者、多个消费者、缓冲区有多个空间
+
+情况一的实现伪代码：
+```
+//情况一
+
+semaphore full=0,empty=1;  // full代表的是已经被占用的空间数量  empty未被使用的空间数量
+
+main()
+
+cobegin
+
+{
+
+    Process producer()
+
+    while(1)
+
+    {
+
+        生产一个产品;
+
+        P(empty);
+
+        将产品送入缓冲区;
+
+        V(full);
+
+    }
+
+   
+
+    Process customer()
+
+    {
+
+        P(full);
+
+        从缓冲区去除一个产品;
+
+        V(empty);
+
+        使用产品;
+
+    }
+
+}coend;
+```
+  由于只有一个消费者和一个生产者所以不需要设置互斥信号量   情况二的实现伪代码：
+```
+//情况二
+
+semaphore full=0,empty=n;  //full代表的是已经被占用的空间数量  empty未被使用的空间数量、它的总量为n
+
+semaphore buffer\[n\]; //缓冲区
+
+int in,out;
+
+in=out=0;
+
+
+
+main()
+
+cobegin
+
+{
+
+    Process producer()
+
+    while(1)
+
+    {
+
+        生产一个产品;
+
+        P(empty);
+
+        将产品送入缓冲区buffer\[in\];
+
+        in = (in+1)%n;
+
+        V(full);
+
+    }
+
+   
+
+    Process customer()
+
+    {
+
+        P(full);
+
+        从缓冲区buffer\[out\]去除一个产品;
+
+        out = (out+1)%n;
+
+        V(empty);
+
+        使用产品;
+
+    }
+
+}coend;
+```
+  情况三具体实现伪代码：
+```
+//情况三
+
+semaphore mutex=1,full=0,empty=n;  //互斥信号量的初值为1 full代表的是已经被占用的空间数量  empty未被使用的空间数量、它的总量为n
+
+semaphore buffer\[n\]; //缓冲区
+
+int in,out;
+
+in=out=0;
+
+
+
+main()
+
+cobegin
+
+{
+
+    Process producer()
+
+    while(1)
+
+    {
+
+        P(empty);
+
+        生产一个产品;
+
+        P(mutex);
+
+        将产品送入缓冲区buffer\[in\];
+
+        in = (in+1)%n;
+
+        V(mutex);
+
+        V(full);
+
+    }
+
+   
+
+    Process customer()
+
+    {
+
+        P(full);
+
+        P(mutex);
+
+        从缓冲区buffer\[out\]去除一个产品;
+
+        out = (out+1)%n;
+
+        V(mutex);
+
+        V(empty);
+
+        使用产品;
+
+    }
+
+}coend;
+```
+  多个消费者和多个消费者实现可以使用多线程来实现，具体实现代码我在之前的博文上已经给出大家可自行翻阅。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 主要介绍的是使用记录性信号量来实现生产者消费者问题。 在介绍生产者消费者问题之前先介绍一些记录型信号量：   采取的是让权等待策略，wait（）和signal（）分别用p（）和v（）来表示 其中包含了一个用于表示资源数目的整型变量value，还包含了一个进程链表指针list。 结构体代码：</p>
+<figure><table><tr><td><pre>typedef struct{<br><br>    int value;<br><br>    struct process\_control\_block *list;<br><br>}<br><br>  相应的p和v操作的伪代码：<br><br>wait(semaphore *S)<br><br>{<br><br>    S-&gt;value--;<br><br>    if(S-&gt;value&lt;0)<br><br>        block(S-&gt;list);  //如果资源数小于0,则调用阻塞进程将该进程阻塞<br><br>}<br><br><br><br>signal(semaphore *S)<br><br>{<br><br>    S-&gt;value++;<br><br>    if(S-&gt;value&lt;=0)<br><br>        wakeup(S-&gt;list); //如果有阻塞进程则将它唤醒，将进程转为就绪状态<br><br>}<br></pre></td></tr></table></figure>
+<p>使用PV操作实现互斥操作： Semaphore mutex=1； P（mutex） 操作； V（mutex） 一般在互斥操作中PV是成对出现的。 而在同步操作中PV操作一般是出现在不同的进程中。   使用记录性信号量来实现消费者生产者问题： 有三种情况：</p>
+<ul>
+<li>一个生产者、一个消费者、缓冲区只有一个容量</li>
+<li>一个生产者、一个消费者、缓冲区有多个空间</li>
+<li>多个生产者、多个消费者、缓冲区有多个空间</li>
+</ul>
+<p>情况一的实现伪代码：</p>
+<figure><table><tr><td><pre>//情况一<br><br>semaphore full=0,empty=1;  // full代表的是已经被占用的空间数量  empty未被使用的空间数量<br><br>main()<br><br>cobegin<br><br>{<br><br>    Process producer()<br><br>    while(1)<br><br>    {<br><br>        生产一个产品;<br><br>        P(empty);<br><br>        将产品送入缓冲区;<br><br>        V(full);<br><br>    }<br><br>   <br><br>    Process customer()<br><br>    {<br><br>        P(full);<br><br>        从缓冲区去除一个产品;<br><br>        V(empty);<br><br>        使用产品;<br><br>    }<br><br>}coend;<br></pre></td></tr></table></figure>
+<p>由于只有一个消费者和一个生产者所以不需要设置互斥信号量   情况二的实现伪代码：</p>
+<figure><table><tr><td><pre>//情况二<br><br>semaphore full=0,empty=n;  //full代表的是已经被占用的空间数量  empty未被使用的空间数量、它的总量为n<br><br>semaphore buffer\[n\]; //缓冲区<br><br>int in,out;<br><br>in=out=0;<br><br><br><br>main()<br><br>cobegin<br><br>{<br><br>    Process producer()<br><br>    while(1)<br><br>    {<br><br>        生产一个产品;<br><br>        P(empty);<br><br>        将产品送入缓冲区buffer\[in\];<br><br>        in = (in+1)%n;<br><br>        V(full);<br><br>    }<br><br>   <br><br>    Process customer()<br><br>    {<br><br>        P(full);<br><br>        从缓冲区buffer\[out\]去除一个产品;<br><br>        out = (out+1)%n;<br><br>        V(empty);<br><br>        使用产品;<br><br>    }<br><br>}coend;<br></pre></td></tr></table></figure>
+<p>情况三具体实现伪代码：</p>
+<figure><table><tr><td><pre>//情况三<br><br>semaphore mutex=1,full=0,empty=n;  //互斥信号量的初值为1 full代表的是已经被占用的空间数量  empty未被使用的空间数量、它的总量为n<br><br>semaphore buffer\[n\]; //缓冲区<br><br>int in,out;<br><br>in=out=0;<br><br><br><br>main()<br><br>cobegin<br><br>{<br><br>    Process producer()<br><br>    while(1)<br><br>    {<br><br>        P(empty);<br><br>        生产一个产品;<br><br>        P(mutex);<br><br>        将产品送入缓冲区buffer\[in\];<br><br>        in = (in+1)%n;<br><br>        V(mutex);<br><br>        V(full);<br><br>    }<br><br>   <br><br>    Process customer()<br><br>    {<br><br>        P(full);<br><br>        P(mutex);<br><br>        从缓冲区buffer\[out\]去除一个产品;<br><br>        out = (out+1)%n;<br><br>        V(mutex);<br><br>        V(empty);<br><br>        使用产品;<br><br>    }<br><br>}coend;<br></pre></td></tr></table></figure>
+<p>多个消费者和多个消费者实现可以使用多线程来实现，具体实现代码我在之前的博文上已经给出大家可自行翻阅。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%BD%91%E7%BB%9C">系统与网络</a><a href="../../../../archive.html?tag=%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F">操作系统</a><a href="../../../../archive.html?tag=Procuder%26Comsumer">Procuder&amp;Comsumer</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/06/30/jin-cheng-diao-du-suan-fa-1/index.html">进程调度算法 ↗</a><a href="../../../../2018/07/02/zuo-ye-diao-du-suan-fa-1/index.html">作业调度算法 ↗</a><a href="../../../../2021/07/19/LRU%28%E6%9C%80%E8%BF%91%E6%9C%80%E5%B0%91%E4%BD%BF%E7%94%A8%29%E7%BC%93%E5%AD%98%E6%9C%BA%E5%88%B6/index.html">LRU缓存机制 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

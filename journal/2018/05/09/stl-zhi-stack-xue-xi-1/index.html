@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>STL之Stack学习 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/09/stl-zhi-stack-xue-xi-1/">
+<meta name="description" content="STL之Stack学习 · C/C++、STL、stack。查看原文配图（旧图床）↗ 栈是一种容器适配器，特别为后入先出而设计的一种（LIFO ），那种数据被插入，然后再容器末端取出 栈实现了容器适配器，这是用了一个封装了的类作为他的特定容器，提供了一组成员函数去访问他的元素，元素从特定的容器，也就是堆栈的头">
+<meta property="og:title" content="STL之Stack学习 · StriveZs 的研究手记">
+<meta property="og:description" content="STL之Stack学习 · C/C++、STL、stack。查看原文配图（旧图床）↗ 栈是一种容器适配器，特别为后入先出而设计的一种（LIFO ），那种数据被插入，然后再容器末端取出 栈实现了容器适配器，这是用了一个封装了的类作为他的特定容器，提供了一组成员函数去访问他的元素，元素从特定的容器，也就是堆栈的头">
+<meta property="og:url" content="https://strivezs.com/2018/05/09/stl-zhi-stack-xue-xi-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="STL之Stack学习 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="STL之Stack学习 · StriveZs 的研究手记">
+<meta name="twitter:description" content="STL之Stack学习 · C/C++、STL、stack。查看原文配图（旧图床）↗ 栈是一种容器适配器，特别为后入先出而设计的一种（LIFO ），那种数据被插入，然后再容器末端取出 栈实现了容器适配器，这是用了一个封装了的类作为他的特定容器，提供了一组成员函数去访问他的元素，元素从特定的容器，也就是堆栈的头">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/09/stl-zhi-stack-xue-xi-1/","name":"STL之Stack学习 · StriveZs 的研究手记","description":"STL之Stack学习 · C/C++、STL、stack。查看原文配图（旧图床）↗ 栈是一种容器适配器，特别为后入先出而设计的一种（LIFO ），那种数据被插入，然后再容器末端取出 栈实现了容器适配器，这是用了一个封装了的类作为他的特定容器，提供了一组成员函数去访问他的元素，元素从特定的容器，也就是堆栈的头","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"STL之Stack学习","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/09/stl-zhi-stack-xue-xi-1/","datePublished":"2018-05-09"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.09　 /　 C/C++ · STL · stack</div><h1>STL之Stack学习</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="STL之Stack学习"># STL之Stack学习
+
+（旧站配图链接已移除） 栈是一种容器适配器，特别为后入先出而设计的一种（LIFO ），那种数据被插入，然后再容器末端取出 栈实现了容器适配器，这是用了一个封装了的类作为他的特定容器，提供了一组成员函数去访问他的元素，元素从特定的容器，也就是堆栈的头取出。 遵循先进先出的原则。栈口只有一个，允许新增元素（只能在栈顶上增加）、移除元素（只能一处栈顶元素）、取得栈顶元素等操作。在STL，栈是以别的容器作为底部结构，再将接口改变，使之符合栈的特性就可以了。   栈的相关函数 构造函数： stack&lt;Elem&gt;c  创建一个空的stack stack&lt;Elem&gt;c1(c2)  用c2初始化c1   数据增减： c.top（）  返回栈顶元素 c.push（elem） 在栈顶增加elem数据 c.pop（）  弹出栈顶元素   其他操作： c.empty（）   判断栈是否为空 c.size（）  返回栈中数据的个数 代码：
+```
+#include&lt;iostream&gt;
+#include&lt;stack&gt;
+
+using namespace std;
+
+int main()
+{
+    stack&lt;int&gt;s;  //创建一个栈
+    cout&lt;&lt;&quot;创建栈成功！&quot;&lt;&lt;endl;
+    cout&lt;&lt;&quot;当前栈的数据个数：&quot;&lt;&lt;s.size()&lt;&lt;endl;\
+    cout&lt;&lt;&quot;添加三个元素在之后：&quot;&lt;&lt;endl;
+    s.push(1);  //向栈中添加元素
+    s.push(2);
+    s.push(3);
+    cout&lt;&lt;&quot;当前栈的数据个数：&quot;&lt;&lt;s.size()&lt;&lt;endl;
+    cout&lt;&lt;&quot;返回栈顶元素：&quot;&lt;&lt;s.top()&lt;&lt;endl;
+    cout&lt;&lt;&quot;弹出栈顶元素之前的数据个数：&quot;&lt;&lt;s.size()&lt;&lt;endl;
+    s.pop();
+    cout&lt;&lt;&quot;弹出栈顶元素之后的数据个数：&quot;&lt;&lt;s.size()&lt;&lt;endl;
+    cout&lt;&lt;&quot;判断栈是否为空:&quot;&lt;&lt;s.empty()&lt;&lt;endl;
+    return 0;
+}
+```
+  结果： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 栈是一种容器适配器，特别为后入先出而设计的一种（LIFO ），那种数据被插入，然后再容器末端取出 栈实现了容器适配器，这是用了一个封装了的类作为他的特定容器，提供了一组成员函数去访问他的元素，元素从特定的容器，也就是堆栈的头取出。 遵循先进先出的原则。栈口只有一个，允许新增元素（只能在栈顶上增加）、移除元素（只能一处栈顶元素）、取得栈顶元素等操作。在STL，栈是以别的容器作为底部结构，再将接口改变，使之符合栈的特性就可以了。   栈的相关函数 构造函数： stackc  创建一个空的stack stackc1(c2)  用c2初始化c1   数据增减： c.top（）  返回栈顶元素 c.push（elem） 在栈顶增加elem数据 c.pop（）  弹出栈顶元素   其他操作： c.empty（）   判断栈是否为空 c.size（）  返回栈中数据的个数 代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;stack&gt;<br><br>using namespace std;<br><br>int main()<br>{<br>    stack&lt;int&gt;s;  //创建一个栈<br>    cout&lt;&lt;"创建栈成功！"&lt;&lt;endl;<br>    cout&lt;&lt;"当前栈的数据个数："&lt;&lt;s.size()&lt;&lt;endl;\<br>    cout&lt;&lt;"添加三个元素在之后："&lt;&lt;endl;<br>    s.push(1);  //向栈中添加元素<br>    s.push(2);<br>    s.push(3);<br>    cout&lt;&lt;"当前栈的数据个数："&lt;&lt;s.size()&lt;&lt;endl;<br>    cout&lt;&lt;"返回栈顶元素："&lt;&lt;s.top()&lt;&lt;endl;<br>    cout&lt;&lt;"弹出栈顶元素之前的数据个数："&lt;&lt;s.size()&lt;&lt;endl;<br>    s.pop();<br>    cout&lt;&lt;"弹出栈顶元素之后的数据个数："&lt;&lt;s.size()&lt;&lt;endl;<br>    cout&lt;&lt;"判断栈是否为空:"&lt;&lt;s.empty()&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=STL">STL</a><a href="../../../../archive.html?tag=stack">stack</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/08/stl-zhi-deque-xue-xi-1/index.html">STL之deque学习 ↗</a><a href="../../../../2018/05/07/c-zhi-stl-jie-shao-1/index.html">C++之STL介绍 ↗</a><a href="../../../../2018/05/13/stl-zhi-heap-1/index.html">STL之heap ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,205 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>数据库SQL语句语法以及例子 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/06/21/shu-ju-ku-sql-yu-ju-yu-fa-yi-ji-li-zi-1/">
+<meta name="description" content="数据库SQL语句语法以及例子 · SQL、数据库。查看原文配图（旧图床）↗ select****语句的使用： SELECT 列名称 FROM 表名称 下面例题使用到的数据表为： SC 查询计算机系的学生信息 代码： select * from S where SDEPT=&#x27;计算机&#x27; 截图： 查看原文配图（旧图">
+<meta property="og:title" content="数据库SQL语句语法以及例子 · StriveZs 的研究手记">
+<meta property="og:description" content="数据库SQL语句语法以及例子 · SQL、数据库。查看原文配图（旧图床）↗ select****语句的使用： SELECT 列名称 FROM 表名称 下面例题使用到的数据表为： SC 查询计算机系的学生信息 代码： select * from S where SDEPT=&#x27;计算机&#x27; 截图： 查看原文配图（旧图">
+<meta property="og:url" content="https://strivezs.com/2018/06/21/shu-ju-ku-sql-yu-ju-yu-fa-yi-ji-li-zi-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="数据库SQL语句语法以及例子 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="数据库SQL语句语法以及例子 · StriveZs 的研究手记">
+<meta name="twitter:description" content="数据库SQL语句语法以及例子 · SQL、数据库。查看原文配图（旧图床）↗ select****语句的使用： SELECT 列名称 FROM 表名称 下面例题使用到的数据表为： SC 查询计算机系的学生信息 代码： select * from S where SDEPT=&#x27;计算机&#x27; 截图： 查看原文配图（旧图">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/06/21/shu-ju-ku-sql-yu-ju-yu-fa-yi-ji-li-zi-1/","name":"数据库SQL语句语法以及例子 · StriveZs 的研究手记","description":"数据库SQL语句语法以及例子 · SQL、数据库。查看原文配图（旧图床）↗ select****语句的使用： SELECT 列名称 FROM 表名称 下面例题使用到的数据表为： SC 查询计算机系的学生信息 代码： select * from S where SDEPT='计算机' 截图： 查看原文配图（旧图","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"数据库SQL语句语法以及例子","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/06/21/shu-ju-ku-sql-yu-ju-yu-fa-yi-ji-li-zi-1/","datePublished":"2018-06-21"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.06.21　 /　 SQL · 数据库</div><h1>数据库SQL语句语法以及例子</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="数据库SQL语句语法以及例子"># 数据库SQL语句语法以及例子
+
+（旧站配图链接已移除） **select****语句的使用：** SELECT 列名称 FROM 表名称 下面例题使用到的数据表为：SC（旧站附件链接已移除）
+
+*   查询计算机系的学生信息
+
+代码：
+```
+select *
+
+from S
+
+where SDEPT=&#x27;计算机&#x27;
+```
+  截图： （旧站配图链接已移除）
+
+*   查询年龄在19至21【包含19至21】之间的学生信息
+
+代码：  
+```
+select *
+
+from S
+
+where SAGE between 19 and 21
+```
+截图： （旧站配图链接已移除）
+
+*   查询20岁以下的女生信息
+
+代码：
+```
+select *
+
+from S
+
+where SAGE&lt;20 and SSEX=&#x27;女&#x27;
+```
+  截图： （旧站配图链接已移除）
+
+*   查询姓名中最后一个字是“伟”的学生信息
+
+代码：
+```
+select *
+
+from S
+
+where SNAME=&#x27;%伟&#x27;
+```
+  截图： （旧站配图链接已移除）
+
+*   查询学号以“E”开头的学生信息
+```
+代码：
+
+select *
+
+from S
+
+where SNO like &#x27;E%&#x27;
+```
+  截图： （旧站配图链接已移除）
+
+*   查询“数据库”、“操作系统”、“数据库实验”课程的信息
+
+代码：
+```
+select * from C
+
+where CNAME = &#x27;数据库&#x27; or CNAME =&#x27;操作系统&#x27; or CNAME =&#x27;数据库实验&#x27;
+```
+  截图： （旧站配图链接已移除）
+
+*   查询2号课程的选修情况
+
+代码：
+```
+select *
+
+from SC
+
+where CNO=2
+```
+  截图： （旧站配图链接已移除）
+
+*   查询某个学生的选课情况（学生学号自定）
+
+代码：
+```
+select SNO,CNO
+
+from SC
+
+where SNO=&#x27;A0001&#x27;
+```
+  截图： （旧站配图链接已移除）
+
+*   查询成绩90分以上的选课情况
+
+代码：
+```
+select SNO,CNO
+
+from SC
+
+where GRADE &gt; 90
+```
+  截图： （旧站配图链接已移除）
+
+*   查询所有选课中的2个最高分
+
+代码：
+```
+select top 2 GRADE,SNO  --注意在top前面不能添加语句
+
+from SC
+
+order by GRADE desc
+```
+  截图： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> <strong>select****语句的使用：</strong> SELECT 列名称 FROM 表名称 下面例题使用到的数据表为：SC（旧站附件链接已移除）</p>
+<ul>
+<li>查询计算机系的学生信息</li>
+</ul>
+<p>代码：</p>
+<figure><table><tr><td><pre>select *<br><br>from S<br><br>where SDEPT='计算机'<br></pre></td></tr></table></figure>
+<p>截图： <span class="oldimage">（旧站配图链接已移除）</span></p>
+<ul>
+<li>查询年龄在19至21【包含19至21】之间的学生信息</li>
+</ul>
+<p>代码：</p>
+<figure><table><tr><td><pre>select *<br><br>from S<br><br>where SAGE between 19 and 21<br></pre></td></tr></table></figure>
+<p>截图： <span class="oldimage">（旧站配图链接已移除）</span></p>
+<ul>
+<li>查询20岁以下的女生信息</li>
+</ul>
+<p>代码：</p>
+<figure><table><tr><td><pre>select *<br><br>from S<br><br>where SAGE&lt;20 and SSEX='女'<br></pre></td></tr></table></figure>
+<p>截图： <span class="oldimage">（旧站配图链接已移除）</span></p>
+<ul>
+<li>查询姓名中最后一个字是“伟”的学生信息</li>
+</ul>
+<p>代码：</p>
+<figure><table><tr><td><pre>select *<br><br>from S<br><br>where SNAME='%伟'<br></pre></td></tr></table></figure>
+<p>截图： <span class="oldimage">（旧站配图链接已移除）</span></p>
+<ul>
+<li>查询学号以“E”开头的学生信息</li>
+</ul>
+<figure><table><tr><td><pre>代码：<br><br>select *<br><br>from S<br><br>where SNO like 'E%'<br></pre></td></tr></table></figure>
+<p>截图： <span class="oldimage">（旧站配图链接已移除）</span></p>
+<ul>
+<li>查询“数据库”、“操作系统”、“数据库实验”课程的信息</li>
+</ul>
+<p>代码：</p>
+<figure><table><tr><td><pre>select * from C<br><br>where CNAME = '数据库' or CNAME ='操作系统' or CNAME ='数据库实验'<br></pre></td></tr></table></figure>
+<p>截图： <span class="oldimage">（旧站配图链接已移除）</span></p>
+<ul>
+<li>查询2号课程的选修情况</li>
+</ul>
+<p>代码：</p>
+<figure><table><tr><td><pre>select *<br><br>from SC<br><br>where CNO=2<br></pre></td></tr></table></figure>
+<p>截图： <span class="oldimage">（旧站配图链接已移除）</span></p>
+<ul>
+<li>查询某个学生的选课情况（学生学号自定）</li>
+</ul>
+<p>代码：</p>
+<figure><table><tr><td><pre>select SNO,CNO<br><br>from SC<br><br>where SNO='A0001'<br></pre></td></tr></table></figure>
+<p>截图： <span class="oldimage">（旧站配图链接已移除）</span></p>
+<ul>
+<li>查询成绩90分以上的选课情况</li>
+</ul>
+<p>代码：</p>
+<figure><table><tr><td><pre>select SNO,CNO<br><br>from SC<br><br>where GRADE &gt; 90<br></pre></td></tr></table></figure>
+<p>截图： <span class="oldimage">（旧站配图链接已移除）</span></p>
+<ul>
+<li>查询所有选课中的2个最高分</li>
+</ul>
+<p>代码：</p>
+<figure><table><tr><td><pre>select top 2 GRADE,SNO  --注意在top前面不能添加语句<br><br>from SC<br><br>order by GRADE desc<br></pre></td></tr></table></figure>
+<p>截图： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=SQL">SQL</a><a href="../../../../archive.html?tag=%E6%95%B0%E6%8D%AE%E5%BA%93">数据库</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/01/shu-ju-ku-excel-wen-jian-dao-ru-select-yu-ju-de-ji-chu-cao-zuo-1/index.html">数据库 Excel文件导入&amp;Select语句的基础操作 ↗</a><a href="../../../../2018/04/12/shu-ju-ku-sql-chuang-jian-shu-ju-ku-1/index.html">数据库—SQL创建数据库 ↗</a><a href="../../../../2018/07/23/shu-ju-ku-zhi-shi-tu-cao-zuo-1/index.html">数据库之视图操作 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

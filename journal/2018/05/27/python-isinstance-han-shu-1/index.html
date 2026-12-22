@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Python isinstance() 函数 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/27/python-isinstance-han-shu-1/">
+<meta name="description" content="Python isinstance() 函数 · Python。查看原文配图（旧图床）↗ 描述 isinstance() 函数来判断一个对象是否是一个已知的类型，类似 type()。 isinstance() 与 type() 区别： type() 不会认为子类是一种父类类型，不考虑继承关系。 isinsta">
+<meta property="og:title" content="Python isinstance() 函数 · StriveZs 的研究手记">
+<meta property="og:description" content="Python isinstance() 函数 · Python。查看原文配图（旧图床）↗ 描述 isinstance() 函数来判断一个对象是否是一个已知的类型，类似 type()。 isinstance() 与 type() 区别： type() 不会认为子类是一种父类类型，不考虑继承关系。 isinsta">
+<meta property="og:url" content="https://strivezs.com/2018/05/27/python-isinstance-han-shu-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Python isinstance() 函数 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python isinstance() 函数 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Python isinstance() 函数 · Python。查看原文配图（旧图床）↗ 描述 isinstance() 函数来判断一个对象是否是一个已知的类型，类似 type()。 isinstance() 与 type() 区别： type() 不会认为子类是一种父类类型，不考虑继承关系。 isinsta">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/27/python-isinstance-han-shu-1/","name":"Python isinstance() 函数 · StriveZs 的研究手记","description":"Python isinstance() 函数 · Python。查看原文配图（旧图床）↗ 描述 isinstance() 函数来判断一个对象是否是一个已知的类型，类似 type()。 isinstance() 与 type() 区别： type() 不会认为子类是一种父类类型，不考虑继承关系。 isinsta","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Python isinstance() 函数","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/27/python-isinstance-han-shu-1/","datePublished":"2018-05-27"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.27　 /　 Python</div><h1>Python isinstance() 函数</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Python isinstance() 函数"># Python isinstance() 函数
+
+（旧站配图链接已移除） **描述** isinstance() 函数来判断一个对象是否是一个已知的类型，类似 type()。 _isinstance()_ _与_ _type()_ _区别：_
+
+*   _type()_ _不会认为子类是一种父类类型，不考虑继承关系。_
+*   _isinstance()_ _会认为子类是一种父类类型，考虑继承关系。_
+
+_如果要判断两个类型是否相同推荐使用_ _isinstance()__。_ **语法** 以下是 isinstance() 方法的语法: isinstance(object, classinfo) **参数**
+
+*   object -- 实例对象。
+*   classinfo -- 可以是直接或间接类名、基本类型或者有它们组成的元组。
+
+**返回值** 如果对象的类型与参数二的类型（classinfo）相同则返回 True，否则返回 False。。 **实例** 以下展示了使用 isinstance 函数的实例：
+``
+a=2
+print(isinstance(a,int))
+print(isinstance(a,str))
+``
+结果 第一个返回True 第二个返回False **type()** **与** **isinstance()****区别：**
+```
+class A: pass class B(A):
+
+     pass isinstance(A(), A) 
+
+type(A()) == A 
+
+isinstance(B(), A)
+```
+结果： 第一个返回True 第二个返回False 第三个返回True   本文参考了python菜鸟教程中的文章，感谢该博主提供的知识。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> <strong>描述</strong> isinstance() 函数来判断一个对象是否是一个已知的类型，类似 type()。 <em>isinstance()</em> <em>与</em> <em>type()</em> <em>区别：</em></p>
+<ul>
+<li><em>type()</em> <em>不会认为子类是一种父类类型，不考虑继承关系。</em></li>
+<li><em>isinstance()</em> <em>会认为子类是一种父类类型，考虑继承关系。</em></li>
+</ul>
+<p><em>如果要判断两个类型是否相同推荐使用</em> <em>isinstance()__。</em> <strong>语法</strong> 以下是 isinstance() 方法的语法: isinstance(object, classinfo) <strong>参数</strong></p>
+<ul>
+<li>object – 实例对象。</li>
+<li>classinfo – 可以是直接或间接类名、基本类型或者有它们组成的元组。</li>
+</ul>
+<p><strong>返回值</strong> 如果对象的类型与参数二的类型（classinfo）相同则返回 True，否则返回 False。。 <strong>实例</strong> 以下展示了使用 isinstance 函数的实例：<br>
+<code>a=2 print(isinstance(a,int)) print(isinstance(a,str))</code><br>
+结果 第一个返回True 第二个返回False <strong>type()</strong> <strong>与</strong> **isinstance()**<strong>区别：</strong></p>
+<figure><table><tr><td><pre>class A: pass class B(A):<br><br>     pass isinstance(A(), A) <br><br>type(A()) == A <br><br>isinstance(B(), A)<br></pre></td></tr></table></figure>
+<p>结果： 第一个返回True 第二个返回False 第三个返回True   本文参考了python菜鸟教程中的文章，感谢该博主提供的知识。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Python">Python</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/28/python-wang-zhi-er-wei-ma-sheng-cheng-1/index.html">python网址二维码生成 ↗</a><a href="../../../../2018/05/31/wxpython-shi-xian-er-wei-ma-sheng-cheng-qi-1/index.html">wxpython实现二维码生成器 ↗</a><a href="../../../../2018/06/06/shi-yong-tkinter-shi-xian-dan-qiu-xiao-you-xi-1/index.html">使用tkinter实现弹球小游戏 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

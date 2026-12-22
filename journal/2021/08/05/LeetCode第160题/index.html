@@ -1,0 +1,172 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.160 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/08/05/LeetCode%E7%AC%AC160%E9%A2%98/">
+<meta name="description" content="LeetCode No.160 · 编程、LeetCode、OJ。LeetCode第160题—相交链表 我真的菜死了QAQ，这道题写了半个多小时才写出来，一道简单题 我气哦。因为没有plus会员，我还是老实的刷免费的吧。 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 ">
+<meta property="og:title" content="LeetCode No.160 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.160 · 编程、LeetCode、OJ。LeetCode第160题—相交链表 我真的菜死了QAQ，这道题写了半个多小时才写出来，一道简单题 我气哦。因为没有plus会员，我还是老实的刷免费的吧。 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 ">
+<meta property="og:url" content="https://strivezs.com/2021/08/05/LeetCode%E7%AC%AC160%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.160 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.160 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.160 · 编程、LeetCode、OJ。LeetCode第160题—相交链表 我真的菜死了QAQ，这道题写了半个多小时才写出来，一道简单题 我气哦。因为没有plus会员，我还是老实的刷免费的吧。 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/08/05/LeetCode%E7%AC%AC160%E9%A2%98/","name":"LeetCode No.160 · StriveZs 的研究手记","description":"LeetCode No.160 · 编程、LeetCode、OJ。LeetCode第160题—相交链表 我真的菜死了QAQ，这道题写了半个多小时才写出来，一道简单题 我气哦。因为没有plus会员，我还是老实的刷免费的吧。 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.160","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/08/05/LeetCode%E7%AC%AC160%E9%A2%98/","datePublished":"2021-08-05"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.08.05　 /　 编程 · LeetCode · OJ · 链表 · 双指针</div><h1>LeetCode No.160</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.160"># LeetCode No.160
+
+# LeetCode第160题—相交链表
+
+我真的菜死了QAQ，这道题写了半个多小时才写出来，一道简单题  我气哦。因为没有plus会员，我还是老实的刷免费的吧。
+
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给你两个单链表的头节点 headA 和 headB ，请你找出并返回两个单链表相交的起始节点。如果两个链表没有交点，返回 null 。
+
+图示两个链表在节点 c1 开始相交：
+
+![figure.0](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/14/160_statement.png)
+
+题目数据 保证 整个链式结构中不存在环。
+
+注意，函数返回结果后，链表必须 保持其原始结构 。
+
+ 
+```
+示例 1：
+```
+
+![figure.1](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/14/160_example_1.png)
+
+```
+输入：intersectVal = 8, listA = [4,1,8,4,5], listB = [5,0,1,8,4,5], skipA = 2, skipB = 3
+输出：Intersected at &#x27;8&#x27;
+解释：相交节点的值为 8 （注意，如果两个链表相交则不能为 0）。
+从各自的表头开始算起，链表 A 为 [4,1,8,4,5]，链表 B 为 [5,0,1,8,4,5]。
+在 A 中，相交节点前有 2 个节点；在 B 中，相交节点前有 3 个节点。
+示例 2：
+```
+![figure.2](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/14/160_example_2.png)
+```
+输入：intersectVal = 2, listA = [0,9,1,2,4], listB = [3,2,4], skipA = 3, skipB = 1
+输出：Intersected at &#x27;2&#x27;
+解释：相交节点的值为 2 （注意，如果两个链表相交则不能为 0）。
+从各自的表头开始算起，链表 A 为 [0,9,1,2,4]，链表 B 为 [3,2,4]。
+在 A 中，相交节点前有 3 个节点；在 B 中，相交节点前有 1 个节点。
+示例 3：
+```
+![figure.3](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/14/160_example_3.png)
+```
+输入：intersectVal = 0, listA = [2,6,4], listB = [1,5], skipA = 3, skipB = 2
+输出：null
+解释：从各自的表头开始算起，链表 A 为 [2,6,4]，链表 B 为 [1,5]。
+由于这两个链表不相交，所以 intersectVal 必须为 0，而 skipA 和 skipB 可以是任意值。
+这两个链表不相交，因此返回 null 。
+ 
+
+提示：
+
+listA 中节点数目为 m
+listB 中节点数目为 n
+0 &lt;= m, n &lt;= 3 * 104
+1 &lt;= Node.val &lt;= 105
+0 &lt;= skipA &lt;= m
+0 &lt;= skipB &lt;= n
+如果 listA 和 listB 没有交点，intersectVal 为 0
+如果 listA 和 listB 有交点，intersectVal == listA[skipA + 1] == listB[skipB + 1]
+
+```
+
+## 代码
+```
+# Definition for singly-linked list.
+# class ListNode(object):
+#     def __init__(self, x):
+#         self.val = x
+#         self.next = None
+
+class Solution(object):
+    def timeout(self, headA, headB):
+        &quot;&quot;&quot;
+        考虑用list分别分出两个head出现的节点, 然后遍历就好了 直到有首个重复的节点结束
+        :type head1, head1: ListNode
+        :rtype: ListNode
+        &quot;&quot;&quot;
+        listA = [] # 专门存储A的节点
+        listB = [] # 专门存储B的节点
+        while headA != None or headB != None:
+            listA.append(headA)
+            listB.append(headB)
+            if headB in listA:
+                return headB
+            if headA in listB:
+                return headA
+            if headA != None:
+                headA = headA.next
+            if headB != None:
+                headB = headB.next
+        return None
+    def getIntersectionNode(self, headA, headB):
+        &quot;&quot;&quot;
+        参考了一下大佬的思路，由于两个链表长度不相同，但是可以使用另外一种办法让他们的长度变得一样长
+        让两个head同时出发，如果其中一个head走到头了，则开始走另一个head的路，这样两条路长度就一样了，就会在同一个点相同，有点类似莫比乌斯环的感觉后面给图示
+        :type head1, head1: ListNode
+        :rtype: ListNode
+        &quot;&quot;&quot;
+        if headA is None or headB is None:
+            return None
+        # 开始走
+        h1 = headA
+        h2 = headB
+        flag1 = True
+        flag2 = True
+        while h1 != h2:
+            if h1 is not None:
+                if h1.next is not None:
+                    h1 = h1.next
+                else:
+                    if flag1:
+                        h1 = headB
+                        flag1 = False
+                    else:
+                        h1 = None
+            if h2 is not None:
+                if h2.next is not None:
+                    h2 = h2.next
+                else:
+                    if flag2:
+                        h2 = headA
+                        flag2 = False
+                    else:
+                        h2 = None
+        return h1
+
+```
+</textarea></div><article><h1>LeetCode第160题—相交链表</h1>
+<p>我真的菜死了QAQ，这道题写了半个多小时才写出来，一道简单题  我气哦。因为没有plus会员，我还是老实的刷免费的吧。</p>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给你两个单链表的头节点 headA 和 headB ，请你找出并返回两个单链表相交的起始节点。如果两个链表没有交点，返回 null 。</p>
+<p>图示两个链表在节点 c1 开始相交：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/14/160_statement.png" alt="figure.0"></p>
+<p>题目数据 保证 整个链式结构中不存在环。</p>
+<p>注意，函数返回结果后，链表必须 保持其原始结构 。</p>
+<p></p>
+<figure><table><tr><td><pre>示例 1：<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/14/160_example_1.png" alt="figure.1"></p>
+<figure><table><tr><td><pre>输入：intersectVal = 8, listA = [4,1,8,4,5], listB = [5,0,1,8,4,5], skipA = 2, skipB = 3<br>输出：Intersected at '8'<br>解释：相交节点的值为 8 （注意，如果两个链表相交则不能为 0）。<br>从各自的表头开始算起，链表 A 为 [4,1,8,4,5]，链表 B 为 [5,0,1,8,4,5]。<br>在 A 中，相交节点前有 2 个节点；在 B 中，相交节点前有 3 个节点。<br>示例 2：<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/14/160_example_2.png" alt="figure.2"></p>
+<figure><table><tr><td><pre>输入：intersectVal = 2, listA = [0,9,1,2,4], listB = [3,2,4], skipA = 3, skipB = 1<br>输出：Intersected at '2'<br>解释：相交节点的值为 2 （注意，如果两个链表相交则不能为 0）。<br>从各自的表头开始算起，链表 A 为 [0,9,1,2,4]，链表 B 为 [3,2,4]。<br>在 A 中，相交节点前有 3 个节点；在 B 中，相交节点前有 1 个节点。<br>示例 3：<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/14/160_example_3.png" alt="figure.3"></p>
+<figure><table><tr><td><pre>输入：intersectVal = 0, listA = [2,6,4], listB = [1,5], skipA = 3, skipB = 2<br>输出：null<br>解释：从各自的表头开始算起，链表 A 为 [2,6,4]，链表 B 为 [1,5]。<br>由于这两个链表不相交，所以 intersectVal 必须为 0，而 skipA 和 skipB 可以是任意值。<br>这两个链表不相交，因此返回 null 。<br> <br><br>提示：<br><br>listA 中节点数目为 m<br>listB 中节点数目为 n<br>0 &lt;= m, n &lt;= 3 * 104<br>1 &lt;= Node.val &lt;= 105<br>0 &lt;= skipA &lt;= m<br>0 &lt;= skipB &lt;= n<br>如果 listA 和 listB 没有交点，intersectVal 为 0<br>如果 listA 和 listB 有交点，intersectVal == listA[skipA + 1] == listB[skipB + 1]<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre># Definition for singly-linked list.<br># class ListNode(object):<br>#     def __init__(self, x):<br>#         self.val = x<br>#         self.next = None<br><br>class Solution(object):<br>    def timeout(self, headA, headB):<br>        """<br>        考虑用list分别分出两个head出现的节点, 然后遍历就好了 直到有首个重复的节点结束<br>        :type head1, head1: ListNode<br>        :rtype: ListNode<br>        """<br>        listA = [] # 专门存储A的节点<br>        listB = [] # 专门存储B的节点<br>        while headA != None or headB != None:<br>            listA.append(headA)<br>            listB.append(headB)<br>            if headB in listA:<br>                return headB<br>            if headA in listB:<br>                return headA<br>            if headA != None:<br>                headA = headA.next<br>            if headB != None:<br>                headB = headB.next<br>        return None<br>    def getIntersectionNode(self, headA, headB):<br>        """<br>        参考了一下大佬的思路，由于两个链表长度不相同，但是可以使用另外一种办法让他们的长度变得一样长<br>        让两个head同时出发，如果其中一个head走到头了，则开始走另一个head的路，这样两条路长度就一样了，就会在同一个点相同，有点类似莫比乌斯环的感觉后面给图示<br>        :type head1, head1: ListNode<br>        :rtype: ListNode<br>        """<br>        if headA is None or headB is None:<br>            return None<br>        # 开始走<br>        h1 = headA<br>        h2 = headB<br>        flag1 = True<br>        flag2 = True<br>        while h1 != h2:<br>            if h1 is not None:<br>                if h1.next is not None:<br>                    h1 = h1.next<br>                else:<br>                    if flag1:<br>                        h1 = headB<br>                        flag1 = False<br>                    else:<br>                        h1 = None<br>            if h2 is not None:<br>                if h2.next is not None:<br>                    h2 = h2.next<br>                else:<br>                    if flag2:<br>                        h2 = headA<br>                        flag2 = False<br>                    else:<br>                        h2 = None<br>        return h1<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E9%93%BE%E8%A1%A8">链表</a><a href="../../../../archive.html?tag=%E5%8F%8C%E6%8C%87%E9%92%88">双指针</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/07/09/LeetCode%E7%AC%AC142%E9%A2%98/index.html">LeetCode No.142 ↗</a><a href="../../../../2021/07/08/LeetCode%E7%AC%AC141%E9%A2%98/index.html">LeetCode No.141 ↗</a><a href="../../../../2021/01/25/LeetCode%E7%AC%AC%E5%8D%81%E4%B9%9D%E9%A2%98/index.html">LeetCode No.19 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

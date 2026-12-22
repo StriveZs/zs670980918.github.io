@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1020（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/11/pat-1020-yi-ji-1/">
+<meta name="description" content="Pat_1020（乙级） · PAT。1020 月饼 （25 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805301562163200 月饼是中国人在中秋佳节时吃的一种传统食品，不同地区有许多不同风味的月饼。现给定">
+<meta property="og:title" content="Pat_1020（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1020（乙级） · PAT。1020 月饼 （25 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805301562163200 月饼是中国人在中秋佳节时吃的一种传统食品，不同地区有许多不同风味的月饼。现给定">
+<meta property="og:url" content="https://strivezs.com/2019/03/11/pat-1020-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1020（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1020（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1020（乙级） · PAT。1020 月饼 （25 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805301562163200 月饼是中国人在中秋佳节时吃的一种传统食品，不同地区有许多不同风味的月饼。现给定">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/11/pat-1020-yi-ji-1/","name":"Pat_1020（乙级） · StriveZs 的研究手记","description":"Pat_1020（乙级） · PAT。1020 月饼 （25 分） 地址： https://pintia.cn/problem-sets/994805260223102976/problems/994805301562163200 月饼是中国人在中秋佳节时吃的一种传统食品，不同地区有许多不同风味的月饼。现给定","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1020（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/11/pat-1020-yi-ji-1/","datePublished":"2019-03-11"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.11　 /　 PAT</div><h1>Pat_1020（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1020（乙级）"># Pat_1020（乙级）
+
+1020 月饼 （25 分） 地址：https://pintia.cn/problem-sets/994805260223102976/problems/994805301562163200
+
+月饼是中国人在中秋佳节时吃的一种传统食品，不同地区有许多不同风味的月饼。现给定所有种类月饼的库存量、总售价、以及市场的最大需求量，请你计算可以获得的最大收益是多少。 注意：销售时允许取出一部分库存。样例给出的情形是这样的：假如我们有 3 种月饼，其库存量分别为 18、15、10 万吨，总售价分别为 75、72、45 亿元。如果市场的最大需求量只有 20 万吨，那么我们最大收益策略应该是卖出全部 15 万吨第 2 种月饼、以及 5 万吨第 3 种月饼，获得 72 + 45/2 = 94.5（亿元）。
+
+### 输入格式：
+
+每个输入包含一个测试用例。每个测试用例先给出一个不超过 1000 的正整数 N 表示月饼的种类数、以及不超过 500（以万吨为单位）的正整数 D 表示市场最大需求量。随后一行给出 N 个正数表示每种月饼的库存量（以万吨为单位）；最后一行给出 N 个正数表示每种月饼的总售价（以亿元为单位）。数字间以空格分隔。
+
+### 输出格式：
+
+对每组测试用例，在一行中输出最大收益，以亿元为单位并精确到小数点后 2 位。
+
+### 输入样例：
+
+    3 20
+    18 15 10
+    75 72 45
+    
+
+### 输出样例：
+
+    94.50
+
+代码：（一直有一个测试点过不去的版本）应该是有些细节没注意到
+```
+#include&lt;iostream&gt;
+#include&lt;iomanip&gt;
+
+using namespace std;
+
+int selectBest(double te\[\],int num){
+    int index=0;
+    double temp;
+    temp = te\[0\];
+    for(int i=0;i&lt;num;i++){
+        if(te\[i\]&gt;=temp){
+            index = i;
+            temp = te\[i\];
+        }
+    }
+    return index;
+}
+
+//考虑即使所有的都加起来也根本不满足最大值的情况
+bool IsEmpty(double te\[\],int num){
+    bool flag = true;
+    for(int i=0;i&lt;num;i++){
+        if(te\[i\] != 0){
+            flag = false;
+        }
+    }
+    return flag;
+}
+
+int main(){
+    int num,sum,index;
+    cin&gt;&gt;num&gt;&gt;sum;
+    int KuCun\[num\],ShouJia\[num\];
+    double DanJia\[num\],money=0,temp=0;
+    for(int i=0;i&lt;num;i++){
+        cin&gt;&gt;KuCun\[i\];
+    }
+    for(int i=0;i&lt;num;i++){
+        cin&gt;&gt;ShouJia\[i\];
+    }
+    for(int i=0;i&lt;num;i++){
+        DanJia\[i\] = double(ShouJia\[i\])/double(KuCun\[i\]);
+        //cout&lt;&lt;DanJia\[i\]&lt;&lt;&quot; &quot;;
+    }
+    //cout&lt;&lt;endl;
+    while(sum&gt;0){
+        if(IsEmpty(DanJia,num)){
+            break;
+        }
+        //cout&lt;&lt;&quot;1&quot;&lt;&lt;endl;
+        index = selectBest(DanJia,num);
+        //cout&lt;&lt;index&lt;&lt;endl;
+        DanJia\[index\] = 0;
+        if(KuCun\[index\]&lt;=sum){
+            sum -= KuCun\[index\];
+            money = money + ShouJia\[index\];
+        }
+        else{
+            temp = double((double(sum)/double(KuCun\[index\]))*double(ShouJia\[index\]));
+            money += temp;
+            sum = 0;
+        }
+        //cout&lt;&lt;money&lt;&lt;endl;
+    }
+    cout&lt;&lt;setiosflags(ios::fixed)&lt;&lt;setprecision(2)&lt;&lt;money&lt;&lt;endl;
+    return 0;
+}
+```
+参考后改正的：
+```
+#include&lt;bits/stdc++.h&gt;
+using namespace std;
+struct mooncake
+{
+    double a;
+    double b;
+    double c;
+} aa\[1100\];
+bool cmp(mooncake n,mooncake m)
+{
+    return n.c&gt;m.c;
+}
+int main()
+{
+    int n,m;
+    cin&gt;&gt;n&gt;&gt;m;
+    double sum=0;
+    for(int i=0; i&lt;n; i++)
+        cin&gt;&gt;aa\[i\].a;
+    for(int j=0; j&lt;n; j++)
+        cin&gt;&gt;aa\[j\].b;
+    for(int i=0; i&lt;n; i++)
+        aa\[i\].c=aa\[i\].b/aa\[i\].a;
+    sort(aa,aa+n,cmp);
+    for(int i=0; i&lt;n; i++)
+    {
+        if(aa\[i\].a&lt;=m)
+        {
+            m-=aa\[i\].a;
+            sum+=aa\[i\].b;
+        }
+        else if(aa\[i\].a&gt;m)
+        {
+            sum+=aa\[i\].c*m;
+            break;
+        }
+    }
+    printf(&quot;%.2f\\n&quot;,sum);
+    return 0;
+}
+```
+</textarea></div><article><p>1020 月饼 （25 分） 地址：<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805301562163200" rel="noreferrer">https://pintia.cn/problem-sets/994805260223102976/problems/994805301562163200</a></p>
+<p>月饼是中国人在中秋佳节时吃的一种传统食品，不同地区有许多不同风味的月饼。现给定所有种类月饼的库存量、总售价、以及市场的最大需求量，请你计算可以获得的最大收益是多少。 注意：销售时允许取出一部分库存。样例给出的情形是这样的：假如我们有 3 种月饼，其库存量分别为 18、15、10 万吨，总售价分别为 75、72、45 亿元。如果市场的最大需求量只有 20 万吨，那么我们最大收益策略应该是卖出全部 15 万吨第 2 种月饼、以及 5 万吨第 3 种月饼，获得 72 + 45/2 = 94.5（亿元）。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>每个输入包含一个测试用例。每个测试用例先给出一个不超过 1000 的正整数 N 表示月饼的种类数、以及不超过 500（以万吨为单位）的正整数 D 表示市场最大需求量。随后一行给出 N 个正数表示每种月饼的库存量（以万吨为单位）；最后一行给出 N 个正数表示每种月饼的总售价（以亿元为单位）。数字间以空格分隔。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>对每组测试用例，在一行中输出最大收益，以亿元为单位并精确到小数点后 2 位。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>3 20
+18 15 10
+75 72 45
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>94.50
+</code></pre>
+<p>代码：（一直有一个测试点过不去的版本）应该是有些细节没注意到</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;iomanip&gt;<br><br>using namespace std;<br><br>int selectBest(double te\[\],int num){<br>    int index=0;<br>    double temp;<br>    temp = te\[0\];<br>    for(int i=0;i&lt;num;i++){<br>        if(te\[i\]&gt;=temp){<br>            index = i;<br>            temp = te\[i\];<br>        }<br>    }<br>    return index;<br>}<br><br>//考虑即使所有的都加起来也根本不满足最大值的情况<br>bool IsEmpty(double te\[\],int num){<br>    bool flag = true;<br>    for(int i=0;i&lt;num;i++){<br>        if(te\[i\] != 0){<br>            flag = false;<br>        }<br>    }<br>    return flag;<br>}<br><br>int main(){<br>    int num,sum,index;<br>    cin&gt;&gt;num&gt;&gt;sum;<br>    int KuCun\[num\],ShouJia\[num\];<br>    double DanJia\[num\],money=0,temp=0;<br>    for(int i=0;i&lt;num;i++){<br>        cin&gt;&gt;KuCun\[i\];<br>    }<br>    for(int i=0;i&lt;num;i++){<br>        cin&gt;&gt;ShouJia\[i\];<br>    }<br>    for(int i=0;i&lt;num;i++){<br>        DanJia\[i\] = double(ShouJia\[i\])/double(KuCun\[i\]);<br>        //cout&lt;&lt;DanJia\[i\]&lt;&lt;" ";<br>    }<br>    //cout&lt;&lt;endl;<br>    while(sum&gt;0){<br>        if(IsEmpty(DanJia,num)){<br>            break;<br>        }<br>        //cout&lt;&lt;"1"&lt;&lt;endl;<br>        index = selectBest(DanJia,num);<br>        //cout&lt;&lt;index&lt;&lt;endl;<br>        DanJia\[index\] = 0;<br>        if(KuCun\[index\]&lt;=sum){<br>            sum -= KuCun\[index\];<br>            money = money + ShouJia\[index\];<br>        }<br>        else{<br>            temp = double((double(sum)/double(KuCun\[index\]))*double(ShouJia\[index\]));<br>            money += temp;<br>            sum = 0;<br>        }<br>        //cout&lt;&lt;money&lt;&lt;endl;<br>    }<br>    cout&lt;&lt;setiosflags(ios::fixed)&lt;&lt;setprecision(2)&lt;&lt;money&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>参考后改正的：</p>
+<figure><table><tr><td><pre>#include&lt;bits/stdc++.h&gt;<br>using namespace std;<br>struct mooncake<br>{<br>    double a;<br>    double b;<br>    double c;<br>} aa\[1100\];<br>bool cmp(mooncake n,mooncake m)<br>{<br>    return n.c&gt;m.c;<br>}<br>int main()<br>{<br>    int n,m;<br>    cin&gt;&gt;n&gt;&gt;m;<br>    double sum=0;<br>    for(int i=0; i&lt;n; i++)<br>        cin&gt;&gt;aa\[i\].a;<br>    for(int j=0; j&lt;n; j++)<br>        cin&gt;&gt;aa\[j\].b;<br>    for(int i=0; i&lt;n; i++)<br>        aa\[i\].c=aa\[i\].b/aa\[i\].a;<br>    sort(aa,aa+n,cmp);<br>    for(int i=0; i&lt;n; i++)<br>    {<br>        if(aa\[i\].a&lt;=m)<br>        {<br>            m-=aa\[i\].a;<br>            sum+=aa\[i\].b;<br>        }<br>        else if(aa\[i\].a&gt;m)<br>        {<br>            sum+=aa\[i\].c*m;<br>            break;<br>        }<br>    }<br>    printf("%.2f\\n",sum);<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1021-yi-ji-1/index.html">Pat_1021（乙级） ↗</a><a href="../../../../2019/03/11/pat-1019-yi-ji-1/index.html">Pat_1019（乙级） ↗</a><a href="../../../../2019/03/12/pat-1022-yi-ji-1/index.html">Pat_1022（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

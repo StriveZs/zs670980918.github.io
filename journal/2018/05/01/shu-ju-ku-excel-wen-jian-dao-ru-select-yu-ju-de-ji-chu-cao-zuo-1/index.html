@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>数据库 Excel文件导入&amp;Select语句的基础操作 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/01/shu-ju-ku-excel-wen-jian-dao-ru-select-yu-ju-de-ji-chu-cao-zuo-1/">
+<meta name="description" content="数据库 Excel文件导入&amp;Select语句的基础操作 · SQL、数据库、Excel。查看原文配图（旧图床）↗ 通过使用SQL Sever 导入excel表格数据： 步骤： 1.通过任务选项中的导入数据进行导入 查看原文配图（旧图床）↗ 2.选择你想要导入的数据： 查看原文配图（旧图床）↗ 3.选择你本地的">
+<meta property="og:title" content="数据库 Excel文件导入&amp;Select语句的基础操作 · StriveZs 的研究手记">
+<meta property="og:description" content="数据库 Excel文件导入&amp;Select语句的基础操作 · SQL、数据库、Excel。查看原文配图（旧图床）↗ 通过使用SQL Sever 导入excel表格数据： 步骤： 1.通过任务选项中的导入数据进行导入 查看原文配图（旧图床）↗ 2.选择你想要导入的数据： 查看原文配图（旧图床）↗ 3.选择你本地的">
+<meta property="og:url" content="https://strivezs.com/2018/05/01/shu-ju-ku-excel-wen-jian-dao-ru-select-yu-ju-de-ji-chu-cao-zuo-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="数据库 Excel文件导入&amp;Select语句的基础操作 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="数据库 Excel文件导入&amp;Select语句的基础操作 · StriveZs 的研究手记">
+<meta name="twitter:description" content="数据库 Excel文件导入&amp;Select语句的基础操作 · SQL、数据库、Excel。查看原文配图（旧图床）↗ 通过使用SQL Sever 导入excel表格数据： 步骤： 1.通过任务选项中的导入数据进行导入 查看原文配图（旧图床）↗ 2.选择你想要导入的数据： 查看原文配图（旧图床）↗ 3.选择你本地的">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/01/shu-ju-ku-excel-wen-jian-dao-ru-select-yu-ju-de-ji-chu-cao-zuo-1/","name":"数据库 Excel文件导入&Select语句的基础操作 · StriveZs 的研究手记","description":"数据库 Excel文件导入&Select语句的基础操作 · SQL、数据库、Excel。查看原文配图（旧图床）↗ 通过使用SQL Sever 导入excel表格数据： 步骤： 1.通过任务选项中的导入数据进行导入 查看原文配图（旧图床）↗ 2.选择你想要导入的数据： 查看原文配图（旧图床）↗ 3.选择你本地的","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"数据库 Excel文件导入&Select语句的基础操作","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/01/shu-ju-ku-excel-wen-jian-dao-ru-select-yu-ju-de-ji-chu-cao-zuo-1/","datePublished":"2018-05-01"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.01　 /　 SQL · 数据库 · Excel</div><h1>数据库 Excel文件导入&amp;Select语句的基础操作</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="数据库 Excel文件导入&amp;Select语句的基础操作"># 数据库 Excel文件导入&amp;Select语句的基础操作
+
+（旧站配图链接已移除） 通过使用SQL Sever 导入excel表格数据： 步骤： 1.通过任务选项中的导入数据进行导入 （旧站配图链接已移除） 2.选择你想要导入的数据： （旧站配图链接已移除） 3.选择你本地的数据库 并输入需要的输入的数据 （旧站配图链接已移除） 4.选择对应表进行数据导入： （旧站配图链接已移除） 这里需要注意的是左侧一栏为源文件可导入的表，右侧一栏是导入你自己创建表中。 5.之后就一直下一步即可创建成功。 （旧站配图链接已移除） 需要注意的是：在导入数据之前要记得先创建文件中对应的表以及数据要求 还有一点需要注意的是：如果在导入excel文件时弹出如下提示框： （旧站配图链接已移除） 那么你需要去Microsoft 官网上下载对应你office版本号的Microsoft office access database engine 2016 比如我这里就是2016版本的。   select语句的使用：
+
+*   查询计算机系的学生信息
+
+代码：
+```
+select * from S$   （*号的作用是显示所有内容）
+
+where SDEPT=&#x27;计算机&#x27;
+
+    结果： （旧站配图链接已移除）
+
+*   between语句配合select的使用：
+
+代码：
+
+select * from S$
+
+where SAGE between 19 and 21
+
+    结果： （旧站配图链接已移除）
+
+*   符号表达式的使用：
+```
+代码：
+```
+select * from S$
+
+where SAGE&lt;20 and SSEX=&#x27;女&#x27;
+
+    结果： （旧站配图链接已移除）
+
+*   %的使用：
+```
+代码：
+```
+select * from S$
+
+where SNAME like &#x27;%伟&#x27;  （目的是显示所有以伟结果的名称）
+
+    结果： （旧站配图链接已移除）
+
+*   like 是用于字符串 的匹配
+```
+代码：
+```
+select * from C$
+
+where CNAME like &#x27;数据库&#x27; or CNAME like&#x27;操作系统&#x27; or CNAME like&#x27;数据库实验&#x27;
+
+    结果： （旧站配图链接已移除）
+
+*   = 用于数值的比较
+```
+代码：
+```
+select SNO from SC$
+
+where CNO = 2
+
+    结果： （旧站配图链接已移除）
+
+*   max（） min（）  avg（） 的使用：
+```
+代码：
+```
+select &#x27;最高分&#x27;=MAX(GRADE),&#x27;最低分&#x27;=MIN(GRADE),&#x27;平均分&#x27;=AVG(GRADE)
+
+from S,C,SC
+
+where S.SNO=SC.SNO and C.CNO=SC.CNO and CNAME like &#x27;操作系统&#x27;
+
+    结果： （旧站配图链接已移除）
+
+*   top语句的使用：
+```
+代码：
+```
+select  top 3 S.*,GRADE  （选择出成绩前三名）
+
+from S,C,SC
+
+where S.SNO=SC.SNO and C.CNO=SC.CNO and C.CNAME = &#x27;操作系统&#x27;
+
+order by GRADE DESC  （梯度下降）
+```
+    结果： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 通过使用SQL Sever 导入excel表格数据： 步骤： 1.通过任务选项中的导入数据进行导入 <span class="oldimage">（旧站配图链接已移除）</span> 2.选择你想要导入的数据： <span class="oldimage">（旧站配图链接已移除）</span> 3.选择你本地的数据库 并输入需要的输入的数据 <span class="oldimage">（旧站配图链接已移除）</span> 4.选择对应表进行数据导入： <span class="oldimage">（旧站配图链接已移除）</span> 这里需要注意的是左侧一栏为源文件可导入的表，右侧一栏是导入你自己创建表中。 5.之后就一直下一步即可创建成功。 <span class="oldimage">（旧站配图链接已移除）</span> 需要注意的是：在导入数据之前要记得先创建文件中对应的表以及数据要求 还有一点需要注意的是：如果在导入excel文件时弹出如下提示框： <span class="oldimage">（旧站配图链接已移除）</span> 那么你需要去Microsoft 官网上下载对应你office版本号的Microsoft office access database engine 2016 比如我这里就是2016版本的。   select语句的使用：</p>
+<ul>
+<li>查询计算机系的学生信息</li>
+</ul>
+<p>代码：</p>
+<figure><table><tr><td><pre>select * from S$   （*号的作用是显示所有内容）<br><br>where SDEPT='计算机'<br><br>    结果： （旧站配图链接已移除）<br><br>*   between语句配合select的使用：<br><br>代码：<br><br>select * from S$<br><br>where SAGE between 19 and 21<br><br>    结果： （旧站配图链接已移除）<br><br>*   符号表达式的使用：<br></pre></td></tr></table></figure>
+<p>代码：</p>
+<figure><table><tr><td><pre>select * from S$<br><br>where SAGE&lt;20 and SSEX='女'<br><br>    结果： （旧站配图链接已移除）<br><br>*   %的使用：<br></pre></td></tr></table></figure>
+<p>代码：</p>
+<figure><table><tr><td><pre>select * from S$<br><br>where SNAME like '%伟'  （目的是显示所有以伟结果的名称）<br><br>    结果： （旧站配图链接已移除）<br><br>*   like 是用于字符串 的匹配<br></pre></td></tr></table></figure>
+<p>代码：</p>
+<figure><table><tr><td><pre>select * from C$<br><br>where CNAME like '数据库' or CNAME like'操作系统' or CNAME like'数据库实验'<br><br>    结果： （旧站配图链接已移除）<br><br>*   = 用于数值的比较<br></pre></td></tr></table></figure>
+<p>代码：</p>
+<figure><table><tr><td><pre>select SNO from SC$<br><br>where CNO = 2<br><br>    结果： （旧站配图链接已移除）<br><br>*   max（） min（）  avg（） 的使用：<br></pre></td></tr></table></figure>
+<p>代码：</p>
+<figure><table><tr><td><pre>select '最高分'=MAX(GRADE),'最低分'=MIN(GRADE),'平均分'=AVG(GRADE)<br><br>from S,C,SC<br><br>where S.SNO=SC.SNO and C.CNO=SC.CNO and CNAME like '操作系统'<br><br>    结果： （旧站配图链接已移除）<br><br>*   top语句的使用：<br></pre></td></tr></table></figure>
+<p>代码：</p>
+<figure><table><tr><td><pre>select  top 3 S.*,GRADE  （选择出成绩前三名）<br><br>from S,C,SC<br><br>where S.SNO=SC.SNO and C.CNO=SC.CNO and C.CNAME = '操作系统'<br><br>order by GRADE DESC  （梯度下降）<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=SQL">SQL</a><a href="../../../../archive.html?tag=%E6%95%B0%E6%8D%AE%E5%BA%93">数据库</a><a href="../../../../archive.html?tag=Excel">Excel</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/12/shu-ju-ku-sql-chuang-jian-shu-ju-ku-1/index.html">数据库—SQL创建数据库 ↗</a><a href="../../../../2018/06/21/shu-ju-ku-sql-yu-ju-yu-fa-yi-ji-li-zi-1/index.html">数据库SQL语句语法以及例子 ↗</a><a href="../../../../2018/07/23/shu-ju-ku-zhi-shi-tu-cao-zuo-1/index.html">数据库之视图操作 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

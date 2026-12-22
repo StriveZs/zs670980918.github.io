@@ -1,0 +1,177 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1079（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1079-yi-ji-1/">
+<meta name="description" content="Pat_1079（乙级） · PAT。1079 延迟的回文数 （20 分) 原文地址 给定一个 k+1 位的正整数 N，写成 a​k​​⋯a​1​​a​0​​ 的形式，其中对所有 i 有 0≤a​i​​&lt;10 且 a​k​​&gt;0。N 被称为一个 回文数 ，当且仅当对所有 i 有 a​i​​=a​k−i​​。零">
+<meta property="og:title" content="Pat_1079（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1079（乙级） · PAT。1079 延迟的回文数 （20 分) 原文地址 给定一个 k+1 位的正整数 N，写成 a​k​​⋯a​1​​a​0​​ 的形式，其中对所有 i 有 0≤a​i​​&lt;10 且 a​k​​&gt;0。N 被称为一个 回文数 ，当且仅当对所有 i 有 a​i​​=a​k−i​​。零">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1079-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1079（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1079（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1079（乙级） · PAT。1079 延迟的回文数 （20 分) 原文地址 给定一个 k+1 位的正整数 N，写成 a​k​​⋯a​1​​a​0​​ 的形式，其中对所有 i 有 0≤a​i​​&lt;10 且 a​k​​&gt;0。N 被称为一个 回文数 ，当且仅当对所有 i 有 a​i​​=a​k−i​​。零">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1079-yi-ji-1/","name":"Pat_1079（乙级） · StriveZs 的研究手记","description":"Pat_1079（乙级） · PAT。1079 延迟的回文数 （20 分) 原文地址 给定一个 k+1 位的正整数 N，写成 a​k​​⋯a​1​​a​0​​ 的形式，其中对所有 i 有 0≤a​i​​\u003c10 且 a​k​​>0。N 被称为一个 回文数 ，当且仅当对所有 i 有 a​i​​=a​k−i​​。零","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1079（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1079-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1079（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1079（乙级）"># Pat_1079（乙级）
+
+1079 延迟的回文数 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805261754023936)
+
+给定一个 k+1 位的正整数 N，写成 a​k​​⋯a​1​​a​0​​ 的形式，其中对所有 i 有 0≤a​i​​&lt;10 且 a​k​​&gt;0。N 被称为一个**回文数**，当且仅当对所有 i 有 a​i​​=a​k−i​​。零也被定义为一个回文数。 非回文数也可以通过一系列操作变出回文数。首先将该数字逆转，再将逆转数与该数相加，如果和还不是一个回文数，就重复这个逆转再相加的操作，直到一个回文数出现。如果一个非回文数可以变出回文数，就称这个数为**延迟的回文数**。（定义翻译自 [https://en.wikipedia.org/wiki/Palindromic_number](https://en.wikipedia.org/wiki/Palindromic_number) ） 给定任意一个正整数，本题要求你找到其变出的那个回文数。
+
+### 输入格式：
+
+输入在一行中给出一个不超过1000位的正整数。
+
+### 输出格式：
+
+对给定的整数，一行一行输出其变出回文数的过程。每行格式如下
+
+    A + B = C
+    
+
+其中 `A` 是原始的数字，`B` 是 `A` 的逆转数，`C` 是它们的和。`A` 从输入的整数开始。重复操作直到 `C` 在 10 步以内变成回文数，这时在一行中输出 `C is a palindromic number.`；或者如果 10 步都没能得到回文数，最后就在一行中输出 `Not found in 10 iterations.`。
+
+### 输入样例 1：
+
+    97152
+    
+
+### 输出样例 1：
+
+    97152 + 25179 = 122331
+    122331 + 133221 = 255552
+    255552 is a palindromic number.
+    
+
+### 输入样例 2：
+
+    196
+    
+
+### 输出样例 2：
+
+    196 + 691 = 887
+    887 + 788 = 1675
+    1675 + 5761 = 7436
+    7436 + 6347 = 13783
+    13783 + 38731 = 52514
+    52514 + 41525 = 94039
+    94039 + 93049 = 187088
+    187088 + 880781 = 1067869
+    1067869 + 9687601 = 10755470
+    10755470 + 07455701 = 18211171
+    Not found in 10 iterations.
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+#include&lt;math.h&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+//这里采用大数加法 如果使用普通的加法的话 会出现超过范围的数值无法解决
+string BigNumberAdd(string s1,string s2){
+    string result(10000,&#x27;0&#x27;);
+    reverse(s1.begin(),s1.end());
+    reverse(s2.begin(),s2.end());
+    for(int i=0;i&lt;s1.length();i++){
+        result\[i\] = s1\[i\];
+    }
+    int temp = 0;
+    for(int i=0;i&lt;s2.length();i++){
+        temp += (result\[i\]-&#x27;0&#x27; + s2\[i\] -&#x27;0&#x27;);
+        result\[i\] = temp%10 + &#x27;0&#x27;;
+        temp /= 10;
+    }
+    result\[s2.length()\] = (result\[s2.length()\]-&#x27;0&#x27;) + temp + &#x27;0&#x27;;
+    reverse(result.begin(),result.end());
+    return result.substr(result.find\_first\_not_of(&#x27;0&#x27;));
+}
+
+bool IsPalindromic_Number(string s1){
+    bool flag = true;
+    if(s1 == &quot;0&quot;){
+        return flag;
+    }
+    else{
+        for(int i=0;i&lt;s1.length()/2;i++){
+            if(s1\[i\] != s1\[s1.length() - i -1\]){
+                flag = false;
+                break;
+            }
+        }
+    }
+    return flag;
+}
+
+int main(){
+    string number;
+    int iter = 0; //计数器
+    cin&gt;&gt;number;
+    if(IsPalindromic_Number(number)){
+        cout&lt;&lt;number&lt;&lt;&quot; is a palindromic number.&quot;&lt;&lt;endl;
+    }
+    else{
+        while(!IsPalindromic_Number(number) &amp;&amp; iter &lt; 10){
+            string t1 = number;
+            reverse(t1.begin(),t1.end());
+            string temp = BigNumberAdd(number,t1);
+            cout&lt;&lt;number&lt;&lt;&quot; + &quot;&lt;&lt;t1&lt;&lt;&quot; = &quot;&lt;&lt;temp&lt;&lt;endl;
+            number = temp;
+            iter++;
+        }
+        if(iter == 10){
+            cout&lt;&lt;&quot;Not found in 10 iterations.&quot;&lt;&lt;endl;
+        }
+        else{
+            cout&lt;&lt;number&lt;&lt;&quot; is a palindromic number.&quot;&lt;&lt;endl;
+        }
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1079 延迟的回文数 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805261754023936" rel="noreferrer">原文地址</a></p>
+<p>给定一个 k+1 位的正整数 N，写成 a​k​​⋯a​1​​a​0​​ 的形式，其中对所有 i 有 0≤a​i​​&lt;10 且 a​k​​&gt;0。N 被称为一个<strong>回文数</strong>，当且仅当对所有 i 有 a​i​​=a​k−i​​。零也被定义为一个回文数。 非回文数也可以通过一系列操作变出回文数。首先将该数字逆转，再将逆转数与该数相加，如果和还不是一个回文数，就重复这个逆转再相加的操作，直到一个回文数出现。如果一个非回文数可以变出回文数，就称这个数为<strong>延迟的回文数</strong>。（定义翻译自 <a href="https://en.wikipedia.org/wiki/Palindromic_number" rel="noreferrer">https://en.wikipedia.org/wiki/Palindromic_number</a> ） 给定任意一个正整数，本题要求你找到其变出的那个回文数。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在一行中给出一个不超过1000位的正整数。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>对给定的整数，一行一行输出其变出回文数的过程。每行格式如下</p>
+<pre><code>A + B = C
+</code></pre>
+<p>其中 <code>A</code> 是原始的数字，<code>B</code> 是 <code>A</code> 的逆转数，<code>C</code> 是它们的和。<code>A</code> 从输入的整数开始。重复操作直到 <code>C</code> 在 10 步以内变成回文数，这时在一行中输出 <code>C is a palindromic number.</code>；或者如果 10 步都没能得到回文数，最后就在一行中输出 <code>Not found in 10 iterations.</code>。</p>
+<h3><a>¶</a>输入样例 1：</h3>
+<pre><code>97152
+</code></pre>
+<h3><a>¶</a>输出样例 1：</h3>
+<pre><code>97152 + 25179 = 122331
+122331 + 133221 = 255552
+255552 is a palindromic number.
+</code></pre>
+<h3><a>¶</a>输入样例 2：</h3>
+<pre><code>196
+</code></pre>
+<h3><a>¶</a>输出样例 2：</h3>
+<pre><code>196 + 691 = 887
+887 + 788 = 1675
+1675 + 5761 = 7436
+7436 + 6347 = 13783
+13783 + 38731 = 52514
+52514 + 41525 = 94039
+94039 + 93049 = 187088
+187088 + 880781 = 1067869
+1067869 + 9687601 = 10755470
+10755470 + 07455701 = 18211171
+Not found in 10 iterations.
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br>#include&lt;math.h&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br>//这里采用大数加法 如果使用普通的加法的话 会出现超过范围的数值无法解决<br>string BigNumberAdd(string s1,string s2){<br>    string result(10000,'0');<br>    reverse(s1.begin(),s1.end());<br>    reverse(s2.begin(),s2.end());<br>    for(int i=0;i&lt;s1.length();i++){<br>        result\[i\] = s1\[i\];<br>    }<br>    int temp = 0;<br>    for(int i=0;i&lt;s2.length();i++){<br>        temp += (result\[i\]-'0' + s2\[i\] -'0');<br>        result\[i\] = temp%10 + '0';<br>        temp /= 10;<br>    }<br>    result\[s2.length()\] = (result\[s2.length()\]-'0') + temp + '0';<br>    reverse(result.begin(),result.end());<br>    return result.substr(result.find\_first\_not_of('0'));<br>}<br><br>bool IsPalindromic_Number(string s1){<br>    bool flag = true;<br>    if(s1 == "0"){<br>        return flag;<br>    }<br>    else{<br>        for(int i=0;i&lt;s1.length()/2;i++){<br>            if(s1\[i\] != s1\[s1.length() - i -1\]){<br>                flag = false;<br>                break;<br>            }<br>        }<br>    }<br>    return flag;<br>}<br><br>int main(){<br>    string number;<br>    int iter = 0; //计数器<br>    cin&gt;&gt;number;<br>    if(IsPalindromic_Number(number)){<br>        cout&lt;&lt;number&lt;&lt;" is a palindromic number."&lt;&lt;endl;<br>    }<br>    else{<br>        while(!IsPalindromic_Number(number) &amp;&amp; iter &lt; 10){<br>            string t1 = number;<br>            reverse(t1.begin(),t1.end());<br>            string temp = BigNumberAdd(number,t1);<br>            cout&lt;&lt;number&lt;&lt;" + "&lt;&lt;t1&lt;&lt;" = "&lt;&lt;temp&lt;&lt;endl;<br>            number = temp;<br>            iter++;<br>        }<br>        if(iter == 10){<br>            cout&lt;&lt;"Not found in 10 iterations."&lt;&lt;endl;<br>        }<br>        else{<br>            cout&lt;&lt;number&lt;&lt;" is a palindromic number."&lt;&lt;endl;<br>        }<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1080-yi-ji-1/index.html">Pat_1080（乙级） ↗</a><a href="../../../../2019/03/18/pat-1078-yi-ji-1/index.html">Pat_1078（乙级） ↗</a><a href="../../../../2019/03/18/pat-1081-yi-ji-1/index.html">Pat_1081（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

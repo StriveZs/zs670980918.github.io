@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/06/30/%E7%BB%99%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%8A%E7%9A%84Jupyter%20Lab%E5%AE%89%E8%A3%85Kite%E8%BF%9B%E8%A1%8C%E8%87%AA%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A1%A5%E5%85%A8%E8%AE%BE%E7%BD%AE/">
+<meta name="description" content="给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 · Python、服务器、Linux。给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 ¶ 安装Jupyter Lab 使用如下命令安装Jupyter Lab: conda install juputerlab ¶ 安装Ki">
+<meta property="og:title" content="给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 · StriveZs 的研究手记">
+<meta property="og:description" content="给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 · Python、服务器、Linux。给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 ¶ 安装Jupyter Lab 使用如下命令安装Jupyter Lab: conda install juputerlab ¶ 安装Ki">
+<meta property="og:url" content="https://strivezs.com/2021/06/30/%E7%BB%99%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%8A%E7%9A%84Jupyter%20Lab%E5%AE%89%E8%A3%85Kite%E8%BF%9B%E8%A1%8C%E8%87%AA%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A1%A5%E5%85%A8%E8%AE%BE%E7%BD%AE/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 · StriveZs 的研究手记">
+<meta name="twitter:description" content="给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 · Python、服务器、Linux。给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 ¶ 安装Jupyter Lab 使用如下命令安装Jupyter Lab: conda install juputerlab ¶ 安装Ki">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/06/30/%E7%BB%99%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%8A%E7%9A%84Jupyter%20Lab%E5%AE%89%E8%A3%85Kite%E8%BF%9B%E8%A1%8C%E8%87%AA%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A1%A5%E5%85%A8%E8%AE%BE%E7%BD%AE/","name":"给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 · StriveZs 的研究手记","description":"给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 · Python、服务器、Linux。给服务器上的Jupyter Lab安装Kite进行自动代码补全设置 ¶ 安装Jupyter Lab 使用如下命令安装Jupyter Lab: conda install juputerlab ¶ 安装Ki","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"给服务器上的Jupyter Lab安装Kite进行自动代码补全设置","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/06/30/%E7%BB%99%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%8A%E7%9A%84Jupyter%20Lab%E5%AE%89%E8%A3%85Kite%E8%BF%9B%E8%A1%8C%E8%87%AA%E5%8A%A8%E4%BB%A3%E7%A0%81%E8%A1%A5%E5%85%A8%E8%AE%BE%E7%BD%AE/","datePublished":"2021-06-30"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.06.30　 /　 Python · 服务器 · Linux · Jupyter · Kite</div><h1>给服务器上的Jupyter Lab安装Kite进行自动代码补全设置</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="给服务器上的Jupyter Lab安装Kite进行自动代码补全设置"># 给服务器上的Jupyter Lab安装Kite进行自动代码补全设置
+## 安装Jupyter Lab
+使用如下命令安装Jupyter Lab:
+```
+conda install juputerlab
+```
+## 安装Kite
+这里我是在docker中安装的kite，需要下载kite的安装包，又因为docker容器内没有wget，因此现需要安装wget，使用如下命令:
+```
+sudo apt-get install wget
+```
+安装完成wget之后使用如下命令安装kite：
+```
+bash -c &quot;$(wget -q -O - https://linux.kite.com/dls/linux/current)&quot;
+```
+想要关闭的时候直接在 htop 面板中找到 pid 然后将进程 kill 掉即可。
+
+## 设置Kite开机自启
+根据给的提示可以看出需要使用命令进行如下操作:
+```
+[installer] kite is installed! launching now! happy coding! :)
+[installer] with systemd, run systemctl --user start kite-autostart
+[installer] without systemd, run /home/user/.local/share/kite/kited
+[installer] 	or launch it using the Applications Menu
+Removing kite-installer
+```
+
+由于我是在docker中运行的，没有systemd命令，因此需要先使用如下命令安装systemd:
+```
+sudo apt-get install --reinstall systemd
+sudo apt-get install systemd
+```
+
+安装完成之后，使用如下命令设置kite自动运行:
+```
+sudo systemctl --user start kite-autostart
+```
+### 手动开启 每次启动docker都要打开
+如果没有安装systemctl成功的话，可以使用手动的方式进行启动, 命令如下:
+```
+/home/user/.local/share/kite/kited
+```
+
+## 为Jupyter Lab安装Kite扩展
+对于 3.0 版本以上的 JupyterLab，运行如下命令:
+```
+pip install &quot;jupyterlab-kite&gt;=2.0.2&quot;
+```
+亲测conda install安装失败了不知道为啥。  
+
+完成以上两步以后重启 JupyterLab，会自动弹出一个 Kite 的教程。
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/OSNQAf.png)
+
+等待kite ready即可
+
+![figure.2](https://gitee.com/zyp521/upload_image/raw/master/JNV0ls.png)
+</textarea></div><article><h1>给服务器上的Jupyter Lab安装Kite进行自动代码补全设置</h1>
+<h2><a>¶</a>安装Jupyter Lab</h2>
+<p>使用如下命令安装Jupyter Lab:</p>
+<figure><table><tr><td><pre>conda install juputerlab<br></pre></td></tr></table></figure>
+<h2><a>¶</a>安装Kite</h2>
+<p>这里我是在docker中安装的kite，需要下载kite的安装包，又因为docker容器内没有wget，因此现需要安装wget，使用如下命令:</p>
+<figure><table><tr><td><pre>sudo apt-get install wget<br></pre></td></tr></table></figure>
+<p>安装完成wget之后使用如下命令安装kite：</p>
+<figure><table><tr><td><pre>bash -c "$(wget -q -O - https://linux.kite.com/dls/linux/current)"<br></pre></td></tr></table></figure>
+<p>想要关闭的时候直接在 htop 面板中找到 pid 然后将进程 kill 掉即可。</p>
+<h2><a>¶</a>设置Kite开机自启</h2>
+<p>根据给的提示可以看出需要使用命令进行如下操作:</p>
+<figure><table><tr><td><pre>[installer] kite is installed! launching now! happy coding! :)<br>[installer] with systemd, run systemctl --user start kite-autostart<br>[installer] without systemd, run /home/user/.local/share/kite/kited<br>[installer] 	or launch it using the Applications Menu<br>Removing kite-installer<br></pre></td></tr></table></figure>
+<p>由于我是在docker中运行的，没有systemd命令，因此需要先使用如下命令安装systemd:</p>
+<figure><table><tr><td><pre>sudo apt-get install --reinstall systemd<br>sudo apt-get install systemd<br></pre></td></tr></table></figure>
+<p>安装完成之后，使用如下命令设置kite自动运行:</p>
+<figure><table><tr><td><pre>sudo systemctl --user start kite-autostart<br></pre></td></tr></table></figure>
+<h3><a>¶</a>手动开启 每次启动docker都要打开</h3>
+<p>如果没有安装systemctl成功的话，可以使用手动的方式进行启动, 命令如下:</p>
+<figure><table><tr><td><pre>/home/user/.local/share/kite/kited<br></pre></td></tr></table></figure>
+<h2><a>¶</a>为Jupyter Lab安装Kite扩展</h2>
+<p>对于 3.0 版本以上的 JupyterLab，运行如下命令:</p>
+<figure><table><tr><td><pre>pip install "jupyterlab-kite&gt;=2.0.2"<br></pre></td></tr></table></figure>
+<p>亲测conda install安装失败了不知道为啥。</p>
+<p>完成以上两步以后重启 JupyterLab，会自动弹出一个 Kite 的教程。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/OSNQAf.png" alt="figure.1"></p>
+<p>等待kite ready即可</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/JNV0ls.png" alt="figure.2"></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%B3%BB%E7%BB%9F%E4%B8%8E%E7%BD%91%E7%BB%9C">系统与网络</a><a href="../../../../archive.html?tag=Python">Python</a><a href="../../../../archive.html?tag=%E6%9C%8D%E5%8A%A1%E5%99%A8">服务器</a><a href="../../../../archive.html?tag=Linux">Linux</a><a href="../../../../archive.html?tag=Jupyter">Jupyter</a><a href="../../../../archive.html?tag=Kite">Kite</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/06/10/PyCharm%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/index.html">PyCharm连接远程服务器 ↗</a><a href="../../../../2019/12/30/%E4%BD%BF%E7%94%A8FileZilla%E8%AE%BF%E9%97%AE%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8ESC%EF%BC%88Centos%EF%BC%89/index.html">使用FileZilla通过sftp连接以Linux为内核的云服务器 ↗</a><a href="../../../../2021/04/10/MAC%E8%BF%9E%E6%8E%A5%E5%AE%9E%E9%AA%8C%E5%AE%A4%E8%BF%9C%E7%A8%8B%E6%9C%8D%E5%8A%A1%E5%99%A8/index.html">MAC连接实验室远程服务器 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

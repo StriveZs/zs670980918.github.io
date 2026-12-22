@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>HTML基础标签介绍 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/07/08/html-ji-chu-biao-qian-jie-shao-1/">
+<meta name="description" content="HTML基础标签介绍 · HTML、CSS。查看原文配图（旧图床）↗ 基础标签介绍 在HTML中标签都是成对出现的，开始为&lt;标签&gt;结束为&lt;/标签&gt; 首先介绍一下,这个标签是告诉浏览器这是一个html文件，有了这个标签浏览器才能识别HTML文件。">
+<meta property="og:title" content="HTML基础标签介绍 · StriveZs 的研究手记">
+<meta property="og:description" content="HTML基础标签介绍 · HTML、CSS。查看原文配图（旧图床）↗ 基础标签介绍 在HTML中标签都是成对出现的，开始为&lt;标签&gt;结束为&lt;/标签&gt; 首先介绍一下,这个标签是告诉浏览器这是一个html文件，有了这个标签浏览器才能识别HTML文件。">
+<meta property="og:url" content="https://strivezs.com/2018/07/08/html-ji-chu-biao-qian-jie-shao-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="HTML基础标签介绍 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HTML基础标签介绍 · StriveZs 的研究手记">
+<meta name="twitter:description" content="HTML基础标签介绍 · HTML、CSS。查看原文配图（旧图床）↗ 基础标签介绍 在HTML中标签都是成对出现的，开始为&lt;标签&gt;结束为&lt;/标签&gt; 首先介绍一下,这个标签是告诉浏览器这是一个html文件，有了这个标签浏览器才能识别HTML文件。">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/07/08/html-ji-chu-biao-qian-jie-shao-1/","name":"HTML基础标签介绍 · StriveZs 的研究手记","description":"HTML基础标签介绍 · HTML、CSS。查看原文配图（旧图床）↗ 基础标签介绍 在HTML中标签都是成对出现的，开始为\u003c标签>结束为\u003c/标签> 首先介绍一下,这个标签是告诉浏览器这是一个html文件，有了这个标签浏览器才能识别HTML文件。","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"HTML基础标签介绍","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/07/08/html-ji-chu-biao-qian-jie-shao-1/","datePublished":"2018-07-08"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.07.08　 /　 HTML · CSS</div><h1>HTML基础标签介绍</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="HTML基础标签介绍"># HTML基础标签介绍
+
+（旧站配图链接已移除）
+
+**基础标签介绍**
+
+在HTML中标签都是成对出现的，开始为&lt;标签&gt;结束为&lt;/标签&gt; 首先介绍一下&lt;html&gt;,这个标签是告诉浏览器这是一个html文件，有了这个标签浏览器才能识别HTML文件。 &lt;head&gt;是用来设置浏览器头信息的标签，包括浏览器的标题。 &lt;title&gt;用来设置网页标题在&lt;head&gt;中完成 格式为：**&lt;title&gt;标题&lt;/title&gt;** &lt;body&gt;中存储的是显示在浏览器中给用户看到的信息，同样这里可以同样式表来设置更加美观的界面。 &lt;p&gt;标签P是用来显示段落，在其中写出的内容会在浏览器界面中显示出来。 同样在标签body中还有六级标题标签从&lt;h1&gt;到&lt;h6&gt; 具体使用：
+```
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;!--head为页面的头，网页的信息放到这里面--&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;!--使用title可以设置页面标题--&gt;
+    &lt;title&gt;Starbuzz Coffee&lt;/title&gt;
+    &lt;!--使用样式表--&gt;
+    &lt;!--需要注意样式表的注解和html的注解不一样--&gt;
+    &lt;style type=&quot;text/css&quot;&gt;
+        body
+        {
+            /*背景颜色*/
+            background-color: #dd1144;
+            /*设置左右外边距分别为20%*/
+            margin-left: 20%;
+            margin-right: 20%;
+            /*定义界面主体周边的边框为虚线，颜色为黑色*/
+            border: 2px dotted green;
+            /*设置页面主体周围的内边距*/
+            padding: 10px 10px 10px 10px;
+            /*设置主体字体*/
+            font-family: sans-serif;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;!--body为主体包含页面内容等，它是你在浏览器里面看到的内容，大多数空白符、制表符、换行符都会被忽略--&gt;
+&lt;body&gt;
+&lt;!--h1到h6表示页面标题--&gt;
+&lt;h1&gt;Starbuzz Coffee Beverages&lt;/h1&gt;
+
+&lt;h2&gt;House Blend,$1.49&lt;/h2&gt;
+&lt;!--p标签用于显示段落--&gt;
+&lt;p&gt;A smooth,mild blend of coffees from Mexico,Bolivia and Guatemala.&lt;/p&gt;
+
+&lt;h2&gt;Mocha Cafe Latte,$2.35&lt;/h2&gt;
+&lt;p&gt;Espresso,steamed milk and chocolate syrup.&lt;/p&gt;
+
+&lt;h2&gt;Cappuccino,$1.89&lt;/h2&gt;
+&lt;p&gt;A mixture of espresso,steamed millk and foam&lt;/p&gt;
+
+&lt;h2&gt;Chai Tea,$1.85&lt;/h2&gt;
+&lt;p&gt;A spicy drink made with black tea,spices,milk and honey&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+这是还要说一下HTML页面中使用&lt;!--注释内容--&gt;用来添加一些注释，添加注释是一个好习惯，增强代码的可阅读性。 再说一下标签&lt;style&gt;是用来设置样式表的。格式为：**&lt;style type=&quot;&quot;&gt;** 这里其实可以写好样式表文件，然后在该标签中引用即可。   下面介绍一下标签a 标签a可以用来引用一些HTML页面 使用格式为：**&lt;a href=&quot;example.html&quot;&gt;** 同样除了引用html页面也可以直接引用一些网址。 具体使用：
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Strudy the use of &lt;a&gt;&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;The introduction of the DongMan&lt;/h1&gt;
+&lt;!--引用图片--&gt;
+&lt;!--html里面的换行符为&lt;br /&gt;--&gt;
+&lt;img src=&quot;qwe.jpg&quot;&gt;
+&lt;p&gt;
+    This is the picture of a katong girl&lt;br /&gt;
+    &lt;!--使用a标签可以在在href后面加上一个url连接或者直接引用一个html页面，&lt;a&gt;这个内容是显示在html界面上的点击之后会跳转到指定的界面&lt;/a&gt;--&gt;
+    learning more &lt;a href=&quot;https://www.baidu.com/&quot;&gt;hello&lt;/a&gt;
+&lt;/p&gt;
+&lt;h2&gt;test&lt;/h2&gt;
+&lt;p&gt;
+    Nothing is something
+    &lt;a href=&quot;example 1.html&quot;&gt;exits&lt;/a&gt;
+&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+```
+同样还可以使用**&lt;img src=&quot;&quot;&gt;**来引用一些图片，同样可以为本地图片也可以为图片的地址。
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span></p>
+<p><strong>基础标签介绍</strong></p>
+<p>在HTML中标签都是成对出现的，开始为&lt;标签&gt;结束为&lt;/标签&gt; 首先介绍一下,这个标签是告诉浏览器这是一个html文件，有了这个标签浏览器才能识别HTML文件。 </article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BD%91%E7%AB%99%E4%B8%8E%E6%95%B0%E6%8D%AE">网站与数据</a><a href="../../../../archive.html?tag=HTML">HTML</a><a href="../../../../archive.html?tag=CSS">CSS</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/07/05/sqlserversetting-1/index.html">SQLServerWindows用户登陆转为混合登陆 ↗</a><a href="../../../../2018/07/23/shu-ju-ku-zhi-shi-tu-cao-zuo-1/index.html">数据库之视图操作 ↗</a><a href="../../../../2018/06/21/shu-ju-ku-sql-yu-ju-yu-fa-yi-ji-li-zi-1/index.html">数据库SQL语句语法以及例子 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

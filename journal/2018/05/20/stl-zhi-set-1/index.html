@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>STL之set · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/05/20/stl-zhi-set-1/">
+<meta name="description" content="STL之set · C/C++、STL、set。查看原文配图（旧图床）↗ 在STL中，set是以红黑树（RB-tree）作为底层数据结构的，hash_set是以Hash tabl （哈希表）作为底层数据结构的。set可以在时间复杂度为O(logN)情况下插入、删除和查找数据。hash_set操作的时间复杂度则">
+<meta property="og:title" content="STL之set · StriveZs 的研究手记">
+<meta property="og:description" content="STL之set · C/C++、STL、set。查看原文配图（旧图床）↗ 在STL中，set是以红黑树（RB-tree）作为底层数据结构的，hash_set是以Hash tabl （哈希表）作为底层数据结构的。set可以在时间复杂度为O(logN)情况下插入、删除和查找数据。hash_set操作的时间复杂度则">
+<meta property="og:url" content="https://strivezs.com/2018/05/20/stl-zhi-set-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="STL之set · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="STL之set · StriveZs 的研究手记">
+<meta name="twitter:description" content="STL之set · C/C++、STL、set。查看原文配图（旧图床）↗ 在STL中，set是以红黑树（RB-tree）作为底层数据结构的，hash_set是以Hash tabl （哈希表）作为底层数据结构的。set可以在时间复杂度为O(logN)情况下插入、删除和查找数据。hash_set操作的时间复杂度则">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/05/20/stl-zhi-set-1/","name":"STL之set · StriveZs 的研究手记","description":"STL之set · C/C++、STL、set。查看原文配图（旧图床）↗ 在STL中，set是以红黑树（RB-tree）作为底层数据结构的，hash_set是以Hash tabl （哈希表）作为底层数据结构的。set可以在时间复杂度为O(logN)情况下插入、删除和查找数据。hash_set操作的时间复杂度则","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"STL之set","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/05/20/stl-zhi-set-1/","datePublished":"2018-05-20"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.05.20　 /　 C/C++ · STL · set</div><h1>STL之set</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="STL之set"># STL之set
+
+（旧站配图链接已移除） 在STL中，set是以红黑树（RB-tree）作为底层数据结构的，hash\_set是以Hash tabl （哈希表）作为底层数据结构的。set可以在时间复杂度为O(logN)情况下插入、删除和查找数据。hash\_set操作的时间复杂度则比较复杂，这取决于哈希函数和哈希表的负载情况。 set关联式容器。set作为一个容器也是用来存储同一数据类型的数据类型，并且能从一个数据集合中取出数据，在set中每个元素的值都唯一，而且系统能根据元素的值自动进行排序。应该注意的是set中数元素的值不能直接被改变。**C++ STL中标准关联容器set, multiset, map, multimap内部采用的就是一种非常高效的平衡检索二叉树：红黑树，也成为RB树**(Red-Black Tree)。RB树的统计性能要好于一般平衡二叉树，所以被STL选择作为了关联容器的内部结构。 set可以在时间复杂度为O(logN)情况下插入、删除和查找数据。 包含在set头文件中 #include&lt;set&gt; 红黑树初步了解介绍请前往链接：[https://blog.csdn.net/v\_july\_v/article/details/6105630](https://blog.csdn.net/v_july_v/article/details/6105630) http://www.cnblogs.com/skywang12345/p/3245399.html   后面我也写一篇博文去介绍   函数 构造函数： set&lt;类型&gt;c  //创建一个空的set或hash\_set hash\_set&lt;类型&gt;c   数据查找： c.find（elem）  //返回存在指向查找的对象或指向c.end（）迭代器 c.count（elem） //存在则返回1否则返回0   数据访问： c.begin（）  //返回指向第一个数据的迭代器 c.end（）  //指向迭代器中的最后一个数据的下一个位置 c.rbegin（）  //返回一个逆向集的第一个数据 c.rend（）  //返回一个逆向集的最后一个数据的下一个位置   插入数据： c.insert（elem）  //插入一个elem，返回pair&lt;iterator,bool&gt; c.insert（pos，elem）  //在pos位置插入一个elem数据，返回迭代器 c.insert（beg，end）  //在\[beg，end\]区间中的数据赋值给c，无返回值   删除数据： c.erase（pos）  //删除pos位置的数据，无返回值 c.earse（elem） //删除elem c.erase（beg,end） //删除\[beg，end\]区间的数据   其他： c.empty（）  //判断容器是否为空 c.max_size（）  //返回容器中最大数据的数量 c.size（）  //返回容器中实际数据的个数 c.swap（c2）  //将c1和c2数据进行交换 代码：
+```
+#include&lt;iostream&gt;
+#include&lt;set&gt;
+#include&lt;cstdlib&gt;
+#include&lt;time.h&gt;
+
+using namespace std;
+
+int main()
+{
+    set&lt;int&gt;a;  //创建一个大小为10容器
+    set&lt;int&gt;::iterator pos;
+    srand((unsigned)time(NULL));  //利用时间设置随机数种子
+    for(int i=0;i&lt;20;i++)
+        {
+            int t=rand()%100;
+            a.insert(t);
+        }
+    cout&lt;&lt;&quot;set当前数据有：&quot;&lt;&lt;a.size()&lt;&lt;&quot;个&quot;&lt;&lt;endl;
+    int t=a.count(5);
+    cout&lt;&lt;&quot;查找为5的元素：&quot;&lt;&lt;(t==1?&quot;存在&quot;:&quot;不存在&quot;)&lt;&lt;endl; //条件运算表达式语句
+    cout&lt;&lt;&quot;随机产生的数据为：&quot;&lt;&lt;endl;
+    for(pos=a.begin();pos!=a.end();pos++)
+        {
+            cout&lt;&lt;*pos&lt;&lt;&quot; &quot;;
+        }
+    cout&lt;&lt;endl;
+    a.insert(a.begin(),101); //  在尾部插入一个数据
+    for(pos=a.begin();pos!=a.end();pos++)
+        {
+            cout&lt;&lt;*pos&lt;&lt;&quot; &quot;;
+        }
+    cout&lt;&lt;endl;
+    a.erase(a.begin());  //删除头元素
+    for(pos=a.begin();pos!=a.end();pos++)
+        {
+            cout&lt;&lt;*pos&lt;&lt;&quot; &quot;;
+        }
+    cout&lt;&lt;endl;
+    cout&lt;&lt;&quot;判断set是否为空：&quot;&lt;&lt;(a.empty()==0?&quot;不为空&quot;:&quot;为空&quot;)&lt;&lt;endl;
+    return 0;
+}
+```
+实现： （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 在STL中，set是以红黑树（RB-tree）作为底层数据结构的，hash_set是以Hash tabl （哈希表）作为底层数据结构的。set可以在时间复杂度为O(logN)情况下插入、删除和查找数据。hash_set操作的时间复杂度则比较复杂，这取决于哈希函数和哈希表的负载情况。 set关联式容器。set作为一个容器也是用来存储同一数据类型的数据类型，并且能从一个数据集合中取出数据，在set中每个元素的值都唯一，而且系统能根据元素的值自动进行排序。应该注意的是set中数元素的值不能直接被改变。<strong>C++ STL中标准关联容器set, multiset, map, multimap内部采用的就是一种非常高效的平衡检索二叉树：红黑树，也成为RB树</strong>(Red-Black Tree)。RB树的统计性能要好于一般平衡二叉树，所以被STL选择作为了关联容器的内部结构。 set可以在时间复杂度为O(logN)情况下插入、删除和查找数据。 包含在set头文件中 #include 红黑树初步了解介绍请前往链接：<a href="https://blog.csdn.net/v_july_v/article/details/6105630" rel="noreferrer">https://blog.csdn.net/v_july_v/article/details/6105630</a> <a href="http://www.cnblogs.com/skywang12345/p/3245399.html" rel="noreferrer">http://www.cnblogs.com/skywang12345/p/3245399.html</a>   后面我也写一篇博文去介绍   函数 构造函数： set&lt;类型&gt;c  //创建一个空的set或hash_set hash_set&lt;类型&gt;c   数据查找： c.find（elem）  <a>//返回存在指向查找的对象或指向c.end</a>（）迭代器 c.count（elem） //存在则返回1否则返回0   数据访问： c.begin（）  //返回指向第一个数据的迭代器 c.end（）  //指向迭代器中的最后一个数据的下一个位置 c.rbegin（）  //返回一个逆向集的第一个数据 c.rend（）  //返回一个逆向集的最后一个数据的下一个位置   插入数据： c.insert（elem）  //插入一个elem，返回pair&lt;iterator,bool&gt; c.insert（pos，elem）  //在pos位置插入一个elem数据，返回迭代器 c.insert（beg，end）  //在[beg，end]区间中的数据赋值给c，无返回值   删除数据： c.erase（pos）  //删除pos位置的数据，无返回值 c.earse（elem） //删除elem c.erase（beg,end） //删除[beg，end]区间的数据   其他： c.empty（）  //判断容器是否为空 c.max_size（）  //返回容器中最大数据的数量 c.size（）  //返回容器中实际数据的个数 c.swap（c2）  //将c1和c2数据进行交换 代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;set&gt;<br>#include&lt;cstdlib&gt;<br>#include&lt;time.h&gt;<br><br>using namespace std;<br><br>int main()<br>{<br>    set&lt;int&gt;a;  //创建一个大小为10容器<br>    set&lt;int&gt;::iterator pos;<br>    srand((unsigned)time(NULL));  //利用时间设置随机数种子<br>    for(int i=0;i&lt;20;i++)<br>        {<br>            int t=rand()%100;<br>            a.insert(t);<br>        }<br>    cout&lt;&lt;"set当前数据有："&lt;&lt;a.size()&lt;&lt;"个"&lt;&lt;endl;<br>    int t=a.count(5);<br>    cout&lt;&lt;"查找为5的元素："&lt;&lt;(t==1?"存在":"不存在")&lt;&lt;endl; //条件运算表达式语句<br>    cout&lt;&lt;"随机产生的数据为："&lt;&lt;endl;<br>    for(pos=a.begin();pos!=a.end();pos++)<br>        {<br>            cout&lt;&lt;*pos&lt;&lt;" ";<br>        }<br>    cout&lt;&lt;endl;<br>    a.insert(a.begin(),101); //  在尾部插入一个数据<br>    for(pos=a.begin();pos!=a.end();pos++)<br>        {<br>            cout&lt;&lt;*pos&lt;&lt;" ";<br>        }<br>    cout&lt;&lt;endl;<br>    a.erase(a.begin());  //删除头元素<br>    for(pos=a.begin();pos!=a.end();pos++)<br>        {<br>            cout&lt;&lt;*pos&lt;&lt;" ";<br>        }<br>    cout&lt;&lt;endl;<br>    cout&lt;&lt;"判断set是否为空："&lt;&lt;(a.empty()==0?"不为空":"为空")&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>实现： <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=C%2FC%2B%2B">C/C++</a><a href="../../../../archive.html?tag=STL">STL</a><a href="../../../../archive.html?tag=set">set</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/05/14/stl-zhi-priority-queue-1/index.html">STL之priority_queue ↗</a><a href="../../../../2018/05/13/stl-zhi-heap-1/index.html">STL之heap ↗</a><a href="../../../../2018/05/09/stl-zhi-stack-xue-xi-1/index.html">STL之Stack学习 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

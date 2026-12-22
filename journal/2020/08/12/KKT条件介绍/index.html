@@ -1,0 +1,292 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>KKT条件介绍 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/08/12/KKT%E6%9D%A1%E4%BB%B6%E4%BB%8B%E7%BB%8D/">
+<meta name="description" content="KKT条件介绍 · KKT条件介绍 KKT是非线性规划领域的重要成果，它是判断某点是极值点的必要条件。对于凸规划，KKT条件就是充要条件了，只要满足就是一定是极值点，且一定得到是全局最优解。 问题模型 “等式约束+不等式约束” 优化问题。 设目标函数f(x)，不等式约束为g(x)和h(x)，此时的约束优化问题">
+<meta property="og:title" content="KKT条件介绍 · StriveZs 的研究手记">
+<meta property="og:description" content="KKT条件介绍 · KKT条件介绍 KKT是非线性规划领域的重要成果，它是判断某点是极值点的必要条件。对于凸规划，KKT条件就是充要条件了，只要满足就是一定是极值点，且一定得到是全局最优解。 问题模型 “等式约束+不等式约束” 优化问题。 设目标函数f(x)，不等式约束为g(x)和h(x)，此时的约束优化问题">
+<meta property="og:url" content="https://strivezs.com/2020/08/12/KKT%E6%9D%A1%E4%BB%B6%E4%BB%8B%E7%BB%8D/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="KKT条件介绍 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KKT条件介绍 · StriveZs 的研究手记">
+<meta name="twitter:description" content="KKT条件介绍 · KKT条件介绍 KKT是非线性规划领域的重要成果，它是判断某点是极值点的必要条件。对于凸规划，KKT条件就是充要条件了，只要满足就是一定是极值点，且一定得到是全局最优解。 问题模型 “等式约束+不等式约束” 优化问题。 设目标函数f(x)，不等式约束为g(x)和h(x)，此时的约束优化问题">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/08/12/KKT%E6%9D%A1%E4%BB%B6%E4%BB%8B%E7%BB%8D/","name":"KKT条件介绍 · StriveZs 的研究手记","description":"KKT条件介绍 · KKT条件介绍 KKT是非线性规划领域的重要成果，它是判断某点是极值点的必要条件。对于凸规划，KKT条件就是充要条件了，只要满足就是一定是极值点，且一定得到是全局最优解。 问题模型 “等式约束+不等式约束” 优化问题。 设目标函数f(x)，不等式约束为g(x)和h(x)，此时的约束优化问题","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"KKT条件介绍","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/08/12/KKT%E6%9D%A1%E4%BB%B6%E4%BB%8B%E7%BB%8D/","datePublished":"2020-08-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.08.12　 /　 </div><h1>KKT条件介绍</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="KKT条件介绍"># KKT条件介绍
+
+KKT是非线性规划领域的重要成果，它是判断某点是极值点的必要条件。对于凸规划，KKT条件就是充要条件了，只要满足就是一定是极值点，且一定得到是全局最优解。
+
+## 问题模型
+
+“等式约束+不等式约束” 优化问题。
+
+设目标函数f(x)，不等式约束为g(x)和h(x)，此时的约束优化问题描述如下：
+
+$ min\:\:\:\:f(x) $
+
+$ s.t.\:\:\:\:\:h_{j}(x)=0\:\:\:\:\:\:j=1,2,\dots,p $
+
+$ g_{k}(x)\leq 0\:\:\:\:\:\:j=1,2,\dots,q $
+
+我们定义不等式约束下的拉格朗日函数L, 则L表达式为:
+
+$ L(x,\lambda,\mu)=f(x)+\sum_{j=1}^{p}\lambda_{j} h_{j}(X)+\sum_{k=1}^{q}\mu_{k}g_{k}(x) $
+
+其中f(x)是目标函数，$h_{j}(x)$是第j个等式约束条件，$\lambda_{j}$ 是对应的约束系数，$g_{k}(x)$ 是不等式约束，$\mu_{k}$是对应的约束系数(松弛变量)。
+
+## 一点铺垫
+
+实质上，KKT条件描述的是：这个点已经是可行域的边界了，再走一点就不满足约束条件了。显然，最优解一定在可行域的边界上的。如下图例子所示:
+
+这张图的紫色区域就是四个不等式约束限定的可行域，如果求z=x+2y的最大值，结果当然是红星店取得最大值，总之极值点应该在可行域的边界，这在自变量多的高维可行域空间同样适用。
+
+## KKT到底是什么
+
+KKT条件就是说：如果一个点x是满足所有约束的极值点，那么该点x就要满足一下所有条件，即KKT条件:
+
+$ \nabla f(x)+\sum_{j=1}^{p}\lambda_{j}\nabla  h_{j}(X)+\sum_{k=1}^{q}\mu_{k}\nabla g_{k}(x)=0 $
+
+$ \mu_{k}\geq 0 $
+
+$ \mu_{k}g_{k}(x)=0 $
+
+$ h_{j}(x)=0 $
+
+$ g_{k}(x)\leq 0 $
+
+### 举例
+
+带有不等式约束的最优化问题通常可以表述为如下形式:
+
+$ min\: f(x) $
+
+$ s.t.\:\:\:\:\:g_{k}(x)\leq 0,k=1,2,\dots,q $
+
+给出一个具体的例子：
+
+$ min\:f(d_{1},d_{2})=d_{1}^{2}+d_{2}^{}-2 d_{2}+2 $
+
+$ s.t.\:\:\:\:\: d_{1}^{2}+d_{2}^{2}&lt;4 $
+
+#### 写出拉格朗日函数
+
+$ g(d_{1},d_{2},\lambda)=f(d_{1},d_{2})+\lambda (d_{1}^{2}+d_{2}^{2}-4) $
+
+λ是拉格朗日乘子(KKT乘子)，它的目的是能够将不等式约束变为等式约束，主要 λ&gt;=0。等式约束的拉格朗日乘子是不等于0即可的。
+
+#### 求偏导
+
+$ g(d_{1},d_{2},\lambda)= f(d_{1},d_{2})=d_{1}^{2}+d_{2}^{}-2 d_{2}+2+\lambda (d_{1}^{2}+d_{2}^{2}-4) $
+
+然后对该式子三个未知量分别求偏导,且令导数函数为0：
+
+$ 2d_{1}+2\lambda d_{1}=0 $
+
+$ 2d_{2}-2+2\lambda d_{2}=0 $
+
+$ d_{1}^{2}+d_{2}^{2}-4=0 $
+
+$ \lambda \geq 0 $
+
+#### 计算
+
+根据上面式子可以得出存在两种可能的情况：
+
+第一种情况：
+
+当lamda不等于0的时候，根据上面的式子可以得出 $d_{1}=0$，根据其他的式子可以得到 $d_{2}=+/-2$ ，然后无论 d2 = +2/-2，λ都不满足大于等于0的条件。因此不存在的。
+
+第二种情况：
+
+当λ等0的时候，根据上面的式子可以得出 $d_{1}=1,d_{2}=\sqrt{3}$。因此该式子是正确的。
+
+## 各种情况下的KKT条件
+
+### 等式约束下的KKT条件
+
+题目描述：
+
+$ minimize\:\:\:\:\:x^{T}x $
+
+$ s.t.\:\:\:\:\: Ax=b $
+
+拉格朗日函数:
+
+L(x,v)=x^{T}x+λ(Ax-b)
+
+KKT条件:
+
+$ \frac{\partial L(x,\lambda)}{\partial (x)}=0 $
+
+$ \lambda = 0 $  拉格朗日乘子在等式约束下等于0
+
+$ Ax=b $  等式约束条件
+
+### 不等式约束下的KKT条件
+
+题目描述：
+
+$ maximize\:\:\:\:\:f(x)=(x-3)^{3} $
+
+$ s.t.\:\:\:\:\: 1\leq x \leq 5 $
+
+等价于：要保证是min f(x)以及不等式约束要小于等于0
+
+$ minmize f(x)=-(x-3)^{3} $
+
+$ g_{1}(x)=1-x\leq 0 $
+
+$ g_{2}(x)=x-5\leq 0 $
+
+拉格朗日函数:
+
+$ L(x,\lambda_{1},\lambda_{2})=f(x)+\lambda_{1}g_{1}(x)+\lambda_{2}g_{2}(x)=-(x-3)^{3}+\lambda_{1}(1-x)+\lambda_{2}(x-5) $
+
+KKT条件:
+
+$ \frac{\partial L(x,\lambda_{1},\lambda_{2})}{\partial (x)}=-2(x-3)-\lambda_{1}+\lambda_{2}=0 $
+
+$\lambda_{1}g_{1}(x)=\lambda_{1}(1-x)=0$  不等式约束条件
+
+$\lambda_{2}g_{2}(x)=\lambda_{2}(x-5)=0$  不等式约束条件
+
+$g_{1}(x)\leq 0$  不等式约束条件
+
+$g_{2}(x)\leq 0$  不等式约束条件
+
+$\lambda_{1} \geq 0$  拉格朗日乘子在不等式约束下大于等于0
+
+$\lambda_{2} \geq 0$  拉格朗日乘子在等式约束下大于等于0
+
+### 等式约束和不等式约束结合的KKT条件
+
+题目描述：
+
+$ min\:\:\:\:f(x) $
+
+$ s.t.\:\:\:\:\:h_{j}(x)=0\:\:\:\:\:\:j=1,2,\dots,p $
+
+$ g_{k}(x)\leq 0\:\:\:\:\:\:j=1,2,\dots,q $
+
+拉格朗日函数：
+
+$ L(x,\lambda,\mu)=f(x)+\sum_{j=1}^{p}\lambda_{j} h_{j}(X)+\sum_{k=1}^{q}\mu_{k}g_{k}(x) $
+
+KKT条件：
+
+$ \nabla f(x)+\sum_{j=1}^{p}\lambda_{j}\nabla  h_{j}(X)+\sum_{k=1}^{q}\mu_{k}\nabla g_{k}(x)=0 $  对x求导等于0
+
+$ \mu_{k}\geq 0 $
+
+$ \mu_{k}g_{k}(x)=0 $
+
+$ h_{j}(x)=0 $
+
+$ g_{k}(x)\leq 0 $
+</textarea></div><article>
+
+
+
+
+
+  <h1><a></a>KKT条件介绍</h1>
+<p>KKT是非线性规划领域的重要成果，它是判断某点是极值点的必要条件。对于凸规划，KKT条件就是充要条件了，只要满足就是一定是极值点，且一定得到是全局最优解。</p>
+<h2><a></a>问题模型</h2>
+<p>“等式约束+不等式约束” 优化问题。</p>
+<p>设目标函数f(x)，不等式约束为g(x)和h(x)，此时的约束优化问题描述如下：</p>
+<p><math><semantics><mrow><mi>m</mi><mi>i</mi><mi>n</mi>    <mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></semantics></math></p>
+<p><math><semantics><mrow><mi>s</mi><mi>.</mi><mi>t</mi><mi>.</mi>     <msub><mi>h</mi><mi>j</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn>      <mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>p</mi></mrow></semantics></math></p>
+<p><math><semantics><mrow><msub><mi>g</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>≤</mo><mn>0</mn>      <mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>q</mi></mrow></semantics></math></p>
+<p>我们定义不等式约束下的拉格朗日函数L, 则L表达式为:</p>
+<p><math><semantics><mrow><mi>L</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>λ</mi><mo>,</mo><mi>μ</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><msub><mi>λ</mi><mi>j</mi></msub><msub><mi>h</mi><mi>j</mi></msub><mo>(</mo><mi>X</mi><mo>)</mo><mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>q</mi></munderover><msub><mi>μ</mi><mi>k</mi></msub><msub><mi>g</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></semantics></math></p>
+<p>其中f(x)是目标函数，<math><semantics><mrow><msub><mi>h</mi><mi>j</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></semantics></math>是第j个等式约束条件，<math><semantics><mrow><msub><mi>λ</mi><mi>j</mi></msub></mrow></semantics></math> 是对应的约束系数，<math><semantics><mrow><msub><mi>g</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></semantics></math> 是不等式约束，<math><semantics><mrow><msub><mi>μ</mi><mi>k</mi></msub></mrow></semantics></math>是对应的约束系数(松弛变量)。</p>
+<h2><a></a>一点铺垫</h2>
+<p>实质上，KKT条件描述的是：这个点已经是可行域的边界了，再走一点就不满足约束条件了。显然，最优解一定在可行域的边界上的。如下图例子所示:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://imgconvert.csdnimg.cn/aHR0cHM6Ly9naXRlZS5jb20venlwNTIxL3VwbG9hZF9pbWFnZS9yYXcvbWFzdGVyLzczOFZVTC5wbmc?x-oss-process=image/format,png" alt="figure.1"></p>
+<p>这张图的紫色区域就是四个不等式约束限定的可行域，如果求z=x+2y的最大值，结果当然是红星店取得最大值，总之极值点应该在可行域的边界，这在自变量多的高维可行域空间同样适用。</p>
+<h2><a></a>KKT到底是什么</h2>
+<p>KKT条件就是说：如果一个点x是满足所有约束的极值点，那么该点x就要满足一下所有条件，即KKT条件:</p>
+<p><math><semantics><mrow><mi>∇</mi><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><msub><mi>λ</mi><mi>j</mi></msub><mi>∇</mi><msub><mi>h</mi><mi>j</mi></msub><mo>(</mo><mi>X</mi><mo>)</mo><mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>q</mi></munderover><msub><mi>μ</mi><mi>k</mi></msub><mi>∇</mi><msub><mi>g</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p><math><semantics><mrow><msub><mi>μ</mi><mi>k</mi></msub><mo>≥</mo><mn>0</mn></mrow></semantics></math></p>
+<p><math><semantics><mrow><msub><mi>μ</mi><mi>k</mi></msub><msub><mi>g</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p><math><semantics><mrow><msub><mi>h</mi><mi>j</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p><math><semantics><mrow><msub><mi>g</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>≤</mo><mn>0</mn></mrow></semantics></math></p>
+<h3><a></a>举例</h3>
+<p>带有不等式约束的最优化问题通常可以表述为如下形式:</p>
+<p><math><semantics><mrow><mi>m</mi><mi>i</mi><mi>n</mi> <mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></semantics></math></p>
+<p><math><semantics><mrow><mi>s</mi><mi>.</mi><mi>t</mi><mi>.</mi>     <msub><mi>g</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>≤</mo><mn>0</mn><mo>,</mo><mi>k</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>q</mi></mrow></semantics></math></p>
+<p>给出一个具体的例子：</p>
+<p><math><semantics><mrow><mi>m</mi><mi>i</mi><mi>n</mi> <mi>f</mi><mo>(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo><msubsup><mi>d</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>d</mi><mn>2</mn><mrow></mrow></msubsup><mo>−</mo><mn>2</mn><msub><mi>d</mi><mn>2</mn></msub><mo>+</mo><mn>2</mn></mrow></semantics></math></p>
+<p><math><semantics><mrow><mi>s</mi><mi>.</mi><mi>t</mi><mi>.</mi>     <msubsup><mi>d</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>d</mi><mn>2</mn><mn>2</mn></msubsup><mo>&lt;</mo><mn>4</mn></mrow></semantics></math></p>
+<h4><a></a>写出拉格朗日函数</h4>
+<p><math><semantics><mrow><mi>g</mi><mo>(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo>,</mo><mi>λ</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo>)</mo><mo>+</mo><mi>λ</mi><mo>(</mo><msubsup><mi>d</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>d</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><mn>4</mn><mo>)</mo></mrow></semantics></math></p>
+<p>λ是拉格朗日乘子(KKT乘子)，它的目的是能够将不等式约束变为等式约束，主要 λ&gt;=0。等式约束的拉格朗日乘子是不等于0即可的。</p>
+<h4><a></a>求偏导</h4>
+<p><math><semantics><mrow><mi>g</mi><mo>(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo>,</mo><mi>λ</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo><msubsup><mi>d</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>d</mi><mn>2</mn><mrow></mrow></msubsup><mo>−</mo><mn>2</mn><msub><mi>d</mi><mn>2</mn></msub><mo>+</mo><mn>2</mn><mo>+</mo><mi>λ</mi><mo>(</mo><msubsup><mi>d</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>d</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><mn>4</mn><mo>)</mo></mrow></semantics></math></p>
+<p>然后对该式子三个未知量分别求偏导,且令导数函数为0：</p>
+<p><math><semantics><mrow><mn>2</mn><msub><mi>d</mi><mn>1</mn></msub><mo>+</mo><mn>2</mn><mi>λ</mi><msub><mi>d</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p><math><semantics><mrow><mn>2</mn><msub><mi>d</mi><mn>2</mn></msub><mo>−</mo><mn>2</mn><mo>+</mo><mn>2</mn><mi>λ</mi><msub><mi>d</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p><math><semantics><mrow><msubsup><mi>d</mi><mn>1</mn><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>d</mi><mn>2</mn><mn>2</mn></msubsup><mo>−</mo><mn>4</mn><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p><math><semantics><mrow><mi>λ</mi><mo>≥</mo><mn>0</mn></mrow></semantics></math></p>
+<h4><a></a>计算</h4>
+<p>根据上面式子可以得出存在两种可能的情况：</p>
+<p>第一种情况：<br>
+当lamda不等于0的时候，根据上面的式子可以得出 <math><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math>，根据其他的式子可以得到 <math><semantics><mrow><msub><mi>d</mi><mn>2</mn></msub><mo>=</mo><mo>+</mo><mi>/</mi><mo>−</mo><mn>2</mn></mrow></semantics></math> ，然后无论 d2 = +2/-2，λ都不满足大于等于0的条件。因此不存在的。</p>
+<p>第二种情况：<br>
+当λ等0的时候，根据上面的式子可以得出 <math><semantics><mrow><msub><mi>d</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>,</mo><msub><mi>d</mi><mn>2</mn></msub><mo>=</mo><msqrt><mn>3</mn></msqrt></mrow></semantics></math>。因此该式子是正确的。</p>
+<h2><a></a>各种情况下的KKT条件</h2>
+<h3><a></a>等式约束下的KKT条件</h3>
+<p><strong>题目描述</strong>：</p>
+<p><math><semantics><mrow><mi>m</mi><mi>i</mi><mi>n</mi><mi>i</mi><mi>m</mi><mi>i</mi><mi>z</mi><mi>e</mi>     <msup><mi>x</mi><mi>T</mi></msup><mi>x</mi></mrow></semantics></math></p>
+<p><math><semantics><mrow><mi>s</mi><mi>.</mi><mi>t</mi><mi>.</mi>     <mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow></semantics></math></p>
+<p><strong>拉格朗日函数</strong>:</p>
+<p>L(x,v)=x^{T}x+λ(Ax-b)</p>
+<p><strong>KKT条件</strong>:</p>
+<p><math><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>L</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>λ</mi><mo>)</mo></mrow><mrow><mi>∂</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p><math><semantics><mrow><mi>λ</mi><mo>=</mo><mn>0</mn></mrow></semantics></math>  拉格朗日乘子在等式约束下等于0</p>
+<p><math><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow></semantics></math>  等式约束条件</p>
+<h3><a></a>不等式约束下的KKT条件</h3>
+<p><strong>题目描述</strong>：</p>
+<p><math><semantics><mrow><mi>m</mi><mi>a</mi><mi>x</mi><mi>i</mi><mi>m</mi><mi>i</mi><mi>z</mi><mi>e</mi>     <mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><msup><mo>)</mo><mn>3</mn></msup></mrow></semantics></math></p>
+<p><math><semantics><mrow><mi>s</mi><mi>.</mi><mi>t</mi><mi>.</mi>     <mn>1</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>5</mn></mrow></semantics></math></p>
+<p>等价于：要保证是min f(x)以及不等式约束要小于等于0</p>
+<p><math><semantics><mrow><mi>m</mi><mi>i</mi><mi>n</mi><mi>m</mi><mi>i</mi><mi>z</mi><mi>e</mi><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>−</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><msup><mo>)</mo><mn>3</mn></msup></mrow></semantics></math></p>
+<p><math><semantics><mrow><msub><mi>g</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>≤</mo><mn>0</mn></mrow></semantics></math></p>
+<p><math><semantics><mrow><msub><mi>g</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>≤</mo><mn>0</mn></mrow></semantics></math></p>
+<p><strong>拉格朗日函数</strong>:</p>
+<p><math><semantics><mrow><mi>L</mi><mo>(</mo><mi>x</mi><mo>,</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>g</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><msub><mi>g</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>−</mo><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><msup><mo>)</mo><mn>3</mn></msup><mo>+</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>)</mo><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow></semantics></math></p>
+<p><strong>KKT条件</strong>:</p>
+<p><math><semantics><mrow><mfrac><mrow><mi>∂</mi><mi>L</mi><mo>(</mo><mi>x</mi><mo>,</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>,</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>)</mo></mrow><mrow><mi>∂</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac><mo>=</mo><mo>−</mo><mn>2</mn><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo><mo>−</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p><math><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>g</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>λ</mi><mn>1</mn></msub><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow></semantics></math>  不等式约束条件</p>
+<p><math><semantics><mrow><msub><mi>λ</mi><mn>2</mn></msub><msub><mi>g</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><msub><mi>λ</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>−</mo><mn>5</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></semantics></math>  不等式约束条件</p>
+<p><math><semantics><mrow><msub><mi>g</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>≤</mo><mn>0</mn></mrow></semantics></math>  不等式约束条件</p>
+<p><math><semantics><mrow><msub><mi>g</mi><mn>2</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>≤</mo><mn>0</mn></mrow></semantics></math>  不等式约束条件</p>
+<p><math><semantics><mrow><msub><mi>λ</mi><mn>1</mn></msub><mo>≥</mo><mn>0</mn></mrow></semantics></math>  拉格朗日乘子在不等式约束下大于等于0</p>
+<p><math><semantics><mrow><msub><mi>λ</mi><mn>2</mn></msub><mo>≥</mo><mn>0</mn></mrow></semantics></math>  拉格朗日乘子在等式约束下大于等于0</p>
+<h3><a></a>等式约束和不等式约束结合的KKT条件</h3>
+<p><strong>题目描述</strong>：</p>
+<p><math><semantics><mrow><mi>m</mi><mi>i</mi><mi>n</mi>    <mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo></mrow></semantics></math></p>
+<p><math><semantics><mrow><mi>s</mi><mi>.</mi><mi>t</mi><mi>.</mi>     <msub><mi>h</mi><mi>j</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn>      <mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>p</mi></mrow></semantics></math></p>
+<p><math><semantics><mrow><msub><mi>g</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>≤</mo><mn>0</mn>      <mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>,</mo><mi>q</mi></mrow></semantics></math></p>
+<p><strong>拉格朗日函数</strong>：</p>
+<p><math><semantics><mrow><mi>L</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>λ</mi><mo>,</mo><mi>μ</mi><mo>)</mo><mo>=</mo><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><msub><mi>λ</mi><mi>j</mi></msub><msub><mi>h</mi><mi>j</mi></msub><mo>(</mo><mi>X</mi><mo>)</mo><mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>q</mi></munderover><msub><mi>μ</mi><mi>k</mi></msub><msub><mi>g</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></semantics></math></p>
+<p><strong>KKT条件</strong>：</p>
+<p><math><semantics><mrow><mi>∇</mi><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>+</mo><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>p</mi></munderover><msub><mi>λ</mi><mi>j</mi></msub><mi>∇</mi><msub><mi>h</mi><mi>j</mi></msub><mo>(</mo><mi>X</mi><mo>)</mo><mo>+</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>q</mi></munderover><msub><mi>μ</mi><mi>k</mi></msub><mi>∇</mi><msub><mi>g</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow></semantics></math>  对x求导等于0</p>
+<p><math><semantics><mrow><msub><mi>μ</mi><mi>k</mi></msub><mo>≥</mo><mn>0</mn></mrow></semantics></math></p>
+<p><math><semantics><mrow><msub><mi>μ</mi><mi>k</mi></msub><msub><mi>g</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p><math><semantics><mrow><msub><mi>h</mi><mi>j</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow></semantics></math></p>
+<p><math><semantics><mrow><msub><mi>g</mi><mi>k</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>≤</mo><mn>0</mn></mrow></semantics></math></p>
+
+
+
+
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%95%B0%E5%AD%A6%E4%B8%8E%E4%BC%98%E5%8C%96">数学与优化</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2020/08/25/%E7%90%86%E8%A7%A3%E6%97%A0%E5%81%8F%E4%BC%B0%E8%AE%A1%E9%87%8F/index.html">理解无偏估计量 ↗</a><a href="../../../../2020/06/28/%E9%81%97%E4%BC%A0%E7%AE%97%E6%B3%95%EF%BC%88Genetic%20Algorithm%EF%BC%89/index.html">遗传算法（Genetic Algorithm） ↗</a><a href="../../../../2020/06/25/%E6%9E%81%E5%A4%A7%E4%BC%BC%E7%84%B6%E4%BC%B0%E8%AE%A1/index.html">极大似然估计 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

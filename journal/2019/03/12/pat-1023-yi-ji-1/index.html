@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1023（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1023-yi-ji-1/">
+<meta name="description" content="Pat_1023（乙级） · PAT。1023 组个最小数 （20 分） 原文地址 给定数字 0-9 各若干个。你可以以任意顺序排列这些数字，但必须全部使用。目标是使得最后得到的数尽可能小（注意 0 不能做首位）。例如：给定两个 0，两个 1，三个 5，一个 8，我们得到的最小的数就是 10015558。 现">
+<meta property="og:title" content="Pat_1023（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1023（乙级） · PAT。1023 组个最小数 （20 分） 原文地址 给定数字 0-9 各若干个。你可以以任意顺序排列这些数字，但必须全部使用。目标是使得最后得到的数尽可能小（注意 0 不能做首位）。例如：给定两个 0，两个 1，三个 5，一个 8，我们得到的最小的数就是 10015558。 现">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1023-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1023（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1023（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1023（乙级） · PAT。1023 组个最小数 （20 分） 原文地址 给定数字 0-9 各若干个。你可以以任意顺序排列这些数字，但必须全部使用。目标是使得最后得到的数尽可能小（注意 0 不能做首位）。例如：给定两个 0，两个 1，三个 5，一个 8，我们得到的最小的数就是 10015558。 现">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1023-yi-ji-1/","name":"Pat_1023（乙级） · StriveZs 的研究手记","description":"Pat_1023（乙级） · PAT。1023 组个最小数 （20 分） 原文地址 给定数字 0-9 各若干个。你可以以任意顺序排列这些数字，但必须全部使用。目标是使得最后得到的数尽可能小（注意 0 不能做首位）。例如：给定两个 0，两个 1，三个 5，一个 8，我们得到的最小的数就是 10015558。 现","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1023（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1023-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1023（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1023（乙级）"># Pat_1023（乙级）
+
+1023 组个最小数 （20 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805298269634560)
+
+给定数字 0-9 各若干个。你可以以任意顺序排列这些数字，但必须全部使用。目标是使得最后得到的数尽可能小（注意 0 不能做首位）。例如：给定两个 0，两个 1，三个 5，一个 8，我们得到的最小的数就是 10015558。 现给定数字，请编写程序输出能够组成的最小的数。
+
+### 输入格式：
+
+输入在一行中给出 10 个非负整数，顺序表示我们拥有数字 0、数字 1、……数字 9 的个数。整数间用一个空格分隔。10 个数字的总个数不超过 50，且至少拥有 1 个非 0 的数字。
+
+### 输出格式：
+
+在一行中输出能够组成的最小的数。
+
+### 输入样例：
+
+    2 2 0 0 0 3 0 0 1 0
+    
+
+### 输出样例：
+
+    10015558
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+
+bool cmp(char a,char b){
+    return a &lt; b;
+}
+
+int main(){
+    string sen = &quot;&quot;;
+    int t,index;
+    for(int i=0;i&lt;10;i++){
+        cin&gt;&gt;t;
+        for(int j=0;j&lt;t;j++){
+            sen += (i + &#x27;0&#x27;);
+        }
+    }
+    sort(sen.begin(),sen.end(),cmp);
+    index = sen.find\_first\_not_of(&#x27;0&#x27;);
+    char a = sen\[0\];
+    sen\[0\] = sen\[index\];
+    sen\[index\] = a;
+    cout&lt;&lt;sen&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1023 组个最小数 （20 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805298269634560" rel="noreferrer">原文地址</a></p>
+<p>给定数字 0-9 各若干个。你可以以任意顺序排列这些数字，但必须全部使用。目标是使得最后得到的数尽可能小（注意 0 不能做首位）。例如：给定两个 0，两个 1，三个 5，一个 8，我们得到的最小的数就是 10015558。 现给定数字，请编写程序输出能够组成的最小的数。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在一行中给出 10 个非负整数，顺序表示我们拥有数字 0、数字 1、……数字 9 的个数。整数间用一个空格分隔。10 个数字的总个数不超过 50，且至少拥有 1 个非 0 的数字。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中输出能够组成的最小的数。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>2 2 0 0 0 3 0 0 1 0
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>10015558
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br><br>bool cmp(char a,char b){<br>    return a &lt; b;<br>}<br><br>int main(){<br>    string sen = "";<br>    int t,index;<br>    for(int i=0;i&lt;10;i++){<br>        cin&gt;&gt;t;<br>        for(int j=0;j&lt;t;j++){<br>            sen += (i + '0');<br>        }<br>    }<br>    sort(sen.begin(),sen.end(),cmp);<br>    index = sen.find\_first\_not_of('0');<br>    char a = sen\[0\];<br>    sen\[0\] = sen\[index\];<br>    sen\[index\] = a;<br>    cout&lt;&lt;sen&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1024-yi-ji-1/index.html">Pat_1024（乙级） ↗</a><a href="../../../../2019/03/12/pat-1022-yi-ji-1/index.html">Pat_1022（乙级） ↗</a><a href="../../../../2019/03/12/pat-1025-yi-ji-1/index.html">Pat_1025（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

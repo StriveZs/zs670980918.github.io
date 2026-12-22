@@ -1,0 +1,275 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1034（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1034-yi-ji-1/">
+<meta name="description" content="Pat_1034（乙级） · PAT。1034 有理数四则运算 （20 分） 原文地址 本题要求编写程序，计算 2 个有理数的和、差、积、商。 ¶ 输入格式： 输入在一行中按照 a1/b1 a2/b2 的格式给出两个分数形式的有理数，其中分子和分母全是整型范围内的整数，负号只可能出现在分子前，分母不为 0。 ">
+<meta property="og:title" content="Pat_1034（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1034（乙级） · PAT。1034 有理数四则运算 （20 分） 原文地址 本题要求编写程序，计算 2 个有理数的和、差、积、商。 ¶ 输入格式： 输入在一行中按照 a1/b1 a2/b2 的格式给出两个分数形式的有理数，其中分子和分母全是整型范围内的整数，负号只可能出现在分子前，分母不为 0。 ">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1034-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1034（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1034（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1034（乙级） · PAT。1034 有理数四则运算 （20 分） 原文地址 本题要求编写程序，计算 2 个有理数的和、差、积、商。 ¶ 输入格式： 输入在一行中按照 a1/b1 a2/b2 的格式给出两个分数形式的有理数，其中分子和分母全是整型范围内的整数，负号只可能出现在分子前，分母不为 0。 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1034-yi-ji-1/","name":"Pat_1034（乙级） · StriveZs 的研究手记","description":"Pat_1034（乙级） · PAT。1034 有理数四则运算 （20 分） 原文地址 本题要求编写程序，计算 2 个有理数的和、差、积、商。 ¶ 输入格式： 输入在一行中按照 a1/b1 a2/b2 的格式给出两个分数形式的有理数，其中分子和分母全是整型范围内的整数，负号只可能出现在分子前，分母不为 0。 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1034（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1034-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1034（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1034（乙级）"># Pat_1034（乙级）
+
+1034 有理数四则运算 （20 分） [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805287624491008)
+
+本题要求编写程序，计算 2 个有理数的和、差、积、商。
+
+### 输入格式：
+
+输入在一行中按照 `a1/b1 a2/b2` 的格式给出两个分数形式的有理数，其中分子和分母全是整型范围内的整数，负号只可能出现在分子前，分母不为 0。
+
+### 输出格式：
+
+分别在 4 行中按照 `有理数1 运算符 有理数2 = 结果` 的格式顺序输出 2 个有理数的和、差、积、商。注意输出的每个有理数必须是该有理数的最简形式 `k a/b`，其中 `k` 是整数部分，`a/b` 是最简分数部分；若为负数，则须加括号；若除法分母为 0，则输出 `Inf`。题目保证正确的输出中没有超过整型范围的整数。
+
+### 输入样例 1：
+
+    2/3 -4/2
+    
+
+### 输出样例 1：
+
+    2/3 + (-2) = (-1 1/3)
+    2/3 - (-2) = 2 2/3
+    2/3 * (-2) = (-1 1/3)
+    2/3 / (-2) = (-1/3)
+    
+
+### 输入样例 2：
+
+    5/3 0/6
+    
+
+### 输出样例 2：
+
+    1 2/3 + 0 = 1 2/3
+    1 2/3 - 0 = 1 2/3
+    1 2/3 * 0 = 0
+    1 2/3 / 0 = Inf
+
+代码：（复杂版本）
+```
+//以下版本实现实在是太复杂了 所以不采用了
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+#include&lt;math.h&gt;
+#include&lt;algorithm&gt;
+
+using namespace std;
+
+int strToNum(string s1){
+    int len = s1.length();
+    int num = 0;
+    reverse(s1.begin(),s1.end());
+    while(len &gt; 0){
+        num += (s1\[len-1\] - &#x27;0&#x27;)*round(pow(10,len-1));
+        len--;
+    }
+    return num;
+}
+
+void numberOper(string s1,string s2,bool flag1,bool flag2){
+    int index1 = s1.find(&#x27;/&#x27;);
+    int index2 = s2.find(&#x27;/&#x27;);
+    int q1\_front,q1\_back,q2\_front,q2\_back;
+    int s1\_front,s1\_back,s2\_front,s2\_back;
+    if(flag1){
+        s1_front = strToNum(s1.substr(1,index1-1));
+    }
+    else{
+        s1_front = strToNum(s1.substr(0,index1));
+    }
+    s1_back = strToNum(s1.substr(index1+1,s1.length()));
+    if(flag2){
+        s2_front = strToNum(s2.substr(1,index2-1));
+    }
+    else{
+        s2_front = strToNum(s2.substr(0,index2));
+    }
+    s2_back = strToNum(s2.substr(index2+1,s2.length()));
+    //cout&lt;&lt;s1\_front&lt;&lt;&quot; &quot;&lt;&lt;s1\_back&lt;&lt;endl;
+    //cout&lt;&lt;s2\_front&lt;&lt;&quot; &quot;&lt;&lt;s2\_back&lt;&lt;endl;
+    int fenmu = s2\_back * s1\_back;
+    int s1\_fenzi = s1\_front * s2_back;
+    int s2\_fenzi = s2\_front * s1_back;
+    if(flag1){
+        s1\_fenzi = s1\_fenzi * -1;
+    }
+    if(flag2){
+        s2\_fenzi = s2\_fenzi * -1;
+    }
+    cout&lt;&lt;flag1&lt;&lt;flag2&lt;&lt;s1\_fenzi&lt;&lt;&quot; &quot;&lt;&lt;s2\_fenzi&lt;&lt;endl;
+    int fenzi = s1\_fenzi + s2\_fenzi;
+    bool flag3 = false;
+    if(fenzi &lt; 0){
+        flag3 = true;
+        fenzi = 0 - fenzi;
+    }
+    int jinwei = 0,yuwei = -1;
+    jinwei = fenzi/fenmu;
+    if(jinwei != 0){
+        yuwei = fenzi%fenmu;
+        fenzi = yuwei;
+    }
+    //cout&lt;&lt;fenzi&lt;&lt;endl;
+    if(fenmu%fenzi == 0){
+        fenmu = fenmu/fenzi;
+        fenzi = 1;
+    }
+    if(jinwei == 0){
+       cout&lt;&lt;fenzi&lt;&lt;&quot;/&quot;&lt;&lt;fenmu&lt;&lt;endl;
+    }
+    else{
+        if(flag3){
+            cout&lt;&lt;&quot;-&quot;;
+            cout&lt;&lt;jinwei&lt;&lt;&quot; &quot;&lt;&lt;fenzi&lt;&lt;&quot;/&quot;&lt;&lt;fenmu&lt;&lt;endl;
+        }
+    }
+}
+
+int main(){
+    string s1,s2;
+    cin&gt;&gt;s1&gt;&gt;s2;
+    bool flag1=false,flag2=false; //正负标志
+    if(s1\[0\] == &#x27;-&#x27;){
+        flag1 = true;
+    }
+    if(s2\[0\] == &#x27;-&#x27;){
+        flag2 = true;
+    }
+    numberOper(s1,s2,flag1,flag2);
+    return 0;
+}
+```
+由于上面的版本太过复杂所以不在采用了，下面是优化版本 代码：
+```
+#include&lt;iostream&gt;
+#include&lt;cstdio&gt;
+
+using namespace std;
+
+//求两个数的最大公约数
+long int huajian(long int a,long int b){
+    if(b == 0){
+        return a;
+    }
+    else{
+        return huajian(b,a%b);
+    }
+}
+
+//化简函数
+void simplf(long int fronts,long int backs){
+    bool flag = false;//是否为负数的分子判断
+    long int jinwei=0,yushu=-1;
+    if(backs == 0){
+        cout&lt;&lt;&quot;Inf&quot;;
+    }
+    else if(fronts == 0){
+        cout&lt;&lt;&quot;0&quot;;
+    }
+    else{
+        if(fronts &lt; 0){
+            flag = true;
+            fronts = 0 - fronts;
+        }
+        if(fronts &gt; backs){
+            jinwei = fronts / backs;
+            yushu = fronts % backs;
+            fronts = yushu;
+        }
+        long int gcd = huajian(fronts,backs);
+        fronts = fronts / gcd;
+        backs = backs / gcd;
+        if(flag){
+            cout&lt;&lt;&quot;(-&quot;;
+        }
+        if(jinwei != 0){
+            if(fronts == 0){
+                cout&lt;&lt;jinwei;
+            }
+            else{
+                cout&lt;&lt;jinwei&lt;&lt;&quot; &quot;;
+            }
+        }
+        if(fronts != 0){
+            cout&lt;&lt;fronts&lt;&lt;&quot;/&quot;&lt;&lt;backs;
+        }
+        if(flag){
+            cout&lt;&lt;&quot;)&quot;;
+        }
+    }
+}
+int main(){
+    long int t1\_front,t1\_back,t2\_front,t2\_back,result\_front,result\_back;
+    scanf(&quot;%ld/%ld %ld/%ld&quot;,&amp;t1\_front,&amp;t1\_back,&amp;t2\_front,&amp;t2\_back);
+    //加法
+    result\_front = t1\_front * t2\_back + t2\_front * t1_back;
+    result\_back = t2\_back * t1_back;
+    simplf(t1\_front,t1\_back);cout&lt;&lt;&quot; + &quot;;simplf(t2\_front,t2\_back);cout&lt;&lt;&quot; = &quot;;simplf(result\_front,result\_back);cout&lt;&lt;endl;
+    //减法
+    result\_front = t1\_front * t2\_back - t2\_front * t1_back;
+    result\_back = t2\_back * t1_back;
+    simplf(t1\_front,t1\_back);cout&lt;&lt;&quot; - &quot;;simplf(t2\_front,t2\_back);cout&lt;&lt;&quot; = &quot;;simplf(result\_front,result\_back);cout&lt;&lt;endl;
+    //乘法
+    result\_front = t1\_front * t2_front;
+    result\_back = t2\_back * t1_back;
+    simplf(t1\_front,t1\_back);cout&lt;&lt;&quot; * &quot;;simplf(t2\_front,t2\_back);cout&lt;&lt;&quot; = &quot;;simplf(result\_front,result\_back);cout&lt;&lt;endl;
+    //除法
+    bool flag = false;
+    if(t2_front&lt;0){
+        flag = true;
+        t2\_front = 0 - t2\_front;
+        t2\_back = t2\_back * -1;
+    }
+    result\_front = t1\_front * t2_back;
+    result\_back = t1\_back * t2_front;
+    if(flag){
+        t2\_back = 0 - t2\_back;
+        t2\_front = t2\_front * -1;
+    }
+    simplf(t1\_front,t1\_back);cout&lt;&lt;&quot; / &quot;;simplf(t2\_front,t2\_back);cout&lt;&lt;&quot; = &quot;;simplf(result\_front,result\_back);cout&lt;&lt;endl;
+    return 0;
+}
+```
+</textarea></div><article><p>1034 有理数四则运算 （20 分） <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805287624491008" rel="noreferrer">原文地址</a></p>
+<p>本题要求编写程序，计算 2 个有理数的和、差、积、商。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在一行中按照 <code>a1/b1 a2/b2</code> 的格式给出两个分数形式的有理数，其中分子和分母全是整型范围内的整数，负号只可能出现在分子前，分母不为 0。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>分别在 4 行中按照 <code>有理数1 运算符 有理数2 = 结果</code> 的格式顺序输出 2 个有理数的和、差、积、商。注意输出的每个有理数必须是该有理数的最简形式 <code>k a/b</code>，其中 <code>k</code> 是整数部分，<code>a/b</code> 是最简分数部分；若为负数，则须加括号；若除法分母为 0，则输出 <code>Inf</code>。题目保证正确的输出中没有超过整型范围的整数。</p>
+<h3><a>¶</a>输入样例 1：</h3>
+<pre><code>2/3 -4/2
+</code></pre>
+<h3><a>¶</a>输出样例 1：</h3>
+<pre><code>2/3 + (-2) = (-1 1/3)
+2/3 - (-2) = 2 2/3
+2/3 * (-2) = (-1 1/3)
+2/3 / (-2) = (-1/3)
+</code></pre>
+<h3><a>¶</a>输入样例 2：</h3>
+<pre><code>5/3 0/6
+</code></pre>
+<h3><a>¶</a>输出样例 2：</h3>
+<pre><code>1 2/3 + 0 = 1 2/3
+1 2/3 - 0 = 1 2/3
+1 2/3 * 0 = 0
+1 2/3 / 0 = Inf
+</code></pre>
+<p>代码：（复杂版本）</p>
+<figure><table><tr><td><pre>//以下版本实现实在是太复杂了 所以不采用了<br>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br>#include&lt;math.h&gt;<br>#include&lt;algorithm&gt;<br><br>using namespace std;<br><br>int strToNum(string s1){<br>    int len = s1.length();<br>    int num = 0;<br>    reverse(s1.begin(),s1.end());<br>    while(len &gt; 0){<br>        num += (s1\[len-1\] - '0')*round(pow(10,len-1));<br>        len--;<br>    }<br>    return num;<br>}<br><br>void numberOper(string s1,string s2,bool flag1,bool flag2){<br>    int index1 = s1.find('/');<br>    int index2 = s2.find('/');<br>    int q1\_front,q1\_back,q2\_front,q2\_back;<br>    int s1\_front,s1\_back,s2\_front,s2\_back;<br>    if(flag1){<br>        s1_front = strToNum(s1.substr(1,index1-1));<br>    }<br>    else{<br>        s1_front = strToNum(s1.substr(0,index1));<br>    }<br>    s1_back = strToNum(s1.substr(index1+1,s1.length()));<br>    if(flag2){<br>        s2_front = strToNum(s2.substr(1,index2-1));<br>    }<br>    else{<br>        s2_front = strToNum(s2.substr(0,index2));<br>    }<br>    s2_back = strToNum(s2.substr(index2+1,s2.length()));<br>    //cout&lt;&lt;s1\_front&lt;&lt;" "&lt;&lt;s1\_back&lt;&lt;endl;<br>    //cout&lt;&lt;s2\_front&lt;&lt;" "&lt;&lt;s2\_back&lt;&lt;endl;<br>    int fenmu = s2\_back * s1\_back;<br>    int s1\_fenzi = s1\_front * s2_back;<br>    int s2\_fenzi = s2\_front * s1_back;<br>    if(flag1){<br>        s1\_fenzi = s1\_fenzi * -1;<br>    }<br>    if(flag2){<br>        s2\_fenzi = s2\_fenzi * -1;<br>    }<br>    cout&lt;&lt;flag1&lt;&lt;flag2&lt;&lt;s1\_fenzi&lt;&lt;" "&lt;&lt;s2\_fenzi&lt;&lt;endl;<br>    int fenzi = s1\_fenzi + s2\_fenzi;<br>    bool flag3 = false;<br>    if(fenzi &lt; 0){<br>        flag3 = true;<br>        fenzi = 0 - fenzi;<br>    }<br>    int jinwei = 0,yuwei = -1;<br>    jinwei = fenzi/fenmu;<br>    if(jinwei != 0){<br>        yuwei = fenzi%fenmu;<br>        fenzi = yuwei;<br>    }<br>    //cout&lt;&lt;fenzi&lt;&lt;endl;<br>    if(fenmu%fenzi == 0){<br>        fenmu = fenmu/fenzi;<br>        fenzi = 1;<br>    }<br>    if(jinwei == 0){<br>       cout&lt;&lt;fenzi&lt;&lt;"/"&lt;&lt;fenmu&lt;&lt;endl;<br>    }<br>    else{<br>        if(flag3){<br>            cout&lt;&lt;"-";<br>            cout&lt;&lt;jinwei&lt;&lt;" "&lt;&lt;fenzi&lt;&lt;"/"&lt;&lt;fenmu&lt;&lt;endl;<br>        }<br>    }<br>}<br><br>int main(){<br>    string s1,s2;<br>    cin&gt;&gt;s1&gt;&gt;s2;<br>    bool flag1=false,flag2=false; //正负标志<br>    if(s1\[0\] == '-'){<br>        flag1 = true;<br>    }<br>    if(s2\[0\] == '-'){<br>        flag2 = true;<br>    }<br>    numberOper(s1,s2,flag1,flag2);<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p>由于上面的版本太过复杂所以不在采用了，下面是优化版本 代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;cstdio&gt;<br><br>using namespace std;<br><br>//求两个数的最大公约数<br>long int huajian(long int a,long int b){<br>    if(b == 0){<br>        return a;<br>    }<br>    else{<br>        return huajian(b,a%b);<br>    }<br>}<br><br>//化简函数<br>void simplf(long int fronts,long int backs){<br>    bool flag = false;//是否为负数的分子判断<br>    long int jinwei=0,yushu=-1;<br>    if(backs == 0){<br>        cout&lt;&lt;"Inf";<br>    }<br>    else if(fronts == 0){<br>        cout&lt;&lt;"0";<br>    }<br>    else{<br>        if(fronts &lt; 0){<br>            flag = true;<br>            fronts = 0 - fronts;<br>        }<br>        if(fronts &gt; backs){<br>            jinwei = fronts / backs;<br>            yushu = fronts % backs;<br>            fronts = yushu;<br>        }<br>        long int gcd = huajian(fronts,backs);<br>        fronts = fronts / gcd;<br>        backs = backs / gcd;<br>        if(flag){<br>            cout&lt;&lt;"(-";<br>        }<br>        if(jinwei != 0){<br>            if(fronts == 0){<br>                cout&lt;&lt;jinwei;<br>            }<br>            else{<br>                cout&lt;&lt;jinwei&lt;&lt;" ";<br>            }<br>        }<br>        if(fronts != 0){<br>            cout&lt;&lt;fronts&lt;&lt;"/"&lt;&lt;backs;<br>        }<br>        if(flag){<br>            cout&lt;&lt;")";<br>        }<br>    }<br>}<br>int main(){<br>    long int t1\_front,t1\_back,t2\_front,t2\_back,result\_front,result\_back;<br>    scanf("%ld/%ld %ld/%ld",&amp;t1\_front,&amp;t1\_back,&amp;t2\_front,&amp;t2\_back);<br>    //加法<br>    result\_front = t1\_front * t2\_back + t2\_front * t1_back;<br>    result\_back = t2\_back * t1_back;<br>    simplf(t1\_front,t1\_back);cout&lt;&lt;" + ";simplf(t2\_front,t2\_back);cout&lt;&lt;" = ";simplf(result\_front,result\_back);cout&lt;&lt;endl;<br>    //减法<br>    result\_front = t1\_front * t2\_back - t2\_front * t1_back;<br>    result\_back = t2\_back * t1_back;<br>    simplf(t1\_front,t1\_back);cout&lt;&lt;" - ";simplf(t2\_front,t2\_back);cout&lt;&lt;" = ";simplf(result\_front,result\_back);cout&lt;&lt;endl;<br>    //乘法<br>    result\_front = t1\_front * t2_front;<br>    result\_back = t2\_back * t1_back;<br>    simplf(t1\_front,t1\_back);cout&lt;&lt;" * ";simplf(t2\_front,t2\_back);cout&lt;&lt;" = ";simplf(result\_front,result\_back);cout&lt;&lt;endl;<br>    //除法<br>    bool flag = false;<br>    if(t2_front&lt;0){<br>        flag = true;<br>        t2\_front = 0 - t2\_front;<br>        t2\_back = t2\_back * -1;<br>    }<br>    result\_front = t1\_front * t2_back;<br>    result\_back = t1\_back * t2_front;<br>    if(flag){<br>        t2\_back = 0 - t2\_back;<br>        t2\_front = t2\_front * -1;<br>    }<br>    simplf(t1\_front,t1\_back);cout&lt;&lt;" / ";simplf(t2\_front,t2\_back);cout&lt;&lt;" = ";simplf(result\_front,result\_back);cout&lt;&lt;endl;<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-yi-ji-1/index.html">Pat_1035（乙级） ↗</a><a href="../../../../2019/03/12/pat-1033-yi-ji-1/index.html">Pat_1033（乙级） ↗</a><a href="../../../../2019/03/12/pat-1036-yi-ji-1/index.html">Pat_1036（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

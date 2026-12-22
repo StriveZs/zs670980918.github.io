@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>机器学习之决策树（四） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/04/19/ji-qi-xue-xi-zhi-jue-ce-shu-si-1/">
+<meta name="description" content="机器学习之决策树（四） · 机器学习、算法、Decision Tree。查看原文配图（旧图床）↗ 使用matplotlib绘制决策树： 构造注解树： 首先要得到树的子节点数目和树的深度 都是通过递归得到的 首先是递归得到树的叶子结点数目： #深度递归遍历获取树的叶节点数目 def getNumLeafs(my">
+<meta property="og:title" content="机器学习之决策树（四） · StriveZs 的研究手记">
+<meta property="og:description" content="机器学习之决策树（四） · 机器学习、算法、Decision Tree。查看原文配图（旧图床）↗ 使用matplotlib绘制决策树： 构造注解树： 首先要得到树的子节点数目和树的深度 都是通过递归得到的 首先是递归得到树的叶子结点数目： #深度递归遍历获取树的叶节点数目 def getNumLeafs(my">
+<meta property="og:url" content="https://strivezs.com/2018/04/19/ji-qi-xue-xi-zhi-jue-ce-shu-si-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="机器学习之决策树（四） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="机器学习之决策树（四） · StriveZs 的研究手记">
+<meta name="twitter:description" content="机器学习之决策树（四） · 机器学习、算法、Decision Tree。查看原文配图（旧图床）↗ 使用matplotlib绘制决策树： 构造注解树： 首先要得到树的子节点数目和树的深度 都是通过递归得到的 首先是递归得到树的叶子结点数目： #深度递归遍历获取树的叶节点数目 def getNumLeafs(my">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/04/19/ji-qi-xue-xi-zhi-jue-ce-shu-si-1/","name":"机器学习之决策树（四） · StriveZs 的研究手记","description":"机器学习之决策树（四） · 机器学习、算法、Decision Tree。查看原文配图（旧图床）↗ 使用matplotlib绘制决策树： 构造注解树： 首先要得到树的子节点数目和树的深度 都是通过递归得到的 首先是递归得到树的叶子结点数目： #深度递归遍历获取树的叶节点数目 def getNumLeafs(my","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"机器学习之决策树（四）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/04/19/ji-qi-xue-xi-zhi-jue-ce-shu-si-1/","datePublished":"2018-04-19"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.04.19　 /　 机器学习 · 算法 · Decision Tree</div><h1>机器学习之决策树（四）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="机器学习之决策树（四）"># 机器学习之决策树（四）
+
+（旧站配图链接已移除） 使用matplotlib绘制决策树： 构造注解树： 首先要得到树的子节点数目和树的深度 都是通过递归得到的 首先是递归得到树的叶子结点数目：
+```
+#深度递归遍历获取树的叶节点数目
+def getNumLeafs(myTree):
+    numLeafs = 0
+    firstStr = list(myTree.keys())\[0\]  #得到字典的第一个键值
+    secondDict = myTree\[firstStr\] ##得到键值对应的值（子字典）
+    for key in secondDict.keys():
+        #判断得到的数据是否为字典
+        if type(secondDict\[key\]).\_\_name\_\_ == &#x27;dict&#x27;:  #如果仍为字典类型 则进行再次的深度递归遍历 访问他的子节点（子字典）
+            numLeafs += getNumLeafs(secondDict\[key\])
+        else:
+            numLeafs +=1 #如果访问的类型不是字典 则证明已经访问到了一个具体的值 则进行节点数+1
+    return numLeafs
+
+  如果想要详细的了解过程，可以用过Debug来查看值   然后是递归得到树的层数：
+
+#获得树的层数
+def getTreeDepth(myTree):
+    maxDepth = 0  #初始化最大深度
+    firstStr = list(myTree.keys())\[0\]  #得到字典的第一个键值
+    secondDict = myTree\[firstStr\] #得到键值对应的值（子字典）
+    for key in secondDict.keys():
+        #判断得到的数据是否为字典
+        if type(secondDict\[key\]).\_\_name\_\_ == &#x27;dict&#x27;:  #如果仍为字典类型 则进行再次的深度递归遍历 访问他的子节点（子字典）
+            thisDepth = 1 + getTreeDepth(secondDict\[key\])
+        else:
+            thisDepth = 1 #如果遇到叶子节点则返回
+        if thisDepth &gt; maxDepth:
+            maxDepth = thisDepth
+    return maxDepth
+
+  使用以之前创建的树为例子： （旧站配图链接已移除）（旧站配图链接已移除） 结果：（旧站配图链接已移除） （旧站配图链接已移除） 绘制决策树： 要使用到上面的函数getNumLeafs（得到树的叶子结点），getTreeDepth（得到树的层数） 具体形式：
+
+trees.getNumLeafs(myTree)
+trees.getTreeDepth(myTree)
+
+绘制带注解的箭头：
+
+#绘制带箭头的注解
+def plotNode(nodeTxt,centerPt,parentPt,nodeType):
+    createPlot.ax1.annotate(nodeTxt,xy=parentPt,xycoords=&#x27;axes fraction&#x27;,xytext=centerPt,\
+                            textcoords=&#x27;axes fraction&#x27;,va=&quot;center&quot;,ha=&quot;center&quot;,\
+                            bbox=nodeType,arrowprops=arrow_args)
+
+  在父子结点间填充信息：
+
+#在父子结点间填充信息
+def plotMidText(cntrPt,parentPt,txtString):
+    xMid = (parentPt\[0\] - cntrPt\[0\]) / 2.0 + cntrPt\[0\]
+    yMid = (parentPt\[1\] - cntrPt\[1\]) / 2.0 + cntrPt\[1\]
+    createPlot.ax1.text(xMid,yMid,txtString)
+
+  得到绘制树的相关数据：
+
+#plotTree函数
+def plotTree(myTree,parentPt,nodeTxt):
+    numLeafs = getNumLeafs(myTree)
+    depth = getTreeDepth(myTree)
+    firstStr = myTree.keys()\[0\]
+    cntrPt = (plotTree.xOff + (1.0 + float(numLeafs)) / 2.0 / plotTree.totalW,plotTree.yOff)
+    plotMidText(cntrPt,parentPt,nodeTxt)
+    plotNode(firstStr,cntrPt,parentPt,decisionNode)
+    secondDict = myTree\[firstStr\]
+    plotTree.xOff = plotTree.yOff - 1.0 / plotTree.totalD
+    for key in secondDict.keys():
+        if type(secondDict\[key\]).\_\_name\_\_ == &#x27;dict&#x27;:
+            plotTree(secondDict\[key\],cntrPt,str(key))
+        else:
+            plotTree.xOff = plotTree.xOff + 1.0 / plotTree.toatlW
+            plotNode(secondDict\[key\],(plotTree.xOff,plotTree.yOff),cntrPt,leafNode)
+            plotMidText((plotTree.xOff,plotTree.yOff),cntrPt,leafNode)
+    plotTree.yOff = plotTree.yOff + 1.0 / plotTree.totalD
+
+  绘制树：
+
+def createPlot(inTree):
+    fig = plt.figure(1,facecolor=&#x27;white&#x27;)
+    fig.clf()
+    axprops = dict(xticks=\[\],ticks=\[\])
+    createPlot.ax1 = plt.subplot(111,frameon=False,**axprops)
+    plotTree.totalW = float(getNumLeafs(inTree))
+    plotTree.totalD = float(getTreeDepth(inTree))
+    plotTree.xOff = -0.5 / plotTree.totalW;plotTree.yOff = 1.0;
+    plotTree(inTree,(0.5,1.0),&#x27;&#x27;)
+    plt.show()
+
+  两个测试字典（树）：
+
+#示例的两个字典
+def retrieveTree(i):
+    listOfTree = \[{&#x27;no surfacing&#x27;:{0:&#x27;no&#x27;,1:{&#x27;flippers&#x27;:{0:&#x27;no&#x27;,1:&#x27;yes&#x27;}}}},
+                  {&#x27;no surfacing&#x27;:{0:&#x27;no&#x27;,1:{&#x27;flippers&#x27;:{0:{&#x27;head&#x27;:{0:&#x27;no&#x27;,1:&#x27;yes&#x27;}},1:&#x27;no&#x27;}}}}
+                  \]
+    return listOfTree\[i\]
+```
+  效果图： （旧站配图链接已移除）（旧站配图链接已移除）   End！
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 使用matplotlib绘制决策树： 构造注解树： 首先要得到树的子节点数目和树的深度 都是通过递归得到的 首先是递归得到树的叶子结点数目：</p>
+<figure><table><tr><td><pre>#深度递归遍历获取树的叶节点数目<br>def getNumLeafs(myTree):<br>    numLeafs = 0<br>    firstStr = list(myTree.keys())\[0\]  #得到字典的第一个键值<br>    secondDict = myTree\[firstStr\] ##得到键值对应的值（子字典）<br>    for key in secondDict.keys():<br>        #判断得到的数据是否为字典<br>        if type(secondDict\[key\]).\_\_name\_\_ == 'dict':  #如果仍为字典类型 则进行再次的深度递归遍历 访问他的子节点（子字典）<br>            numLeafs += getNumLeafs(secondDict\[key\])<br>        else:<br>            numLeafs +=1 #如果访问的类型不是字典 则证明已经访问到了一个具体的值 则进行节点数+1<br>    return numLeafs<br><br>  如果想要详细的了解过程，可以用过Debug来查看值   然后是递归得到树的层数：<br><br>#获得树的层数<br>def getTreeDepth(myTree):<br>    maxDepth = 0  #初始化最大深度<br>    firstStr = list(myTree.keys())\[0\]  #得到字典的第一个键值<br>    secondDict = myTree\[firstStr\] #得到键值对应的值（子字典）<br>    for key in secondDict.keys():<br>        #判断得到的数据是否为字典<br>        if type(secondDict\[key\]).\_\_name\_\_ == 'dict':  #如果仍为字典类型 则进行再次的深度递归遍历 访问他的子节点（子字典）<br>            thisDepth = 1 + getTreeDepth(secondDict\[key\])<br>        else:<br>            thisDepth = 1 #如果遇到叶子节点则返回<br>        if thisDepth &gt; maxDepth:<br>            maxDepth = thisDepth<br>    return maxDepth<br><br>  使用以之前创建的树为例子： （旧站配图链接已移除）（旧站配图链接已移除） 结果：（旧站配图链接已移除） （旧站配图链接已移除） 绘制决策树： 要使用到上面的函数getNumLeafs（得到树的叶子结点），getTreeDepth（得到树的层数） 具体形式：<br><br>trees.getNumLeafs(myTree)<br>trees.getTreeDepth(myTree)<br><br>绘制带注解的箭头：<br><br>#绘制带箭头的注解<br>def plotNode(nodeTxt,centerPt,parentPt,nodeType):<br>    createPlot.ax1.annotate(nodeTxt,xy=parentPt,xycoords='axes fraction',xytext=centerPt,\<br>                            textcoords='axes fraction',va="center",ha="center",\<br>                            bbox=nodeType,arrowprops=arrow_args)<br><br>  在父子结点间填充信息：<br><br>#在父子结点间填充信息<br>def plotMidText(cntrPt,parentPt,txtString):<br>    xMid = (parentPt\[0\] - cntrPt\[0\]) / 2.0 + cntrPt\[0\]<br>    yMid = (parentPt\[1\] - cntrPt\[1\]) / 2.0 + cntrPt\[1\]<br>    createPlot.ax1.text(xMid,yMid,txtString)<br><br>  得到绘制树的相关数据：<br><br>#plotTree函数<br>def plotTree(myTree,parentPt,nodeTxt):<br>    numLeafs = getNumLeafs(myTree)<br>    depth = getTreeDepth(myTree)<br>    firstStr = myTree.keys()\[0\]<br>    cntrPt = (plotTree.xOff + (1.0 + float(numLeafs)) / 2.0 / plotTree.totalW,plotTree.yOff)<br>    plotMidText(cntrPt,parentPt,nodeTxt)<br>    plotNode(firstStr,cntrPt,parentPt,decisionNode)<br>    secondDict = myTree\[firstStr\]<br>    plotTree.xOff = plotTree.yOff - 1.0 / plotTree.totalD<br>    for key in secondDict.keys():<br>        if type(secondDict\[key\]).\_\_name\_\_ == 'dict':<br>            plotTree(secondDict\[key\],cntrPt,str(key))<br>        else:<br>            plotTree.xOff = plotTree.xOff + 1.0 / plotTree.toatlW<br>            plotNode(secondDict\[key\],(plotTree.xOff,plotTree.yOff),cntrPt,leafNode)<br>            plotMidText((plotTree.xOff,plotTree.yOff),cntrPt,leafNode)<br>    plotTree.yOff = plotTree.yOff + 1.0 / plotTree.totalD<br><br>  绘制树：<br><br>def createPlot(inTree):<br>    fig = plt.figure(1,facecolor='white')<br>    fig.clf()<br>    axprops = dict(xticks=\[\],ticks=\[\])<br>    createPlot.ax1 = plt.subplot(111,frameon=False,**axprops)<br>    plotTree.totalW = float(getNumLeafs(inTree))<br>    plotTree.totalD = float(getTreeDepth(inTree))<br>    plotTree.xOff = -0.5 / plotTree.totalW;plotTree.yOff = 1.0;<br>    plotTree(inTree,(0.5,1.0),'')<br>    plt.show()<br><br>  两个测试字典（树）：<br><br>#示例的两个字典<br>def retrieveTree(i):<br>    listOfTree = \[{'no surfacing':{0:'no',1:{'flippers':{0:'no',1:'yes'}}}},<br>                  {'no surfacing':{0:'no',1:{'flippers':{0:{'head':{0:'no',1:'yes'}},1:'no'}}}}<br>                  \]<br>    return listOfTree\[i\]<br></pre></td></tr></table></figure>
+<p>效果图： <span class="oldimage">（旧站配图链接已移除）</span><span class="oldimage">（旧站配图链接已移除）</span>   End！</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a href="../../../../archive.html?tag=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a href="../../../../archive.html?tag=%E7%AE%97%E6%B3%95">算法</a><a href="../../../../archive.html?tag=Decision%20Tree">Decision Tree</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/15/ji-qi-xue-xi-zhi-jue-ce-shu-er-1/index.html">机器学习之决策树（二） ↗</a><a href="../../../../2018/04/16/ji-qi-xue-xi-zhi-jue-ce-shu-san-1/index.html">机器学习之决策树（三） ↗</a><a href="../../../../2018/04/13/ji-qi-xue-xi-zhi-jue-ce-shu-yi-1/index.html">机器学习之决策树（一） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.119 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/05/26/LeetCode%E7%AC%AC119%E9%A2%98/">
+<meta name="description" content="LeetCode No.119 · 编程、LeetCode、OJ。LeetCode第119题—杨辉三角II 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个非负索引 k，其中 k ≤ 33，返回杨辉三角的第 k 行。 在杨辉三角中，每个数是它左上方和右上方的数的">
+<meta property="og:title" content="LeetCode No.119 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.119 · 编程、LeetCode、OJ。LeetCode第119题—杨辉三角II 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个非负索引 k，其中 k ≤ 33，返回杨辉三角的第 k 行。 在杨辉三角中，每个数是它左上方和右上方的数的">
+<meta property="og:url" content="https://strivezs.com/2021/05/26/LeetCode%E7%AC%AC119%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.119 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.119 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.119 · 编程、LeetCode、OJ。LeetCode第119题—杨辉三角II 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个非负索引 k，其中 k ≤ 33，返回杨辉三角的第 k 行。 在杨辉三角中，每个数是它左上方和右上方的数的">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/05/26/LeetCode%E7%AC%AC119%E9%A2%98/","name":"LeetCode No.119 · StriveZs 的研究手记","description":"LeetCode No.119 · 编程、LeetCode、OJ。LeetCode第119题—杨辉三角II 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个非负索引 k，其中 k ≤ 33，返回杨辉三角的第 k 行。 在杨辉三角中，每个数是它左上方和右上方的数的","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.119","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/05/26/LeetCode%E7%AC%AC119%E9%A2%98/","datePublished":"2021-05-26"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.05.26　 /　 编程 · LeetCode · OJ</div><h1>LeetCode No.119</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.119"># LeetCode No.119
+
+# LeetCode第119题—杨辉三角II
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给定一个非负索引 k，其中 k ≤ 33，返回杨辉三角的第 k 行。
+
+![fiogure.1](https://upload.wikimedia.org/wikipedia/commons/0/0d/PascalTriangleAnimated2.gif)
+
+在杨辉三角中，每个数是它左上方和右上方的数的和。
+```
+示例:
+
+输入: 3
+输出: [1,3,3,1]
+```
+
+## 代码
+```
+class Solution(object):
+    res = []  # 全局结果
+
+    # fixme: 递归分治生成数组
+    def genrate_iList(self, pre_list, depth, goal_depth):
+        &quot;&quot;&quot;
+        采用递归分治的方法来生成每一层的数组
+        :param pre_list: List 上一层生成的数组
+        :param depth: Int 当前深度
+        :param goal_depth: Int 目标深度
+        :return:
+        &quot;&quot;&quot;
+        if depth == goal_depth + 1:
+            return
+        temp = []
+        temp.append(1)
+        for i in range(len(pre_list) - 1):
+            temp.append(pre_list[i] + pre_list[i + 1])
+        temp.append(1)
+        self.res.append(temp)
+
+        # 递归调用
+        self.genrate_iList(temp, depth + 1, goal_depth)
+
+    def getRow(self, numRows):
+        &quot;&quot;&quot;
+        :type numRows: int
+        :rtype: List[List[int]]
+
+        核心思想：
+            由于每个值都是它上面两个值的加和，因此考虑为分治问题
+            考虑还是使用递归的方法，因此每次传入的数组就是上一次递归生成的数组.
+        &quot;&quot;&quot;
+        self.res = []
+        if numRows == 0:
+            return self.res
+        self.res.append([1])
+        if numRows == 1:
+            return self.res
+        self.res.append([1, 1])
+        if numRows == 2:
+            return self.res
+        self.genrate_iList([1, 1], 3, numRows+1)
+        return self.res[-1]
+```
+</textarea></div><article><h1>LeetCode第119题—杨辉三角II</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个非负索引 k，其中 k ≤ 33，返回杨辉三角的第 k 行。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/0/0d/PascalTriangleAnimated2.gif" alt="fiogure.1"></p>
+<p>在杨辉三角中，每个数是它左上方和右上方的数的和。</p>
+<figure><table><tr><td><pre>示例:<br><br>输入: 3<br>输出: [1,3,3,1]<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>class Solution(object):<br>    res = []  # 全局结果<br><br>    # fixme: 递归分治生成数组<br>    def genrate_iList(self, pre_list, depth, goal_depth):<br>        """<br>        采用递归分治的方法来生成每一层的数组<br>        :param pre_list: List 上一层生成的数组<br>        :param depth: Int 当前深度<br>        :param goal_depth: Int 目标深度<br>        :return:<br>        """<br>        if depth == goal_depth + 1:<br>            return<br>        temp = []<br>        temp.append(1)<br>        for i in range(len(pre_list) - 1):<br>            temp.append(pre_list[i] + pre_list[i + 1])<br>        temp.append(1)<br>        self.res.append(temp)<br><br>        # 递归调用<br>        self.genrate_iList(temp, depth + 1, goal_depth)<br><br>    def getRow(self, numRows):<br>        """<br>        :type numRows: int<br>        :rtype: List[List[int]]<br><br>        核心思想：<br>            由于每个值都是它上面两个值的加和，因此考虑为分治问题<br>            考虑还是使用递归的方法，因此每次传入的数组就是上一次递归生成的数组.<br>        """<br>        self.res = []<br>        if numRows == 0:<br>            return self.res<br>        self.res.append([1])<br>        if numRows == 1:<br>            return self.res<br>        self.res.append([1, 1])<br>        if numRows == 2:<br>            return self.res<br>        self.genrate_iList([1, 1], 3, numRows+1)<br>        return self.res[-1]<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/05/27/LeetCode%E7%AC%AC120%E9%A2%98/index.html">LeetCode No.120 ↗</a><a href="../../../../2021/05/24/LeetCode%E7%AC%AC118%E9%A2%98/index.html">LeetCode No.118 ↗</a><a href="../../../../2021/05/28/LeetCode%E7%AC%AC121%E9%A2%98/index.html">LeetCode No.121 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

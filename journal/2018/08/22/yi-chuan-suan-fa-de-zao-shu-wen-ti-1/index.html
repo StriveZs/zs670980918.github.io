@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>遗传算法的早熟问题 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/08/22/yi-chuan-suan-fa-de-zao-shu-wen-ti-1/">
+<meta name="description" content="遗传算法的早熟问题 · 遗传算法、优化算法。查看原文配图（旧图床）↗ 遗传算法的早熟问题 遗传算法是一种借鉴生物界自然选择和进化机制发展起来的高度并行、随机、自适应的全局优化概率搜索算法。由于优化时不依赖于梯度，具有很强的鲁棒性和全局搜索能力，因此，被广泛应用于机器学习、模式识别、数学规划等领域。然而，随着遗">
+<meta property="og:title" content="遗传算法的早熟问题 · StriveZs 的研究手记">
+<meta property="og:description" content="遗传算法的早熟问题 · 遗传算法、优化算法。查看原文配图（旧图床）↗ 遗传算法的早熟问题 遗传算法是一种借鉴生物界自然选择和进化机制发展起来的高度并行、随机、自适应的全局优化概率搜索算法。由于优化时不依赖于梯度，具有很强的鲁棒性和全局搜索能力，因此，被广泛应用于机器学习、模式识别、数学规划等领域。然而，随着遗">
+<meta property="og:url" content="https://strivezs.com/2018/08/22/yi-chuan-suan-fa-de-zao-shu-wen-ti-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="遗传算法的早熟问题 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="遗传算法的早熟问题 · StriveZs 的研究手记">
+<meta name="twitter:description" content="遗传算法的早熟问题 · 遗传算法、优化算法。查看原文配图（旧图床）↗ 遗传算法的早熟问题 遗传算法是一种借鉴生物界自然选择和进化机制发展起来的高度并行、随机、自适应的全局优化概率搜索算法。由于优化时不依赖于梯度，具有很强的鲁棒性和全局搜索能力，因此，被广泛应用于机器学习、模式识别、数学规划等领域。然而，随着遗">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/08/22/yi-chuan-suan-fa-de-zao-shu-wen-ti-1/","name":"遗传算法的早熟问题 · StriveZs 的研究手记","description":"遗传算法的早熟问题 · 遗传算法、优化算法。查看原文配图（旧图床）↗ 遗传算法的早熟问题 遗传算法是一种借鉴生物界自然选择和进化机制发展起来的高度并行、随机、自适应的全局优化概率搜索算法。由于优化时不依赖于梯度，具有很强的鲁棒性和全局搜索能力，因此，被广泛应用于机器学习、模式识别、数学规划等领域。然而，随着遗","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"遗传算法的早熟问题","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/08/22/yi-chuan-suan-fa-de-zao-shu-wen-ti-1/","datePublished":"2018-08-22"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.08.22　 /　 遗传算法 · 优化算法</div><h1>遗传算法的早熟问题</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="遗传算法的早熟问题"># 遗传算法的早熟问题
+
+（旧站配图链接已移除） **遗传算法的早熟问题** **遗传算法是一种借鉴生物界自然选择和进化机制发展起来的高度并行、随机、自适应的全局优化概率搜索算法。由于优化时不依赖于梯度，具有很强的鲁棒性和全局搜索能力，因此，被广泛应用于机器学习、模式识别、数学规划等领域。然而，随着遗传算法的广泛应用以及研究的深入，其诸多缺陷与不足也暴露出来，早熟收敛正是其中的一大问题。** 未成熟收敛是遗传算法中不可忽视的现象，主要表现在群体中的所有个体趋于同一状态而停止进化（也就是过早收敛），算法最终不能给出令人满意的解。未成熟收敛的发生主要和下列几个方面有关：
+
+*   选择操作是根据当前群体中个体的适应度值所决定的概率进行的，当群体中存在个体超常个体时（该个体的适应度比其他个体高得多），该个体在选择算子作用下将会多次被选中，下一代群体很快被该个体所控制，群体中失去竞争性，从而导致群体停滞不前。
+*   交叉和变异操作发生的频度是受交叉概率Pc和变异概率Pm控制的。Pc和Pm的恰当设定涉及遗传算法全局搜索和局部搜索的能力的均衡，进化搜索的最终结果对Pc和Pm的取值相当敏感，不同的Pc、Pm取值很可能会导致不同的计算结果。
+*   群体规模对遗传算法的优化性能也有较大的影响。当全体规模较小时，群体中多样性程度低，个体之间竞争性较弱，随着进化的进行，群体很快趋于单一化，交叉操作产生新个体的作用渐趋消失，群体的更新只靠变异操作来维持，群体很快终止进化，当群体规模取值较大时，势必造成计算量的增加，计算效率收到影响
+*   遗传算法常用的终止判据是，当迭代次数到达认为规定的最大遗传代数时，则终止进化。如迭代次数过少，进化不充分，也会造成不成熟收敛。为克服未成熟收敛，对遗传控制参数的设定尤为重要，因此自适应的交叉和变异得以出现。
+
+由于早熟现象的产生，因此又出现了其他算法来避免这一问题，如：粒子种群算法（PSO），多种群遗传算法等
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> <strong>遗传算法的早熟问题</strong> <strong>遗传算法是一种借鉴生物界自然选择和进化机制发展起来的高度并行、随机、自适应的全局优化概率搜索算法。由于优化时不依赖于梯度，具有很强的鲁棒性和全局搜索能力，因此，被广泛应用于机器学习、模式识别、数学规划等领域。然而，随着遗传算法的广泛应用以及研究的深入，其诸多缺陷与不足也暴露出来，早熟收敛正是其中的一大问题。</strong> 未成熟收敛是遗传算法中不可忽视的现象，主要表现在群体中的所有个体趋于同一状态而停止进化（也就是过早收敛），算法最终不能给出令人满意的解。未成熟收敛的发生主要和下列几个方面有关：</p>
+<ul>
+<li>选择操作是根据当前群体中个体的适应度值所决定的概率进行的，当群体中存在个体超常个体时（该个体的适应度比其他个体高得多），该个体在选择算子作用下将会多次被选中，下一代群体很快被该个体所控制，群体中失去竞争性，从而导致群体停滞不前。</li>
+<li>交叉和变异操作发生的频度是受交叉概率Pc和变异概率Pm控制的。Pc和Pm的恰当设定涉及遗传算法全局搜索和局部搜索的能力的均衡，进化搜索的最终结果对Pc和Pm的取值相当敏感，不同的Pc、Pm取值很可能会导致不同的计算结果。</li>
+<li>群体规模对遗传算法的优化性能也有较大的影响。当全体规模较小时，群体中多样性程度低，个体之间竞争性较弱，随着进化的进行，群体很快趋于单一化，交叉操作产生新个体的作用渐趋消失，群体的更新只靠变异操作来维持，群体很快终止进化，当群体规模取值较大时，势必造成计算量的增加，计算效率收到影响</li>
+<li>遗传算法常用的终止判据是，当迭代次数到达认为规定的最大遗传代数时，则终止进化。如迭代次数过少，进化不充分，也会造成不成熟收敛。为克服未成熟收敛，对遗传控制参数的设定尤为重要，因此自适应的交叉和变异得以出现。</li>
+</ul>
+<p>由于早熟现象的产生，因此又出现了其他算法来避免这一问题，如：粒子种群算法（PSO），多种群遗传算法等</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%95%B0%E5%AD%A6%E4%B8%8E%E4%BC%98%E5%8C%96">数学与优化</a><a href="../../../../archive.html?tag=%E9%81%97%E4%BC%A0%E7%AE%97%E6%B3%95">遗传算法</a><a href="../../../../archive.html?tag=%E4%BC%98%E5%8C%96%E7%AE%97%E6%B3%95">优化算法</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/07/15/ji-yu-yi-chuan-suan-fa-he-fei-xian-xing-gui-hua-de-han-shu-xun-you-suan-fa-1/index.html">基于遗传算法和非线性规划的函数寻优算法 ↗</a><a href="../../../../2018/07/13/shi-yong-yi-chuan-suan-fa-gong-ju-xiang-jie-jue-er-yuan-han-shu-qiu-ji-zhi-wen-ti-1/index.html">使用遗传算法工具箱解决二元函数求极值问题 ↗</a><a href="../../../../2018/07/10/yong-yi-chuan-suan-fa-ga-qiu-yi-yuan-han-shu-zui-xiao-zhi-1/index.html">用遗传算法（GA）求一元函数最小值 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.83 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/04/13/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%B8%89%E9%A2%98/">
+<meta name="description" content="LeetCode No.83 · 编程、LeetCode、OJ。LeetCode第八十三题—删除排序链表中的重复元素 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 不明白为什么这道题放在83，上一题放在82，基本上就是魔改一下。 存在一个按升序排列的链表，给你这个链表">
+<meta property="og:title" content="LeetCode No.83 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.83 · 编程、LeetCode、OJ。LeetCode第八十三题—删除排序链表中的重复元素 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 不明白为什么这道题放在83，上一题放在82，基本上就是魔改一下。 存在一个按升序排列的链表，给你这个链表">
+<meta property="og:url" content="https://strivezs.com/2021/04/13/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%B8%89%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.83 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.83 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.83 · 编程、LeetCode、OJ。LeetCode第八十三题—删除排序链表中的重复元素 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 不明白为什么这道题放在83，上一题放在82，基本上就是魔改一下。 存在一个按升序排列的链表，给你这个链表">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/04/13/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%B8%89%E9%A2%98/","name":"LeetCode No.83 · StriveZs 的研究手记","description":"LeetCode No.83 · 编程、LeetCode、OJ。LeetCode第八十三题—删除排序链表中的重复元素 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 不明白为什么这道题放在83，上一题放在82，基本上就是魔改一下。 存在一个按升序排列的链表，给你这个链表","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.83","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/04/13/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%B8%89%E9%A2%98/","datePublished":"2021-04-13"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.04.13　 /　 编程 · LeetCode · OJ · 链表</div><h1>LeetCode No.83</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.83"># LeetCode No.83
+
+# LeetCode第八十三题—删除排序链表中的重复元素
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+不明白为什么这道题放在83，上一题放在82，基本上就是魔改一下。  
+
+存在一个按升序排列的链表，给你这个链表的头节点 head ，请你删除所有重复的元素，使每个元素 只出现一次 。
+
+返回同样按升序排列的结果链表。
+
+![figure.1](https://assets.leetcode.com/uploads/2021/01/04/list1.jpg)
+ 
+```
+示例 1：
+
+输入：head = [1,1,2]
+输出：[1,2]
+```
+
+![figure.2](https://assets.leetcode.com/uploads/2021/01/04/list2.jpg)
+
+```
+示例 2：
+
+输入：head = [1,1,2,3,3]
+输出：[1,2,3]
+ 
+
+提示：
+
+链表中节点数目在范围 [0, 300] 内
+-100 &lt;= Node.val &lt;= 100
+题目数据保证链表已经按升序排列
+```
+
+## 代码
+### 冗余版本(AC了)
+```
+class Solution(object):
+    def deleteDuplicates(self, head):
+        &quot;&quot;&quot;
+        :type head: ListNode
+        :rtype: ListNode
+
+        核心思想：
+                这道题排在上一道题后面我是没想到的
+                直接拿上一道题的来改就好了
+                就是上一道题的第一部分
+        &quot;&quot;&quot;
+        # 处理全为空的情况
+        if head == None:
+            return head
+        # 单独处理只有一个结点的情况
+        if head.next == None:
+            return head
+        listNode = [] # 记录元素
+        listNode.append(head.val)
+        temp = head.next
+        pre = head  # 记录前一个结点, 方便执行删除操作
+        while temp != None: # 这个约束保证了最少有两个结点，对于一个结点直接返回就好了
+            if temp.val in listNode:
+                pre.next = temp.next # 删除中间的结点
+            else:
+                listNode.append(temp.val) # 如果不在listNode中则添加进入
+                pre = temp # 前指针向后移动一个
+            temp = temp.next  # 指针指向下一个节点
+        return head
+```
+
+### 优化版本
+```
+# Definition for singly-linked list.
+# class ListNode(object):
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+class Solution(object):
+    def deleteDuplicates(self, head):
+        &quot;&quot;&quot;
+        :type head: ListNode
+        :rtype: ListNode
+
+        核心思想：
+                这道题排在上一道题后面我是没想到的
+                直接拿上一道题的来改就好了
+                就是上一道题的第一部分
+        &quot;&quot;&quot;
+        temp = head
+        while temp != None and temp.next != None:
+            if temp.val == temp.next.val: # 重复元素
+                temp.next = temp.next.next # 删除
+            else:
+                temp = temp.next
+        return head
+```
+</textarea></div><article><h1>LeetCode第八十三题—删除排序链表中的重复元素</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>不明白为什么这道题放在83，上一题放在82，基本上就是魔改一下。</p>
+<p>存在一个按升序排列的链表，给你这个链表的头节点 head ，请你删除所有重复的元素，使每个元素 只出现一次 。</p>
+<p>返回同样按升序排列的结果链表。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2021/01/04/list1.jpg" alt="figure.1"></p>
+<figure><table><tr><td><pre>示例 1：<br><br>输入：head = [1,1,2]<br>输出：[1,2]<br></pre></td></tr></table></figure>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://assets.leetcode.com/uploads/2021/01/04/list2.jpg" alt="figure.2"></p>
+<figure><table><tr><td><pre>示例 2：<br><br>输入：head = [1,1,2,3,3]<br>输出：[1,2,3]<br> <br><br>提示：<br><br>链表中节点数目在范围 [0, 300] 内<br>-100 &lt;= Node.val &lt;= 100<br>题目数据保证链表已经按升序排列<br></pre></td></tr></table></figure>
+<h2><a>¶</a>代码</h2>
+<h3><a>¶</a>冗余版本(AC了)</h3>
+<figure><table><tr><td><pre>class Solution(object):<br>    def deleteDuplicates(self, head):<br>        """<br>        :type head: ListNode<br>        :rtype: ListNode<br><br>        核心思想：<br>                这道题排在上一道题后面我是没想到的<br>                直接拿上一道题的来改就好了<br>                就是上一道题的第一部分<br>        """<br>        # 处理全为空的情况<br>        if head == None:<br>            return head<br>        # 单独处理只有一个结点的情况<br>        if head.next == None:<br>            return head<br>        listNode = [] # 记录元素<br>        listNode.append(head.val)<br>        temp = head.next<br>        pre = head  # 记录前一个结点, 方便执行删除操作<br>        while temp != None: # 这个约束保证了最少有两个结点，对于一个结点直接返回就好了<br>            if temp.val in listNode:<br>                pre.next = temp.next # 删除中间的结点<br>            else:<br>                listNode.append(temp.val) # 如果不在listNode中则添加进入<br>                pre = temp # 前指针向后移动一个<br>            temp = temp.next  # 指针指向下一个节点<br>        return head<br></pre></td></tr></table></figure>
+<h3><a>¶</a>优化版本</h3>
+<figure><table><tr><td><pre># Definition for singly-linked list.<br># class ListNode(object):<br>#     def __init__(self, val=0, next=None):<br>#         self.val = val<br>#         self.next = next<br>class Solution(object):<br>    def deleteDuplicates(self, head):<br>        """<br>        :type head: ListNode<br>        :rtype: ListNode<br><br>        核心思想：<br>                这道题排在上一道题后面我是没想到的<br>                直接拿上一道题的来改就好了<br>                就是上一道题的第一部分<br>        """<br>        temp = head<br>        while temp != None and temp.next != None:<br>            if temp.val == temp.next.val: # 重复元素<br>                temp.next = temp.next.next # 删除<br>            else:<br>                temp = temp.next<br>        return head<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E9%93%BE%E8%A1%A8">链表</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/04/12/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.82 ↗</a><a href="../../../../2021/04/17/LeetCode%E7%AC%AC%E5%85%AB%E5%8D%81%E5%85%AD%E9%A2%98/index.html">LeetCode No.86 ↗</a><a href="../../../../2021/04/24/LeetCode%E7%AC%AC%E4%B9%9D%E5%8D%81%E4%BA%8C%E9%A2%98/index.html">LeetCode No.92 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

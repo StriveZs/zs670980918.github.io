@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>LeetCode No.120 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2021/05/27/LeetCode%E7%AC%AC120%E9%A2%98/">
+<meta name="description" content="LeetCode No.120 · 编程、LeetCode、OJ。LeetCode第120题—三角形最小路径和 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个三角形 triangle ，找出自顶向下的最小路径和。 每一步只能移动到下一行中相邻的结点上。相邻的结">
+<meta property="og:title" content="LeetCode No.120 · StriveZs 的研究手记">
+<meta property="og:description" content="LeetCode No.120 · 编程、LeetCode、OJ。LeetCode第120题—三角形最小路径和 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个三角形 triangle ，找出自顶向下的最小路径和。 每一步只能移动到下一行中相邻的结点上。相邻的结">
+<meta property="og:url" content="https://strivezs.com/2021/05/27/LeetCode%E7%AC%AC120%E9%A2%98/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="LeetCode No.120 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeetCode No.120 · StriveZs 的研究手记">
+<meta name="twitter:description" content="LeetCode No.120 · 编程、LeetCode、OJ。LeetCode第120题—三角形最小路径和 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个三角形 triangle ，找出自顶向下的最小路径和。 每一步只能移动到下一行中相邻的结点上。相邻的结">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2021/05/27/LeetCode%E7%AC%AC120%E9%A2%98/","name":"LeetCode No.120 · StriveZs 的研究手记","description":"LeetCode No.120 · 编程、LeetCode、OJ。LeetCode第120题—三角形最小路径和 自己代码的开源仓库: click here 欢迎Star和Fork :) ¶ 题目描述 给定一个三角形 triangle ，找出自顶向下的最小路径和。 每一步只能移动到下一行中相邻的结点上。相邻的结","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"LeetCode No.120","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2021/05/27/LeetCode%E7%AC%AC120%E9%A2%98/","datePublished":"2021-05-27"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2021.05.27　 /　 编程 · LeetCode · OJ · 动态规划</div><h1>LeetCode No.120</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="LeetCode No.120"># LeetCode No.120
+
+# LeetCode第120题—三角形最小路径和
+自己代码的开源仓库:[click here](https://github.com/StriveZs/LeetCode_Coding_Record)  欢迎Star和Fork :)
+
+## 题目描述
+给定一个三角形 triangle ，找出自顶向下的最小路径和。
+
+每一步只能移动到下一行中相邻的结点上。相邻的结点 在这里指的是 下标 与 上一层结点下标 相同或者等于 上一层结点下标 + 1 的两个结点。也就是说，如果正位于当前行的下标 i ，那么下一步可以移动到下一行的下标 i 或 i + 1 。
+
+ 
+
+示例 1：
+
+输入：triangle = [[2],[3,4],[6,5,7],[4,1,8,3]]
+输出：11
+解释：如下面简图所示：
+   2
+  3 4
+ 6 5 7
+4 1 8 3
+自顶向下的最小路径和为 11（即，2 + 3 + 5 + 1 = 11）。
+示例 2：
+
+输入：triangle = [[-10]]
+输出：-10
+ 
+
+提示：
+
+1 &lt;= triangle.length &lt;= 200
+triangle[0].length == 1
+triangle[i].length == triangle[i - 1].length + 1
+-104 &lt;= triangle[i][j] &lt;= 104
+ 
+
+进阶：
+
+你可以只使用 O(n) 的额外空间（n 为三角形的总行数）来解决这个问题吗？
+
+## 代码
+```
+import sys
+class Solution(object):
+    maxSum = sys.maxsize # 设置足底啊之
+    def limit_dfs(self,triangle,j,iList,curSum,curDepth,depth):
+        &quot;&quot;&quot;
+        :param triangle: List[List[Int]] 所有数值
+        :param j: Int 上一个节点的纵坐标
+        :param iList: List[Int] 当前节点所在的层
+        :param curParam: Int 当前层之前的路径和
+        :param curDepth: Int 当前深度
+        :param depth: 最大深度
+        :return:
+        &quot;&quot;&quot;
+        t = iList[j]
+        curSum += iList[j]
+        if depth == curDepth:
+            if curSum &lt; self.maxSum:
+                self.maxSum = curSum
+            return
+        self.limit_dfs(triangle, j, triangle[curDepth+1], curSum, curDepth+1, depth)
+        if j+1 &lt; len(triangle[curDepth+1]):
+            self.limit_dfs(triangle, j+1, triangle[curDepth + 1], curSum, curDepth+1, depth)
+    # 超时版本
+    def minimumTotal(self, triangle):
+        &quot;&quot;&quot;
+        核心思想:
+            每个节点，只能访问它的[i+1][j]/[i+1][j+1] 两个节点
+            考虑采用递归来判断, 有点类似限制二叉树的访问方法
+        :type triangle: List[List[int]]
+        :rtype: int 返回最大值
+        &quot;&quot;&quot;
+        self.limit_dfs(triangle,0,triangle[0],0,0,len(triangle)-1)
+        return self.maxSum
+    
+    # 参考大佬的版本
+    def new_version(self,triangle):
+        for i in range(len(triangle) - 1, 0, -1):
+            for j in range(i):
+                triangle[i - 1][j] += min(triangle[i][j], triangle[i][j + 1])
+        return triangle[0][0]
+
+
+if __name__ == &#x27;__main__&#x27;:
+    s = Solution()
+    print(s.minimumTotal([[-1],[2,3],[1,-1,-3]]))
+```
+</textarea></div><article><h1>LeetCode第120题—三角形最小路径和</h1>
+<p>自己代码的开源仓库:<a href="https://github.com/StriveZs/LeetCode_Coding_Record" rel="noreferrer">click here</a>  欢迎Star和Fork :)</p>
+<h2><a>¶</a>题目描述</h2>
+<p>给定一个三角形 triangle ，找出自顶向下的最小路径和。</p>
+<p>每一步只能移动到下一行中相邻的结点上。相邻的结点 在这里指的是 下标 与 上一层结点下标 相同或者等于 上一层结点下标 + 1 的两个结点。也就是说，如果正位于当前行的下标 i ，那么下一步可以移动到下一行的下标 i 或 i + 1 。</p>
+<p>示例 1：</p>
+<p>输入：triangle = [[2],[3,4],[6,5,7],[4,1,8,3]]<br>
+输出：11<br>
+解释：如下面简图所示：<br>
+2<br>
+3 4<br>
+6 5 7<br>
+4 1 8 3<br>
+自顶向下的最小路径和为 11（即，2 + 3 + 5 + 1 = 11）。<br>
+示例 2：</p>
+<p>输入：triangle = [[-10]]<br>
+输出：-10</p>
+<p>提示：</p>
+<p>1 &lt;= triangle.length &lt;= 200<br>
+triangle[0].length == 1<br>
+triangle[i].length == triangle[i - 1].length + 1<br>
+-104 &lt;= triangle[i][j] &lt;= 104</p>
+<p>进阶：</p>
+<p>你可以只使用 O(n) 的额外空间（n 为三角形的总行数）来解决这个问题吗？</p>
+<h2><a>¶</a>代码</h2>
+<figure><table><tr><td><pre>import sys<br>class Solution(object):<br>    maxSum = sys.maxsize # 设置足底啊之<br>    def limit_dfs(self,triangle,j,iList,curSum,curDepth,depth):<br>        """<br>        :param triangle: List[List[Int]] 所有数值<br>        :param j: Int 上一个节点的纵坐标<br>        :param iList: List[Int] 当前节点所在的层<br>        :param curParam: Int 当前层之前的路径和<br>        :param curDepth: Int 当前深度<br>        :param depth: 最大深度<br>        :return:<br>        """<br>        t = iList[j]<br>        curSum += iList[j]<br>        if depth == curDepth:<br>            if curSum &lt; self.maxSum:<br>                self.maxSum = curSum<br>            return<br>        self.limit_dfs(triangle, j, triangle[curDepth+1], curSum, curDepth+1, depth)<br>        if j+1 &lt; len(triangle[curDepth+1]):<br>            self.limit_dfs(triangle, j+1, triangle[curDepth + 1], curSum, curDepth+1, depth)<br>    # 超时版本<br>    def minimumTotal(self, triangle):<br>        """<br>        核心思想:<br>            每个节点，只能访问它的[i+1][j]/[i+1][j+1] 两个节点<br>            考虑采用递归来判断, 有点类似限制二叉树的访问方法<br>        :type triangle: List[List[int]]<br>        :rtype: int 返回最大值<br>        """<br>        self.limit_dfs(triangle,0,triangle[0],0,0,len(triangle)-1)<br>        return self.maxSum<br>    <br>    # 参考大佬的版本<br>    def new_version(self,triangle):<br>        for i in range(len(triangle) - 1, 0, -1):<br>            for j in range(i):<br>                triangle[i - 1][j] += min(triangle[i][j], triangle[i][j + 1])<br>        return triangle[0][0]<br><br><br>if __name__ == '__main__':<br>    s = Solution()<br>    print(s.minimumTotal([[-1],[2,3],[1,-1,-3]]))<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=%E7%BC%96%E7%A8%8B">编程</a><a href="../../../../archive.html?tag=LeetCode">LeetCode</a><a href="../../../../archive.html?tag=OJ">OJ</a><a href="../../../../archive.html?tag=%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92">动态规划</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2021/05/28/LeetCode%E7%AC%AC121%E9%A2%98/index.html">LeetCode No.121 ↗</a><a href="../../../../2021/05/29/LeetCode%E7%AC%AC122%E9%A2%98/index.html">LeetCode No.122 ↗</a><a href="../../../../2021/05/30/LeetCode%E7%AC%AC123%E9%A2%98/index.html">LeetCode No.123 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

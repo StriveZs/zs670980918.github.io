@@ -1,0 +1,217 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1058（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1058-yi-ji-1/">
+<meta name="description" content="Pat_1058（乙级） · PAT。1058 选择题 （20 分) 原文地址 批改多选题是比较麻烦的事情，本题就请你写个程序帮助老师批改多选题，并且指出哪道题错的人最多。 ¶ 输入格式： 输入在第一行给出两个正整数 N（≤ 1000）和 M（≤ 100），分别是学生人数和多选题的个数。随后 M 行，每行顺次">
+<meta property="og:title" content="Pat_1058（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1058（乙级） · PAT。1058 选择题 （20 分) 原文地址 批改多选题是比较麻烦的事情，本题就请你写个程序帮助老师批改多选题，并且指出哪道题错的人最多。 ¶ 输入格式： 输入在第一行给出两个正整数 N（≤ 1000）和 M（≤ 100），分别是学生人数和多选题的个数。随后 M 行，每行顺次">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1058-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1058（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1058（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1058（乙级） · PAT。1058 选择题 （20 分) 原文地址 批改多选题是比较麻烦的事情，本题就请你写个程序帮助老师批改多选题，并且指出哪道题错的人最多。 ¶ 输入格式： 输入在第一行给出两个正整数 N（≤ 1000）和 M（≤ 100），分别是学生人数和多选题的个数。随后 M 行，每行顺次">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1058-yi-ji-1/","name":"Pat_1058（乙级） · StriveZs 的研究手记","description":"Pat_1058（乙级） · PAT。1058 选择题 （20 分) 原文地址 批改多选题是比较麻烦的事情，本题就请你写个程序帮助老师批改多选题，并且指出哪道题错的人最多。 ¶ 输入格式： 输入在第一行给出两个正整数 N（≤ 1000）和 M（≤ 100），分别是学生人数和多选题的个数。随后 M 行，每行顺次","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1058（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1058-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1058（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1058（乙级）"># Pat_1058（乙级）
+
+1058 选择题 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805270356541440)
+
+批改多选题是比较麻烦的事情，本题就请你写个程序帮助老师批改多选题，并且指出哪道题错的人最多。
+
+### 输入格式：
+
+输入在第一行给出两个正整数 N（≤ 1000）和 M（≤ 100），分别是学生人数和多选题的个数。随后 M 行，每行顺次给出一道题的满分值（不超过 5 的正整数）、选项个数（不少于 2 且不超过 5 的正整数）、正确选项个数（不超过选项个数的正整数）、所有正确选项。注意每题的选项从小写英文字母 a 开始顺次排列。各项间以 1 个空格分隔。最后 N 行，每行给出一个学生的答题情况，其每题答案格式为 `(选中的选项个数 选项1 ……)`，按题目顺序给出。注意：题目保证学生的答题情况是合法的，即不存在选中的选项数超过实际选项数的情况。
+
+### 输出格式：
+
+按照输入的顺序给出每个学生的得分，每个分数占一行。注意判题时只有选择全部正确才能得到该题的分数。最后一行输出错得最多的题目的错误次数和编号（题目按照输入的顺序从 1 开始编号）。如果有并列，则按编号递增顺序输出。数字间用空格分隔，行首尾不得有多余空格。如果所有题目都没有人错，则在最后一行输出 `Too simple`。
+
+### 输入样例：
+
+    3 4 
+    3 4 2 a c
+    2 5 1 b
+    5 3 2 b c
+    1 5 4 a b d e
+    (2 a c) (2 b d) (2 a c) (3 a b e)
+    (2 a c) (1 b) (2 a b) (4 a b d e)
+    (2 b d) (1 e) (2 b c) (4 a b c d)
+    
+
+### 输出样例：
+
+    3
+    6
+    5
+    2 2 3 4
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;cstdio&gt;
+#include&lt;string.h&gt;
+#include&lt;algorithm&gt;
+using namespace std;
+
+struct Answer{
+    int fenzhi; //分值
+    int num_xuan; //选项个数
+    int num_yes; //正确选项个数
+    string ans; //答案
+};
+
+struct Statistics{
+    int num_error; //出错数
+    int number; //编号
+};
+
+bool cmp(Statistics a,Statistics b){
+    if(a.num\_error == b.num\_error){
+        return a.number &lt; b.number;
+    }
+    else{
+       return a.num\_error &gt; b.num\_error;
+    }
+}
+
+int main(){
+    int N,M,sum=0;//sum总分
+    cin&gt;&gt;N&gt;&gt;M;
+    Answer ans_list\[M\];
+    for(int i=0;i&lt;M;i++){
+        int t1,t2,t3;
+        cin&gt;&gt;t1&gt;&gt;t2&gt;&gt;t3;
+        sum += t1;
+        ans_list\[i\].fenzhi = t1;
+        ans\_list\[i\].num\_xuan = t2;
+        ans\_list\[i\].num\_yes = t3;
+        string s1=&quot;&quot;;
+        for(int j=0;j&lt;t3;j++){
+            char t;
+            cin&gt;&gt;t;
+            s1 += t;
+        }
+        ans_list\[i\].ans = s1;
+    }
+    Statistics dir\[M\] = {0,0}; //出错统计
+    int grade\[N\] = {0}; //学生得分
+    getchar();//去掉回车
+    for(int i=0;i&lt;N;i++){
+        string s1;
+        getline(cin,s1);
+        int j=0; //题号
+        int index = 0; //下标
+        string temp = &quot;&quot;;
+        int t = 0;
+        while(index &lt; s1.length()){
+            if(s1\[index\] == &#x27;(&#x27;){
+                index++;
+                if(s1\[index\]&gt;=&#x27;0&#x27; &amp;&amp; s1\[index\]&lt;=&#x27;9&#x27;){
+                    t = s1\[index\] - &#x27;0&#x27;;
+                    index++;
+                }
+                continue;
+            }
+            else if(s1\[index\] &gt;= &#x27;a&#x27; &amp;&amp; s1\[index\] &lt;= &#x27;z&#x27;){
+                temp += s1\[index\];
+                index++;
+                //cout&lt;&lt;j&lt;&lt;endl;
+                //cout&lt;&lt;temp&lt;&lt;endl;
+                continue;
+            }
+            else if(s1\[index\] == &#x27;)&#x27;){
+                if(t != ans\_list\[j\].num\_yes){
+                    dir\[j\].number = j;
+                    dir\[j\].num_error++;
+                }
+                else{
+                    if(temp == ans_list\[j\].ans){
+                        grade\[i\] += ans_list\[j\].fenzhi;
+                    }
+                    else{
+                        dir\[j\].number = j;
+                        dir\[j\].num_error++;
+                    }
+                }
+                j++;
+                temp = &quot;&quot;;
+                index++;
+                t = 0;
+                continue;
+            }
+            else{
+                index++;
+            }
+        }
+    }
+    //输出每个学生的得分
+    for(int i=0;i&lt;N;i++){
+        cout&lt;&lt;grade\[i\]&lt;&lt;endl;
+    }
+    sort(dir,dir+M,cmp);
+    /*for(int i=0;i&lt;M;i++){
+        cout&lt;&lt;dir\[i\].number&lt;&lt;&quot; &quot;&lt;&lt;dir\[i\].num_error&lt;&lt;endl;
+    }*/
+    if(dir\[0\].num_error == 0){
+        cout&lt;&lt;&quot;Too simple&quot;&lt;&lt;endl;
+    }
+    else{
+        int j=0;
+        bool flag = true;
+        //寻找相同的出错书
+        while(flag){
+            if(dir\[j\].num\_error != dir\[j+1\].num\_error){
+                flag = false;
+            }
+            else{
+                j++;
+            }
+        }
+        //打印结果
+        cout&lt;&lt;dir\[0\].num_error&lt;&lt;&quot; &quot;;
+        for(int i=0;i&lt;=j;i++){
+            if(i != j){
+                cout&lt;&lt;dir\[i\].number + 1&lt;&lt;&quot; &quot;;
+            }
+            else{
+                cout&lt;&lt;dir\[i\].number + 1;
+            }
+        }
+        cout&lt;&lt;endl;
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1058 选择题 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805270356541440" rel="noreferrer">原文地址</a></p>
+<p>批改多选题是比较麻烦的事情，本题就请你写个程序帮助老师批改多选题，并且指出哪道题错的人最多。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在第一行给出两个正整数 N（≤ 1000）和 M（≤ 100），分别是学生人数和多选题的个数。随后 M 行，每行顺次给出一道题的满分值（不超过 5 的正整数）、选项个数（不少于 2 且不超过 5 的正整数）、正确选项个数（不超过选项个数的正整数）、所有正确选项。注意每题的选项从小写英文字母 a 开始顺次排列。各项间以 1 个空格分隔。最后 N 行，每行给出一个学生的答题情况，其每题答案格式为 <code>(选中的选项个数 选项1 ……)</code>，按题目顺序给出。注意：题目保证学生的答题情况是合法的，即不存在选中的选项数超过实际选项数的情况。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>按照输入的顺序给出每个学生的得分，每个分数占一行。注意判题时只有选择全部正确才能得到该题的分数。最后一行输出错得最多的题目的错误次数和编号（题目按照输入的顺序从 1 开始编号）。如果有并列，则按编号递增顺序输出。数字间用空格分隔，行首尾不得有多余空格。如果所有题目都没有人错，则在最后一行输出 <code>Too simple</code>。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>3 4 
+3 4 2 a c
+2 5 1 b
+5 3 2 b c
+1 5 4 a b d e
+(2 a c) (2 b d) (2 a c) (3 a b e)
+(2 a c) (1 b) (2 a b) (4 a b d e)
+(2 b d) (1 e) (2 b c) (4 a b c d)
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>3
+6
+5
+2 2 3 4
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;cstdio&gt;<br>#include&lt;string.h&gt;<br>#include&lt;algorithm&gt;<br>using namespace std;<br><br>struct Answer{<br>    int fenzhi; //分值<br>    int num_xuan; //选项个数<br>    int num_yes; //正确选项个数<br>    string ans; //答案<br>};<br><br>struct Statistics{<br>    int num_error; //出错数<br>    int number; //编号<br>};<br><br>bool cmp(Statistics a,Statistics b){<br>    if(a.num\_error == b.num\_error){<br>        return a.number &lt; b.number;<br>    }<br>    else{<br>       return a.num\_error &gt; b.num\_error;<br>    }<br>}<br><br>int main(){<br>    int N,M,sum=0;//sum总分<br>    cin&gt;&gt;N&gt;&gt;M;<br>    Answer ans_list\[M\];<br>    for(int i=0;i&lt;M;i++){<br>        int t1,t2,t3;<br>        cin&gt;&gt;t1&gt;&gt;t2&gt;&gt;t3;<br>        sum += t1;<br>        ans_list\[i\].fenzhi = t1;<br>        ans\_list\[i\].num\_xuan = t2;<br>        ans\_list\[i\].num\_yes = t3;<br>        string s1="";<br>        for(int j=0;j&lt;t3;j++){<br>            char t;<br>            cin&gt;&gt;t;<br>            s1 += t;<br>        }<br>        ans_list\[i\].ans = s1;<br>    }<br>    Statistics dir\[M\] = {0,0}; //出错统计<br>    int grade\[N\] = {0}; //学生得分<br>    getchar();//去掉回车<br>    for(int i=0;i&lt;N;i++){<br>        string s1;<br>        getline(cin,s1);<br>        int j=0; //题号<br>        int index = 0; //下标<br>        string temp = "";<br>        int t = 0;<br>        while(index &lt; s1.length()){<br>            if(s1\[index\] == '('){<br>                index++;<br>                if(s1\[index\]&gt;='0' &amp;&amp; s1\[index\]&lt;='9'){<br>                    t = s1\[index\] - '0';<br>                    index++;<br>                }<br>                continue;<br>            }<br>            else if(s1\[index\] &gt;= 'a' &amp;&amp; s1\[index\] &lt;= 'z'){<br>                temp += s1\[index\];<br>                index++;<br>                //cout&lt;&lt;j&lt;&lt;endl;<br>                //cout&lt;&lt;temp&lt;&lt;endl;<br>                continue;<br>            }<br>            else if(s1\[index\] == ')'){<br>                if(t != ans\_list\[j\].num\_yes){<br>                    dir\[j\].number = j;<br>                    dir\[j\].num_error++;<br>                }<br>                else{<br>                    if(temp == ans_list\[j\].ans){<br>                        grade\[i\] += ans_list\[j\].fenzhi;<br>                    }<br>                    else{<br>                        dir\[j\].number = j;<br>                        dir\[j\].num_error++;<br>                    }<br>                }<br>                j++;<br>                temp = "";<br>                index++;<br>                t = 0;<br>                continue;<br>            }<br>            else{<br>                index++;<br>            }<br>        }<br>    }<br>    //输出每个学生的得分<br>    for(int i=0;i&lt;N;i++){<br>        cout&lt;&lt;grade\[i\]&lt;&lt;endl;<br>    }<br>    sort(dir,dir+M,cmp);<br>    /*for(int i=0;i&lt;M;i++){<br>        cout&lt;&lt;dir\[i\].number&lt;&lt;" "&lt;&lt;dir\[i\].num_error&lt;&lt;endl;<br>    }*/<br>    if(dir\[0\].num_error == 0){<br>        cout&lt;&lt;"Too simple"&lt;&lt;endl;<br>    }<br>    else{<br>        int j=0;<br>        bool flag = true;<br>        //寻找相同的出错书<br>        while(flag){<br>            if(dir\[j\].num\_error != dir\[j+1\].num\_error){<br>                flag = false;<br>            }<br>            else{<br>                j++;<br>            }<br>        }<br>        //打印结果<br>        cout&lt;&lt;dir\[0\].num_error&lt;&lt;" ";<br>        for(int i=0;i&lt;=j;i++){<br>            if(i != j){<br>                cout&lt;&lt;dir\[i\].number + 1&lt;&lt;" ";<br>            }<br>            else{<br>                cout&lt;&lt;dir\[i\].number + 1;<br>            }<br>        }<br>        cout&lt;&lt;endl;<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1059-yi-ji-1/index.html">Pat_1059（乙级） ↗</a><a href="../../../../2019/03/18/pat-1057-yi-ji-1/index.html">Pat_1057（乙级） ↗</a><a href="../../../../2019/03/18/pat-1060-yi-ji-1/index.html">Pat_1060（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

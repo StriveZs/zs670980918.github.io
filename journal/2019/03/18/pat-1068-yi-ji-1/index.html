@@ -1,0 +1,184 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1068（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/18/pat-1068-yi-ji-1/">
+<meta name="description" content="Pat_1068（乙级） · PAT。1068 万绿丛中一点红 （20 分) 原文地址 对于计算机而言，颜色不过是像素点对应的一个 24 位的数值。现给定一幅分辨率为 M×N 的画，要求你找出万绿丛中的一点红，即有独一无二颜色的那个像素点，并且该点的颜色与其周围 8 个相邻像素的颜色差充分大。 ¶ 输入格式：">
+<meta property="og:title" content="Pat_1068（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1068（乙级） · PAT。1068 万绿丛中一点红 （20 分) 原文地址 对于计算机而言，颜色不过是像素点对应的一个 24 位的数值。现给定一幅分辨率为 M×N 的画，要求你找出万绿丛中的一点红，即有独一无二颜色的那个像素点，并且该点的颜色与其周围 8 个相邻像素的颜色差充分大。 ¶ 输入格式：">
+<meta property="og:url" content="https://strivezs.com/2019/03/18/pat-1068-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1068（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1068（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1068（乙级） · PAT。1068 万绿丛中一点红 （20 分) 原文地址 对于计算机而言，颜色不过是像素点对应的一个 24 位的数值。现给定一幅分辨率为 M×N 的画，要求你找出万绿丛中的一点红，即有独一无二颜色的那个像素点，并且该点的颜色与其周围 8 个相邻像素的颜色差充分大。 ¶ 输入格式：">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/18/pat-1068-yi-ji-1/","name":"Pat_1068（乙级） · StriveZs 的研究手记","description":"Pat_1068（乙级） · PAT。1068 万绿丛中一点红 （20 分) 原文地址 对于计算机而言，颜色不过是像素点对应的一个 24 位的数值。现给定一幅分辨率为 M×N 的画，要求你找出万绿丛中的一点红，即有独一无二颜色的那个像素点，并且该点的颜色与其周围 8 个相邻像素的颜色差充分大。 ¶ 输入格式：","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1068（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/18/pat-1068-yi-ji-1/","datePublished":"2019-03-18"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.18　 /　 PAT</div><h1>Pat_1068（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1068（乙级）"># Pat_1068（乙级）
+
+1068 万绿丛中一点红 （20 分) [原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805265579229184)
+
+对于计算机而言，颜色不过是像素点对应的一个 24 位的数值。现给定一幅分辨率为 M×N 的画，要求你找出万绿丛中的一点红，即有独一无二颜色的那个像素点，并且该点的颜色与其周围 8 个相邻像素的颜色差充分大。
+
+### 输入格式：
+
+输入第一行给出三个正整数，分别是 M 和 N（≤ 1000），即图像的分辨率；以及 TOL，是所求像素点与相邻点的颜色差阈值，色差超过 TOL 的点才被考虑。随后 N 行，每行给出 M 个像素的颜色值，范围在 \[0,2​24​​) 内。所有同行数字间用空格或 TAB 分开。
+
+### 输出格式：
+
+在一行中按照 `(x, y): color` 的格式输出所求像素点的位置以及颜色值，其中位置 `x` 和 `y` 分别是该像素在图像矩阵中的列、行编号（从 1 开始编号）。如果这样的点不唯一，则输出 `Not Unique`；如果这样的点不存在，则输出 `Not Exist`。
+
+### 输入样例 1：
+
+    8 6 200
+    0 	 0 	  0 	   0	    0 	     0 	      0        0
+    65280 	 65280    65280    16711479 65280    65280    65280    65280
+    16711479 65280    65280    65280    16711680 65280    65280    65280
+    65280 	 65280    65280    65280    65280    65280    165280   165280
+    65280 	 65280 	  16777015 65280    65280    165280   65480    165280
+    16777215 16777215 16777215 16777215 16777215 16777215 16777215 16777215
+    
+
+### 输出样例 1：
+
+    (5, 3): 16711680
+    
+
+### 输入样例 2：
+
+    4 5 2
+    0 0 0 0
+    0 0 3 0
+    0 0 0 0
+    0 5 0 0
+    0 0 0 0
+    
+
+### 输出样例 2：
+
+    Not Unique
+    
+
+### 输入样例 3：
+
+    3 3 5
+    1 2 3
+    3 4 5
+    5 6 7
+    
+
+### 输出样例 3：
+
+    Not Exist
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;cmath&gt;
+
+using namespace std;
+//要注意的是其中如果一个点满足和其他点之间差值大于阈值时 同样要没有另外一个点也满足该条件 同样该点不能多次出现
+//题目中说周围八个点感觉迷惑性比较强应该算上边界值的 不应该去掉 可以是四个点或者三个点之类的。
+//注意点：1.该元素是否唯一     2.该元素是否比周围元素相差TOL    3.输出的坐标是（列，行）
+int main(){
+    int M,N,TOL;
+    cin&gt;&gt;N&gt;&gt;M&gt;&gt;TOL;
+    long int pic\[M\]\[N\] = {0};
+    for(int i=0;i&lt;M;i++){
+        for(int j=0;j&lt;N;j++){
+            cin&gt;&gt;pic\[i\]\[j\];
+        }
+    }
+    int num=0,x=-1,y=-1,t1 = -1,t2 = -1;
+    bool flag = false;
+    for(int i=0;i&lt;M;i++){
+        for(int j=0;j&lt;N;j++){
+            if(abs(pic\[i\]\[j\]-pic\[i-1\]\[j-1\])&gt;TOL &amp;&amp; abs(pic\[i\]\[j\]-pic\[i+1\]\[j-1\])&gt;TOL &amp;&amp; abs(pic\[i\]\[j\]-pic\[i+1\]\[j+1\])&gt;TOL &amp;&amp; abs(pic\[i\]\[j\]-pic\[i-1\]\[j+1\])&gt;TOL &amp;&amp; abs(pic\[i\]\[j\]-pic\[i-1\]\[j\])&gt;TOL &amp;&amp; abs(pic\[i\]\[j\]-pic\[i+1\]\[j\])&gt;TOL &amp;&amp; abs(pic\[i\]\[j\]-pic\[i\]\[j-1\])&gt;TOL &amp;&amp; abs(pic\[i\]\[j\]-pic\[i\]\[j+1\])&gt;TOL){
+                x = i;
+                y = j;
+                bool unique_pixel = true;
+                for(int m=0;m&lt;M;m++){
+                    for(int n=0;n&lt;N;n++){
+                        if(m!=x &amp;&amp; n!=y){
+                            if(pic\[m\]\[n\] == pic\[x\]\[y\]){
+                                unique_pixel = false;
+                                break;
+                            }
+                        }
+                    }
+                }
+                if(unique_pixel){
+                    t1 = x;
+                    t2 = y;
+                    num++;
+                    if(num == 2){
+                        flag = true;
+                        break;
+                    }
+                }
+                else{
+                    x = -1;
+                    y = -1;
+                }
+            }
+        }
+    }
+    if(flag){
+        cout&lt;&lt;&quot;Not Unique&quot;&lt;&lt;endl;
+    }
+    else if(num == 0){
+        cout&lt;&lt;&quot;Not Exist&quot;&lt;&lt;endl;
+    }
+    else{
+        cout&lt;&lt;&quot;(&quot;&lt;&lt;t2+1&lt;&lt;&quot;, &quot;&lt;&lt;t1+1&lt;&lt;&quot;): &quot;&lt;&lt;pic\[t1\]\[t2\]&lt;&lt;endl;
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1068 万绿丛中一点红 （20 分) <a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805265579229184" rel="noreferrer">原文地址</a></p>
+<p>对于计算机而言，颜色不过是像素点对应的一个 24 位的数值。现给定一幅分辨率为 M×N 的画，要求你找出万绿丛中的一点红，即有独一无二颜色的那个像素点，并且该点的颜色与其周围 8 个相邻像素的颜色差充分大。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入第一行给出三个正整数，分别是 M 和 N（≤ 1000），即图像的分辨率；以及 TOL，是所求像素点与相邻点的颜色差阈值，色差超过 TOL 的点才被考虑。随后 N 行，每行给出 M 个像素的颜色值，范围在 [0,2​24​​) 内。所有同行数字间用空格或 TAB 分开。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>在一行中按照 <code>(x, y): color</code> 的格式输出所求像素点的位置以及颜色值，其中位置 <code>x</code> 和 <code>y</code> 分别是该像素在图像矩阵中的列、行编号（从 1 开始编号）。如果这样的点不唯一，则输出 <code>Not Unique</code>；如果这样的点不存在，则输出 <code>Not Exist</code>。</p>
+<h3><a>¶</a>输入样例 1：</h3>
+<pre><code>8 6 200
+0 	 0 	  0 	   0	    0 	     0 	      0        0
+65280 	 65280    65280    16711479 65280    65280    65280    65280
+16711479 65280    65280    65280    16711680 65280    65280    65280
+65280 	 65280    65280    65280    65280    65280    165280   165280
+65280 	 65280 	  16777015 65280    65280    165280   65480    165280
+16777215 16777215 16777215 16777215 16777215 16777215 16777215 16777215
+</code></pre>
+<h3><a>¶</a>输出样例 1：</h3>
+<pre><code>(5, 3): 16711680
+</code></pre>
+<h3><a>¶</a>输入样例 2：</h3>
+<pre><code>4 5 2
+0 0 0 0
+0 0 3 0
+0 0 0 0
+0 5 0 0
+0 0 0 0
+</code></pre>
+<h3><a>¶</a>输出样例 2：</h3>
+<pre><code>Not Unique
+</code></pre>
+<h3><a>¶</a>输入样例 3：</h3>
+<pre><code>3 3 5
+1 2 3
+3 4 5
+5 6 7
+</code></pre>
+<h3><a>¶</a>输出样例 3：</h3>
+<pre><code>Not Exist
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;cmath&gt;<br><br>using namespace std;<br>//要注意的是其中如果一个点满足和其他点之间差值大于阈值时 同样要没有另外一个点也满足该条件 同样该点不能多次出现<br>//题目中说周围八个点感觉迷惑性比较强应该算上边界值的 不应该去掉 可以是四个点或者三个点之类的。<br>//注意点：1.该元素是否唯一     2.该元素是否比周围元素相差TOL    3.输出的坐标是（列，行）<br>int main(){<br>    int M,N,TOL;<br>    cin&gt;&gt;N&gt;&gt;M&gt;&gt;TOL;<br>    long int pic\[M\]\[N\] = {0};<br>    for(int i=0;i&lt;M;i++){<br>        for(int j=0;j&lt;N;j++){<br>            cin&gt;&gt;pic\[i\]\[j\];<br>        }<br>    }<br>    int num=0,x=-1,y=-1,t1 = -1,t2 = -1;<br>    bool flag = false;<br>    for(int i=0;i&lt;M;i++){<br>        for(int j=0;j&lt;N;j++){<br>            if(abs(pic\[i\]\[j\]-pic\[i-1\]\[j-1\])&gt;TOL &amp;&amp; abs(pic\[i\]\[j\]-pic\[i+1\]\[j-1\])&gt;TOL &amp;&amp; abs(pic\[i\]\[j\]-pic\[i+1\]\[j+1\])&gt;TOL &amp;&amp; abs(pic\[i\]\[j\]-pic\[i-1\]\[j+1\])&gt;TOL &amp;&amp; abs(pic\[i\]\[j\]-pic\[i-1\]\[j\])&gt;TOL &amp;&amp; abs(pic\[i\]\[j\]-pic\[i+1\]\[j\])&gt;TOL &amp;&amp; abs(pic\[i\]\[j\]-pic\[i\]\[j-1\])&gt;TOL &amp;&amp; abs(pic\[i\]\[j\]-pic\[i\]\[j+1\])&gt;TOL){<br>                x = i;<br>                y = j;<br>                bool unique_pixel = true;<br>                for(int m=0;m&lt;M;m++){<br>                    for(int n=0;n&lt;N;n++){<br>                        if(m!=x &amp;&amp; n!=y){<br>                            if(pic\[m\]\[n\] == pic\[x\]\[y\]){<br>                                unique_pixel = false;<br>                                break;<br>                            }<br>                        }<br>                    }<br>                }<br>                if(unique_pixel){<br>                    t1 = x;<br>                    t2 = y;<br>                    num++;<br>                    if(num == 2){<br>                        flag = true;<br>                        break;<br>                    }<br>                }<br>                else{<br>                    x = -1;<br>                    y = -1;<br>                }<br>            }<br>        }<br>    }<br>    if(flag){<br>        cout&lt;&lt;"Not Unique"&lt;&lt;endl;<br>    }<br>    else if(num == 0){<br>        cout&lt;&lt;"Not Exist"&lt;&lt;endl;<br>    }<br>    else{<br>        cout&lt;&lt;"("&lt;&lt;t2+1&lt;&lt;", "&lt;&lt;t1+1&lt;&lt;"): "&lt;&lt;pic\[t1\]\[t2\]&lt;&lt;endl;<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/18/pat-1069-yi-ji-1/index.html">Pat_1069（乙级） ↗</a><a href="../../../../2019/03/18/pat-1067-yi-ji-1/index.html">Pat_1067（乙级） ↗</a><a href="../../../../2019/03/18/pat-1070-yi-ji-1/index.html">Pat_1070（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

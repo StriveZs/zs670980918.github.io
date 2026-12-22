@@ -1,0 +1,183 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>高斯模糊(高斯滤波) · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2020/07/30/%E9%AB%98%E6%96%AF%E6%A8%A1%E7%B3%8A%28%E9%AB%98%E6%96%AF%E6%BB%A4%E6%B3%A2%29/">
+<meta name="description" content="高斯模糊(高斯滤波) · 高斯模糊、高斯滤波、Gaussian Blur。高斯模糊/高斯滤波 通常，图像处理软件会提供模糊滤镜，使图片产生模糊效果。 模糊的算法有很多，其中有一种叫高斯模糊(Gaussian Blur)，它将正态分布用于图像处理。 文本介绍了高斯模糊的算法，你会看到这是一个非常简单易懂的算法。">
+<meta property="og:title" content="高斯模糊(高斯滤波) · StriveZs 的研究手记">
+<meta property="og:description" content="高斯模糊(高斯滤波) · 高斯模糊、高斯滤波、Gaussian Blur。高斯模糊/高斯滤波 通常，图像处理软件会提供模糊滤镜，使图片产生模糊效果。 模糊的算法有很多，其中有一种叫高斯模糊(Gaussian Blur)，它将正态分布用于图像处理。 文本介绍了高斯模糊的算法，你会看到这是一个非常简单易懂的算法。">
+<meta property="og:url" content="https://strivezs.com/2020/07/30/%E9%AB%98%E6%96%AF%E6%A8%A1%E7%B3%8A%28%E9%AB%98%E6%96%AF%E6%BB%A4%E6%B3%A2%29/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="高斯模糊(高斯滤波) · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="高斯模糊(高斯滤波) · StriveZs 的研究手记">
+<meta name="twitter:description" content="高斯模糊(高斯滤波) · 高斯模糊、高斯滤波、Gaussian Blur。高斯模糊/高斯滤波 通常，图像处理软件会提供模糊滤镜，使图片产生模糊效果。 模糊的算法有很多，其中有一种叫高斯模糊(Gaussian Blur)，它将正态分布用于图像处理。 文本介绍了高斯模糊的算法，你会看到这是一个非常简单易懂的算法。">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2020/07/30/%E9%AB%98%E6%96%AF%E6%A8%A1%E7%B3%8A%28%E9%AB%98%E6%96%AF%E6%BB%A4%E6%B3%A2%29/","name":"高斯模糊(高斯滤波) · StriveZs 的研究手记","description":"高斯模糊(高斯滤波) · 高斯模糊、高斯滤波、Gaussian Blur。高斯模糊/高斯滤波 通常，图像处理软件会提供模糊滤镜，使图片产生模糊效果。 模糊的算法有很多，其中有一种叫高斯模糊(Gaussian Blur)，它将正态分布用于图像处理。 文本介绍了高斯模糊的算法，你会看到这是一个非常简单易懂的算法。","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"高斯模糊(高斯滤波)","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2020/07/30/%E9%AB%98%E6%96%AF%E6%A8%A1%E7%B3%8A%28%E9%AB%98%E6%96%AF%E6%BB%A4%E6%B3%A2%29/","datePublished":"2020-07-30"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2020.07.30　 /　 高斯模糊 · 高斯滤波 · Gaussian Blur</div><h1>高斯模糊(高斯滤波)</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="高斯模糊(高斯滤波)"># 高斯模糊(高斯滤波)
+
+# 高斯模糊/高斯滤波
+通常，图像处理软件会提供模糊滤镜，使图片产生模糊效果。  
+
+![figure.1](https://gitee.com/zyp521/upload_image/raw/master/3QniL2.png)
+
+模糊的算法有很多，其中有一种叫高斯模糊(Gaussian Blur)，它将正态分布用于图像处理。  
+文本介绍了高斯模糊的算法，你会看到这是一个非常简单易懂的算法。本质上，它是一种数据平滑技术(data smoothing)，适用于多个场合，图像处理恰好提供了一个直观的应用实例。
+
+## 高斯模糊的原理
+所谓模糊，可以理解成每一个像素都取周边像素的平均值。  
+
+![figure.2](https://gitee.com/zyp521/upload_image/raw/master/4mc8j0.png)
+
+上图中，2是中间点，周边点都是1.
+
+![figure.3](https://gitee.com/zyp521/upload_image/raw/master/QBwSBo.png)
+
+中间点取周围点的平均值之后，就会从2变成了1.在数值上，这是一种平滑化。在图形上，就相当于产生模糊的效果，中间点失去了细节。  
+
+![figure.4](https://gitee.com/zyp521/upload_image/raw/master/c2vU85.png)
+
+显然计算平均值时，取值范围越大，模糊效果越强烈。
+
+![figure.5](https://gitee.com/zyp521/upload_image/raw/master/6bxXWL.png)
+
+上面分别是原图、模糊半径3像素，模糊半径10像素的效果。模糊半径越大，图像就越模糊。从数值角度来看，就是数值越平滑。  
+
+
+接下来的问题是，既然每个点都要取周边像素的平均值，那么该如何分配权重呢？  
+如果使用简单平均，显然是不合理的，因为图像都是连续的，越靠近的点关系越密切，越远离的点关系就越疏远。因此，加权平均更合理，距离越近的点，权重就越大，距离越远的点，权重就越小。
+
+## 正态分布的权重
+正态分布显然是一种可取的权重分配模式。
+
+![figure.6](https://gitee.com/zyp521/upload_image/raw/master/coQ9OU.png)
+
+在图形上，正态分布是一种钟形曲线，越接近中心，取值越大，越远离中心，取值越小。  
+计算平均值的时候，我们只需要将中心点作为原点，其他点按照其在正态曲线上的位置，分配权重就可以得到一个加权平均值。
+
+## 高斯函数
+上面的正态分布是一维的，但是图像都是二维的，因此我们需要二维的正态分布。  
+
+![figure.7](https://gitee.com/zyp521/upload_image/raw/master/TAEtYi.png)
+
+正态分布的密度函数叫做高斯函数，下面是一维高斯函数的公式：
+
+`$ G(x)=\frac{1}{\sqrt{2\pi}\sigma} e^{-\frac{(x-\mu)^{2}}{2\sigma^{2}}} $`
+
+其中，`$ \mu $`是x的均值，σ是x的方差。因为计算平均值的时候，中心店是原点，因此均值等于0。  
+
+`$ G(x)=\frac{1}{\sqrt{2\pi}\sigma} e^{-\frac{x^{2}}{2\sigma^{2}}} $`
+
+根据一维高斯函数，可以推导得到二维高斯函数:
+
+`$ G(x,y)=\frac{1}{2\pi \sigma^{2}}e^{-\frac{x^{2}+y^{2}}{2\sigma^{2}}} $`
+
+有了这个函数，就可以计算每个点的权重了。
+
+## 权重矩阵
+假设中心点的坐标是(0,0)，那么距离它最近的个点的坐标如下：
+
+![figure.8](https://gitee.com/zyp521/upload_image/raw/master/YNvFdj.png)
+
+更远的同理计算方法。
+
+为了计算权重矩阵，需要设置σ的值。假定σ=1.5，则模糊半径为1的权重矩阵如下：
+
+![figure.9](https://gitee.com/zyp521/upload_image/raw/master/tOGq99.png)
+
+**这9个点的权重总和等于0.47877147，如果只计算这9个点的加权平均，还必须让他们的之和等于1，因此上面的9个值还要分别除以0.47877147，得到最终的权重矩阵(除以0.47877147会将每个数都进行调整，保证相加为1)**  
+
+计算结果:
+
+![figure.10](https://gitee.com/zyp521/upload_image/raw/master/4YpUfX.png)
+
+## 计算高斯模糊
+我们计算得到了权重矩阵，就可以根据它来计算高斯模糊的值了。  
+
+举例：  
+假设有9个像素点，灰度值(0-255)如下:
+
+![figure.11](https://gitee.com/zyp521/upload_image/raw/master/hEAMgk.png)
+
+每个点乘以自己的权重值:
+
+![figure.12](https://gitee.com/zyp521/upload_image/raw/master/GB6s57.png)
+
+计算得到：
+
+![figure.13](https://gitee.com/zyp521/upload_image/raw/master/KTHBds.png)
+
+最后我们将这个9个值加起来，就是中心点的高斯模糊值了(加权和)。  
+对所有点重复这个过程，就得到了高斯模糊处理后的图像，如果原图是彩色图片，我们要对RGB三个通道分别进行高斯模糊处理。
+
+## 边界点处理
+如果一个点处于边界，周边没有足够的点，该怎么办？  
+
+我们可以将该边界和另一侧对应的边界进行拼接，来模拟出一个完整的矩阵。同样也可以进行对称复制来得到一个矩阵。
+
+
+文章内容参考：[click here](http://www.ruanyifeng.com/blog/2012/11/gaussian_blur.html) 我对缺失的公式进行了补充。
+</textarea></div><article><h1>高斯模糊/高斯滤波</h1>
+<p>通常，图像处理软件会提供模糊滤镜，使图片产生模糊效果。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/3QniL2.png" alt="figure.1"></p>
+<p>模糊的算法有很多，其中有一种叫高斯模糊(Gaussian Blur)，它将正态分布用于图像处理。<br>
+文本介绍了高斯模糊的算法，你会看到这是一个非常简单易懂的算法。本质上，它是一种数据平滑技术(data smoothing)，适用于多个场合，图像处理恰好提供了一个直观的应用实例。</p>
+<h2><a>¶</a>高斯模糊的原理</h2>
+<p>所谓模糊，可以理解成每一个像素都取周边像素的平均值。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/4mc8j0.png" alt="figure.2"></p>
+<p>上图中，2是中间点，周边点都是1.</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/QBwSBo.png" alt="figure.3"></p>
+<p>中间点取周围点的平均值之后，就会从2变成了1.在数值上，这是一种平滑化。在图形上，就相当于产生模糊的效果，中间点失去了细节。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/c2vU85.png" alt="figure.4"></p>
+<p>显然计算平均值时，取值范围越大，模糊效果越强烈。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/6bxXWL.png" alt="figure.5"></p>
+<p>上面分别是原图、模糊半径3像素，模糊半径10像素的效果。模糊半径越大，图像就越模糊。从数值角度来看，就是数值越平滑。</p>
+<p>接下来的问题是，既然每个点都要取周边像素的平均值，那么该如何分配权重呢？<br>
+如果使用简单平均，显然是不合理的，因为图像都是连续的，越靠近的点关系越密切，越远离的点关系就越疏远。因此，加权平均更合理，距离越近的点，权重就越大，距离越远的点，权重就越小。</p>
+<h2><a>¶</a>正态分布的权重</h2>
+<p>正态分布显然是一种可取的权重分配模式。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/coQ9OU.png" alt="figure.6"></p>
+<p>在图形上，正态分布是一种钟形曲线，越接近中心，取值越大，越远离中心，取值越小。<br>
+计算平均值的时候，我们只需要将中心点作为原点，其他点按照其在正态曲线上的位置，分配权重就可以得到一个加权平均值。</p>
+<h2><a>¶</a>高斯函数</h2>
+<p>上面的正态分布是一维的，但是图像都是二维的，因此我们需要二维的正态分布。</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/TAEtYi.png" alt="figure.7"></p>
+<p>正态分布的密度函数叫做高斯函数，下面是一维高斯函数的公式：</p>
+<p><code>$ G(x)=\frac{1}{\sqrt{2\pi}\sigma} e^{-\frac{(x-\mu)^{2}}{2\sigma^{2}}} $</code></p>
+<p>其中，<code>$ \mu $</code>是x的均值，σ是x的方差。因为计算平均值的时候，中心店是原点，因此均值等于0。</p>
+<p><code>$ G(x)=\frac{1}{\sqrt{2\pi}\sigma} e^{-\frac{x^{2}}{2\sigma^{2}}} $</code></p>
+<p>根据一维高斯函数，可以推导得到二维高斯函数:</p>
+<p><code>$ G(x,y)=\frac{1}{2\pi \sigma^{2}}e^{-\frac{x^{2}+y^{2}}{2\sigma^{2}}} $</code></p>
+<p>有了这个函数，就可以计算每个点的权重了。</p>
+<h2><a>¶</a>权重矩阵</h2>
+<p>假设中心点的坐标是(0,0)，那么距离它最近的个点的坐标如下：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/YNvFdj.png" alt="figure.8"></p>
+<p>更远的同理计算方法。</p>
+<p>为了计算权重矩阵，需要设置σ的值。假定σ=1.5，则模糊半径为1的权重矩阵如下：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/tOGq99.png" alt="figure.9"></p>
+<p><strong>这9个点的权重总和等于0.47877147，如果只计算这9个点的加权平均，还必须让他们的之和等于1，因此上面的9个值还要分别除以0.47877147，得到最终的权重矩阵(除以0.47877147会将每个数都进行调整，保证相加为1)</strong></p>
+<p>计算结果:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/4YpUfX.png" alt="figure.10"></p>
+<h2><a>¶</a>计算高斯模糊</h2>
+<p>我们计算得到了权重矩阵，就可以根据它来计算高斯模糊的值了。</p>
+<p>举例：<br>
+假设有9个像素点，灰度值(0-255)如下:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/hEAMgk.png" alt="figure.11"></p>
+<p>每个点乘以自己的权重值:</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/GB6s57.png" alt="figure.12"></p>
+<p>计算得到：</p>
+<p><img loading="lazy" referrerpolicy="no-referrer" src="https://gitee.com/zyp521/upload_image/raw/master/KTHBds.png" alt="figure.13"></p>
+<p>最后我们将这个9个值加起来，就是中心点的高斯模糊值了(加权和)。<br>
+对所有点重复这个过程，就得到了高斯模糊处理后的图像，如果原图是彩色图片，我们要对RGB三个通道分别进行高斯模糊处理。</p>
+<h2><a>¶</a>边界点处理</h2>
+<p>如果一个点处于边界，周边没有足够的点，该怎么办？</p>
+<p>我们可以将该边界和另一侧对应的边界进行拼接，来模拟出一个完整的矩阵。同样也可以进行对称复制来得到一个矩阵。</p>
+<p>文章内容参考：<a href="http://www.ruanyifeng.com/blog/2012/11/gaussian_blur.html" rel="noreferrer">click here</a> 我对缺失的公式进行了补充。</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89">计算机视觉</a><a href="../../../../archive.html?tag=%E9%AB%98%E6%96%AF%E6%A8%A1%E7%B3%8A">高斯模糊</a><a href="../../../../archive.html?tag=%E9%AB%98%E6%96%AF%E6%BB%A4%E6%B3%A2">高斯滤波</a><a href="../../../../archive.html?tag=Gaussian%20Blur">Gaussian Blur</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2020/08/04/%E7%9B%B8%E4%BC%BC%E5%9B%BE%E7%89%87%E6%90%9C%E7%B4%A2%E7%9A%84%E5%8E%9F%E7%90%86/index.html">相似图片搜索的原理 ↗</a><a href="../../../../2020/07/19/offset%20max-pooling/index.html">offset max-pooling ↗</a><a href="../../../../2020/07/08/Non-Maximum%20Suppression%28NMS%29%20%E9%9D%9E%E6%9E%81%E5%A4%A7%E5%80%BC%E6%8A%91%E5%88%B6/index.html">Non-Maximum Suppression(NMS) ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>机器学习之朴素贝叶斯 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/04/23/ji-qi-xue-xi-zhi-pu-su-bei-ye-si-1/">
+<meta name="description" content="机器学习之朴素贝叶斯 · 机器学习、算法、Naive Bayes。查看原文配图（旧图床）↗ 称为朴素的原因：是因为整个形式化过程只做最原始、最简单的假设。 任务：利用python进行文本处理将文档切分成词向量，然后利用词向量对文档进行分类。 朴素贝叶斯使用数据类型：标称型数据 优点是：在数据较少的情况下仍然能">
+<meta property="og:title" content="机器学习之朴素贝叶斯 · StriveZs 的研究手记">
+<meta property="og:description" content="机器学习之朴素贝叶斯 · 机器学习、算法、Naive Bayes。查看原文配图（旧图床）↗ 称为朴素的原因：是因为整个形式化过程只做最原始、最简单的假设。 任务：利用python进行文本处理将文档切分成词向量，然后利用词向量对文档进行分类。 朴素贝叶斯使用数据类型：标称型数据 优点是：在数据较少的情况下仍然能">
+<meta property="og:url" content="https://strivezs.com/2018/04/23/ji-qi-xue-xi-zhi-pu-su-bei-ye-si-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="机器学习之朴素贝叶斯 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="机器学习之朴素贝叶斯 · StriveZs 的研究手记">
+<meta name="twitter:description" content="机器学习之朴素贝叶斯 · 机器学习、算法、Naive Bayes。查看原文配图（旧图床）↗ 称为朴素的原因：是因为整个形式化过程只做最原始、最简单的假设。 任务：利用python进行文本处理将文档切分成词向量，然后利用词向量对文档进行分类。 朴素贝叶斯使用数据类型：标称型数据 优点是：在数据较少的情况下仍然能">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/04/23/ji-qi-xue-xi-zhi-pu-su-bei-ye-si-1/","name":"机器学习之朴素贝叶斯 · StriveZs 的研究手记","description":"机器学习之朴素贝叶斯 · 机器学习、算法、Naive Bayes。查看原文配图（旧图床）↗ 称为朴素的原因：是因为整个形式化过程只做最原始、最简单的假设。 任务：利用python进行文本处理将文档切分成词向量，然后利用词向量对文档进行分类。 朴素贝叶斯使用数据类型：标称型数据 优点是：在数据较少的情况下仍然能","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"机器学习之朴素贝叶斯","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/04/23/ji-qi-xue-xi-zhi-pu-su-bei-ye-si-1/","datePublished":"2018-04-23"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.04.23　 /　 机器学习 · 算法 · Naive Bayes</div><h1>机器学习之朴素贝叶斯</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="机器学习之朴素贝叶斯"># 机器学习之朴素贝叶斯
+
+（旧站配图链接已移除） 称为朴素的原因：是因为整个形式化过程只做最原始、最简单的假设。 任务：利用python进行文本处理将文档切分成词向量，然后利用词向量对文档进行分类。 朴素贝叶斯使用数据类型：标称型数据 优点是：在数据较少的情况下仍然能使用，可以处理多类别问题。 缺点：对于数据输入方式有一定要求。   快速了解贝叶斯决策理论： 用p1(x,y)表示数据点(x,y)属于类别1的概率 用p2(x,y)表示数据点(x,y)属于类别2的概率 那么对于一个 新的数据点(x,y)我们使用如下规则判断它属于哪个类别： p1(x,y)&gt;p2(x,y) —&gt;属于类别1 p1(x,y)&lt;p2(x,y) —&gt;属于类别2 因此就是我们只会选择高概率对应的类别即高概率决策。这就是贝叶斯思想的核心。（由此可见之后要使用到概率论的知识。） 贝叶斯决策时最佳的数据点分类策略。   主要用到了条件概率： p（A|B）=P（AB）/P（B） 贝叶斯准则：计算条件概率的方法：已知p(A|B)求P（B|A），可已使用如下公式计算 P（B|A）=（P(A|B)*P(B)）/P(A)   使用条件概率来分类： 上面提到的核心思想并不是贝叶斯决策的全部内容，p1（）和p2（）也不是真实的只是一个表示：实际为p（c1|x，y）和p（c2|x，y）这些符号所代表的的具体意义是给定某个x、y表示的数据点，那么该点来自c1或者c2类别的概率多少 应用贝叶斯准则得到： （旧站配图链接已移除） 分类过程就是按照谁的概率更大一些就属于它所在分类。   使用朴素贝叶斯进行文档分类：   过程：
+
+1.  收集数据：可以使用任何方法，这里使用的是RSS源
+2.  准备数据：需要数值型或者布尔型数据。
+3.  分析数据：有大量特征值时，绘制特征作用不大，此时使用直方图比较好
+4.  训练算法：计算不同的独立特征的条件概率。
+5.  测试算法：计算错误率
+
+使用算法：一个常见的的朴素贝叶斯应用的文档的分类   特征值之间要相互独立，即一个特征出现的可能性与其他特征值无关。 朴素贝叶斯分类器中的另一种假设是：每个特征值同等重要。     使用python进行文本分类： 首先要进行文本的拆分：特征是来自文本的一个词条，一个词条是字符的任意组合。 接下来以在线社区留言板为例： 目的是屏蔽侮辱性的言论，因此构建一个快速过滤侮辱性言论的过滤器。 将文本内容分为侮辱性和非侮辱性使用1和0分别表示   接下来就是将文本转换为数字向量   准备数据：从文本中构建词向量（也就是将句子转换为向量） 词表到向量的转换函数：
+```
+import numpy as np
+#词表到向量的转化函数
+#创建一些实验样本 用于训练
+def loadDataSet():
+    postingList = \[\[&#x27;my&#x27;,&#x27;dog&#x27;,&#x27;has&#x27;,&#x27;flea&#x27;,&#x27;problems&#x27;,&#x27;help&#x27;,&#x27;please&#x27;\],
+                   \[&#x27;maybe&#x27;,&#x27;not&#x27;,&#x27;take&#x27;,&#x27;him&#x27;,&#x27;to&#x27;,&#x27;dog&#x27;,&#x27;park&#x27;,&#x27;stupid&#x27;\],
+                   \[&#x27;my&#x27;,&#x27;dalmation&#x27;,&#x27;is&#x27;,&#x27;so&#x27;,&#x27;cute&#x27;,&#x27;I&#x27;,&#x27;love&#x27;,&#x27;him&#x27;\],
+                   \[&#x27;stop&#x27;,&#x27;posting&#x27;,&#x27;stupid&#x27;,&#x27;worhless&#x27;,&#x27;garbage&#x27;\],
+                   \[&#x27;mr&#x27;,&#x27;licks&#x27;,&#x27;ate&#x27;,&#x27;my&#x27;,&#x27;steak&#x27;,&#x27;how&#x27;,&#x27;to&#x27;,&#x27;stop&#x27;,&#x27;him&#x27;\],
+                   \[&#x27;quit&#x27;,&#x27;buying&#x27;,&#x27;worhless&#x27;,&#x27;dog&#x27;,&#x27;food&#x27;,&#x27;stupid&#x27;\]\]
+    #创建一个类别标签集合
+    classVec = \[0,1,0,1,0,1\] #每一个标签对应一个子列表 分别表示了是侮辱性语言（1）还是非侮辱性语言（0） 
+    return postingList,classVec
+
+#处理集合 创建一个包含在所有文档中出现的不重复词的列表
+def createVocableList(dataSet):
+    vocabSet = set(\[\]) #创建一个无序无重复空集
+    for document in dataSet:
+        vocabSet = vocabSet | set(document)  #创建两个集合的并集 目的是去掉dataSet中每个集合重复的数据
+    return list(vocabSet)
+#创建一个将给的文档转换为向量文档的函数
+#该函数的输入参数为词汇表以及某个文档
+def setOfWords2Vec(vocabList,inputSet):
+    returnVec = \[0\]*len(vocabList)  #创建一个词汇表等长的向量表
+    for word in inputSet:#循环遍历输入的文档
+        if word in vocabList: #如果输入的文档内容在给出的 词汇表中
+            returnVec\[vocabList.index(word)\] = 1 #找到word对应的索引位置并且将返回数字向量对应的位置设置为1
+        else:
+            print(&quot;这个单词是：%s 不在我的词表中!&quot; %word)
+    return returnVec  #输出的是向量文档
+```
+使用：
+```
+import Bayesian
+
+listOposts,listClasses = Bayesian.loadDataSet()
+myVocabList = Bayesian.createVocableList(listOposts)
+print(myVocabList)
+print(listClasses)
+print(Bayesian.setOfWords2Vec(myVocabList,listOposts\[0\]))
+```
+结果： （旧站配图链接已移除）（旧站配图链接已移除） End！
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> 称为朴素的原因：是因为整个形式化过程只做最原始、最简单的假设。 任务：利用python进行文本处理将文档切分成词向量，然后利用词向量对文档进行分类。 朴素贝叶斯使用数据类型：标称型数据 优点是：在数据较少的情况下仍然能使用，可以处理多类别问题。 缺点：对于数据输入方式有一定要求。   快速了解贝叶斯决策理论： 用p1(x,y)表示数据点(x,y)属于类别1的概率 用p2(x,y)表示数据点(x,y)属于类别2的概率 那么对于一个 新的数据点(x,y)我们使用如下规则判断它属于哪个类别： p1(x,y)&gt;p2(x,y) —&gt;属于类别1 p1(x,y)&lt;p2(x,y) —&gt;属于类别2 因此就是我们只会选择高概率对应的类别即高概率决策。这就是贝叶斯思想的核心。（由此可见之后要使用到概率论的知识。） 贝叶斯决策时最佳的数据点分类策略。   主要用到了条件概率： p（A|B）=P（AB）/P（B） 贝叶斯准则：计算条件概率的方法：已知p(A|B)求P（B|A），可已使用如下公式计算 P（B|A）=（P(A|B)*P(B)）/P(A)   使用条件概率来分类： 上面提到的核心思想并不是贝叶斯决策的全部内容，p1（）和p2（）也不是真实的只是一个表示：实际为p（c1|x，y）和p（c2|x，y）这些符号所代表的的具体意义是给定某个x、y表示的数据点，那么该点来自c1或者c2类别的概率多少 应用贝叶斯准则得到： <span class="oldimage">（旧站配图链接已移除）</span> 分类过程就是按照谁的概率更大一些就属于它所在分类。   使用朴素贝叶斯进行文档分类：   过程：</p>
+<ol>
+<li>收集数据：可以使用任何方法，这里使用的是RSS源</li>
+<li>准备数据：需要数值型或者布尔型数据。</li>
+<li>分析数据：有大量特征值时，绘制特征作用不大，此时使用直方图比较好</li>
+<li>训练算法：计算不同的独立特征的条件概率。</li>
+<li>测试算法：计算错误率</li>
+</ol>
+<p>使用算法：一个常见的的朴素贝叶斯应用的文档的分类   特征值之间要相互独立，即一个特征出现的可能性与其他特征值无关。 朴素贝叶斯分类器中的另一种假设是：每个特征值同等重要。     使用python进行文本分类： 首先要进行文本的拆分：特征是来自文本的一个词条，一个词条是字符的任意组合。 接下来以在线社区留言板为例： 目的是屏蔽侮辱性的言论，因此构建一个快速过滤侮辱性言论的过滤器。 将文本内容分为侮辱性和非侮辱性使用1和0分别表示   接下来就是将文本转换为数字向量   准备数据：从文本中构建词向量（也就是将句子转换为向量） 词表到向量的转换函数：</p>
+<figure><table><tr><td><pre>import numpy as np<br>#词表到向量的转化函数<br>#创建一些实验样本 用于训练<br>def loadDataSet():<br>    postingList = \[\['my','dog','has','flea','problems','help','please'\],<br>                   \['maybe','not','take','him','to','dog','park','stupid'\],<br>                   \['my','dalmation','is','so','cute','I','love','him'\],<br>                   \['stop','posting','stupid','worhless','garbage'\],<br>                   \['mr','licks','ate','my','steak','how','to','stop','him'\],<br>                   \['quit','buying','worhless','dog','food','stupid'\]\]<br>    #创建一个类别标签集合<br>    classVec = \[0,1,0,1,0,1\] #每一个标签对应一个子列表 分别表示了是侮辱性语言（1）还是非侮辱性语言（0） <br>    return postingList,classVec<br><br>#处理集合 创建一个包含在所有文档中出现的不重复词的列表<br>def createVocableList(dataSet):<br>    vocabSet = set(\[\]) #创建一个无序无重复空集<br>    for document in dataSet:<br>        vocabSet = vocabSet | set(document)  #创建两个集合的并集 目的是去掉dataSet中每个集合重复的数据<br>    return list(vocabSet)<br>#创建一个将给的文档转换为向量文档的函数<br>#该函数的输入参数为词汇表以及某个文档<br>def setOfWords2Vec(vocabList,inputSet):<br>    returnVec = \[0\]*len(vocabList)  #创建一个词汇表等长的向量表<br>    for word in inputSet:#循环遍历输入的文档<br>        if word in vocabList: #如果输入的文档内容在给出的 词汇表中<br>            returnVec\[vocabList.index(word)\] = 1 #找到word对应的索引位置并且将返回数字向量对应的位置设置为1<br>        else:<br>            print("这个单词是：%s 不在我的词表中!" %word)<br>    return returnVec  #输出的是向量文档<br></pre></td></tr></table></figure>
+<p>使用：</p>
+<figure><table><tr><td><pre>import Bayesian<br><br>listOposts,listClasses = Bayesian.loadDataSet()<br>myVocabList = Bayesian.createVocableList(listOposts)<br>print(myVocabList)<br>print(listClasses)<br>print(Bayesian.setOfWords2Vec(myVocabList,listOposts\[0\]))<br></pre></td></tr></table></figure>
+<p>结果： <span class="oldimage">（旧站配图链接已移除）</span><span class="oldimage">（旧站配图链接已移除）</span> End！</p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a href="../../../../archive.html?tag=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">机器学习</a><a href="../../../../archive.html?tag=%E7%AE%97%E6%B3%95">算法</a><a href="../../../../archive.html?tag=Naive%20Bayes">Naive Bayes</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/19/ji-qi-xue-xi-zhi-jue-ce-shu-si-1/index.html">机器学习之决策树（四） ↗</a><a href="../../../../2018/04/29/ji-qi-xue-xi-zhi-logistic-hui-gui-1/index.html">机器学习之Logistic回归 ↗</a><a href="../../../../2018/04/30/logistic-hui-gui-zhi-ti-du-shang-sheng-suan-fa-1/index.html">logistic回归之梯度上升算法 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

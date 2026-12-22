@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>C++将十进制数转换为任意进制数 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/02/08/c-jiang-shi-jin-zhi-shu-zhuan-huan-wei-ren-yi-jin-zhi-shu-1/">
+<meta name="description" content="C++将十进制数转换为任意进制数 · 算法、辗转相除法、进制转换。这里采用辗转相除法来进行十进制向其他进制的转换。 辗转相除法：以一个例子来看16 转换为8进制数 16%8=0 这是最低位，然后16/8=2，2%8=2，这是次低位，依次来得到最终的结果。 代码： #include&lt;iostream&gt; #inc">
+<meta property="og:title" content="C++将十进制数转换为任意进制数 · StriveZs 的研究手记">
+<meta property="og:description" content="C++将十进制数转换为任意进制数 · 算法、辗转相除法、进制转换。这里采用辗转相除法来进行十进制向其他进制的转换。 辗转相除法：以一个例子来看16 转换为8进制数 16%8=0 这是最低位，然后16/8=2，2%8=2，这是次低位，依次来得到最终的结果。 代码： #include&lt;iostream&gt; #inc">
+<meta property="og:url" content="https://strivezs.com/2019/02/08/c-jiang-shi-jin-zhi-shu-zhuan-huan-wei-ren-yi-jin-zhi-shu-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="C++将十进制数转换为任意进制数 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="C++将十进制数转换为任意进制数 · StriveZs 的研究手记">
+<meta name="twitter:description" content="C++将十进制数转换为任意进制数 · 算法、辗转相除法、进制转换。这里采用辗转相除法来进行十进制向其他进制的转换。 辗转相除法：以一个例子来看16 转换为8进制数 16%8=0 这是最低位，然后16/8=2，2%8=2，这是次低位，依次来得到最终的结果。 代码： #include&lt;iostream&gt; #inc">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/02/08/c-jiang-shi-jin-zhi-shu-zhuan-huan-wei-ren-yi-jin-zhi-shu-1/","name":"C++将十进制数转换为任意进制数 · StriveZs 的研究手记","description":"C++将十进制数转换为任意进制数 · 算法、辗转相除法、进制转换。这里采用辗转相除法来进行十进制向其他进制的转换。 辗转相除法：以一个例子来看16 转换为8进制数 16%8=0 这是最低位，然后16/8=2，2%8=2，这是次低位，依次来得到最终的结果。 代码： #include\u003ciostream> #inc","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"C++将十进制数转换为任意进制数","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/02/08/c-jiang-shi-jin-zhi-shu-zhuan-huan-wei-ren-yi-jin-zhi-shu-1/","datePublished":"2019-02-08"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.02.08　 /　 算法 · 辗转相除法 · 进制转换</div><h1>C++将十进制数转换为任意进制数</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="C++将十进制数转换为任意进制数"># C++将十进制数转换为任意进制数
+
+这里采用辗转相除法来进行十进制向其他进制的转换。 辗转相除法：以一个例子来看16 转换为8进制数 16%8=0 这是最低位，然后16/8=2，2%8=2，这是次低位，依次来得到最终的结果。 代码：
+```
+#include&lt;iostream&gt;
+#include&lt;stack&gt;
+
+using namespace std;
+
+
+int main(){
+    stack&lt;int&gt; qwe;
+    int C,D;
+    cin&gt;&gt;C&gt;&gt;D;
+    while(C!=0){
+       int t = C % D;
+       qwe.push(t);
+       C = C / D;
+    }
+    while(!qwe.empty()){
+        cout&lt;&lt;qwe.top();
+        qwe.pop();
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>这里采用辗转相除法来进行十进制向其他进制的转换。 辗转相除法：以一个例子来看16 转换为8进制数 16%8=0 这是最低位，然后16/8=2，2%8=2，这是次低位，依次来得到最终的结果。 代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;stack&gt;<br><br>using namespace std;<br><br><br>int main(){<br>    stack&lt;int&gt; qwe;<br>    int C,D;<br>    cin&gt;&gt;C&gt;&gt;D;<br>    while(C!=0){<br>       int t = C % D;<br>       qwe.push(t);<br>       C = C / D;<br>    }<br>    while(!qwe.empty()){<br>        cout&lt;&lt;qwe.top();<br>        qwe.pop();<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=%E7%AE%97%E6%B3%95">算法</a><a href="../../../../archive.html?tag=%E8%BE%97%E8%BD%AC%E7%9B%B8%E9%99%A4%E6%B3%95">辗转相除法</a><a href="../../../../archive.html?tag=%E8%BF%9B%E5%88%B6%E8%BD%AC%E6%8D%A2">进制转换</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/02/14/chomsky-wen-fa-lei-xing-pan-duan-1/index.html">Chomsky文法类型判断 ↗</a><a href="../../../../2019/02/04/c-sort-de-yong-fa-1/index.html">C++ sort的用法 ↗</a><a href="../../../../2019/01/26/c-memset-shi-yong-1/index.html">C++ memset使用 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

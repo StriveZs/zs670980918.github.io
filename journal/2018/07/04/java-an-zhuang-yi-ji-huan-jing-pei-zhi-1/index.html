@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Java安装以及环境配置 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2018/07/04/java-an-zhuang-yi-ji-huan-jing-pei-zhi-1/">
+<meta name="description" content="Java安装以及环境配置 · Java。查看原文配图（旧图床）↗ 今天介绍一下java的安装以及环境变量的配置 首先你需要下载一个java的安装程序（大概有200M）这里我就不上传了有点大 大家自行下载： http://www.oracle.com/technetwork/java/javase/downlo">
+<meta property="og:title" content="Java安装以及环境配置 · StriveZs 的研究手记">
+<meta property="og:description" content="Java安装以及环境配置 · Java。查看原文配图（旧图床）↗ 今天介绍一下java的安装以及环境变量的配置 首先你需要下载一个java的安装程序（大概有200M）这里我就不上传了有点大 大家自行下载： http://www.oracle.com/technetwork/java/javase/downlo">
+<meta property="og:url" content="https://strivezs.com/2018/07/04/java-an-zhuang-yi-ji-huan-jing-pei-zhi-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Java安装以及环境配置 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Java安装以及环境配置 · StriveZs 的研究手记">
+<meta name="twitter:description" content="Java安装以及环境配置 · Java。查看原文配图（旧图床）↗ 今天介绍一下java的安装以及环境变量的配置 首先你需要下载一个java的安装程序（大概有200M）这里我就不上传了有点大 大家自行下载： http://www.oracle.com/technetwork/java/javase/downlo">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2018/07/04/java-an-zhuang-yi-ji-huan-jing-pei-zhi-1/","name":"Java安装以及环境配置 · StriveZs 的研究手记","description":"Java安装以及环境配置 · Java。查看原文配图（旧图床）↗ 今天介绍一下java的安装以及环境变量的配置 首先你需要下载一个java的安装程序（大概有200M）这里我就不上传了有点大 大家自行下载： http://www.oracle.com/technetwork/java/javase/downlo","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Java安装以及环境配置","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2018/07/04/java-an-zhuang-yi-ji-huan-jing-pei-zhi-1/","datePublished":"2018-07-04"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2018.07.04　 /　 Java</div><h1>Java安装以及环境配置</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Java安装以及环境配置"># Java安装以及环境配置
+
+（旧站配图链接已移除） **今天介绍一下java的安装以及环境变量的配置**   首先你需要下载一个java的安装程序（大概有200M）这里我就不上传了有点大 大家自行下载：http://www.oracle.com/technetwork/java/javase/downloads/index.html 至于安装方面： （旧站配图链接已移除） 安装目录可以自行选择，其他步骤几乎都下一步了。。。 至于环境配置方面： 首先右键我的电脑，找到高级系统设置 （旧站配图链接已移除） 然后点开环境配置： （旧站配图链接已移除） 然后新建和编辑： （旧站配图链接已移除） 按照如下配置   **1.1 新建变量名：JAVA\_HOME 变量值：C:\\Program Files\\Java\\jdk1.8.0\_102（这是我的jdk安装路径）**  **1.2 编辑变量名：Path 变量值：%JAVA\_HOME%\\bin;%JAVA\_HOME%\\jre\\bin**  **1.3 新建变量名：CLASSPATH 变量值： .;%JAVA\_HOME%\\lib;%JAVA\_HOME%\\lib\\dt.jar;%JAVA_HOME%\\lib\\tools.jar （注意：CLASSPATH变量值前面有个&quot;.&quot; 、 在设置变量的末尾时不要加上“;”）** 最后在CMD中输入 java -version若显示出来java的版本，说明配置完成 （旧站配图链接已移除）
+</textarea></div><article><p><span class="oldimage">（旧站配图链接已移除）</span> <strong>今天介绍一下java的安装以及环境变量的配置</strong>   首先你需要下载一个java的安装程序（大概有200M）这里我就不上传了有点大 大家自行下载：<a href="http://www.oracle.com/technetwork/java/javase/downloads/index.html" rel="noreferrer">http://www.oracle.com/technetwork/java/javase/downloads/index.html</a> 至于安装方面： <span class="oldimage">（旧站配图链接已移除）</span> 安装目录可以自行选择，其他步骤几乎都下一步了。。。 至于环境配置方面： 首先右键我的电脑，找到高级系统设置 <span class="oldimage">（旧站配图链接已移除）</span> 然后点开环境配置： <span class="oldimage">（旧站配图链接已移除）</span> 然后新建和编辑： <span class="oldimage">（旧站配图链接已移除）</span> 按照如下配置   <strong>1.1 新建变量名：JAVA_HOME 变量值：C:\Program Files\Java\jdk1.8.0_102（这是我的jdk安装路径）</strong>  <strong>1.2 编辑变量名：Path 变量值：%JAVA_HOME%\bin;%JAVA_HOME%\jre\bin</strong>  <strong>1.3 新建变量名：CLASSPATH 变量值： .;%JAVA_HOME%\lib;%JAVA_HOME%\lib\dt.jar;%JAVA_HOME%\lib\tools.jar （注意：CLASSPATH变量值前面有个"." 、 在设置变量的末尾时不要加上“;”）</strong> 最后在CMD中输入 java -version若显示出来java的版本，说明配置完成 <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=Java">Java</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2018/04/06/shi-yong-java-he-javafx-shi-xian-jing-zi-you-xi-1/index.html">使用java和javafx实现井字游戏 ↗</a><a href="../../../../2021/02/06/JAVA%E5%AD%A6%E5%89%8D%E7%9F%A5%E8%AF%86%E5%82%A8%E5%A4%87/index.html">JAVA学前知识储备 ↗</a><a href="../../../../2018/07/06/matlab-xue-xi-bi-ji-yi-1/index.html">MatLab学习笔记（一） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

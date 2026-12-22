@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>Pat_1022（乙级） · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/03/12/pat-1022-yi-ji-1/">
+<meta name="description" content="Pat_1022（乙级） · PAT。1022 D进制的A+B （20 分） 原文地址 输入两个非负 10 进制整数 A 和 B (≤2​30​​−1)，输出 A+B 的 D (1&lt;D≤10)进制数。 ¶ 输入格式： 输入在一行中依次给出 3 个整数 A、B 和 D。 ¶ 输出格式： 输出 A+B 的 D 进">
+<meta property="og:title" content="Pat_1022（乙级） · StriveZs 的研究手记">
+<meta property="og:description" content="Pat_1022（乙级） · PAT。1022 D进制的A+B （20 分） 原文地址 输入两个非负 10 进制整数 A 和 B (≤2​30​​−1)，输出 A+B 的 D (1&lt;D≤10)进制数。 ¶ 输入格式： 输入在一行中依次给出 3 个整数 A、B 和 D。 ¶ 输出格式： 输出 A+B 的 D 进">
+<meta property="og:url" content="https://strivezs.com/2019/03/12/pat-1022-yi-ji-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="Pat_1022（乙级） · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pat_1022（乙级） · StriveZs 的研究手记">
+<meta name="twitter:description" content="Pat_1022（乙级） · PAT。1022 D进制的A+B （20 分） 原文地址 输入两个非负 10 进制整数 A 和 B (≤2​30​​−1)，输出 A+B 的 D (1&lt;D≤10)进制数。 ¶ 输入格式： 输入在一行中依次给出 3 个整数 A、B 和 D。 ¶ 输出格式： 输出 A+B 的 D 进">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/03/12/pat-1022-yi-ji-1/","name":"Pat_1022（乙级） · StriveZs 的研究手记","description":"Pat_1022（乙级） · PAT。1022 D进制的A+B （20 分） 原文地址 输入两个非负 10 进制整数 A 和 B (≤2​30​​−1)，输出 A+B 的 D (1\u003cD≤10)进制数。 ¶ 输入格式： 输入在一行中依次给出 3 个整数 A、B 和 D。 ¶ 输出格式： 输出 A+B 的 D 进","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"Pat_1022（乙级）","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/03/12/pat-1022-yi-ji-1/","datePublished":"2019-03-12"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.03.12　 /　 PAT</div><h1>Pat_1022（乙级）</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="Pat_1022（乙级）"># Pat_1022（乙级）
+
+1022 D进制的A+B （20 分）[原文地址](https://pintia.cn/problem-sets/994805260223102976/problems/994805299301433344)
+
+输入两个非负 10 进制整数 A 和 B (≤2​30​​−1)，输出 A+B 的 D (1&lt;D≤10)进制数。
+
+### 输入格式：
+
+输入在一行中依次给出 3 个整数 A、B 和 D。
+
+### 输出格式：
+
+输出 A+B 的 D 进制数。
+
+### 输入样例：
+
+    123 456 8
+    
+
+### 输出样例：
+
+    1103
+
+代码：
+```
+#include&lt;iostream&gt;
+#include&lt;stack&gt;
+
+using namespace std;
+
+
+int main(){
+    stack&lt;int&gt; qwe;
+    long long A,B,C,D;
+    cin&gt;&gt;A&gt;&gt;B&gt;&gt;D;
+    C = A + B;
+    if(C==0){
+        cout&lt;&lt;&quot;0&quot;&lt;&lt;endl;
+    }
+    else{
+        while(C!=0){
+           int t = C % D;
+           qwe.push(t);
+           C = C / D;
+        }
+        while(!qwe.empty()){
+            cout&lt;&lt;qwe.top();
+            qwe.pop();
+        }
+    }
+    return 0;
+}
+```
+</textarea></div><article><p>1022 D进制的A+B （20 分）<a href="https://pintia.cn/problem-sets/994805260223102976/problems/994805299301433344" rel="noreferrer">原文地址</a></p>
+<p>输入两个非负 10 进制整数 A 和 B (≤2​30​​−1)，输出 A+B 的 D (1&lt;D≤10)进制数。</p>
+<h3><a>¶</a>输入格式：</h3>
+<p>输入在一行中依次给出 3 个整数 A、B 和 D。</p>
+<h3><a>¶</a>输出格式：</h3>
+<p>输出 A+B 的 D 进制数。</p>
+<h3><a>¶</a>输入样例：</h3>
+<pre><code>123 456 8
+</code></pre>
+<h3><a>¶</a>输出样例：</h3>
+<pre><code>1103
+</code></pre>
+<p>代码：</p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;stack&gt;<br><br>using namespace std;<br><br><br>int main(){<br>    stack&lt;int&gt; qwe;<br>    long long A,B,C,D;<br>    cin&gt;&gt;A&gt;&gt;B&gt;&gt;D;<br>    C = A + B;<br>    if(C==0){<br>        cout&lt;&lt;"0"&lt;&lt;endl;<br>    }<br>    else{<br>        while(C!=0){<br>           int t = C % D;<br>           qwe.push(t);<br>           C = C / D;<br>        }<br>        while(!qwe.empty()){<br>            cout&lt;&lt;qwe.top();<br>            qwe.pop();<br>        }<br>    }<br>    return 0;<br>}<br></pre></td></tr></table></figure></article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%AE%97%E6%B3%95%E9%A2%98%E8%A7%A3">算法题解</a><a href="../../../../archive.html?tag=PAT">PAT</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/03/12/pat-1023-yi-ji-1/index.html">Pat_1023（乙级） ↗</a><a href="../../../../2019/03/12/pat-1021-yi-ji-1/index.html">Pat_1021（乙级） ↗</a><a href="../../../../2019/03/12/pat-1024-yi-ji-1/index.html">Pat_1024（乙级） ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>

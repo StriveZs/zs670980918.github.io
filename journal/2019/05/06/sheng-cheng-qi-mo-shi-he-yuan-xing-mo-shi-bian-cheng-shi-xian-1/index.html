@@ -1,0 +1,216 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' https:; base-uri 'none'">
+<script src="../../../../theme.js"></script><title>生成器模式和原型模式编程实现 · StriveZs 的研究手记</title>
+<link rel="canonical" href="https://strivezs.com/2019/05/06/sheng-cheng-qi-mo-shi-he-yuan-xing-mo-shi-bian-cheng-shi-xian-1/">
+<meta name="description" content="生成器模式和原型模式编程实现 · generator pattern、prototype pattern。1、生成器模式的原理： Builder 为创建一个Product对象的各个部件指定抽象接口 ConcreteBuilder 实现Builder的接口以构造和装配该产品的各个部件 定义并明确它所创建的表示 ">
+<meta property="og:title" content="生成器模式和原型模式编程实现 · StriveZs 的研究手记">
+<meta property="og:description" content="生成器模式和原型模式编程实现 · generator pattern、prototype pattern。1、生成器模式的原理： Builder 为创建一个Product对象的各个部件指定抽象接口 ConcreteBuilder 实现Builder的接口以构造和装配该产品的各个部件 定义并明确它所创建的表示 ">
+<meta property="og:url" content="https://strivezs.com/2019/05/06/sheng-cheng-qi-mo-shi-he-yuan-xing-mo-shi-bian-cheng-shi-xian-1/">
+<meta property="og:site_name" content="StriveZs 的研究手记">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://strivezs.com/media/research-1560.jpg">
+<meta property="og:image:alt" content="生成器模式和原型模式编程实现 · 栏目插画">
+<meta property="og:image:width" content="1560">
+<meta property="og:image:height" content="520">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="生成器模式和原型模式编程实现 · StriveZs 的研究手记">
+<meta name="twitter:description" content="生成器模式和原型模式编程实现 · generator pattern、prototype pattern。1、生成器模式的原理： Builder 为创建一个Product对象的各个部件指定抽象接口 ConcreteBuilder 实现Builder的接口以构造和装配该产品的各个部件 定义并明确它所创建的表示 ">
+<meta name="twitter:image" content="https://strivezs.com/media/research-1560.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://strivezs.com/2019/05/06/sheng-cheng-qi-mo-shi-he-yuan-xing-mo-shi-bian-cheng-shi-xian-1/","name":"生成器模式和原型模式编程实现 · StriveZs 的研究手记","description":"生成器模式和原型模式编程实现 · generator pattern、prototype pattern。1、生成器模式的原理： Builder 为创建一个Product对象的各个部件指定抽象接口 ConcreteBuilder 实现Builder的接口以构造和装配该产品的各个部件 定义并明确它所创建的表示 ","inLanguage":"zh-CN","image":"https://strivezs.com/media/research-1560.jpg","headline":"生成器模式和原型模式编程实现","author":{"@type":"Person","name":"StriveZs"},"mainEntityOfPage":"https://strivezs.com/2019/05/06/sheng-cheng-qi-mo-shi-he-yuan-xing-mo-shi-bian-cheng-shi-xian-1/","datePublished":"2019-05-06"}</script><link rel="icon" href="../../../../mark.svg"><link rel="stylesheet" href="../../../../style.css"></head>
+<body><div id="szd" class="reader"><a class="skip" href="#main">跳到正文</a><header><a href="../../../../index.html" class="brand"><img width="34" height="34" alt="" src="../../../../mark.svg">StriveZs 的研究手记</a><a href="../../../../archive.html">← 返回技术笔记</a></header>
+<main id="main" tabindex="-1"><div class="caps">2019.05.06　 /　 generator pattern · prototype pattern</div><h1>生成器模式和原型模式编程实现</h1>
+<div class="md-tools"><button data-copy-md>复制 Markdown</button><button data-save-md>下载 .md ↓</button>
+    <span role="status"></span><textarea readonly hidden aria-label="Markdown 正文" data-title="生成器模式和原型模式编程实现"># 生成器模式和原型模式编程实现
+
+1、生成器模式的原理：
+
+*   Builder
+
+为创建一个Product对象的各个部件指定抽象接口
+
+*   ConcreteBuilder
+
+实现Builder的接口以构造和装配该产品的各个部件 定义并明确它所创建的表示 提供一个检索产品的接口
+
+*   Director
+
+构造一个使用Builder接口的对象
+
+*   Product
+
+表示被构造的复杂对象。ConcreteBuilder创建该产品的内部表示并定义它的装配过程。 包含定义组成部件的类，包括将这些部件装配成最终产品的接口 **结构图：** （旧站配图链接已移除） **2、原型模式原理：**
+
+*   Prototype
+
+声明一个克隆自身的接口
+
+*   ConcretePrototype
+
+实现一个克隆自身的操作
+
+*   Client
+
+让一个原型克隆自身从而创建一个新的对象 **结构图：** （旧站配图链接已移除） **题目要求：** 使用生成器模式模拟实现IBM电脑的生产，其中IBM电脑的主要结构用如下表示： class IBM{   string monitor=”IBM的显示器”;   string keyboard=”IBM的键盘”;   string mouse=”IBM的鼠标”;   Motherboard* MB;   void display(); } 其中MB是一个主板类，其主要结构如下： class Motherboard{ string CPU; string RAM; } 即主板包含CPU和RAM。display是一个打印各个组件的函数，主要用于检查是否生产正确。 建造顺序为先生产主板，再依次生产显示器、键盘和鼠标。 使用生成器模式生产出第一台IBM电脑后，利用原型模式，将该电脑再复制两台。 **UML类图：** （旧站配图链接已移除） **代码：**
+```
+#include&lt;iostream&gt;
+#include&lt;string.h&gt;
+
+using namespace std;
+
+//Product
+//主板
+class Motherboard{
+public:
+    Motherboard(){}
+    string CPU;
+    string RAM;
+    void set_CPU(string CPU){
+      this-&gt;CPU = CPU;
+    }
+    void set_RAM(string RAM){
+      this-&gt;RAM = RAM;
+    }
+    void display(){
+        cout&lt;&lt;&quot;Elements of motherboards!&quot;&lt;&lt;endl;
+        cout&lt;&lt;&quot;CPU:&quot;&lt;&lt;CPU&lt;&lt;endl;
+        cout&lt;&lt;&quot;RAM:&quot;&lt;&lt;RAM&lt;&lt;endl;
+    }
+    Motherboard* Clone(){
+        return new Motherboard(*this);
+    }
+private:
+    Motherboard(Motherboard* tt){
+        tt-&gt;CPU = CPU;
+        tt-&gt;RAM = RAM;
+    }
+};
+//IBM
+class IBM{
+public:
+  IBM(){
+      MB = new Motherboard();
+  }
+  Motherboard* MB;
+  string monitor;
+  string keyboard;
+  string mouse;
+  void set_monitor(string monitor){
+      this-&gt;monitor = monitor;
+  }
+  void set_keyboard(string keyboard){
+      this-&gt;keyboard = keyboard;
+  }
+  void set_mouse(string mouse){
+      this-&gt;mouse = mouse;
+  }
+  void display(){
+      MB-&gt;display();
+      cout&lt;&lt;&quot;IBM&#x27;s monitor:&quot;&lt;&lt;monitor&lt;&lt;endl;
+      cout&lt;&lt;&quot;IBM&#x27;s keyboard:&quot;&lt;&lt;keyboard&lt;&lt;endl;
+      cout&lt;&lt;&quot;IBM&#x27;s mouse:&quot;&lt;&lt;mouse&lt;&lt;endl;
+      cout&lt;&lt;&quot;IBM has produced!&quot;&lt;&lt;endl;
+  };
+  IBM* Clone(){
+      IBM* obj = new IBM();
+      obj-&gt;MB = MB-&gt;Clone();
+      obj-&gt;monitor = monitor;
+      obj-&gt;keyboard = keyboard;
+      obj-&gt;mouse = mouse;
+      return obj;
+  }
+};
+
+//Builder
+class IBM_Builder{
+public:
+    virtual void BuildPart_Motherboard()=0;
+    virtual void BuildPart_monitor()=0;
+    virtual void BuildPart_keyboard()=0;
+    virtual void BuildPart_mouse()=0;
+    virtual IBM* GetComputer()=0;
+};
+
+//ConcreteBuilder
+class IBM\_ConcreteBuilder:public IBM\_Builder{
+public:
+    void BuildPart_Motherboard(){
+        computer-&gt;MB-&gt;set_CPU(&quot;i9-9900K&quot;);
+        computer-&gt;MB-&gt;set_RAM(&quot;Kingston 3800MHZ&quot;);
+    }
+    void BuildPart_monitor(){
+        computer-&gt;set_monitor(&quot;SamSung&quot;);
+    }
+    void BuildPart_keyboard(){
+        computer-&gt;set_keyboard(&quot;cherry&quot;);
+    }
+    void BuildPart_mouse(){
+        computer-&gt;set_mouse(&quot;G903&quot;);
+    }
+    IBM* GetComputer(){
+        return computer;
+    }
+private:
+    IBM* computer = new IBM();
+};
+
+//Director
+class IBM_Director{
+public:
+    void Construct(IBM_Builder *builder){
+        builder-&gt;BuildPart_Motherboard();
+        builder-&gt;BuildPart_monitor();
+        builder-&gt;BuildPart_keyboard();
+        builder-&gt;BuildPart_mouse();
+    }
+};
+
+int main(){
+    IBM\_ConcreteBuilder* t1 = new IBM\_ConcreteBuilder();
+    IBM\_Director* t2 = new IBM\_Director();
+    t2-&gt;Construct(t1);
+    IBM *p1 = t1-&gt;GetComputer();
+    p1-&gt;display();
+    IBM *p2 = p1-&gt;Clone();
+    p2-&gt;display();
+    IBM *p3 = p1-&gt;Clone();
+    p3-&gt;display();
+    p3-&gt;set_monitor(&quot;1111&quot;);
+    p3-&gt;display();
+    p1-&gt;display();
+    return 0;
+}
+```
+**结果：** （旧站配图链接已移除）
+</textarea></div><article><p>1、生成器模式的原理：</p>
+<ul>
+<li>Builder</li>
+</ul>
+<p>为创建一个Product对象的各个部件指定抽象接口</p>
+<ul>
+<li>ConcreteBuilder</li>
+</ul>
+<p>实现Builder的接口以构造和装配该产品的各个部件 定义并明确它所创建的表示 提供一个检索产品的接口</p>
+<ul>
+<li>Director</li>
+</ul>
+<p>构造一个使用Builder接口的对象</p>
+<ul>
+<li>Product</li>
+</ul>
+<p>表示被构造的复杂对象。ConcreteBuilder创建该产品的内部表示并定义它的装配过程。 包含定义组成部件的类，包括将这些部件装配成最终产品的接口 <strong>结构图：</strong> <span class="oldimage">（旧站配图链接已移除）</span> <strong>2、原型模式原理：</strong></p>
+<ul>
+<li>Prototype</li>
+</ul>
+<p>声明一个克隆自身的接口</p>
+<ul>
+<li>ConcretePrototype</li>
+</ul>
+<p>实现一个克隆自身的操作</p>
+<ul>
+<li>Client</li>
+</ul>
+<p>让一个原型克隆自身从而创建一个新的对象 <strong>结构图：</strong> <span class="oldimage">（旧站配图链接已移除）</span> <strong>题目要求：</strong> 使用生成器模式模拟实现IBM电脑的生产，其中IBM电脑的主要结构用如下表示： class IBM{   string monitor=”IBM的显示器”;   string keyboard=”IBM的键盘”;   string mouse=”IBM的鼠标”;   Motherboard* MB;   void display(); } 其中MB是一个主板类，其主要结构如下： class Motherboard{ string CPU; string RAM; } 即主板包含CPU和RAM。display是一个打印各个组件的函数，主要用于检查是否生产正确。 建造顺序为先生产主板，再依次生产显示器、键盘和鼠标。 使用生成器模式生产出第一台IBM电脑后，利用原型模式，将该电脑再复制两台。 <strong>UML类图：</strong> <span class="oldimage">（旧站配图链接已移除）</span> <strong>代码：</strong></p>
+<figure><table><tr><td><pre>#include&lt;iostream&gt;<br>#include&lt;string.h&gt;<br><br>using namespace std;<br><br>//Product<br>//主板<br>class Motherboard{<br>public:<br>    Motherboard(){}<br>    string CPU;<br>    string RAM;<br>    void set_CPU(string CPU){<br>      this-&gt;CPU = CPU;<br>    }<br>    void set_RAM(string RAM){<br>      this-&gt;RAM = RAM;<br>    }<br>    void display(){<br>        cout&lt;&lt;"Elements of motherboards!"&lt;&lt;endl;<br>        cout&lt;&lt;"CPU:"&lt;&lt;CPU&lt;&lt;endl;<br>        cout&lt;&lt;"RAM:"&lt;&lt;RAM&lt;&lt;endl;<br>    }<br>    Motherboard* Clone(){<br>        return new Motherboard(*this);<br>    }<br>private:<br>    Motherboard(Motherboard* tt){<br>        tt-&gt;CPU = CPU;<br>        tt-&gt;RAM = RAM;<br>    }<br>};<br>//IBM<br>class IBM{<br>public:<br>  IBM(){<br>      MB = new Motherboard();<br>  }<br>  Motherboard* MB;<br>  string monitor;<br>  string keyboard;<br>  string mouse;<br>  void set_monitor(string monitor){<br>      this-&gt;monitor = monitor;<br>  }<br>  void set_keyboard(string keyboard){<br>      this-&gt;keyboard = keyboard;<br>  }<br>  void set_mouse(string mouse){<br>      this-&gt;mouse = mouse;<br>  }<br>  void display(){<br>      MB-&gt;display();<br>      cout&lt;&lt;"IBM's monitor:"&lt;&lt;monitor&lt;&lt;endl;<br>      cout&lt;&lt;"IBM's keyboard:"&lt;&lt;keyboard&lt;&lt;endl;<br>      cout&lt;&lt;"IBM's mouse:"&lt;&lt;mouse&lt;&lt;endl;<br>      cout&lt;&lt;"IBM has produced!"&lt;&lt;endl;<br>  };<br>  IBM* Clone(){<br>      IBM* obj = new IBM();<br>      obj-&gt;MB = MB-&gt;Clone();<br>      obj-&gt;monitor = monitor;<br>      obj-&gt;keyboard = keyboard;<br>      obj-&gt;mouse = mouse;<br>      return obj;<br>  }<br>};<br><br>//Builder<br>class IBM_Builder{<br>public:<br>    virtual void BuildPart_Motherboard()=0;<br>    virtual void BuildPart_monitor()=0;<br>    virtual void BuildPart_keyboard()=0;<br>    virtual void BuildPart_mouse()=0;<br>    virtual IBM* GetComputer()=0;<br>};<br><br>//ConcreteBuilder<br>class IBM\_ConcreteBuilder:public IBM\_Builder{<br>public:<br>    void BuildPart_Motherboard(){<br>        computer-&gt;MB-&gt;set_CPU("i9-9900K");<br>        computer-&gt;MB-&gt;set_RAM("Kingston 3800MHZ");<br>    }<br>    void BuildPart_monitor(){<br>        computer-&gt;set_monitor("SamSung");<br>    }<br>    void BuildPart_keyboard(){<br>        computer-&gt;set_keyboard("cherry");<br>    }<br>    void BuildPart_mouse(){<br>        computer-&gt;set_mouse("G903");<br>    }<br>    IBM* GetComputer(){<br>        return computer;<br>    }<br>private:<br>    IBM* computer = new IBM();<br>};<br><br>//Director<br>class IBM_Director{<br>public:<br>    void Construct(IBM_Builder *builder){<br>        builder-&gt;BuildPart_Motherboard();<br>        builder-&gt;BuildPart_monitor();<br>        builder-&gt;BuildPart_keyboard();<br>        builder-&gt;BuildPart_mouse();<br>    }<br>};<br><br>int main(){<br>    IBM\_ConcreteBuilder* t1 = new IBM\_ConcreteBuilder();<br>    IBM\_Director* t2 = new IBM\_Director();<br>    t2-&gt;Construct(t1);<br>    IBM *p1 = t1-&gt;GetComputer();<br>    p1-&gt;display();<br>    IBM *p2 = p1-&gt;Clone();<br>    p2-&gt;display();<br>    IBM *p3 = p1-&gt;Clone();<br>    p3-&gt;display();<br>    p3-&gt;set_monitor("1111");<br>    p3-&gt;display();<br>    p1-&gt;display();<br>    return 0;<br>}<br></pre></td></tr></table></figure>
+<p><strong>结果：</strong> <span class="oldimage">（旧站配图链接已移除）</span></p>
+</article><div class="note-tags"><a href="../../../../archive.html?topic=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a><a href="../../../../archive.html?tag=generator%20pattern">generator pattern</a><a href="../../../../archive.html?tag=prototype%20pattern">prototype pattern</a></div><section class="related"><h2>相关文章</h2><a href="../../../../2019/05/08/shi-pei-qi-mo-shi-bian-cheng-shi-xian-1/index.html">适配器模式编程实现 ↗</a><a href="../../../../2019/05/13/zhuang-shi-mo-shi-bian-cheng-shi-xian-1/index.html">装饰模式编程实现 ↗</a><a href="../../../../2019/04/14/chou-xiang-gong-chang-mo-shi-yu-dan-jian-mo-shi-bian-cheng-shi-xian-1/index.html">抽象工厂模式与单件模式编程实现 ↗</a></section></main><footer><a href="../../../../archive.html">全部文章 ↗</a></footer></div><script src="../../../../markdown.js"></script></body></html>
