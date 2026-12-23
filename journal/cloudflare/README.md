@@ -67,6 +67,6 @@
 
 主站构建只复制 reader.js、reader.css、Highlight.js 11.11.1、KaTeX 及其许可证。高亮和数学脚本按需加载，公式输出原生 MathML。编辑预览与主站共用同一组文件，升级 KaTeX 时同步更新 katex/ 与 admin/public/ 中的脚本和许可。
 
-社区 Worker 增加 notes.html* 和 sitemap-notes.xml 两条路由。上线时保留原有域名、密钥、定时任务和限流绑定。先验证主站 notes.html 模板和 reader/ 文件已可用，再应用社区 Worker 路由。文章列表仍由 Pages 提供。带 id 的详情页使用 D1 公开版本，保留现有链接并输出正文、规范网址和 BlogPosting。超过 16000 字符的长文在初始 HTML 中保留纯文本，浏览器再排版。下架或未发布的文章返回 404，临时错误返回 503，禁止缓存文章详情及原创文章地图。Cloudflare 缓存规则不得覆盖此设置。
+社区 Worker 增加 notes.html* 和 sitemap-notes.xml 两条路由。上线时保留原有域名、密钥、定时任务和限流绑定。先验证主站 notes.html 模板和 reader/ 文件已可用，再应用社区 Worker 路由。文章列表仍由 Pages 提供。详情页使用随 Worker 打包的 note-shell.mjs，避免回源请求失败。导航和脚本版本变更时从构建后的 notes.html 同步外壳，保留 NOTE_HEAD 和 NOTE_BODY 两处占位。带 id 的详情页使用 D1 公开版本，保留现有链接并输出正文、规范网址和 BlogPosting。超过 16000 字符的长文在初始 HTML 中保留纯文本，浏览器再排版。下架或未发布的文章返回 404，临时错误返回 503，禁止缓存文章详情及原创文章地图。Cloudflare 缓存规则不得覆盖此设置。
 
 robots.txt 同时声明静态站点地图与原创文章地图。部署后验证两个 XML 文件及文章的公开状态。是否收录由搜索引擎决定。简报分析与连续报道在构建时生成，不改写已出刊原始记录。相同内容的配图跨文章重复时默认不展示，缺图时保留正文。

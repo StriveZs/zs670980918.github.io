@@ -1,3 +1,4 @@
+import shell from './note-shell.mjs'
 import markdownit from './admin/public/markdown-it.js'
 import {publicContent} from './studio.mjs'
 import {allow} from './guard.mjs'
@@ -13,7 +14,7 @@ markdown.renderer.rules.image=(tokens,i)=>escape(tokens[i].content)
 markdown.validateLink=url=>/^https:\/\//i.test(url)
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'}
 const error=(status,text)=>new Response(text,{status,headers:{...headers,'Content-Type':'text/plain; charset=UTF-8','X-Robots-Tag':'noindex'}})
-function render(template,id,data){
+function render(id,data){
  const {title,category,body,stamp}=data
  const text=body.replace(/data:image\/(?:jpeg|png|webp);base64,[a-zA-Z0-9+/=]+/gi,'')
  const description=(data.summary||text.replace(/[#*_>`]/g,'').replace(/\s+/g,' ').trim()||title).slice(0,155)
@@ -32,10 +33,7 @@ function render(template,id,data){
  const main='<section id="notes" class="note-reader"><a href="notes.html">← 全部文章与笔记</a>'+
   '<h1>'+escape(title)+'</h1><small>'+escape(category)+'　/　<time datetime="'+date+'">'+new Date(stamp+28800000).toISOString().slice(0,10)+'</time></small>'+
   '<article class="prose">'+html+'</article></section><script type="application/json" id="published-note">'+json(data)+'</script>'
- const meta=/<title>[\s\S]*?<script type="application\/ld\+json">[\s\S]*?<\/script>/
- const content=/<main id="main" tabindex="-1">[\s\S]*?<\/main>/
- if(!meta.test(template)||!content.test(template))throw Error('Incompatible note template')
- return template.replace(content,()=>'<main id="main" tabindex="-1">'+main+'</main>').replace(meta,()=>head)
+ return shell.replace(/<!--NOTE_(HEAD|BODY)-->/g,(_,slot)=>slot==='HEAD'?head:main)
 }
 export async function notePage(request,env,load=fetch){
  const url=new URL(request.url)
@@ -54,8 +52,6 @@ export async function notePage(request,env,load=fetch){
   }
   const data=await publicContent(env.DB,'notes/'+id)
   if(!data)return error(404,'文章不存在或已下架。')
-  const page=await load(new Request(origin+'/notes.html',{redirect:'error'}))
-  if(!page.ok)throw Error('No template')
-  return reply(render(await page.text(),id,data),'text/html')
+  return reply(render(id,data),'text/html')
  }catch{return error(503,'暂时无法加载，请稍后再试。')}
 }

@@ -183,6 +183,9 @@ test('Published HTML and sitemap exclude drafts, survive hostile Markdown and fo
  const call=(path,method='GET')=>service.fetch(new Request(site+path,{method,headers:{'CF-Connecting-IP':'192.0.2.8'}}),env,{})
  const path='/notes.html?id='+id
  assert.equal(await (await call('/notes.html?category=all')).text(),template)
+ const direct=await notePage(new Request(site+path,{headers:{'CF-Connecting-IP':'192.0.2.8'}}),env,async()=>{throw Error('No origin available')})
+ assert.equal(direct.status,200)
+ assert.match(await direct.text(),/reader\/reader\.js/)
  const page=await call(path)
  assert.equal(page.status,200)
  assert.match(page.headers.get('cache-control'),/no-store/)
