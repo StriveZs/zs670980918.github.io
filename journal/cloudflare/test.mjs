@@ -167,3 +167,39 @@ test('Workers-compatible requests, published manifest and successful checks',asy
     assert.equal(await verify({TURNSTILE_SITE:'sample',TURNSTILE_SECRET:'mock'},'ok',async()=>new Response(null,{status:302})),false)
   }finally{globalThis.fetch=original}
 })
+
+import {notePage} from './note-pages.mjs'
+test('Published HTML and sitemap exclude drafts, survive hostile Markdown and follow unpublishing',async()=>{
+ const {db,env}=setup()
+ db.exec(readFileSync(new URL('studio.sql',import.meta.url),'utf8'))
+ const id=crypto.randomUUID(),draft=crypto.randomUUID(),stamp=Date.now()
+ const live={title:'A < B & "C"',summary:'这是一段摘要',category:'研究手记',body:'## 原创小节\n\n**正文**\n\n</script><script>alert(1)</script>'}
+ const insert=db.prepare('INSERT INTO manuscripts(id,revision,edited,draft,published,published_at) VALUES(?,1,?,?,?,?)')
+ insert.run(id,stamp,JSON.stringify({...live,body:'PRIVATE'}),JSON.stringify(live),stamp)
+ insert.run(draft,stamp,JSON.stringify(live),null,null)
+ const template='<title>列表</title><script type="application/ld+json">{}</script><main id="main" tabindex="-1">目录</main>'
+ const load=async()=>new Response(template)
+ const service=createService(()=>{},(req,env)=>notePage(req,env,load))
+ const call=(path,method='GET')=>service.fetch(new Request(site+path,{method,headers:{'CF-Connecting-IP':'192.0.2.8'}}),env,{})
+ const path='/notes.html?id='+id
+ assert.equal(await (await call('/notes.html?category=all')).text(),template)
+ const page=await call(path)
+ assert.equal(page.status,200)
+ assert.match(page.headers.get('cache-control'),/no-store/)
+ const html=await page.text()
+ assert.match(html,/<h2>原创小节<\/h2>/)
+ assert.ok(html.includes('rel="canonical" href="'+site+path+'"'))
+ assert.ok(html.includes('BlogPosting')&&html.includes('A &lt; B &amp; &quot;C&quot;'))
+ assert.doesNotMatch(html,/PRIVATE|<script>alert/)
+ assert.equal((await call(path,'HEAD')).status,200)
+ assert.equal((await call('/notes.html?id='+draft)).status,404)
+ assert.equal((await call('/notes.html?id=garbage')).status,404)
+ const xml=await (await call('/sitemap-notes.xml')).text()
+ assert.ok(xml.includes(id)&&xml.includes(new Date(stamp).toISOString())&&!xml.includes(draft))
+ db.prepare('UPDATE manuscripts SET published=NULL WHERE id=?').run(id)
+ assert.equal((await call(path)).status,404)
+ assert.ok(!(await (await call('/sitemap-notes.xml')).text()).includes(id))
+ env.READ_LIMIT={limit:()=>({success:false})}
+ assert.equal((await call(path)).status,429)
+ assert.equal((await call('/sitemap-notes.xml')).status,429)
+})

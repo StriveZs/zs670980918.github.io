@@ -36,7 +36,7 @@ def homepage(feeds,books,papers,companion,count):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><script src="../theme.js?v=3"></script>{meta}{ALTERNATES}
 <link rel="alternate" type="application/rss+xml" href="../reports.xml"><link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../style.css?v=20261223r2"></head><body>
+<link rel="stylesheet" href="../style.css?v=20261223p1"></head><body>
 <div id="szd" class="index english" data-lang="en">
 <a class="skip" href="#main">Skip to content</a><header>
 <a class="brand" href="./"><img width="36" height="36" alt="" src="../mark.svg">StriveZs · Field Notes</a>
@@ -108,5 +108,5 @@ def homepage(feeds,books,papers,companion,count):
     <a href="../notes.html">Field notes and {count} archived posts →</a></aside></div></main>
     <footer><div class="footer-line"><div>© StriveZs · Field Notes　<a href="../reports.xml">RSS (Chinese)</a></div>
     <div class="friend-links"><a href="../friends.html">Blogroll</a><a href="../index.html#visitors">Visitor map</a>{ICP}</div></div></footer>
-    </div><script src="../site.js?v=20261223r2"></script><script src="../visits.js?v=20261222"></script></body></html>'''
+    </div><script src="../site.js?v=20261223p1"></script><script src="../visits.js?v=20261222"></script></body></html>'''
     return out

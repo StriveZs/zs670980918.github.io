@@ -117,9 +117,10 @@ def collect(state,proxy='',budget=10,request=fetch,days=3):
     pictures=state.setdefault('picture_options',{})
     for day in range(days):
         stamp=str(today-timedelta(days=day))
-        for group in ('2','3'):
-            rows=state['editions'][group].get(stamp,{}).get('rows',[])
-            recent.extend(rows)
+        # Alternate channels so a busy AI feed cannot consume the shared budget.
+        from itertools import zip_longest
+        groups=[state['editions'][key].get(stamp,{}).get('rows',[]) for key in ('2','3')]
+        recent.extend(row for pair in zip_longest(*groups) for row in pair if row)
     live={r[5] for group in state['editions'].values() for issue in group.values() for r in issue['rows']}
     videos,papers=cover_sources(state)
     live.update(videos+papers)
@@ -153,7 +154,7 @@ def collect(state,proxy='',budget=10,request=fetch,days=3):
             html=request(url,proxy)
             excerpt=extract(url,html,row[2],context)
             if host in SITES:
-                try:pictures[url]=candidates(url,html)
+                try:pictures[url]=candidates(url,html,row[2])
                 except (ValueError,AssertionError,RecursionError):pictures[url]=[]
             if excerpt:
                 cache[url]=excerpt

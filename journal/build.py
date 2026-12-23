@@ -1,5 +1,6 @@
 """Build a static, file://-compatible site with Python 3.9+. Only local inputs."""
 import json
+import shutil
 from pathlib import Path
 import sys
 reuse_published = "--reuse-published" in sys.argv
@@ -8,7 +9,7 @@ from lab import build_lab
 from knowledge import prepare, archive_view, related, topic
 from front import controls, atmosphere, hero_tools, front
 import brief_store
-from reports import PERIODS
+from reports import PERIODS, story_image
 from publishing import metadata, ROOT, BRAND, daily, export, status, validate, week_dates, SECTIONS
 from refresh import SOURCES,REGISTRY,cinema_stream
 from reading import clean_text
@@ -23,6 +24,11 @@ def read(name):
     return (base/name).read_text(encoding='utf8')
 def write(name, data):
     (base/name).write_text(data,encoding='utf8')
+
+# The static preview also runs directly from the build directory.
+(base/'reader').mkdir(exist_ok=True)
+for asset in ('reader.js','reader.css','highlight.min.js','highlight.LICENSE','katex.min.js','katex.LICENSE'):
+    shutil.copyfile(base/'cloudflare/admin/public'/asset,base/'reader'/asset)
 
 # Keep the catalogue usable without running Hexo or fetching its assets.
 if not reuse_published and (base.parent/'public/content.json').exists():
@@ -88,9 +94,9 @@ def friend_page():
         <span role="status" id="draft-status"></span>
         <textarea id="draft-text" aria-label="申请资料" rows="5" readonly hidden></textarea>
       </form></section></div>'''
-def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',summary='',published=None):
+def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',summary='',published=None,photo=None):
     key,name,image,label,title,sub=sections[i]
-    extra_css='<link rel="stylesheet" href="katex/katex.min.css">' if key=='lab-latex' else ''
+    extra_css='<link rel="stylesheet" href="katex/katex.min.css">' if key=='lab-latex' else '<link rel="stylesheet" href="reader/reader.css">' if key=='notes' else ''
     active='lab' if key.startswith('lab-') else {'radar':'ai','timeline':'ai','archive':'notes'}.get(key,key)
     nav=''
     for slug,tab in [('index','首页'),('ai','AI 前沿'),('finance','金融前沿'),('briefs','简报档案'),
@@ -118,18 +124,18 @@ def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',su
     if i in (2,3):scripts+='<script src="markdown.js"></script>'
     descriptions={0:'探索人工智能前沿、热门论文与金融市场。阅读每日简报、每周回顾和技术笔记，使用论文对比与研究工具。',4:'按北京时间查询本周新番排期、播放平台和追番进度，浏览动漫、影视与游戏资讯。'}
     path=filename or (key+'.html' if i else '')
-    meta=metadata(path,issue_title or (title if i else '人工智能、金融与技术笔记'), summary or descriptions.get(i,sub),image,bool(issue_title),published)
+    meta=metadata(path,issue_title or (title if i else '人工智能、金融与技术笔记'), summary or descriptions.get(i,sub),image,bool(issue_title),published,photo=photo)
     if i==0:meta+=english.ALTERNATES
     write(filename or key+'.html',f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><script src="theme.js?v=3"></script>{meta}
-<link rel="alternate" type="application/rss+xml" href="{rss_file}"><link rel="icon" href="mark.svg">{extra_css}<link rel="stylesheet" href="style.css?v=20261223r2"></head>
+<link rel="alternate" type="application/rss+xml" href="{rss_file}"><link rel="icon" href="mark.svg">{extra_css}<link rel="stylesheet" href="style.css?v=20261223p1"></head>
 <body><div id="szd" class="{key}{" lab lab-detail" if key.startswith("lab-") else ""}" data-lang="zh">
 <a class="skip" href="#main">跳到正文</a><header><a class="brand" href="index.html"><img width="36" height="36" alt="" src="mark.svg">{BRAND}</a><button id="menu-toggle" aria-controls="navigation" aria-label="栏目菜单" aria-expanded="false">☰</button><nav id="navigation" aria-label="栏目">{nav}</nav>{controls(subscription or ("reports.xml" if i==0 else rss_file))}</header>
 <dialog id="finder" aria-label="全站检索"><div class="bar"><input id="query" type="search" placeholder="搜论文、文章、资讯…" aria-label="全站关键词"><button id="quit">关闭</button></div><div id="scope"></div><div id="matches" aria-live="polite"></div></dialog>
 <main id="main" tabindex="-1">{hero}{body}</main>
 <footer><div class="footer-line"><div>© {BRAND}　 ·　 <a href="{rss_file}">RSS 订阅</a></div><div class="friend-links"><a href="briefs.html">简报档案</a><a href="friends.html">友情链接</a><a href="index.html#visitors">访客地图</a>{ICP}</div></div>{note}</footer>
-</div><script src="site.js?v=20261223r2"></script>{scripts}<script src="visits.js?v=20261222"></script></body></html>''')
+</div><script src="site.js?v=20261223p1"></script>{scripts}<script src="visits.js?v=20261222"></script></body></html>''')
 
 def public_name(a):
     return 'S. Zhang' if a=='S. Zhang' else a
@@ -178,7 +184,7 @@ for i,book in books.items():
     for period,versions in book.items():
         for n,issue in enumerate(versions):
             page(i,render(i,book,period,n,feeds['checked']),filename=issue['path'],
-                 issue_title=issue['title'],summary=issue['lead'],published=issue['stamp'].replace(' ','T')+':00+08:00' if issue['closed'] else None,subscription=slug+'-'+period+'.xml')
+                 issue_title=issue['title'],summary=issue['lead'],photo=story_image(issue,issue['rows'][0]),published=issue['stamp'].replace(' ','T')+':00+08:00' if issue['closed'] else None,subscription=slug+'-'+period+'.xml')
 rss('index','综合简报',sorted(combined,key=lambda r:r[3],reverse=True),'reports.xml',limit=240)
 write('issue-files.json',json.dumps([row[2] for row in issue_index]))
 samples='上次采集 '+esc(feeds['checked'])+' · 北京时间'
@@ -202,7 +208,7 @@ page(len(sections)-1,f'''<section id="notes">
 <select id="note-order" aria-label="文章排序"><option value="new">最新发布</option><option value="old">最早发布</option></select></div>
 </div><div class="note-shelf" id="note-list"></div><button id="note-more" hidden>加载更多 ↓</button>
 </section><a class="shelf" href="archive.html"><strong>历史技术笔记</strong><span>2018 — 2022　 /　 {len(data)} 篇　 ·　 时间线与知识地图 →</span></a>''',
-scripts='<script src="markdown-it.js"></script><script src="prose.js?v=20261223"></script><script src="notes.js?v=20261223"></script>')
+scripts='<script src="markdown-it.js"></script><script src="reader/reader.js"></script><script src="prose.js?v=p1"></script><script src="notes.js?v=p1"></script>')
 page(7,'<div class="quick">'+history_link+'</div>'+radar.render(feeds,papers),scripts='<script src="extras.js"></script>')
 home='''<div class="season-panel"><button id="restore" hidden>显示星野</button><select id="season" aria-label="头图季节"><option value="">跟随季节</option><option value="spring">春 · 樱花</option><option value="summer">夏 · 萤火</option><option value="autumn">秋 · 落叶</option><option value="winter">冬 · 飘雪</option></select></div>'''+front(books,papers,data,feeds)
 home=home.replace('<a href="https://huggingface.co/papers" target="_blank" rel="noopener noreferrer">更多新论文 ↗','<a href="radar.html">更多新论文 ↗')
@@ -221,7 +227,7 @@ for n,(day,groups) in enumerate(list(days.items())[:1]):
 home+='<p id="edition-status" role="status"></p></section>'
 (base/'en').mkdir(exist_ok=True)
 write('en/index.html',english.homepage(feeds,books,papers,read('companion.inc'),len(data)))
-page(0,home+read('visitors.inc')+friend_strip(),scripts='<script src="notes.js?v=20261223"></script>')
+page(0,home+read('visitors.inc')+friend_strip(),scripts='<script src="notes.js?v=p1"></script>')
 sections.append(('briefs','简报档案',None,'BRIEFING ARCHIVE','简报档案','按出刊日期回看 AI 与金融动态，检索历期日报、周报和月报。'))
 page(len(sections)-1,read('briefs.inc'),scripts='<script src="brief-catalog.js"></script><script src="briefs.js"></script>',subscription='reports.xml')
 sections.append(('friends','友情链接',None,'FRIENDS  /  BLOGROLL','友情链接','从这里出发，去读朋友们的技术笔记与生活随笔。'))
@@ -281,5 +287,6 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Sitemap: {ROOT}sitemap.xml
+Sitemap: {ROOT}sitemap-notes.xml
 ''')
 export(feeds['news'],papers,data,sections,issue_index)

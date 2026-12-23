@@ -16,6 +16,48 @@ INTRO='厂商披露的评测结果给出了理解模型能力的起点。判断�
 def example():
     return dict(overview=INTRO,items=[dict(id=0,explanation=NOTE,watch=WATCH)])
 
+class ReaderUpdates(unittest.TestCase):
+    def test_photo_ranking_uses_subject_and_visible_context(self):
+        from article_photos import candidates
+        a='https://www.ifanr.com/1703424'
+        host='https://s3.ifanr.com/wp-content/uploads/2026/12/'
+        html=f"""<div class="c-article-content"><img src="{host}cover.png" alt="星空风景">
+        <figure><img src="{host}chart.png"><figcaption>Claude 深度评测结果</figcaption></figure>
+        <img src="{host}best.png" alt="Claude 深度评测结果对比">
+        <img src="{host}ifanr-1797898665390-12.jpg!720" alt="Claude 深度评测"></div>"""
+        choices=candidates(a,html,'Claude 深度评测结果对比')
+        self.assertEqual([x['url'] for x in choices],[host+'best.png',host+'chart.png'])
+        self.assertGreater(choices[0]['match'],choices[1]['match'])
+
+    def test_trade_share_requires_matching_period_and_city(self):
+        from perspective import trade_share
+        sample='今年1月至11月，浙江宁波余姚市民营企业进出口值首次突破千亿元，达1017.3亿元，同比增长17.1%。\n数据显示，今年前11个月，余姚全市进出口总值首次突破1200亿元，达1246.3亿元，同比增长16.4%。'
+        self.assertIn('81.6%',trade_share(sample)[1])
+        self.assertIsNone(trade_share(sample.replace('余姚全市','宁波全市')))
+        self.assertIsNone(trade_share(sample.replace('前11个','前10个')))
+
+    def test_claim_units_and_cutoff(self):
+        import providers
+        for bad in ['利率增长了5个百分点','利率增长了5倍','午后收盘上涨5%']:
+            with self.assertRaises(ValueError):providers.check_claims(bad,'午间上涨5%。')
+        providers.check_claims('午间上涨5.0％','午间上涨5%。')
+
+    def test_cross_issue_tracking_has_no_future_links(self):
+        from perspective import thread,calculation
+        def edition(day,url):
+            title='OpenAI 研究 & <公告>'
+            return dict(path=f'ai-daily-{day}.html',span=day,closed=True,
+                rows=[['模型','来源',title,day,'',url]],texts={url:[title,'正文']})
+        current=edition('2026-12-20','c')
+        daily=[edition('2026-12-21','d'),current,edition('2026-12-18','a'),edition('2026-12-16','a')]
+        links=thread({'daily':daily},current,'daily')
+        self.assertIn('ai-daily-2026-12-16.html#story-0',links)
+        self.assertIn('&lt;公告&gt;',links)
+        self.assertNotIn('12-21',links)
+        self.assertNotIn('12-18',links)
+        self.assertIn('5 倍',calculation('每百万输入和输出 token 分别为 1.5 美元和 7.5 美元')[1])
+        self.assertIsNone(calculation('单价分别为 1.5 元和 7.5 美元'))
+
 class Updates(unittest.TestCase):
     def setUp(self):
         self.now=iso('2026-12-18 17:00')

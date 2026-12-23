@@ -29,6 +29,14 @@
  const params=new URLSearchParams(location.search)
  if(params.has('id')){
    const id=params.get('id')
+   const embedded=document.getElementById('published-note')
+   if(embedded){
+     const prose=box.querySelector('article.prose')
+     const data=JSON.parse(embedded.textContent)
+     window.renderNote(prose,data.body)
+     window.noteReading?.attach(prose)
+     return
+   }
    box.className='note-reader'
    box.textContent=''
    const back=link('notes.html','← 全部文章与笔记'),status=el('p','正在读取文章…')
@@ -44,6 +52,7 @@
      window.renderNote(prose,data.body)
      status.remove()
      box.append(el('h1',data.title),el('small',data.category+'　/　'+new Date(data.stamp+28800000).toISOString().slice(0,10)),prose)
+     window.noteReading?.attach(prose)
    }catch{status.textContent='文章已下架或暂时无法读取。'}
    return
  }

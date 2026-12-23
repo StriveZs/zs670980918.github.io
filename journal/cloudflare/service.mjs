@@ -103,11 +103,13 @@ async function apply(req,env,now,send,ctx){
   const sent=await deliver(env,id,now,send)
   return json({received:true,notification:sent?'sent':'pending'},sent?201:202)
 }
-export function createService(send){
+export function createService(send,renderPage){
   return {
     async fetch(req,env,ctx){
       const url=new URL(req.url),h=req.headers,now=Date.now()
-      if(url.origin!==root||!url.pathname.startsWith(prefix)||env.TEST_MODE&&h.get('Authorization')!=='Bearer '+env.TEST_KEY)return json({},404)
+      if(url.origin!==root||env.TEST_MODE&&h.get('Authorization')!=='Bearer '+env.TEST_KEY)return json({},404)
+      if(renderPage&&(url.pathname==='/notes.html'||url.pathname==='/sitemap-notes.xml'))return renderPage(req,env)
+      if(!url.pathname.startsWith(prefix))return json({},404)
       const path=url.pathname.slice(prefix.length)
       try {
         if(req.method==='GET'){

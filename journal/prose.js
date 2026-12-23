@@ -1,5 +1,6 @@
 (function(){
  const md=window.markdownit({html:false,linkify:false,breaks:true,typographer:false})
+ window.noteReading?.mathRules(md)
  const inline=/^data:image\/(?:jpeg|png|webp);base64,[a-zA-Z0-9+/]+=*$/
  // Keep these exact HTTPS origins in sync with the admin img-src policy.
  const hosts=['image-storage-zs.test.upcdn.net','img.strivezs.com','strivezs.com','raw.githubusercontent.com','i.imgur.com']
@@ -40,6 +41,7 @@
  }
  window.renderNote=(target,text)=>{
    target.innerHTML=md.render(text)
+   window.noteReading?.format(target)
    for(const a of target.querySelectorAll('a')){
      if(!/^https:\/\//i.test(a.getAttribute('href')||''))a.removeAttribute('href')
      a.rel='noreferrer noopener';a.target='_blank'

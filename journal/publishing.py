@@ -95,10 +95,10 @@ def week_dates(monday):
     start=datetime.fromisoformat(monday).date()
     return [(start+timedelta(days=i)).isoformat() for i in range(7)]
 
-def metadata(path,title,description,cover='home',article=False,published=None,lang='zh-CN'):
+def metadata(path,title,description,cover='home',article=False,published=None,lang='zh-CN',photo=None):
     """All URLs in the published document and sitemap use the same origin."""
     url=ROOT+path
-    img=ROOT+'media/'+(cover or 'home')+'-1560.jpg'
+    img=ROOT+(photo['path'] if photo else 'media/'+(cover or 'home')+'-1560.jpg')
     brand='StriveZs · Field Notes' if lang=='en' else BRAND
     full=title+' · '+brand
     desc=' '.join(description.split())[:155]
@@ -110,8 +110,11 @@ def metadata(path,title,description,cover='home',article=False,published=None,la
     properties={'og:title':full,'og:description':desc,'og:url':url,'og:site_name':brand,
                 'og:type':'article' if article else 'website','og:locale':'en_US' if lang=='en' else 'zh_CN','og:image':img,
                 'og:image:alt':title if lang=='en' else title+' · 栏目插画','og:image:width':'1560','og:image:height':'520'}
+    if photo:
+        properties.update({'og:image:alt':photo.get('alt') or title,'og:image:width':str(photo['width']),'og:image:height':str(photo['height'])})
+    if article and published:properties['article:published_time']=published
     twitter={'twitter:card':'summary_large_image','twitter:title':full,'twitter:description':desc,'twitter:image':img}
-    tags=[f'<title>{escape(full)}</title>',f'<link rel="canonical" href="{escape(url)}">',f'<meta name="description" content="{escape(desc)}">']
+    tags=['<meta name="robots" content="max-image-preview:large">',f'<title>{escape(full)}</title>',f'<link rel="canonical" href="{escape(url)}">',f'<meta name="description" content="{escape(desc)}">']
     tags.extend(f'<meta property="{k}" content="{escape(v)}">' for k,v in properties.items())
     tags.extend(f'<meta name="{k}" content="{escape(v)}">' for k,v in twitter.items())
     structured=json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')

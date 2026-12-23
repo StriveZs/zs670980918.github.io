@@ -65,7 +65,7 @@ class Links(HTMLParser):
             value=obj.get(field)
             if not value or any(self.meta.get(prefix+key)!=value for prefix in ('og:','twitter:')):
                 raise ValueError(f'Invalid {key} in {self.page}')
-        if self.meta.get('description')!=obj['description'] or not obj['image'].startswith(ROOT+'media/'):
+        if self.meta.get('description')!=obj['description'] or not obj['image'].startswith((ROOT+'media/',ROOT+'article-images/')):
             raise ValueError(f'Invalid metadata in {self.page}')
         if not (OUTPUT/obj['image'].removeprefix(ROOT)).is_file():
             raise ValueError(f'Missing sharing image in {self.page}')
@@ -117,6 +117,7 @@ def bundle():
            'robots.txt','editions.js','ai-stream.js','finance-stream.js','cinema-stream.js']
     names.extend(icon for _,_,icon,_ in FRIENDS)
     names+=[f'media/{k}-{size}.jpg' for k in ('home','research','coast','ai','finance') for size in (480,900,1560)]
+    names+=['reader/'+name for name in ('reader.js','reader.css','highlight.min.js','highlight.LICENSE','katex.min.js','katex.LICENSE')]
     names+=['tools.js','katex/katex.min.js','katex/katex.min.css','katex/LICENSE']
     names+=['lab-'+k+'.html' for k in TOOLS]
     names+=['katex/'+name for name in re.findall(r'url\((fonts/[\w.-]+)\)',(BASE/'katex/katex.min.css').read_text())]
@@ -155,9 +156,20 @@ def bundle():
             raise ValueError('Check public name in '+str(src))
         if src.name=='index.html' and src.parent not in (BASE,BASE/'en'):
             page=src.read_text(encoding='utf8')
+            # Legacy posts often repeat the title inside the Markdown. Normalize
+            # the reading copy only. Preserve the source and downloadable Markdown.
+            head,article=page.split('<article>',1)
+            article,tail=article.split('</article>',1)
+            title=re.search('<h1>(.*?)</h1>',head,re.S)
+            if title:article=article.removeprefix('<h1>'+title[1]+'</h1>')
+            if '<h1>' in article:
+                article=re.sub(r'<(/?)h([1-5])>',lambda m:f'<{m[1]}h{int(m[2])+1}>',article)
+            page=head+'<article>'+article+'</article>'+tail
             page=page.replace("script-src 'self';", "script-src 'self'; connect-src 'self';",1)
             page=page.replace('<a class="icp"', '<a href="../../../../index.html#visitors">访客地图</a>　<a class="icp"',1)
             page=page.replace('← 返回技术笔记</a>', '历史笔记</a><a href="../../../../notes.html">文章与笔记 →</a>',1)
+            page=page.replace('</head>','<link rel="stylesheet" href="../../../../reader/reader.css"></head>',1)
+            page=page.replace('</body>','<script src="../../../../reader/reader.js"></script></body>',1)
             page=page.replace('</body>', '<script src="../../../../visits.js?v=20261222"></script></body>')
             dest.write_text(page,encoding='utf8')
         else:

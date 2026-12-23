@@ -5,6 +5,8 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
+    {"pattern":"strivezs.com/notes.html*","zone_name":"strivezs.com"},
+    {"pattern":"strivezs.com/sitemap-notes.xml","zone_name":"strivezs.com"},
     {
       "pattern": "strivezs.com/api/community/*",
       "zone_name": "strivezs.com"

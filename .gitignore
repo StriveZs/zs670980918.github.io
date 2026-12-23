@@ -29,3 +29,4 @@ __pycache__/
 /journal/*.html
 /journal/*.xml
 /journal/model-samples*
+/journal/reader/

@@ -79,7 +79,7 @@ export function handler(send){
         if(req.method==='GET'&&path==='/')return new Response(null,{status:302,headers:{...secure,Location:'/login'}})
         return json({error:'Forbidden'},403)
       }
-      if(req.method==='GET'&&(publicFile||['/','/admin.js','/admin.css','/studio.js','/media.js','/markdown-it.js','/prose.js'].includes(path))){
+      if(req.method==='GET'&&(publicFile||['/','/admin.js','/admin.css','/studio.js','/media.js','/markdown-it.js','/prose.js','/reader.js','/reader.css','/highlight.min.js','/katex.min.js'].includes(path))){
         const file=await env.ASSETS.fetch(new Request(host+path))
         if(file.status!==200)return json({},404)
         return new Response(file.body,{headers:{...secure,'Content-Type':file.headers.get('content-type')}})

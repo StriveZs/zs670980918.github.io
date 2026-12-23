@@ -1,1 +1,1 @@
-{"name":"strivezs-admin","private":true,"type":"module","scripts":{"test":"node --test test.mjs"}}
+{"name":"strivezs-admin","private":true,"type":"commonjs","scripts":{"test":"node --test test.mjs"}}

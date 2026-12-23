@@ -35,6 +35,9 @@ def cover_page(article):
 
 # For inspected pictures, prefer a particular asset only if present in that article.
 PICKS={
+    'ifanr-1797898971212-4.jpg!720':('原文中的 JavaScript 引擎测试记录。图注注明最终结果包含多个模型的工作，不能单独归因于 GPT-Ada。',''),
+    '2d09d66b5fa3418fa9879a3bf187547c.jpg':('12 月 22 日午间休市时的主要指数点位和涨跌幅',''),
+    'b00114ec-8eeb-4525-a639-9974c4c881c3_zsite.jpg':('新能源汽车在充电站补能','中新网'),
     '80f0c5396b5c43a39a0d241e3e3c6b44.jpg':('港口堆场内等待装运的汽车',''),
     'c491865ac90542548f5deb900ec1b8f8.jpg':('美国国会大厦',''),
     'W020261215323777338760_ORIGIN.png':('规模以上工业增加值同比增速，2025 年 11 月至 2026 年 11 月',''),
@@ -64,6 +67,19 @@ def allowed(article,url):
     return bool(spec and len(url)<420 and '..' not in url and not BAD.search(url)
                 and re.fullmatch(spec[1],url,re.I|re.ASCII))
 
+# This screenshot is about Claude 3D Builds, not the reported model comparison.
+MISMATCH={'ifanr-1797898665390-12.jpg!720'}
+def keywords(text):
+    text=text.casefold()
+    words=set(re.findall(r'[a-z][a-z0-9.+-]{2,}|\d+(?:\.\d+)?%',text))
+    for phrase in re.findall('[一-龥]+',text):
+        words.update(phrase[i:i+2] for i in range(len(phrase)-1))
+    return words-{'图片','资料','来源','报道','发布','表示','记者','近日','今年','市场','the','for','with','and','from','that','this','image','photo'}
+
+def relevance(title,alt,near=''):
+    subject=keywords(title)
+    return min(6,len(subject&keywords(alt)))*4+min(4,len(subject&keywords(near)))
+
 class Pictures(HTMLParser):
     def __init__(self,article):
         super().__init__()
@@ -72,6 +88,8 @@ class Pictures(HTMLParser):
         self.stack=[]
         self.items={}
         self.near=''
+        self.context={}
+        self.figure=None
         self.credits=[]
         self.author=[]
         self.disabled=False
@@ -92,10 +110,13 @@ class Pictures(HTMLParser):
             level=-1
         if 'news-article--media--image--credits' in roles:role='credit'
         if 'c-card-author__name' in roles:role='author'
+        if tag=='figure':self.figure=None
+        if level==1 and tag=='figcaption':role='caption'
         if level==1 and tag=='img':self.add_image(a)
         if tag not in ('meta','link','img','br','hr','input','track','wbr','source','embed','param','area','base','col'):
             self.stack.append((tag,level,role))
     def handle_endtag(self,tag):
+        if tag=='figure':self.figure=None
         for n in range(len(self.stack)-1,-1,-1):
             if self.stack[n][0]==tag:
                 del self.stack[n:]
@@ -107,6 +128,8 @@ class Pictures(HTMLParser):
         if not value or level==-1:return
         if role=='credit' and value not in ('Credits',':'):self.credits.append(value[:140])
         if role=='author':self.author.append(value[:35])
+        if role=='caption' and self.figure:
+            self.context[self.figure]=(self.context[self.figure]+' '+value)[:440]
         if level==1:self.near=(self.near+' '+value)[-220:]
     def add_image(self,a):
         label=' '.join((a.get('alt') or a.get('title','')).split())[:180]
@@ -123,10 +146,12 @@ class Pictures(HTMLParser):
             score=100 if pick(url) else 0
             if label:score+=2
             if re.search(r'评测|实测|对比|测试|界面|截图|示意图|架构|同比|Figure|diagram|benchmark|chart',label+' '+self.near[-110:],re.I):score+=4
+            self.context[url]=self.near[-160:]
+            if any(tag=='figure' for tag,_,_ in self.stack):self.figure=url
             self.items[url]=(score,label)
             return
 
-def candidates(article,html):
+def candidates(article,html,title=""):
     if urlsplit(article).netloc not in SITES and not cover_page(article):return []
     parser=Pictures(article)
     parser.feed(html)
@@ -134,10 +159,14 @@ def candidates(article,html):
     if parser.disabled:return []
     out=[]
     for i,(url,(score,alt)) in enumerate(parser.items.items()):
+        if url.rsplit('/',1)[-1] in MISMATCH:continue
         credit=parser.credits[i] if i<len(parser.credits) else ''
         alt,credit=pick(url) or (alt,credit)
         if parser.author:credit=' · '.join(filter(None,(credit,parser.author[0])))
-        out.append((score,dict(url=url,alt=alt,credit=credit)))
+        match=relevance(title,alt,parser.context.get(url,'')) if title else 0
+        if title and parser.region and not pick(url) and len(keywords(title))>=3 and not match:
+            continue
+        out.append((score+match,dict(url=url,alt=alt,credit=credit,match=match)))
     return [d for _,d in sorted(out,key=lambda item:-item[0])[:3]]
 
 def size(data):
@@ -182,8 +211,13 @@ def load_index():
 
 def published_images():
     index=load_index()
+    counts={}
+    for item in index.get('pictures',{}).values():
+        if isinstance(item,dict):
+            path=item.get('path','')
+            counts[path]=counts.get(path,0)+1
     return {url:item for url,item in index.get('pictures',{}).items()
-            if valid(url,item) and any(o.get('url')==item['url'] for o in index.get('picture_options',{}).get(url,[]))}
+            if valid(url,item) and counts[item['path']]==1 and item['url'].rsplit('/',1)[-1] not in MISMATCH and any(o.get('url')==item['url'] for o in index.get('picture_options',{}).get(url,[]))}
 
 def save_index(state):
     FOLDER.mkdir(exist_ok=True)

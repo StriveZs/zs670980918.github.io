@@ -1,0 +1,48 @@
+/* Code and equations are shared by the editor, published notes and archive. */
+.code-frame{min-width:0;max-width:100%;margin:1.35em 0;border-radius:12px;background:#122039;color:#e0eaf6;overflow:hidden}
+.code-label{display:flex;align-items:center;justify-content:space-between;background:#1c304e;padding:8px 16px;color:#bed3f1;font:600 12px/1.7 ui-monospace,monospace}
+#szd .code-label .copy-source,.prose .code-label .copy-source{color:#e3efff;font:500 12px/1.7 system-ui;background:none;border:none;padding:2px 4px;margin:0}
+#szd .code-label .copy-source:hover,.prose .code-label .copy-source:hover{color:#7ee5d3}
+#szd.reader .code-frame pre,#szd .prose .code-frame pre,.prose .code-frame pre{margin:0;border:0;border-radius:0;background:transparent;color:inherit;white-space:pre;overflow:auto;padding:17px 19px;font:14px/1.75 ui-monospace,Consolas,monospace;tab-size:4}
+#szd .code-frame pre code,.prose .code-frame pre code{background:none;padding:0;color:inherit;font:inherit}
+.hljs-comment,.hljs-quote{color:#9daec7}.hljs-keyword,.hljs-selector-tag,.hljs-meta{color:#ffa7c0}
+.hljs-string,.hljs-attr,.hljs-addition{color:#a1e9c5}.hljs-built_in,.hljs-literal,.hljs-number{color:#ffcc88}
+.hljs-type,.hljs-title,.hljs-name{color:#8ed5ff}.hljs-variable,.hljs-params{color:#d3baff}
+.tex{font-size:1.08em}.tex.display{display:block;padding:1em .4em;overflow:auto;text-align:center}
+#szd.reader .tex:not(.display) math{display:inline math;overflow:visible}
+.tex math{font-family:"Cambria Math","STIX Two Math",math}
+#szd.reader:has(.reading-layout),#szd #notes.note-reader{max-width:1160px}
+#szd .reading-layout{display:grid;grid-template-columns:minmax(0,1fr) 222px;gap:clamp(32px,5vw,76px);align-items:start;margin:24px 0}
+#szd .reading-layout article{min-width:0;margin:0;line-height:1.95;font-size:17px}
+#szd .reading-layout article>:first-child{margin-top:0}
+#szd .reading-layout :is(h1,h2,h3,h4){scroll-margin-top:86px;line-height:1.5}
+#szd .reading-layout :is(h1,h2){margin:1.7em 0 .7em;color:var(--ink);font-size:1.34em}
+#szd .reading-layout h3{margin:1.5em 0 .75em;font-size:1.12em}
+#szd .reading-layout p{margin:.95em 0}
+#szd .chapter-rail{position:sticky;top:30px;min-width:0;line-height:1.5;font-size:13px;border-left:1px solid var(--line);padding-left:21px;overflow-wrap:anywhere;color:var(--mut)}
+.reading-stats{display:flex;align-items:center;justify-content:space-between;font-variant-numeric:tabular-nums}
+.reading-stats span:last-child{color:var(--accent);font-weight:650}
+#szd .reading-meter{display:block;appearance:none;border:0;background:var(--line);height:4px;margin:10px 0 20px;width:100%;border-radius:8px;overflow:hidden;accent-color:var(--accent)}
+.reading-meter::-webkit-progress-bar{background:var(--line)}.reading-meter::-webkit-progress-value{background:var(--accent)}.reading-meter::-moz-progress-bar{background:var(--accent)}
+#szd .chapter-index summary{font-size:14px;cursor:pointer;color:var(--ink);font-weight:650;display:flex;justify-content:space-between;padding:0}
+#szd .chapter-links{margin:12px 0;max-height:55vh;overflow:auto;position:relative;overscroll-behavior:contain}
+#szd .chapter-links a{display:block;color:var(--mut);padding:6px 9px;border-left:2px solid transparent;border-radius:0 5px 5px 0}
+#szd .chapter-links a[data-depth="1"]{padding-left:20px}
+#szd .chapter-links a[data-depth="2"]{padding-left:31px}
+#szd .chapter-links a[aria-current]{color:var(--accent);border-color:currentColor;background:var(--soft);font-weight:600}
+#szd .reading-top{display:inline-block;margin-top:8px;color:var(--mut)}
+@media(max-width:999px){
+ #szd .reading-layout{display:flex;flex-direction:column;gap:20px}
+ #szd .reading-layout article{width:100%;font-size:16px}
+ #szd .chapter-rail{top:0;order:-1;z-index:8;display:flex;align-items:center;gap:16px;width:100%;padding:13px 0;border:0;background:var(--bg)}
+ #szd .reading-stats{gap:12px;margin-right:auto}
+ #szd .reading-meter{position:absolute;left:0;bottom:0;margin:0;height:3px}
+ #szd .reading-top{margin:0}
+ #szd .chapter-links{position:absolute;top:100%;left:0;width:100%;margin:0;background:var(--bg);box-shadow:0 14px 22px #0716331a;padding:10px 5px 12px}
+}
+
+.long-note{white-space:pre-wrap;overflow-wrap:anywhere}
+#szd .chapter-links a:hover{color:var(--accent)}
+#szd details.chapter-index{padding:0;border:0;margin:0}
+#szd .archived-image-missing{display:block;color:var(--mut);font-size:13px;border-left:2px solid var(--line);padding-left:12px}
+@media(max-width:999px){#szd .chapter-index summary{gap:5px}}

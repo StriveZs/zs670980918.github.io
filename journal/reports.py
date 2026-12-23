@@ -1,9 +1,10 @@
 """Bounded Beijing-time editions, generated from local snapshots."""
 from markdown_tools import tools
 from reading import clean_text
-from article_photos import illustration
+from article_photos import illustration, pick
 from editorial import FEATURES, CHARTS, SHORT, REVIEWS
 from math import ceil
+from perspective import lens, thread
 from intelligence import signature
 from providers import MARK,FOLLOW
 from pathlib import Path
@@ -288,7 +289,10 @@ def publish(i,book,combined,index):
 def story_image(edition,row):
     # Digests often place an unrelated image beside the lead item.
     if re.search(r'早报|晚报|一周回顾|早知道|每日速览|roundup',edition['texts'][row[5]][0],re.I):return None
-    return edition['pictures'].get(row[5])
+    image=edition['pictures'].get(row[5])
+    if image and 'url' in image and not (pick(image['url']) or image.get('alt') or image.get('match') or image.get('url','').startswith('https://techcrunch.com/')):
+        return None
+    return image
 
 def render(i,book,period,n,checked):
     slug,name=SECTIONS[i]
@@ -330,6 +334,8 @@ def render(i,book,period,n,checked):
         label=topic(i,row,e['texts'][row[5]][0]) if daily else edition_day(row[3]).strftime('%m/%d')
         glance.append(f'<a href="#story-{j}"><span>{esc(label)}</span>{esc(SHORT.get(row[5],e["texts"][row[5]][0]))}</a>')
     words=' '.join(' '.join(e['texts'][r[5]]) for r in rows)
+    note=lens(e)
+    if note:words+=' '+note[1]+note[2]
     minutes=max(1,ceil(len(re.findall('[一-龥]',words))/390+len(re.findall(r'[A-Za-z0-9]+',words))/195))
     lines=['# '+e['title'],status,f'约 {minutes} 分钟']
     intro=e['overview'] if e['overview'] not in (e['texts'][rows[0][5]][0],e['texts'][rows[0][5]][1].split('\n')[0]) else ''
@@ -341,12 +347,20 @@ def render(i,book,period,n,checked):
     used=set()
     picked={}
     # Give the lead first choice, then illustrate different stories without repeating a file.
-    for row in rows:
+    def quality(row):
+        item=story_image(e,row) or {}
+        return (row is rows[0], bool(item.get('alt')),item.get('match',0))
+    for row in sorted(rows,key=quality,reverse=True):
         item=story_image(e,row)
         if not item or item['path'] in used:continue
         picked[row[5]]=item
         used.add(item['path'])
         if len(picked)>={'daily':3,'weekly':5,'monthly':6}[period]:break
+    history=thread(book,e,period)
+    if history:
+        toc+='<a href="#related-coverage">连续报道</a>'
+        history=history.replace('<section ','<section id="related-coverage" ',1)
+
     annotated=e['generated'] and any('\n'+MARK in text[1] for text in e['texts'].values())
     def story(j):
         kind,source,_,stamp,_,url=rows[j]
@@ -367,6 +381,10 @@ def render(i,book,period,n,checked):
             tag=next((label for label in (MARK,FOLLOW) if annotated and part.startswith(label)),None)
             if tag:paragraphs+=f'<p class="editor-note"><b>{tag}</b>{esc(part[len(tag):])}</p>'
             else:paragraphs+=f'<p>{esc(part)}</p>'
+        if note and j==note[0]:
+            _,question,explanation=note
+            paragraphs+=f'<div class="reading-lens"><small>阅读提示</small><h5>{esc(question)}</h5><p>{esc(explanation)}</p></div>'
+            lines.extend(['**阅读提示 · '+question+'**',explanation])
         role='focus-story' if j==0 else 'report-story'
         kicker=f'<div class="kicker"><i></i>{focus}　/　{esc(topic(i,rows[j],title))}</div>' if j==0 else ''
         if label:label=' · '+label
@@ -391,7 +409,7 @@ def render(i,book,period,n,checked):
     <a href="#issue-start">返回顶部 ↑</a><div id="toc-pop" hidden>{toc}</div></div>
     <div class="dispatch"><div class="issue-body">
     <div class="issue-meta"><button type="button" class="save-edition" data-path="{e['path']}" data-title="{esc(e['title'])}">☆ 收藏本期</button><span>{esc(status)}　·　约 {minutes} 分钟</span>{markdown}</div>
-    <h2 class="issue-title">{e['title']}</h2>{opening}{trace(book,e,period)}<div class="small-recap">{glance_box}</div>{content}
+    <h2 class="issue-title">{e['title']}</h2>{opening}{trace(book,e,period)}<div class="small-recap">{glance_box}</div>{content}{history}
     <div class="bar issue-ends">{prev}<a href="#issue-start">回到本期 ↑</a>{nxt}</div></div>
     <aside>{glance_box}<div class="toc"><b>本期目录</b>{toc}</div>
     <div class="subscriptions"><a href="{slug}-{period}.xml">订阅{PERIODS[period]} ↗</a>

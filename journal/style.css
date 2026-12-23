@@ -1084,3 +1084,13 @@ dialog.note-zoom button{display:block;margin:0 0 6px auto;padding:7px 14px;backg
  #szd .actions #find{display:none}
  #szd.english header nav a{font-size:11px}
 }
+
+/* Reading notes and dated evidence in AI and finance issues */
+#szd .reading-lens{margin:20px 0 18px;border-left:3px solid var(--accent);background:var(--soft);padding:16px 22px;border-radius:0 12px 12px 0}
+#szd .reading-lens small{font-size:12px;font-weight:650;color:var(--accent)}
+#szd .reading-lens h5{color:var(--ink);font-size:17px;line-height:1.6;margin:4px 0 8px}
+#szd .reading-lens p{font-size:15px;line-height:1.85;color:var(--ink);margin:0}
+#szd .follow-thread{margin:28px 0;padding:20px 0;border-top:1px solid var(--line)}
+#szd .issue-body .follow-thread h3{font-size:18px;margin:0 0 10px;padding:0;border:0}
+#szd .follow-thread a{display:flex;align-items:baseline;gap:16px;font-size:15px;line-height:1.65;padding:8px 0}
+#szd .follow-thread time{font:600 13px var(--mono);color:var(--accent);flex:none}
