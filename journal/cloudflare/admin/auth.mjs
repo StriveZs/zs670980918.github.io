@@ -4,7 +4,7 @@ export const secure={
   'X-Robots-Tag':'noindex, nofollow',
   'Referrer-Policy':'no-referrer',
   'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff',
-  'Content-Security-Policy':"default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+  'Content-Security-Policy':"default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
 }
 const challengeCookie='__Host-sz-challenge',sessionCookie='__Host-sz-session'
 const codeTTL=300,sessionTTL=8*3600
@@ -104,4 +104,73 @@ export async function authenticate(req,env,path,send,now=Date.now()){
   if(path==='/auth/request')return issue(env,body,send,now)
   if(path==='/auth/verify')return verify(req,env,body,now)
   return denied()
+}
+
+// Only reached after the normal owner session check. Login codes never work here.
+const resetError=()=>json({error:'验证码错误、已用过或已过期。'},400)
+async function derive(env,password,salt){
+ const enc=new TextEncoder()
+ const material=await digest(env,'operation-password',password)
+ const key=await crypto.subtle.importKey('raw',enc.encode(material),'PBKDF2',false,['deriveBits'])
+ // Workers Web Crypto caps a single PBKDF2 operation at 100,000 iterations.
+ return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(salt),iterations:100000},key,256))
+}
+export async function operationSettings(req,env,send,now=Date.now()){
+ if(!validPost(req,1024))return denied()
+ const body=await req.json().catch(()=>null)
+ const db=env.DB,token=read(req,sessionCookie)
+ if(!token||!body)return denied()
+ const session=await digest(env,'operation-session',token)
+ if(body.action==='request'){
+  const code=otp(),binding=session+':'+random()
+  const proof=await digest(env,'operation-code',binding+code)
+  const row=await db.prepare(`INSERT INTO operation_codes(binding,proof,issued,attempts)
+    SELECT ?,?,?,5 WHERE NOT EXISTS (SELECT 1 FROM operation_codes WHERE issued>?)
+    AND (SELECT COUNT(*) FROM operation_codes WHERE issued>?)<5
+    AND (SELECT COUNT(*) FROM operation_codes WHERE issued>?)<12 RETURNING binding`)
+    .bind(binding,proof,now,now-60000,now-3600000,now-86400000).first()
+  if(!row)return json({error:'请至少间隔一分钟再发送，最多每小时 5 次、每天 12 次。'},429)
+  await db.prepare('DELETE FROM operation_codes WHERE issued<=?').bind(now-86400000).run()
+  const from='login@strivezs.com'
+  const message=['From: StriveZs <'+from+'>','To: '+env.ADMIN_EMAIL,'Subject: StriveZs article action password reset',
+    'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','',
+    'Your verification code to set the article action password is '+code+'.',
+    'This does not sign you in. Valid for 5 minutes in the requesting session.',
+    'Never share this code. If you did not request this change, do not enter the code.'].join('\r\n')
+  try{await send(env,from,message)}catch{
+   await db.prepare('UPDATE operation_codes SET consumed=1 WHERE binding=?').bind(binding).run()
+   return json({error:'发信失败，请稍后重试。'},503)
+  }
+  return json({ok:true},202)
+ }
+ if(body.action!=='set'||typeof body.password!=='string'||body.password.trim().length<12||body.password.length>128)
+  return json({error:'操作密码需要 12 至 128 个字符。'},400)
+ if(typeof body.code!=='string'||!/^\d{8}$/.test(body.code))return resetError()
+ const latest=await db.prepare('SELECT binding FROM operation_codes ORDER BY issued DESC LIMIT 1').first()
+ if(!latest?.binding.startsWith(session+':'))return resetError()
+ const proof=await digest(env,'operation-code',latest.binding+body.code)
+ const hit=await db.prepare(`UPDATE operation_codes SET attempts=attempts-1, consumed=CASE WHEN proof=? THEN 1 ELSE 0 END
+   WHERE binding=? AND issued>? AND consumed=0 AND attempts>0 AND issued=(SELECT max(issued) FROM operation_codes) RETURNING consumed`)
+   .bind(proof,latest.binding,now-300000).first()
+ if(!hit?.consumed)return resetError()
+ const salt=random(),verifier=await derive(env,body.password,salt)
+ await db.batch([db.prepare('INSERT OR REPLACE INTO operation_secret(id,salt,verifier) VALUES(1,?,?)').bind(salt,verifier),
+  db.prepare("INSERT INTO audit VALUES(?,'password-change','studio')").bind(now)])
+ return json({ok:true})
+}
+export async function checkOperation(env,password,now){
+ const db=env.DB
+ const row=await db.prepare('SELECT salt,locked_until FROM operation_secret WHERE id=1').first()
+ if(!row)return {error:json({error:'请先通过邮箱验证设置操作密码。'},428)}
+ const locked=()=>({error:json({error:'错误次数过多，操作已暂停 15 分钟。'},429)})
+ if(row.locked_until>now)return locked()
+ const denied=()=>({error:json({error:'操作密码不正确，文章未变更。'},403)})
+ if(typeof password!=='string'||!password||password.length>128)return denied()
+ const verifier=await derive(env,password,row.salt)
+ const result=await db.prepare(`UPDATE operation_secret SET
+   locked_until=CASE WHEN verifier=? THEN 0 WHEN failures>=4 THEN ? ELSE 0 END,
+   failures=CASE WHEN verifier=? OR failures>=4 THEN 0 ELSE failures+1 END
+   WHERE id=1 AND salt=? AND locked_until<=? RETURNING verifier=? AS ok,locked_until`)
+  .bind(verifier,now+900000,verifier,row.salt,now,verifier).first()
+ return result?.ok?{salt:row.salt}:result?.locked_until||!result?locked():denied()
 }

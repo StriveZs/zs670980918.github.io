@@ -61,6 +61,7 @@ def rss(key,title,items,filename='',limit=60):
 
 def export(groups, papers, posts, pages, issues):
     results=issues.copy()
+    results.extend([['AI 前沿','AI 技术演进时间轴','timeline.html','站点','机构 技术方向 模型 论文 开源项目'],['技术笔记','研究手记 · 原创文章','notes.html','站点','论文精读 工程实践 博士随笔']])
     results.append(['简报档案','简报档案与历史日历','briefs.html','站点','历史日报 周报 月报 全文检索 收藏'])
     results.append(['友情链接','友情链接与友链申请','friends.html','站点','友站 个人博客 交换链接'])
     for name,url,_,intro in FRIENDS:

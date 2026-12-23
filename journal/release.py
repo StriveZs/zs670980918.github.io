@@ -84,6 +84,13 @@ def verify_site():
                 raise ValueError('Invalid research redirect')
         else:
             urls.add(parser.verify_metadata())
+    # Timeline links are rendered client-side, so the HTML parser cannot see them.
+    feed=(OUTPUT/'events.js').read_text(encoding='utf8')
+    for event in json.loads(feed.removeprefix('window.aiHistory=').strip().removesuffix(';')):
+        filename,fragment=event[6].split('#')
+        if not re.fullmatch(r'ai-daily-\d{4}-\d{2}-\d{2}\.html',filename):
+            raise ValueError('Unexpected timeline target')
+        anchors.append((OUTPUT/'timeline.html',OUTPUT/filename,fragment))
     for page,target,key in anchors:
         if key not in ids.get(target,set()):
             raise ValueError(f'Broken anchor {target}#{key} in {page}')
@@ -103,7 +110,7 @@ def verify_site():
             seen.add(guid)
 
 def bundle():
-    names=['briefs.html','briefs.js','brief-catalog.js','brief-data/index.json','friends.html','visits.js','atlas.js','globe.js','extras.js','lab.html','radar.html','index.html','research.html','archive.html','cinema.html','ai.html','finance.html',
+    names=['timeline.html','timeline.js','events.js','notes.html','notes.js','markdown-it.js','prose.js','briefs.html','briefs.js','brief-catalog.js','brief-data/index.json','friends.html','visits.js','atlas.js','globe.js','extras.js','lab.html','radar.html','index.html','research.html','archive.html','cinema.html','ai.html','finance.html',
            'publications.bib','mark.svg','style.css','library.js','markdown.js','theme.js','site.js','calendar.js','schedule.js',
            'search-index.js','rss.xml','ai.xml','finance.xml','cinema.xml','sitemap.xml',
            'robots.txt','editions.js','ai-stream.js','finance-stream.js','cinema-stream.js']

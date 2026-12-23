@@ -1,3 +1,4 @@
+import {publicContent} from './studio.mjs'
 import {monitor} from './monitor.mjs'
 import {allow,count,record,verify,challenge} from './guard.mjs'
 const root = 'https://strivezs.com'
@@ -111,6 +112,10 @@ export function createService(send){
       try {
         if(req.method==='GET'){
           if(!await allow(req,env.READ_LIMIT)){record(env,ctx,'read-limit');return json({},429)}
+          if(path==='notes'||path.startsWith('notes/')||path==='sources'){
+            const data=await publicContent(env.DB,path)
+            return data?json(data):json({},404)
+          }
           if(path==='stats')return await stats(req,env,now,ctx)
           if(path==='form')return json({sitekey:challenge(env)?.site||''})
           if(path==='friends'){

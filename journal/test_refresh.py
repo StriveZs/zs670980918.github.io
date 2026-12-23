@@ -133,6 +133,43 @@ class Updates(unittest.TestCase):
         issue['context']={'1':'原始材料附加解释'}
         self.assertNotEqual(original,intelligence.signature(issue))
 
+    def test_timeline_index(self):
+        import timeline,brief_store
+        records=brief_store.read_records()
+        rows=json.loads(timeline.timeline(records).split('=',1)[1].strip().rstrip(';'))
+        self.assertTrue(rows)
+        self.assertEqual(len(rows),len({r[7] for r in rows}))
+        self.assertEqual([r[0] for r in rows],sorted([r[0] for r in rows],reverse=True))
+        for row in rows:
+            path,n=row[6].split('#story-')
+            self.assertTrue(path.startswith('ai-daily-'))
+            self.assertEqual(records[path]['stories'][int(n)][5],row[7])
+        self.assertIn('3D 与世界模型',timeline.matches(timeline.TOPICS,'3D generation'))
+
+    def test_source_controls(self):
+        from refresh import configure,restore_settings
+        row=['应用','OpenAI','标题','2026-12-18 09:10','摘要','https://example.org/1']
+        state=dict(news=[[],[],[row],[],[]],status={'OpenAI':{}},editions={'2':{
+            '2026-12-18':dict(rows=[row],closed=False),'2026-12-17':dict(rows=[row],closed=True)}})
+        config={'settings':{'OpenAI':'off','arXiv ML':'high'},'revision':3}
+        active=configure(state,config)
+        self.assertNotIn('OpenAI',active)
+        self.assertFalse(state['news'][2])
+        self.assertNotIn('2026-12-18',state['editions']['2'])
+        self.assertIn('2026-12-17',state['editions']['2'])
+        self.assertEqual(state['source_boosts']['arXiv ML'],3)
+        with patch('refresh.download',side_effect=OSError()),patch('builtins.print'):
+            self.assertEqual(restore_settings(state,''),active)
+        with self.assertRaises(ValueError):configure(state,{'settings':{'OpenAI':'unknown'},'revision':4})
+
+    def test_cinema_priority_respects_day(self):
+        from refresh import cinema_stream
+        rows=[['影视','TVLine','a','2026-12-18 20:00'],['动画','Anime Corner','b','2026-12-18 11:00'],
+              ['影视','TVLine','c','2026-12-19 06:00']]
+        ranked=cinema_stream(rows,{'Anime Corner':3,'TVLine':-3})
+        self.assertEqual([r[2] for r in ranked],['c','b','a'])
+        self.assertEqual([r[2] for r in rows],['a','b','c'])
+
     def test_daily_market_data(self):
         import markets
         body=b'observation_date,DGS10\n2026-12-14,4.6\n2026-12-15,.\n2026-12-16,4.65\n2026-12-20,4.8'

@@ -1,0 +1,282 @@
+{
+ "爱范儿": [
+  2,
+  "应用",
+  "https://www.ifanr.com/feed",
+  55,
+  true
+ ],
+ "Hacker News": [
+  2,
+  "社区",
+  "https://hn.algolia.com/api/v1/search_by_date?tags=story&query=AI&numericFilters=points%3E30",
+  55,
+  true
+ ],
+ "IT之家": [
+  2,
+  "应用",
+  "https://www.ithome.com/rss/",
+  25,
+  true
+ ],
+ "arXiv AI": [
+  2,
+  "论文",
+  "https://rss.arxiv.org/rss/cs.AI",
+  240,
+  true
+ ],
+ "arXiv CV": [
+  2,
+  "论文",
+  "https://rss.arxiv.org/rss/cs.CV",
+  240,
+  true
+ ],
+ "Hugging Face": [
+  2,
+  "模型",
+  "https://huggingface.co/blog/feed.xml",
+  55,
+  true
+ ],
+ "DeepMind": [
+  2,
+  "模型",
+  "https://deepmind.google/blog/rss.xml",
+  55,
+  true
+ ],
+ "OpenAI": [
+  2,
+  "应用",
+  "https://openai.com/news/rss.xml",
+  55,
+  true
+ ],
+ "中新网": [
+  3,
+  "中国",
+  "https://www.chinanews.com.cn/rss/finance.xml",
+  25,
+  true
+ ],
+ "国家统计局": [
+  3,
+  "中国",
+  "https://www.stats.gov.cn/sj/zxfb/",
+  115,
+  true
+ ],
+ "美国 SEC": [
+  3,
+  "美国",
+  "https://www.sec.gov/news/pressreleases.rss",
+  55,
+  true
+ ],
+ "美联储": [
+  3,
+  "美国",
+  "https://www.federalreserve.gov/feeds/press_all.xml",
+  25,
+  true
+ ],
+ "欧洲央行": [
+  3,
+  "欧洲",
+  "https://www.ecb.europa.eu/rss/press.html",
+  55,
+  true
+ ],
+ "Ars Technica": [
+  2,
+  "产业",
+  "https://arstechnica.com/ai/feed/",
+  55,
+  true
+ ],
+ "Google AI": [
+  2,
+  "模型",
+  "https://blog.google/technology/ai/rss/",
+  55,
+  true
+ ],
+ "arXiv CL": [
+  2,
+  "论文",
+  "https://rss.arxiv.org/rss/cs.CL",
+  240,
+  true
+ ],
+ "NVIDIA": [
+  2,
+  "工程",
+  "https://developer.nvidia.com/blog/feed/",
+  55,
+  true
+ ],
+ "MIT News": [
+  2,
+  "研究",
+  "https://news.mit.edu/rss/topic/artificial-intelligence2",
+  55,
+  true
+ ],
+ "Microsoft Research": [
+  2,
+  "研究",
+  "https://www.microsoft.com/en-us/research/feed/",
+  55,
+  true
+ ],
+ "TechCrunch": [
+  2,
+  "产业",
+  "https://techcrunch.com/category/artificial-intelligence/feed/",
+  55,
+  true
+ ],
+ "llama.cpp": [
+  2,
+  "开源",
+  "https://github.com/ggml-org/llama.cpp/releases.atom",
+  55,
+  true
+ ],
+ "vLLM": [
+  2,
+  "开源",
+  "https://github.com/vllm-project/vllm/releases.atom",
+  55,
+  true
+ ],
+ "Transformers": [
+  2,
+  "开源",
+  "https://github.com/huggingface/transformers/releases.atom",
+  55,
+  true
+ ],
+ "HF Papers": [
+  2,
+  "论文",
+  "https://huggingface.co/api/daily_papers",
+  55,
+  true
+ ],
+ "FT Markets": [
+  3,
+  "市场",
+  "https://www.ft.com/markets?format=rss",
+  55,
+  true
+ ],
+ "英格兰银行": [
+  3,
+  "政策",
+  "https://www.bankofengland.co.uk/rss/news",
+  55,
+  true
+ ],
+ "日本银行": [
+  3,
+  "政策",
+  "https://www.boj.or.jp/rss/whatsnew.xml",
+  55,
+  true
+ ],
+ "机核": [
+  4,
+  "社区",
+  "https://www.gcores.com/rss",
+  12,
+  true
+ ],
+ "Anime Corner": [
+  4,
+  "动画",
+  "https://animecorner.me/feed/",
+  25,
+  true
+ ],
+ "アニメ！アニメ！": [
+  4,
+  "动画",
+  "https://animeanime.jp/rss/index.rdf",
+  25,
+  true
+ ],
+ "Gematsu": [
+  4,
+  "游戏",
+  "https://www.gematsu.com/feed",
+  25,
+  true
+ ],
+ "Variety": [
+  4,
+  "影视",
+  "https://variety.com/v/film/feed/",
+  55,
+  true
+ ],
+ "TVLine": [
+  4,
+  "影视",
+  "https://tvline.com/feed/",
+  55,
+  true
+ ],
+ "arXiv Robotics": [
+  2,
+  "论文",
+  "https://rss.arxiv.org/rss/cs.RO",
+  120,
+  false
+ ],
+ "arXiv ML": [
+  2,
+  "论文",
+  "https://rss.arxiv.org/rss/cs.LG",
+  120,
+  false
+ ],
+ "PyTorch": [
+  2,
+  "开源",
+  "https://github.com/pytorch/pytorch/releases.atom",
+  120,
+  false
+ ],
+ "国际清算银行": [
+  3,
+  "政策",
+  "https://www.bis.org/doclist/all_pressrels.rss",
+  120,
+  false
+ ],
+ "美国经济分析局": [
+  3,
+  "美国",
+  "https://apps.bea.gov/rss/rss.xml",
+  120,
+  false
+ ],
+ "Anime News Network": [
+  4,
+  "动画",
+  "https://www.animenewsnetwork.com/all/rss.xml",
+  120,
+  false
+ ],
+ "Variety TV": [
+  4,
+  "影视",
+  "https://variety.com/v/tv/feed/",
+  120,
+  false
+ ]
+}

@@ -169,10 +169,10 @@ def trace(book,e,period):
         summary+=f'<a href="#story-{groups[key]}">{key} {count} 条{note}</a>'
     return summary+'</div>'+f'<details class="trace"><summary>按日回看 · {len(days)} 期日报</summary><div>{links}</div></details>'
 
-def choose(rows,limit):
+def choose(rows,limit,boosts=None):
     # Rotate sources, topics and dates before repeating one of them.
     pool=list(distinct(rows))
-    score={r[5]:priority(r,copy_for(r,{})) for r in pool}
+    score={r[5]:priority(r,copy_for(r,{}))+(boosts or {}).get(r[1],0) for r in pool}
     picks=[]
     sources,topics,days=Counter(),Counter(),Counter()
     def rank(r):
@@ -195,7 +195,7 @@ def snapshot(state):
         archive=state.setdefault('editions',{}).setdefault(str(i),{})
         for d,rows in by_day.items():
             if d in archive and archive[d]['closed']:continue
-            archive[d]={'closed':state['checked']>=d+' 21:00','rows':choose(rows,12)}
+            archive[d]={'closed':state['checked']>=d+' 21:00','rows':choose(rows,12,state.get('source_boosts'))}
         for d in list(archive):
             if date.fromisoformat(d)<today-timedelta(days=120):del archive[d]
             elif state['checked']>=d+' 21:00':archive[d]['closed']=True
@@ -233,12 +233,12 @@ def issues(state,i):
         for (start,end),rows in sorted(buckets.items(),reverse=True):
             if end<today-timedelta(days=89):continue
             stamp=str(end)+' 21:00'
-            chosen=list(distinct(rows)) if period=='daily' else choose(rows,16 if period=='weekly' else 24)
+            chosen=list(distinct(rows)) if period=='daily' else choose(rows,16 if period=='weekly' else 24,state.get('source_boosts'))
             span=str(start) if start==end else f'{start} — {end}'
             extracts=state.get('extracts',{})
             texts={r[5]:copy_for(r,extracts) for r in chosen}
             # Keep the archive intact. Rank only the reader-facing selection.
-            chosen.sort(key=lambda r:priority(r,texts[r[5]]),reverse=True)
+            chosen.sort(key=lambda r:priority(r,texts[r[5]])+state.get('source_boosts',{}).get(r[1],0),reverse=True)
             useful=[r for r in chosen if texts[r[5]][1] and priority(r,texts[r[5]])>=0]
             chosen=useful or [r for r in chosen if texts[r[5]][1]] or chosen
             sources=len({r[1] for r in chosen})

@@ -1,4 +1,5 @@
-import {host,secure,authorized,authenticate,json,validPost} from './auth.mjs'
+import {studio} from './studio.mjs'
+import {operationSettings,host,secure,authorized,authenticate,json,validPost} from './auth.mjs'
 import {readState} from '../monitor.mjs'
 import {budget} from '../guard.mjs'
 import {sync} from '../briefs/worker.mjs'
@@ -75,12 +76,14 @@ export function handler(send){
         if(req.method==='GET'&&path==='/')return new Response(null,{status:302,headers:{...secure,Location:'/login'}})
         return json({error:'Forbidden'},403)
       }
-      if(req.method==='GET'&&(publicFile||['/','/admin.js','/admin.css'].includes(path))){
+      if(req.method==='GET'&&(publicFile||['/','/admin.js','/admin.css','/studio.js','/markdown-it.js','/prose.js'].includes(path))){
         const file=await env.ASSETS.fetch(new Request(host+path))
         if(file.status!==200)return json({},404)
         return new Response(file.body,{headers:{...secure,'Content-Type':file.headers.get('content-type')}})
       }
       if(env.ADMIN_LIMIT&&!(await env.ADMIN_LIMIT.limit({key:'owner'})).success)return json({},429)
+      if(path==='/api/operation-password')return await operationSettings(req,env,send)
+      if(path==='/api/studio')return await studio(req,env)
       if(req.method==='GET'&&path==='/api/overview')return json(await overview(env))
       if(req.method==='POST'&&path==='/api/action'){
         if(!validPost(req,5500))return json({},403)

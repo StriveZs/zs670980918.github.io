@@ -10,6 +10,7 @@ function database(){
  const db=new DatabaseSync(':memory:')
  db.exec(readFileSync(new URL('../schema.sql',import.meta.url),'utf8'))
  db.exec(readFileSync(new URL('../briefs/schema.sql',import.meta.url),'utf8'))
+ db.exec(readFileSync(new URL('../studio.sql',import.meta.url),'utf8'))
  db.exec(readFileSync(new URL('auth.sql',import.meta.url),'utf8'))
  function prepare(sql,params=[]){
   const stmt=db.prepare(sql)
@@ -41,7 +42,7 @@ function fixture(context={...env,DB:database()}){
 }
 test('anonymous root goes to login, no private files or APIs, no trust in proxy headers',async()=>{
  const {fn,context}=fixture()
- for(const path of ['/','/index.html','/admin.css','/admin.js','/api/overview','/api/action']){
+ for(const path of ['/','/index.html','/admin.css','/admin.js','/studio.js','/prose.js','/api/studio','/api/studio?backup=','/api/operation-password','/api/overview','/api/action']){
   const res=await fn(new Request(origin+path,{headers:{'CF-Access-Authenticated-User-Email':env.ADMIN_EMAIL}}),context)
   assert.equal(res.status,path==='/'?302:403)
   if(path==='/')assert.equal(res.headers.get('location'),'/login')
@@ -137,4 +138,109 @@ test('authenticated administration, request verification, review and de-list',as
  assert.equal((await get()).links[0].name,'Renamed')
  assert.equal(await post({id,action:'remove'}),200)
  assert.equal((await get()).links.length,1)
+})
+
+import {publicContent} from '../studio.mjs'
+async function loggedIn(){
+ const db=database(),context={...env,DB:db,BRIEFS:db}
+ const {fn,send,verify,code,mail}=fixture(context)
+ const session=cookie(await verify(await send()),'session')
+ const get=async(query='')=>(await fn(new Request(origin+'/api/studio'+query,{headers:{cookie:session}}),context)).json()
+ const post=(payload,site)=>fn(request('/api/studio',payload,session,site),context)
+ const reset=(payload,site)=>fn(request('/api/operation-password',payload,session,site),context)
+ return {db,get,post,reset,code,mail,fn,context}
+}
+test('draft isolation, conflict, revision restore, export and unpublish',async()=>{
+ const {db,get,post,reset,code}=await loggedIn()
+ const draft={title:'稿件',category:'研究手记',summary:'简介',body:'草稿'}
+ const create={action:'draft',draft,revision:0}
+ assert.equal((await post(create,'https://strivezs.com')).status,403)
+ assert.equal((await post({...create,draft:{...draft,body:'x'.repeat(490000)}})).status,400)
+ const {id,revision}=await (await post(create)).json()
+ assert.equal(revision,1)
+ assert.deepEqual(await publicContent(db,'notes'),[])
+ assert.equal(await publicContent(db,'notes/'+id),null)
+ assert.equal((await get('?id='+id)).draft.body,'草稿')
+ assert.equal((await post({...create,id,revision,action:'publish-note',draft:{...draft,body:'公开'}})).status,200)
+ assert.equal((await post({...create,id,revision})).status,409)
+ const changed={...draft,title:'私有标题',body:'不公开'}
+ assert.equal((await post({...create,id,draft:changed,revision:2})).status,200)
+ assert.equal((await publicContent(db,'notes/'+id)).body,'公开')
+ assert.equal((await publicContent(db,'notes'))[0].title,'稿件')
+ assert.equal((await get('?id='+id+'&rev=1')).body,'草稿')
+ const [backup]=await get('?backup=')
+ assert.deepEqual(backup.draft,changed)
+ assert.equal(backup.published.body,'公开')
+ const password='local-fixture-only'
+ assert.equal((await post({action:'unpublish',id,revision:3})).status,428)
+ assert.equal((await reset({action:'request'})).status,202)
+ assert.equal((await reset({action:'set',code:code(),password})).status,200)
+ assert.equal((await post({action:'unpublish',id,revision:3})).status,403)
+ assert.equal((await post({action:'unpublish',id,revision:3,password})).status,200)
+ assert.equal(await publicContent(db,'notes/'+id),null)
+ for(let revision=4;revision<=10;revision++)assert.equal((await post({...create,id,revision})).status,200)
+ assert.equal((await get('?id='+id)).versions.length,5)
+ assert.equal(await publicContent(db,'notes/'+id+'/draft'),null)
+})
+test('only listed sources, preserve each channel, reject stale configuration',async()=>{
+ const {db,get,post}=await loggedIn()
+ const change=settings=>post({revision:0,action:'sources',settings})
+ const {registry}=await get()
+ assert.equal((await change({bad:'normal'})).status,400)
+ assert.equal((await change({OpenAI:'https://example.org/feed'})).status,400)
+ assert.equal((await change(Object.fromEntries(Object.keys(registry).map(k=>[k,'off'])))).status,400)
+ assert.equal((await change({OpenAI:'off','arXiv ML':'high'})).status,200)
+ assert.equal((await change({})).status,409)
+ assert.deepEqual((await publicContent(db,'sources')).settings,{OpenAI:'off','arXiv ML':'high'})
+ assert.deepEqual(await get('?id=sources&rev=0'),{})
+})
+
+test('password reset requires session-bound mail, expires and cannot replay',async()=>{
+ const {db,reset,get,mail,code,fn,context}=await loggedIn()
+ const password='fixture-strong-owner-phrase'
+ const payload={action:'set',password}
+ assert.equal((await reset({...payload,code:code()})).status,400)
+ assert.equal((await reset({action:'request'},'https://example.org')).status,403)
+ assert.equal((await reset({action:'request',email:'other@example.org'})).status,202)
+ assert.equal(mail.at(-1).to,env.ADMIN_EMAIL)
+ assert.equal((await reset({action:'request'})).status,429)
+ const first=code()
+ assert.equal((await fn(request('/api/operation-password',{...payload,code:first}),context)).status,403)
+ assert.equal((await reset({...payload,code:first,password:'short'})).status,400)
+ db.prepare('UPDATE operation_codes SET issued=issued-310000').run()
+ assert.equal((await reset({...payload,code:first})).status,400)
+ assert.equal((await get()).passwordSet,false)
+ await reset({action:'request'})
+ const correct=code()
+ const attempts=await Promise.all([reset({...payload,code:correct}),reset({...payload,code:correct})])
+ assert.deepEqual(attempts.map(o=>o.status).sort(),[200,400])
+ assert.equal((await get()).passwordSet,true)
+ assert.ok(!JSON.stringify(await get()).includes(password))
+ assert.ok(!JSON.stringify(db.prepare('SELECT * FROM operation_secret').first()).includes(password))
+})
+test('trash and unpublish fail closed; lockout and rotation; restoring never republishes',async()=>{
+ const {db,reset,post,code,get}=await loggedIn()
+ const draft={title:'公开标题',body:'稿件内容',summary:'',category:'研究手记'}
+ const {id,revision}=await (await post({action:'publish-note',revision:0,draft})).json()
+ const trash={id,revision,action:'trash'}
+ assert.equal((await post(trash)).status,428)
+ const change=async password=>{
+  assert.equal((await reset({action:'request'})).status,202)
+  assert.equal((await reset({action:'set',code:code(),password})).status,200)
+ }
+ const old='old-test-password',password='new-test-password'
+ await change(old)
+ for(let i=0;i<5;i++)assert.equal((await post({...trash,password:'wrong'})).status,i===4?429:403)
+ assert.equal((await post({...trash,password:old})).status,429)
+ assert.equal((await publicContent(db,'notes/'+id)).title,draft.title)
+ db.prepare('UPDATE operation_codes SET issued=issued-61000').run()
+ await change(password)
+ assert.equal((await post({...trash,password:old})).status,403)
+ assert.equal((await post({...trash,password})).status,200)
+ assert.equal(await publicContent(db,'notes/'+id),null)
+ assert.ok((await get()).posts[0].removed)
+ assert.equal((await post({id,action:'publish-note',revision:2,draft})).status,409)
+ assert.equal((await post({id,action:'restore',revision:2})).status,200)
+ assert.equal(await publicContent(db,'notes/'+id),null)
+ assert.equal((await get('?id='+id)).draft.body,draft.body)
 })

@@ -3,14 +3,14 @@ import json
 from pathlib import Path
 import sys
 reuse_published = "--reuse-published" in sys.argv
-import radar,markets
+import radar,markets,timeline
 from lab import build_lab
 from knowledge import prepare, archive_view, related
 from front import controls, atmosphere, hero_tools, front
 import brief_store
 from reports import PERIODS
 from publishing import metadata, ROOT, BRAND, daily, export, status, validate, week_dates, SECTIONS
-from refresh import SOURCES
+from refresh import SOURCES,REGISTRY,cinema_stream
 from reading import clean_text
 from article_photos import published_images
 from reports import snapshot, issues, publish, render, rss
@@ -91,7 +91,7 @@ def friend_page():
 def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',summary='',published=None):
     key,name,image,label,title,sub=sections[i]
     extra_css='<link rel="stylesheet" href="katex/katex.min.css">' if key=='lab-latex' else ''
-    active=2 if i==7 else 6 if key.startswith('lab-') else i
+    active=2 if i==7 or key=="timeline" else 5 if key=="notes" else 6 if key.startswith('lab-') else i
     nav=''
     for j in (0,2,3,1,5,6,4):
         slug,tab=sections[j][:2]
@@ -122,13 +122,13 @@ def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',su
     write(filename or key+'.html',f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><script src="theme.js"></script>{meta}
-<link rel="alternate" type="application/rss+xml" href="{rss_file}"><link rel="icon" href="mark.svg">{extra_css}<link rel="stylesheet" href="style.css?v=20261222r5"></head>
+<link rel="alternate" type="application/rss+xml" href="{rss_file}"><link rel="icon" href="mark.svg">{extra_css}<link rel="stylesheet" href="style.css?v=20261222r6"></head>
 <body><div id="szd" class="{key}{" lab lab-detail" if key.startswith("lab-") else ""}" data-lang="zh">
 <a class="skip" href="#main">跳到正文</a><header><a class="brand" href="index.html"><img width="36" height="36" alt="" src="mark.svg">{BRAND}</a><button id="menu-toggle" aria-controls="navigation" aria-label="栏目菜单" aria-expanded="false">☰</button><nav id="navigation" aria-label="栏目">{nav}</nav>{controls(subscription or ("reports.xml" if i==0 else rss_file))}</header>
 <dialog id="finder" aria-label="全站检索"><div class="bar"><input id="query" type="search" placeholder="搜论文、技术笔记、资讯…" aria-label="全站关键词"><button id="quit">关闭</button></div><div id="scope"></div><div id="matches" aria-live="polite"></div></dialog>
 <main id="main" tabindex="-1">{hero}{body}</main>
 <footer><div class="footer-line"><div>© {BRAND}　 ·　 <a href="{rss_file}">RSS 订阅</a></div><div class="friend-links"><a href="briefs.html">简报档案</a><a href="friends.html">友情链接</a><a href="index.html#visitors">访客地图</a>{ICP}</div></div>{note}</footer>
-</div><script src="site.js?v=20261222r5"></script>{scripts}<script src="visits.js?v=20261222"></script></body></html>''')
+</div><script src="site.js?v=20261222r6"></script>{scripts}<script src="visits.js?v=20261222"></script></body></html>''')
 
 def public_name(a):
     return 'S. Zhang' if a=='S. Zhang' else a
@@ -186,10 +186,16 @@ for group in feeds['news'][2:4]:
     for row in group:row[4]=clean_text(row[4])
 days=daily(feeds['news'])
 build_lab(page,sections,feeds,papers)
-page(7,radar.render(feeds,papers),scripts='<script src="extras.js"></script>')
+history_link='<a href="timeline.html">AI 技术时间轴 →</a>'
+sections.append(('timeline','技术时间轴','ai','AI  /  HISTORY','AI 技术演进','从已出刊日报中回看模型、论文和开源项目。'))
+write('events.js',timeline.timeline(records))
+page(len(sections)-1,timeline.timeline_view(),scripts='<script src="events.js"></script><script src="timeline.js"></script>',subscription='ai-daily.xml')
+sections.append(('notes','原创文章',None,'FIELD NOTES  /  JOURNAL','研究手记','论文精读、工程实践与科研随笔。'))
+page(len(sections)-1,'<div class="bar"><a href="notes.html">全部原创</a><a href="archive.html">技术笔记与历史归档 →</a></div><section id="notes" aria-live="polite">正在读取文章…</section>',scripts='<script src="markdown-it.js"></script><script src="prose.js"></script><script src="notes.js"></script>')
+page(7,'<div class="quick">'+history_link+'</div>'+radar.render(feeds,papers),scripts='<script src="extras.js"></script>')
 home='''<div class="season-panel"><button id="restore" hidden>显示星野</button><select id="season" aria-label="头图季节"><option value="">跟随季节</option><option value="spring">春 · 樱花</option><option value="summer">夏 · 萤火</option><option value="autumn">秋 · 落叶</option><option value="winter">冬 · 飘雪</option></select></div>'''+front(books,papers,data,feeds)
 home=home.replace('<a href="https://huggingface.co/papers" target="_blank" rel="noopener noreferrer">更多新论文 ↗','<a href="radar.html">更多新论文 ↗')
-home=home.replace('<section id="briefs">','''<div class="quick"><a href="radar.html">AI 热榜 ↗</a><a href="finance.html#markets">市场看板 ↗</a><a href="briefs.html">历史简报 ↗</a><a href="lab.html">实验室 ↗</a></div><section id="briefs">''')
+home=home.replace('<section id="briefs">','''<div class="quick"><a href="radar.html">AI 热榜 ↗</a><a href="timeline.html">AI 时间轴 ↗</a><a href="notes.html">研究手记 ↗</a><a href="finance.html#markets">市场看板 ↗</a><a href="briefs.html">历史简报 ↗</a><a href="lab.html">实验室 ↗</a></div><section id="briefs">''')
 home+='<section><div class="bar news"><h2>每日速览</h2><select id="edition" aria-label="选择日报日期">'
 for day in days:
     home+=f'<option value="{esc(day)}">{esc(day)}{" · 最近一期" if day==feeds["checked"][:10] else ""}</option>'
@@ -210,6 +216,7 @@ sections.append(('friends','友情链接',None,'FRIENDS  /  BLOGROLL','友情链
 page(len(sections)-1,friend_page())
 for i,heading,filters in [(2,'AI 快讯',['论文','模型','应用']),(3,'金融快讯',['中国','美国','欧洲']),(4,'ACG 动态',['动画','游戏','社区','影视'])]:
     rows=feeds['news'][i]
+    if i==4:rows=cinema_stream(rows,feeds.get('source_boosts',{}))
     slug=SECTIONS[i][0]
     write(slug+'-stream.js','window.moreRows='+json.dumps(rows[20:],ensure_ascii=False,separators=(',',':'))+';')
     filters=list(dict.fromkeys(r[0] for r in rows))
@@ -220,8 +227,8 @@ for i,heading,filters in [(2,'AI 快讯',['论文','模型','应用']),(3,'金�
         body=render(i,books[i],period,0,feeds['checked'])
     if i==3:body=markets.board(feeds)+body
     if i==2:
-        body=radar.leaderboard(feeds,papers,True)+'<div class="quick"><a href="radar.html">热门论文 ↗</a><a href="radar.html#day">GitHub 趋势 ↗</a><a href="radar.html#models">模型上新 ↗</a><a href="radar.html#news">发布动态 ↗</a></div>'+body
-    sources=[name for name,(g,*_) in SOURCES.items() if g==i]
+        body=radar.leaderboard(feeds,papers,True)+'<div class="quick"><a href="timeline.html">AI 技术时间轴 →</a><a href="radar.html">热门论文 ↗</a><a href="radar.html#day">GitHub 趋势 ↗</a><a href="radar.html#models">模型上新 ↗</a><a href="radar.html#news">发布动态 ↗</a></div>'+body
+    sources=[name for name,(g,*_) in REGISTRY.items() if g==i and name in feeds.get('source_boosts',SOURCES)]
     options=''.join(f'<option>{esc(name)}</option>' for name in sources if any(r[1]==name for r in rows))
     body+=f'<section id="stream"><div class="bar news"><h2>{heading}</h2><div id="szd-tags">{buttons}</div></div>'
     body+=f'<div class="tools"><input id="keyword" type="search" placeholder="检索本栏" aria-label="关键词"><select id="origin" aria-label="选择来源"><option value="">全部来源</option>{options}</select><span id="hits" aria-live="polite"></span></div>'
@@ -239,7 +246,7 @@ for i,heading,filters in [(2,'AI 快讯',['论文','模型','应用']),(3,'金�
         note+='<p>日本常规周播据 '+link('https://github.com/bangumi-data/bangumi-data','bangumi-data')+'（'+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+'）推算。平台排期来自哔哩哔哩，受地区、会员及临时调整影响。</p>'
     page(i,body,note,'<script src="schedule.js"></script><script src="calendar.js"></script>' if i==4 else '')
 
-page(5,archive_view(data),'<p>保留原文日期与路径，部分早期配图依赖外部图床。</p>', '<script src="library.js"></script>')
+page(5,'<div class="quick"><a href="notes.html">研究手记 · 原创文章 →</a>'+history_link+'</div>'+archive_view(data),'<p>保留原文日期与路径，部分早期配图依赖外部图床。</p>', '<script src="library.js"></script>')
 if not reuse_published:
     from legacy import convert
     convert(base,data,related(data,papers))

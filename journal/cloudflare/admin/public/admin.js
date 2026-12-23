@@ -1,6 +1,6 @@
 'use strict'
 const $=s=>document.querySelector(s), view=$('#view'), notice=$('#notice'), modal=$('#editor')
-let state,mode,editing,busy=false
+let state,mode,editing,busy=false,currentPage='home'
 const root='https://strivezs.com/',repo='https://github.com/StriveZs/zs670980918.github.io/actions/workflows/strivezs.yml'
 const theme=localStorage.getItem('ops-theme')||'auto'
 document.documentElement.dataset.theme=theme
@@ -145,8 +145,13 @@ function system(){
 }
 function draw(){
  if(!state)return
- const pages={home:overview,security,friends,briefs,scholar,system}
+ const pages={...studioPages,home:overview,security,friends,briefs,scholar,system}
  const key=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home'
+ if(!leaveStudio()){
+  history.replaceState(null,'','#'+currentPage)
+  return
+ }
+ currentPage=key
  for(const a of document.querySelectorAll('nav a')){
    a.classList.toggle('active',a.hash==='#'+key)
    if(a.classList.contains('active'))$('h1').textContent=a.textContent
@@ -159,20 +164,24 @@ function expired(){
  location.replace('/login')
 }
 $('#logout').onclick=async()=>{
+ if(dirty&&!confirm('退出登录将丢失未保存的修改。仍要退出吗？'))return
  try{
   const r=await fetch('/auth/logout',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Operation':'1'},body:'{}',redirect:'error'})
   if(!r.ok)throw Error()
-  expired()
+  dirty=false;expired()
  }catch{notice.textContent='退出失败，请检查网络后重试。'}
 }
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 async function reload(){
  try{
    const r=await fetch('/api/overview',{cache:'no-store',redirect:'error'})
-   if(r.status===403)return expired()
+   if(r.status===403){
+    if(dirty){notice.textContent='登录已过期，未保存的内容仍在本页。请先导出文稿或记录修改，再重新登录。';return}
+    return expired()
+   }
    if(!r.ok)throw Error()
    state=await r.json();draw();notice.textContent='更新时间 '+date(Date.now())+' · 北京时间'
- }catch{state=null;view.textContent='';notice.textContent='暂时无法读取。请刷新页面并检查登录状态。'}
+ }catch{notice.textContent='暂时无法读取。请检查网络和登录状态。'}
 }
 async function submit(input){
  if(busy)return

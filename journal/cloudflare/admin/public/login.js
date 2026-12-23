@@ -33,7 +33,8 @@ async function post(check){
     if(!r.ok)throw Error()
     if(check){
       try{sessionStorage.removeItem('sz-request-time')}catch{}
-      location.replace('/')
+      const section=/^#(?:articles|write|password|sources|backup|friends|security|briefs|scholar|system|home)$/.test(location.hash)?location.hash:''
+      location.replace('/'+section)
       return
     }
     nextSend=Date.now()+60000

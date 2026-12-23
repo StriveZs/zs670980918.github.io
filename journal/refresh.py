@@ -17,41 +17,45 @@ from xml.etree import ElementTree as ET
 BASE = Path(__file__).resolve().parent
 TZ = timezone(timedelta(hours=8))
 # Channel, topic, URL, minimum polling interval in minutes.
-SOURCES = {
-    '爱范儿': (2,'应用','https://www.ifanr.com/feed',55),
-    'Hacker News': (2,'社区','https://hn.algolia.com/api/v1/search_by_date?tags=story&query=AI&numericFilters=points%3E30',55),
-    'IT之家': (2,'应用','https://www.ithome.com/rss/',25),
-    'arXiv AI': (2,'论文','https://rss.arxiv.org/rss/cs.AI',240),
-    'arXiv CV': (2,'论文','https://rss.arxiv.org/rss/cs.CV',240),
-    'Hugging Face': (2,'模型','https://huggingface.co/blog/feed.xml',55),
-    'DeepMind': (2,'模型','https://deepmind.google/blog/rss.xml',55),
-    'OpenAI': (2,'应用','https://openai.com/news/rss.xml',55),
-    '中新网': (3,'中国','https://www.chinanews.com.cn/rss/finance.xml',25),
-    '国家统计局': (3,'中国','https://www.stats.gov.cn/sj/zxfb/',115),
-    '美国 SEC': (3,'美国','https://www.sec.gov/news/pressreleases.rss',55),
-    '美联储': (3,'美国','https://www.federalreserve.gov/feeds/press_all.xml',25),
-    '欧洲央行': (3,'欧洲','https://www.ecb.europa.eu/rss/press.html',55),
-    'Ars Technica': (2,'产业','https://arstechnica.com/ai/feed/',55),
-    'Google AI': (2,'模型','https://blog.google/technology/ai/rss/',55),
-    'arXiv CL': (2,'论文','https://rss.arxiv.org/rss/cs.CL',240),
-    'NVIDIA': (2,'工程','https://developer.nvidia.com/blog/feed/',55),
-    'MIT News': (2,'研究','https://news.mit.edu/rss/topic/artificial-intelligence2',55),
-    'Microsoft Research': (2,'研究','https://www.microsoft.com/en-us/research/feed/',55),
-    'TechCrunch': (2,'产业','https://techcrunch.com/category/artificial-intelligence/feed/',55),
-    'llama.cpp': (2,'开源','https://github.com/ggml-org/llama.cpp/releases.atom',55),
-    'vLLM': (2,'开源','https://github.com/vllm-project/vllm/releases.atom',55),
-    'Transformers': (2,'开源','https://github.com/huggingface/transformers/releases.atom',55),
-    'HF Papers': (2,'论文','https://huggingface.co/api/daily_papers',55),
-    'FT Markets': (3,'市场','https://www.ft.com/markets?format=rss',55),
-    '英格兰银行': (3,'政策','https://www.bankofengland.co.uk/rss/news',55),
-    '日本银行': (3,'政策','https://www.boj.or.jp/rss/whatsnew.xml',55),
-    '机核': (4,'社区','https://www.gcores.com/rss',12),
-    'Anime Corner': (4,'动画','https://animecorner.me/feed/',25),
-    'アニメ！アニメ！': (4,'动画','https://animeanime.jp/rss/index.rdf',25),
-    'Gematsu': (4,'游戏','https://www.gematsu.com/feed',25),
-    'Variety': (4,'影视','https://variety.com/v/film/feed/',55),
-    'TVLine': (4,'影视','https://tvline.com/feed/',55),
-}
+REGISTRY=json.loads((BASE/'feed-registry.json').read_text())
+SOURCES={k:tuple(v[:4]) for k,v in REGISTRY.items() if v[4]}
+
+def configure(state,config):
+    # Only locally reviewed URLs can be requested by the collection job.
+    settings=config['settings']
+    if not isinstance(settings,dict) or not isinstance(config.get('revision'),int):raise ValueError('invalid revision')
+    active={}
+    boosts={}
+    for name,(group,kind,url,minutes,default) in REGISTRY.items():
+        mode=settings.get(name,'normal' if default else 'off')
+        if mode not in ('off','normal','high','low'):raise ValueError('invalid priority')
+        if mode!='off':
+            active[name]=(group,kind,url,minutes)
+            boosts[name]={'normal':0,'high':3,'low':-3}[mode]
+    if {src[0] for src in active.values()}!={2,3,4}:raise ValueError('empty channel')
+    state['source_config']=config
+    state['source_boosts']=boosts
+    for i in (2,3,4):
+        state['news'][i]=[r for r in state['news'][i] if r[1] in active]
+        for day,entry in list(state.get('editions',{}).get(str(i),{}).items()):
+            if not entry['closed']:
+                entry['rows']=[r for r in entry['rows'] if r[1] in active]
+                if not entry['rows']:del state['editions'][str(i)][day]
+    for name in REGISTRY:
+        if name not in active:state.get('status',{}).pop(name,None)
+    return active
+
+def restore_settings(state,proxy):
+    old=state.get('source_config',dict(settings={},revision=0))
+    try:
+        data,_=download('https://strivezs.com/api/community/sources',proxy,None)
+        config=json.loads(data)
+        if config['revision']<old['revision']:raise ValueError('older revision')
+        return configure(state,config)
+    except (OSError,ValueError,TypeError,KeyError,subprocess.SubprocessError):
+        print('使用上次有效的信息源设置')
+        return configure(state,old)
+
 BANGUMI='https://unpkg.com/bangumi-data@latest/dist/data.json'
 BILI='https://api.bilibili.com/pgc/web/timeline?types=1&before={}&after={}'
 PLATFORMS={
@@ -105,7 +109,7 @@ def trending(data,now):
     return sorted(pool.values(),key=lambda p:(p['votes'],p['date'],p['id']),reverse=True)[:12]
 
 def parse_news(name, data):
-    _,kind,url,_=SOURCES[name]
+    _,kind,url,_,_=REGISTRY[name]
     if name=='Hacker News':
         for entry in json.loads(data)['hits']:
             title=clean(entry.get('title'))
@@ -155,6 +159,10 @@ def parse_news(name, data):
         if kind=='开源' and name.lower() not in title.lower():title=name+' · '+title
         if summary==title:summary=''
         yield [kind,name,title,clock(date),summary,link]
+
+def cinema_stream(rows,boosts):
+    # Keep dates in order. Unlike AI and finance, cinema has no digest to rank.
+    return sorted(rows,key=lambda r:(r[3][:10],boosts.get(r[1],0),r[3]),reverse=True)
 
 def merge(previous, incoming, now):
     # Keep manually translated headlines if the corresponding original is unchanged.
@@ -234,7 +242,7 @@ def download(url,proxy,etag):
         tags=re.findall(r'^etag:\s*(.+)$',headers.read_text('latin1'),re.M|re.I)
         return output.read_bytes(), tags[-1].strip() if tags else ''
 
-def refresh(state,now,proxy='',force=False):
+def refresh(state,now,proxy='',force=False,active=None):
     monday=now.date()-timedelta(days=now.weekday())
     old_week=state.get('week')
     changed_week=old_week!=monday.isoformat()
@@ -243,7 +251,7 @@ def refresh(state,now,proxy='',force=False):
         state['schedule']=[[[] for _ in range(7)] for _ in range(2)]
     state['week']=monday.isoformat()
     status=state.setdefault('status',{})
-    sources=dict(SOURCES)
+    sources=dict(active if active is not None else SOURCES)
     sources['bangumi-data']=(0,None,BANGUMI,720)
     sources['哔哩哔哩']=(1,None,BILI.format(now.weekday(),6-now.weekday()),12)
     def retrieve(name):
@@ -300,7 +308,8 @@ def main():
     target=BASE/'feeds.json'
     state=json.loads(target.read_text(encoding='utf8'))
     now=datetime.now(TZ)
-    state=refresh(state,now,args.proxy,args.force)
+    active=restore_settings(state,args.proxy)
+    state=refresh(state,now,args.proxy,args.force,active)
     from article_photos import sync
     sync(state,args.proxy)
     from radar import refresh_boards
