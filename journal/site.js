@@ -2,11 +2,18 @@
 const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
 
+const englishHome=document.documentElement.lang==='en';
+const basePath=englishHome?'../':'';
+const language=$('.language');
+if(language){
+  if(location.protocol==='file:'&&!englishHome)language.href='en/index.html';
+  language.addEventListener('click',()=>persist('language',{code:englishHome?'zh':'en'}));
+}
 // Use the sibling preview only on a local copy of the site.
 function academicURL(url){
   const host='https://research.strivezs.com/';
   const preview=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname);
-  return preview && url.startsWith(host)?'research/index.html'+url.slice(host.length):url;
+  return preview && url.startsWith(host)?basePath+'research/index.html'+url.slice(host.length):url;
 }
 const academicLink=$('.academic-link');
 if(academicLink)academicLink.href=academicURL(academicLink.href);
@@ -29,6 +36,9 @@ function persist(key,value) {
   }
 }
 
+if(!englishHome&&!$('#hero-search')&&stored('language').code==='en'){
+  for(const home of $$('.brand, #navigation a[href="index.html"]'))home.href=location.protocol==='file:'?'en/index.html':'en/';
+}
 const menu=$('#menu-toggle');
 if(menu){
   menu.closest('header').classList.add('menu-ready');
@@ -220,33 +230,35 @@ function publishedNotes(){
 
 // Build the search index only when the user opens search.
 const finder=$('#finder'), searchBox=$('#query');
+const scopeNames={'全部':'All','学术':'Research','AI 前沿':'AI','金融前沿':'Finance','夜间放映室':'Screen','文章与笔记':'Notes','实验室':'Lab','收藏':'Saved','简报档案':'Archive','友情链接':'Blogroll','站点':'Site','工具':'Tool'};
+const labelFor=key=>englishHome?(scopeNames[key]||key):key;
 let scope='全部', matchLimit=25, pending=false;
 function displayMatches(){
   const term=searchBox.value.trim().toLowerCase().split(/\s+/);
   const rows=scope==='收藏'?Object.values(bookmarks).reverse():noteRows.concat(window.siteIndex||[]);
-  const results=rows.filter(r=>(scope==='全部'||scope==='收藏'||scope===r[0])&&term.every(t=>(r[0]+' '+r[1]+' '+r[3]+' '+r[4]).toLowerCase().includes(t)));
+  const results=rows.filter(r=>(scope==='全部'||scope==='收藏'||scope===r[0])&&term.every(t=>(labelFor(r[0])+' '+r[0]+' '+r[1]+' '+r[3]+' '+r[4]).toLowerCase().includes(t)));
   const list=$('#matches');
   list.textContent='';
-  if(!results.length)list.textContent=scope==='收藏'?'没有符合条件的收藏':pending||notesPending?'正在载入…':'没有匹配结果';
+  if(!results.length)list.textContent=englishHome?(pending||notesPending?'Loading…':'No matches'):scope==='收藏'?'没有符合条件的收藏':pending||notesPending?'正在载入…':'没有匹配结果';
   for(const [group,title,url,when,,key] of results.slice(0,matchLimit)){
     const row=document.createElement('div'), a=document.createElement('a'), by=document.createElement('small');
     const external=url.startsWith('https://');
     if(!external&&!/^((ai|finance)-(daily|weekly|monthly)-\d{4}-\d{2}-\d{2}\.html(?:#story-\d+)?|briefs\.html|timeline\.html|notes\.html(?:\?id=[a-f0-9-]{36})?|lab-[a-z]+\.html|friends\.html|research\.html#p-[\w-]+|20\d\d\/\d\d\/\d\d\/[^/]+\/index\.html)$/.test(url)) continue;
-    a.href=academicURL(url);
+    a.href=external?academicURL(url):basePath+url;
     if(external){a.target='_blank';a.rel='noopener noreferrer'}
-    by.textContent=group+' · '+when;
+    by.textContent=labelFor(group)+' · '+labelFor(when)+(englishHome&&!external?' · In Chinese':'');
     a.append(by,document.createTextNode(title+(external?' ↗':'')));
     a.onclick=()=>finder.close();
     row.append(a);
     if(scope==='收藏'){
-      const remove=document.createElement('button');remove.textContent='移除';
+      const remove=document.createElement('button');remove.textContent=englishHome?'Remove':'移除';
       remove.onclick=()=>{delete bookmarks[key||url];persist('favorites',bookmarks);updateStars();displayMatches();document.dispatchEvent(new Event('favorites-changed'))};
       row.append(remove);
     }
     list.append(row);
   }
   if(results.length>matchLimit){
-    const more=document.createElement('button');more.textContent='显示更多 ↓';
+    const more=document.createElement('button');more.textContent=englishHome?'Show more ↓':'显示更多 ↓';
     more.onclick=()=>{matchLimit+=25;displayMatches()};
     list.append(more);
   }
@@ -254,18 +266,18 @@ function displayMatches(){
 function setScope(next) {
   scope=next;matchLimit=25;
   if(scope==='全部'||scope==='文章与笔记')publishedNotes();
-  $$('#scope button').forEach(b=>b.setAttribute('aria-pressed',String(scope===b.textContent)));
+  $$('#scope button').forEach(b=>b.setAttribute('aria-pressed',String(labelFor(scope)===b.textContent)));
   if(scope!=='收藏'&&!window.siteIndex&&!pending){
     pending=true;
-    const script=document.createElement('script');script.src='search-index.js';
+    const script=document.createElement('script');script.src=basePath+'search-index.js';
     script.onload=()=>{pending=false;displayMatches()};
-    script.onerror=()=>{pending=false;$('#matches').textContent='索引载入失败，请重新打开搜索。'};
+    script.onerror=()=>{pending=false;$('#matches').textContent=englishHome?'Search is unavailable. Please try again.':'索引载入失败，请重新打开搜索。'};
     document.head.append(script);
   }
   displayMatches();$('#matches').scrollTop=0;
 }
 for(const name of ['全部','学术','AI 前沿','金融前沿','夜间放映室','文章与笔记','实验室','收藏']){
-  const b=document.createElement('button');b.textContent=name;
+  const b=document.createElement('button');b.textContent=labelFor(name);
   b.onclick=()=>setScope(name);$('#scope').append(b);
 }
 function find(group='全部'){
@@ -320,7 +332,7 @@ if ($('#hero-search')) {
     $('.cover').classList.toggle('playing',on);
     motion.setAttribute('aria-pressed',String(on));
     motion.textContent=on?'Ⅱ':'▷';
-    motion.title=on?'暂停动画':'开启动画';
+    motion.title=englishHome?(on?'Pause animation':'Play animation'):on?'暂停动画':'开启动画';
     motion.setAttribute('aria-label',motion.title);
   }
   function applyMotion(){
@@ -343,7 +355,7 @@ if ($('#hero-search')) {
   }
   switcher('period',p=>{
     $$('.pair').forEach(row=>row.hidden=row.dataset.pair!==p);
-    $('#briefs .archive-link').href='briefs.html?period='+p;
+    $('#briefs .archive-link').href=basePath+'briefs.html?period='+p;
   });
   const stories=$$('.story'), reading=$('#reading');
   function selectStories(mode){
@@ -361,7 +373,7 @@ if ($('#hero-search')) {
     $('#shuffle').hidden=mode!=='random';
   }
   switcher('mode',selectStories);
-  $('#shuffle').onclick=()=>selectStories('random');
+  if($('#shuffle'))$('#shuffle').onclick=()=>selectStories('random');
   for(const b of $$('.keywords button'))b.onclick=()=>{
     find('文章与笔记');searchBox.value=b.dataset.tag;displayMatches();
   };

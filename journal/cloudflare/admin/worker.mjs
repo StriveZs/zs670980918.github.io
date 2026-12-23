@@ -1,5 +1,7 @@
+import {usage as imageUsage} from '../images/budget.mjs'
+import {media} from './media.mjs'
 import {studio} from './studio.mjs'
-import {operationSettings,host,secure,authorized,authenticate,json,validPost} from './auth.mjs'
+import {operationSettings,host,secure,authorized,authenticate,json,operationRequest} from './auth.mjs'
 import {readState} from '../monitor.mjs'
 import {budget} from '../guard.mjs'
 import {sync} from '../briefs/worker.mjs'
@@ -19,7 +21,8 @@ async function overview(env){
     all(db,'SELECT * FROM audit ORDER BY stamp DESC LIMIT 25'),
     readState(db,'health'),env.BRIEFS.prepare('SELECT COUNT(*) n FROM editions').all()
   ])
-  return {day,utc,daily,countries,events,links,inbox:inbox.map(r=>({...r,payload:JSON.parse(r.payload)})),
+  const images=env.IMAGES?await imageUsage(db).catch(()=>null):null
+  return {images,day,utc,daily,countries,events,links,inbox:inbox.map(r=>({...r,payload:JSON.parse(r.payload)})),
     history,health,total:total.results[0].n,budget,usage:usage.results[0]?.accepted||0,
     dbBytes:usage.meta?.size_after??null,archiveBytes:total.meta?.size_after??null,dispatch:!!env.DISPATCH_TOKEN,
     verification:env.FORM_VERIFIED==='yes'}
@@ -76,18 +79,19 @@ export function handler(send){
         if(req.method==='GET'&&path==='/')return new Response(null,{status:302,headers:{...secure,Location:'/login'}})
         return json({error:'Forbidden'},403)
       }
-      if(req.method==='GET'&&(publicFile||['/','/admin.js','/admin.css','/studio.js','/markdown-it.js','/prose.js'].includes(path))){
+      if(req.method==='GET'&&(publicFile||['/','/admin.js','/admin.css','/studio.js','/media.js','/markdown-it.js','/prose.js'].includes(path))){
         const file=await env.ASSETS.fetch(new Request(host+path))
         if(file.status!==200)return json({},404)
         return new Response(file.body,{headers:{...secure,'Content-Type':file.headers.get('content-type')}})
       }
       if(env.ADMIN_LIMIT&&!(await env.ADMIN_LIMIT.limit({key:'owner'})).success)return json({},429)
       if(path==='/api/operation-password')return await operationSettings(req,env,send)
+      if(path==='/api/media')return await media(req,env)
       if(path==='/api/studio')return await studio(req,env)
       if(req.method==='GET'&&path==='/api/overview')return json(await overview(env))
       if(req.method==='POST'&&path==='/api/action'){
-        if(!validPost(req,5500))return json({},403)
-        return await action(env,await req.json().catch(()=>null))
+        const {error,body}=await operationRequest(req,env,6500)
+        return error||await action(env,body)
       }
       return json({},404)
     }catch{return json({error:'Unavailable'},503)}

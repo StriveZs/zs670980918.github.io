@@ -51,6 +51,7 @@ class Links(HTMLParser):
         url=urlsplit(src)
         if url.scheme in ('http','https','mailto'):return
         target=(self.page.parent/unquote(url.path)).resolve() if url.path else self.page
+        if target==OUTPUT/'en':target=target/'index.html'
         if url.scheme or url.netloc or not target.is_relative_to(OUTPUT) or not target.is_file():
             raise ValueError(f'Broken link {src} in {self.page}')
         if url.fragment:self.fragments.append((target,unquote(url.fragment)))
@@ -110,7 +111,7 @@ def verify_site():
             seen.add(guid)
 
 def bundle():
-    names=['timeline.html','timeline.js','events.js','notes.html','notes.js','note-index.js','markdown-it.js','prose.js','briefs.html','briefs.js','brief-catalog.js','brief-data/index.json','friends.html','visits.js','atlas.js','globe.js','extras.js','lab.html','radar.html','index.html','research.html','archive.html','cinema.html','ai.html','finance.html',
+    names=['en/index.html','timeline.html','timeline.js','events.js','notes.html','notes.js','note-index.js','markdown-it.js','prose.js','briefs.html','briefs.js','brief-catalog.js','brief-data/index.json','friends.html','visits.js','atlas.js','globe.js','extras.js','lab.html','radar.html','index.html','research.html','archive.html','cinema.html','ai.html','finance.html',
            'publications.bib','mark.svg','style.css','library.js','markdown.js','theme.js','site.js','calendar.js','schedule.js',
            'search-index.js','rss.xml','ai.xml','finance.xml','cinema.xml','sitemap.xml',
            'robots.txt','editions.js','ai-stream.js','finance-stream.js','cinema-stream.js']
@@ -132,8 +133,8 @@ def bundle():
         names.append(name)
     # Copy only the validated image files referenced by the current issue set.
     photos=set()
-    for name in issues+['ai.html','finance.html','index.html']:
-        photos.update(re.findall(r'<img [^>]*src="(article-images/[^"]+)"',(BASE/name).read_text(encoding='utf8')))
+    for name in issues+['ai.html','finance.html','index.html','en/index.html']:
+        photos.update(re.findall(r'<img [^>]*src="(?:\.\./)?(article-images/[^"]+)"',(BASE/name).read_text(encoding='utf8')))
     registered={item['path'] for item in published_images().values()}
     if photos-registered:raise ValueError('Missing or invalid article image. Rebuild the pages.')
     for photo in sorted(photos):
@@ -152,7 +153,7 @@ def bundle():
         dest.parent.mkdir(parents=True,exist_ok=True)
         if src.suffix in ('.html','.bib','.js','.xml','.json') and re.search(r'/Users/[^/]+/|/home/runner/work/',src.read_text(encoding='utf8'),re.I):
             raise ValueError('Check public name in '+str(src))
-        if src.name=='index.html' and src.parent!=BASE:
+        if src.name=='index.html' and src.parent not in (BASE,BASE/'en'):
             page=src.read_text(encoding='utf8')
             page=page.replace("script-src 'self';", "script-src 'self'; connect-src 'self';",1)
             page=page.replace('<a class="icp"', '<a href="../../../../index.html#visitors">访客地图</a>　<a class="icp"',1)

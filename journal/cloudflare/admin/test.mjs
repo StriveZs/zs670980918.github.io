@@ -11,6 +11,7 @@ function database(){
  db.exec(readFileSync(new URL('../schema.sql',import.meta.url),'utf8'))
  db.exec(readFileSync(new URL('../briefs/schema.sql',import.meta.url),'utf8'))
  db.exec(readFileSync(new URL('../studio.sql',import.meta.url),'utf8'))
+ db.exec(readFileSync(new URL('media.sql',import.meta.url),'utf8'))
  db.exec(readFileSync(new URL('auth.sql',import.meta.url),'utf8'))
  function prepare(sql,params=[]){
   const stmt=db.prepare(sql)
@@ -42,7 +43,7 @@ function fixture(context={...env,DB:database()}){
 }
 test('anonymous root goes to login, no private files or APIs, no trust in proxy headers',async()=>{
  const {fn,context}=fixture()
- for(const path of ['/','/index.html','/admin.css','/admin.js','/studio.js','/prose.js','/api/studio','/api/studio?backup=','/api/operation-password','/api/overview','/api/action']){
+ for(const path of ['/','/index.html','/admin.css','/admin.js','/studio.js','/prose.js','/media.js','/api/media','/api/studio','/api/studio?backup=','/api/operation-password','/api/overview','/api/action']){
   const res=await fn(new Request(origin+path,{headers:{'CF-Access-Authenticated-User-Email':env.ADMIN_EMAIL}}),context)
   assert.equal(res.status,path==='/'?302:403)
   if(path==='/')assert.equal(res.headers.get('location'),'/login')
@@ -113,12 +114,11 @@ test('global rolling send limits apply across nodes, reserve atomically and clea
  assert.equal(context.DB.prepare('SELECT COUNT(*) AS n FROM admin_challenges WHERE issued<=?').bind(now+3600000).first().n,0)
 })
 test('authenticated administration, request verification, review and de-list',async()=>{
- const db=database(),context={...env,DB:db,BRIEFS:db}
- const {fn,send,verify}=fixture(context)
- const res=await send()
- const session=cookie(await verify(res),'session')
+ const auth=await loggedIn()
+ const {db,context,fn,session}=auth
+ const password=await setTestPassword(auth)
  const get=async()=>await (await fn(new Request(origin+'/api/overview',{headers:{cookie:session}}),context)).json()
- const post=async(payload,site=origin)=>(await fn(request('/api/action',payload,session,site),context)).status
+ const post=async(payload,site=origin)=>(await fn(request('/api/action',{...payload,password},session,site),context)).status
  const item={name:'Example',url:'https://example.org/',bio:'Hello'}
  db.prepare("INSERT INTO applications VALUES('demo','example.org','anonymous',0,?,'sent',1,0)").bind(JSON.stringify(item)).run()
  const snapshot=await get()
@@ -148,10 +148,60 @@ async function loggedIn(){
  const get=async(query='')=>(await fn(new Request(origin+'/api/studio'+query,{headers:{cookie:session}}),context)).json()
  const post=(payload,site)=>fn(request('/api/studio',payload,session,site),context)
  const reset=(payload,site)=>fn(request('/api/operation-password',payload,session,site),context)
- return {db,get,post,reset,code,mail,fn,context}
+ return {db,get,post,reset,code,mail,fn,context,session}
 }
+async function setTestPassword({reset,code},password='local-fixture-only'){
+ assert.equal((await reset({action:'request'})).status,202)
+ assert.equal((await reset({action:'set',code:code(),password})).status,200)
+ return password
+}
+test('all sensitive requests require the current password even in an authenticated session',async()=>{
+ const routes={
+  action:['approve','reject','remove','save','sync','publish'],
+  studio:['sources','publish-note','trash','unpublish','restore','backup'],
+  media:['upload','edit','delete']
+ }
+ for(const [route,actions] of Object.entries(routes)){
+  const auth=await loggedIn(),{fn,session,context,db}=auth
+  context.IMAGES={}
+  const attempt=(action,password)=>fn(request('/api/'+route,{action,password,revision:0},session),context)
+  for(const cmd of actions)assert.equal((await attempt(cmd)).status,428,cmd)
+  const password=await setTestPassword(auth)
+  for(const cmd of actions){
+   assert.equal((await attempt(cmd)).status,403,cmd)
+   assert.equal((await attempt(cmd,'incorrect')).status,403,cmd)
+   // Verify the shared gate and reset the failure counter without mutating content.
+   assert.equal((await auth.post({action:'backup',password})).status,200)
+  }
+  assert.equal(db.prepare("SELECT count(*) n FROM audit WHERE action!='password-change'").first().n,0)
+  assert.equal(db.prepare("SELECT count(*) n FROM media").first().n,0)
+  assert.equal(db.prepare("SELECT count(*) n FROM manuscripts").first().n,0)
+  assert.equal((await fn(new Request(origin+'/api/studio?backup=',{headers:{cookie:session}}),context)).status,405)
+  assert.equal((await auth.post({action:'backup',last:'invalid',password})).status,400)
+  assert.equal((await auth.post({action:'backup',password},'https://example.org')).status,403)
+ }
+})
+test('manual sync and dispatch verify first and never forward the password',async t=>{
+ const auth=await loggedIn(),{fn,session,context,db}=auth
+ const password=await setTestPassword(auth)
+ context.DISPATCH_TOKEN='mock-only'
+ const requests=[]
+ t.mock.method(globalThis,'fetch',async(url,options)=>{
+  requests.push({url,options})
+  return Response.json([])
+ })
+ const run=(action,password)=>fn(request('/api/action',{action,password},session),context)
+ for(const action of ['publish','sync'])assert.equal((await run(action,'incorrect')).status,403)
+ assert.equal(requests.length,0)
+ for(const action of ['publish','sync'])assert.equal((await run(action,password)).status,200)
+ assert.equal(requests.length,2)
+ assert.match(requests[0].url,/dispatches$/)
+ assert.match(requests[1].url,/brief-data\/index.json$/)
+ assert.ok(!JSON.stringify(requests).includes(password))
+ assert.ok(!JSON.stringify(db.prepare('SELECT * FROM audit').all()).includes(password))
+})
 test('draft isolation, conflict, revision restore, export and unpublish',async()=>{
- const {db,get,post,reset,code}=await loggedIn()
+ const auth=await loggedIn(),{db,get,post}=auth
  const draft={title:'稿件',category:'研究手记',summary:'简介',body:'草稿'}
  const create={action:'draft',draft,revision:0}
  assert.equal((await post(create,'https://strivezs.com')).status,403)
@@ -161,20 +211,17 @@ test('draft isolation, conflict, revision restore, export and unpublish',async()
  assert.deepEqual(await publicContent(db,'notes'),[])
  assert.equal(await publicContent(db,'notes/'+id),null)
  assert.equal((await get('?id='+id)).draft.body,'草稿')
- assert.equal((await post({...create,id,revision,action:'publish-note',draft:{...draft,body:'公开'}})).status,200)
+ const password=await setTestPassword(auth)
+ assert.equal((await post({...create,id,revision,action:'publish-note',password,draft:{...draft,body:'公开'}})).status,200)
  assert.equal((await post({...create,id,revision})).status,409)
  const changed={...draft,title:'私有标题',body:'不公开'}
  assert.equal((await post({...create,id,draft:changed,revision:2})).status,200)
  assert.equal((await publicContent(db,'notes/'+id)).body,'公开')
  assert.equal((await publicContent(db,'notes'))[0].title,'稿件')
  assert.equal((await get('?id='+id+'&rev=1')).body,'草稿')
- const [backup]=await get('?backup=')
+ const [backup]=await (await post({action:'backup',password})).json()
  assert.deepEqual(backup.draft,changed)
  assert.equal(backup.published.body,'公开')
- const password='local-fixture-only'
- assert.equal((await post({action:'unpublish',id,revision:3})).status,428)
- assert.equal((await reset({action:'request'})).status,202)
- assert.equal((await reset({action:'set',code:code(),password})).status,200)
  assert.equal((await post({action:'unpublish',id,revision:3})).status,403)
  assert.equal((await post({action:'unpublish',id,revision:3,password})).status,200)
  assert.equal(await publicContent(db,'notes/'+id),null)
@@ -183,8 +230,8 @@ test('draft isolation, conflict, revision restore, export and unpublish',async()
  assert.equal(await publicContent(db,'notes/'+id+'/draft'),null)
 })
 test('only listed sources, preserve each channel, reject stale configuration',async()=>{
- const {db,get,post}=await loggedIn()
- const change=settings=>post({revision:0,action:'sources',settings})
+ const auth=await loggedIn(),{db,get,post}=auth,password=await setTestPassword(auth)
+ const change=settings=>post({revision:0,action:'sources',settings,password})
  const {registry}=await get()
  assert.equal((await change({bad:'normal'})).status,400)
  assert.equal((await change({OpenAI:'https://example.org/feed'})).status,400)
@@ -219,28 +266,22 @@ test('password reset requires session-bound mail, expires and cannot replay',asy
  assert.ok(!JSON.stringify(db.prepare('SELECT * FROM operation_secret').first()).includes(password))
 })
 test('trash and unpublish fail closed; lockout and rotation; restoring never republishes',async()=>{
- const {db,reset,post,code,get}=await loggedIn()
+ const auth=await loggedIn(),{db,post,get}=auth
  const draft={title:'公开标题',body:'稿件内容',summary:'',category:'研究手记'}
- const {id,revision}=await (await post({action:'publish-note',revision:0,draft})).json()
+ const old=await setTestPassword(auth,'old-test-password')
+ const {id,revision}=await (await post({action:'publish-note',revision:0,draft,password:old})).json()
  const trash={id,revision,action:'trash'}
- assert.equal((await post(trash)).status,428)
- const change=async password=>{
-  assert.equal((await reset({action:'request'})).status,202)
-  assert.equal((await reset({action:'set',code:code(),password})).status,200)
- }
- const old='old-test-password',password='new-test-password'
- await change(old)
  for(let i=0;i<5;i++)assert.equal((await post({...trash,password:'wrong'})).status,i===4?429:403)
  assert.equal((await post({...trash,password:old})).status,429)
  assert.equal((await publicContent(db,'notes/'+id)).title,draft.title)
  db.prepare('UPDATE operation_codes SET issued=issued-61000').run()
- await change(password)
+ const password=await setTestPassword(auth,'new-test-password')
  assert.equal((await post({...trash,password:old})).status,403)
  assert.equal((await post({...trash,password})).status,200)
  assert.equal(await publicContent(db,'notes/'+id),null)
  assert.ok((await get()).posts[0].removed)
- assert.equal((await post({id,action:'publish-note',revision:2,draft})).status,409)
- assert.equal((await post({id,action:'restore',revision:2})).status,200)
+ assert.equal((await post({id,action:'publish-note',revision:2,draft,password})).status,409)
+ assert.equal((await post({id,action:'restore',revision:2,password})).status,200)
  assert.equal(await publicContent(db,'notes/'+id),null)
  assert.equal((await get('?id='+id)).draft.body,draft.body)
 })
@@ -267,4 +308,146 @@ test('Markdown preview accepts only the configured HTTPS image hosts and local r
  }
  assert.match(render('![图](data:image/jpeg;base64,YWJj)'),/<img/)
  assert.doesNotMatch(render('`![图]('+src+')`'),/<img/)
+})
+
+async function gallery(){
+ const auth=await loggedIn()
+ const {context,fn,session}=auth
+ auth.db.prepare('INSERT INTO image_check VALUES(1,?,0,0,1)').bind(Date.now()).run()
+ const objects=new Map()
+ const list=(filter='')=>fn(new Request(origin+'/api/media'+filter,{headers:{cookie:session}}),context).then(r=>r.json())
+ const change=(value,site=origin)=>fn(request('/api/media',value,session,site),context)
+ const password=await setTestPassword(auth)
+ const file={action:'upload',password,category:'研究图表',title:'Test 图表',data:'UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA'}
+ const bucket={put:(key,value)=>objects.set(key,value),delete:key=>objects.delete(key)}
+ return {...auth,objects,list,change,file,bucket}
+}
+test('Media is opt-in, authenticated, origin checked, validated and paginated',async()=>{
+ const {context,objects,list,change,file,bucket}=await gallery()
+ assert.equal((await list()).enabled,false)
+ assert.equal((await change(file)).status,503)
+ context.IMAGES=bucket
+ assert.equal((await change(file,'https://example.org')).status,403)
+ for(const data of ['bad-data',btoa('<svg/>'),file.data.slice(0,-4)])assert.equal((await change({...file,data})).status,400)
+ const res=await change(file)
+ assert.equal(res.status,201)
+ const item=await res.json()
+ assert.equal(item.width,1);assert.equal(item.height,1)
+ assert.equal(item.url,'https://img.strivezs.com/library/'+item.id+'.webp')
+ assert.ok(objects.has('library/'+item.id+'.webp'))
+ const first=await list('?q=test')
+ assert.equal(first.items[0].id,item.id);assert.equal(first.used,item.bytes)
+ assert.equal((await list('?page=2')).items.length,0)
+ assert.equal((await change({action:'edit',password:file.password,id:item.id,title:'Figure',category:'其他'})).status,200)
+ assert.equal((await list('?q=test')).count,0)
+ assert.equal((await list('?category='+encodeURIComponent('其他'))).count,1)
+})
+test('Image sorting is global, stable across pages and restricted to known fields',async()=>{
+ const {context,bucket,db,list}=await gallery()
+ context.IMAGES=bucket
+ const insert=db.prepare("INSERT INTO media VALUES(?,?,?,?,?,1,1,'ready')")
+ for(let i=1;i<=27;i++)insert.bind(String(i).padStart(2,'0'),'File '+String(28-i).padStart(2,'0'),i%2?'其他':'文章配图',i,100-i).run()
+ const all=[]
+ for(const page of [1,2,3])all.push(...(await list('?sort=large&page='+page)).items.map(item=>item.id))
+ assert.equal(new Set(all).size,27)
+ assert.deepEqual(all,[...all].sort())
+ assert.equal((await list('?sort=old')).items[0].id,'01')
+ assert.equal((await list('?sort=name')).items[0].title,'File 01')
+ assert.equal((await list('?sort=small&category='+encodeURIComponent('文章配图'))).items[0].id,'26')
+ assert.equal((await list('?sort=unknown')).items[0].id,'27')
+})
+test('Media deletion requires operation password, cannot break drafts or public versions',async()=>{
+ const {context,bucket,change,file,list,post,objects}=await gallery()
+ context.IMAGES=bucket
+ const item=await (await change(file)).json()
+ const del={action:'delete',id:item.id}
+ assert.equal((await change(del)).status,403)
+ const {password}=file
+ assert.equal((await change({...del,password:'invalid'})).status,403)
+ const drop=()=>change({...del,password})
+ const draft={title:'插图',body:'![图]('+item.url+')',summary:'',category:'工程实践'}
+ const {id}=await (await post({action:'draft',revision:0,draft})).json()
+ assert.ok(id)
+ assert.equal((await list()).items[0].refs,1)
+ assert.equal((await drop()).status,409)
+ assert.equal((await post({action:'publish-note',password,revision:1,id,draft})).status,200)
+ const revised={...draft,body:'已移除配图'}
+ assert.equal((await post({action:'draft',revision:2,id,draft:revised})).status,200)
+ assert.equal((await drop()).status,409)
+ assert.equal((await post({action:'publish-note',password,revision:3,id,draft:revised})).status,200)
+ assert.equal((await drop()).status,200)
+ assert.equal(objects.size,0)
+ assert.equal((await list()).used,0)
+ assert.equal((await post({action:'publish-note',password,revision:4,id,draft})).status,409)
+})
+test('Capacity reservation, threshold and storage failures',async()=>{
+ const {db,context,bucket,change,file,list}=await gallery()
+ context.IMAGES={...bucket,put(){throw Error()}}
+ assert.equal((await change(file)).status,503)
+ assert.equal((await list()).total,0)
+ db.prepare("INSERT INTO media VALUES('fixture','test','其他',1,7999999999,1,1,'ready')").run()
+ context.IMAGES=bucket
+ assert.equal((await list()).warning,true)
+ assert.equal((await change(file)).status,413)
+})
+
+import {reserve,limits,usage} from '../images/budget.mjs'
+import {serveImage} from '../images/worker.mjs'
+import {checkImages,notifyImages} from './image-monitor.mjs'
+test('Private image gateway caches, denies arbitrary objects and stops on stale inventory or daily/monthly caps',async()=>{
+ const {bucket,objects,context,change,file,db}=await gallery()
+ context.IMAGES=bucket
+ context.IMAGE_LIMIT={limit:async()=>({success:true})}
+ const item=await (await change(file)).json(),now=Date.now()
+ let reads=0
+ bucket.get=async key=>{reads++;return {body:objects.get(key),size:objects.get(key).length}}
+ const run=(url=item.url,at=now,cache)=>serveImage(new Request(url),context,{waitUntil(){}},cache,at)
+ const cached=new Map()
+ const cache={match:k=>cached.get(k)?.clone(),put:async(k,v)=>cached.set(k,v)}
+ assert.equal((await run('https://img.strivezs.com/')).status,404)
+ assert.equal((await run('https://img.strivezs.com/library/'+crypto.randomUUID()+'.webp')).status,404)
+ assert.equal((await run(item.url,now,cache)).headers.get('content-type'),'image/webp')
+ assert.equal((await run(item.url+'?v=1',now,cache)).status,200)
+ assert.equal(reads,1)
+ assert.equal((await usage(db,now)).counters.today,1)
+ assert.notEqual((await run(item.url,now+3600000)).status,200)
+ db.prepare('UPDATE image_ops SET reads=?,writes=?').bind(limits.today,limits.writes).run()
+ assert.notEqual((await run()).status,200)
+ assert.equal(await reserve(db,'write',now),false)
+ assert.equal(await reserve(db,'list',now),false)
+ assert.equal(reads,1)
+ db.prepare("UPDATE image_ops SET reads=?,day='2026-08-01'").bind(limits.reads).run()
+ const next=Date.UTC(2026,7,2)
+ db.prepare('UPDATE image_check SET checked=?').bind(next).run()
+ assert.equal(await reserve(db,'read',next,item.id),false)
+ db.prepare('UPDATE image_check SET checked=?').bind(Date.UTC(2026,8,1)).run()
+ assert.equal(await reserve(db,'read',Date.UTC(2026,8,1),item.id),true)
+ assert.equal(await reserve(db,'write',Date.UTC(2026,8,1)),true)
+})
+test('R2 inventory, threshold alerts, deduplication, retry and automatic recovery use fake mail only',async()=>{
+ const {bucket,context,db,change,file}=await gallery()
+ context.IMAGES=bucket
+ let pages=0
+ bucket.list=async()=>({objects:[],truncated:++pages===1,cursor:'next'})
+ const now=Date.now(),mails=[]
+ const send=async(e,from,message)=>mails.push(message)
+ let report=await checkImages(context,send,now)
+ assert.equal(report.counters.writes,2)
+ assert.equal(report.healthy,true);assert.equal(mails.length,0)
+ db.prepare('UPDATE image_ops SET reads=?').bind(limits.today*.7).run()
+ await Promise.all([notifyImages(context,send,now),notifyImages(context,send,now)])
+ assert.equal(mails.length,1)
+ assert.ok(mails[0].includes('To: '+env.ADMIN_EMAIL))
+ db.prepare('UPDATE image_ops SET reads=?').bind(limits.today*.9).run()
+ await assert.rejects(notifyImages(context,async()=>{throw Error('mock')},now))
+ await notifyImages(context,send,now+900000);assert.equal(mails.length,2)
+ db.prepare('UPDATE image_ops SET reads=?').bind(limits.today).run()
+ await notifyImages(context,send,now);assert.equal(mails.length,3)
+ bucket.list=async()=>({objects:[{size:52}]})
+ assert.equal((await checkImages(context,send,now)).healthy,false)
+ assert.equal((await change(file)).status,503)
+ assert.equal(mails.length,4)
+ bucket.list=async()=>({objects:[]})
+ assert.equal((await checkImages(context,send,now)).healthy,true)
+ assert.equal((await change(file)).status,201)
 })

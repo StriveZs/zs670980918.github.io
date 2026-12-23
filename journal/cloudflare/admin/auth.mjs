@@ -132,9 +132,9 @@ export async function operationSettings(req,env,send,now=Date.now()){
   if(!row)return json({error:'请至少间隔一分钟再发送，最多每小时 5 次、每天 12 次。'},429)
   await db.prepare('DELETE FROM operation_codes WHERE issued<=?').bind(now-86400000).run()
   const from='login@strivezs.com'
-  const message=['From: StriveZs <'+from+'>','To: '+env.ADMIN_EMAIL,'Subject: StriveZs article action password reset',
+  const message=['From: StriveZs <'+from+'>','To: '+env.ADMIN_EMAIL,'Subject: StriveZs admin operation password reset',
     'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','',
-    'Your verification code to set the article action password is '+code+'.',
+    'Your verification code to set the admin operation password is '+code+'.',
     'This does not sign you in. Valid for 5 minutes in the requesting session.',
     'Never share this code. If you did not request this change, do not enter the code.'].join('\r\n')
   try{await send(env,from,message)}catch{
@@ -164,7 +164,7 @@ export async function checkOperation(env,password,now){
  if(!row)return {error:json({error:'请先通过邮箱验证设置操作密码。'},428)}
  const locked=()=>({error:json({error:'错误次数过多，操作已暂停 15 分钟。'},429)})
  if(row.locked_until>now)return locked()
- const denied=()=>({error:json({error:'操作密码不正确，文章未变更。'},403)})
+ const denied=()=>({error:json({error:'操作密码不正确，未执行操作。'},403)})
  if(typeof password!=='string'||!password||password.length>128)return denied()
  const verifier=await derive(env,password,row.salt)
  const result=await db.prepare(`UPDATE operation_secret SET
@@ -173,4 +173,16 @@ export async function checkOperation(env,password,now){
    WHERE id=1 AND salt=? AND locked_until<=? RETURNING verifier=? AS ok,locked_until`)
   .bind(verifier,now+900000,verifier,row.salt,now,verifier).first()
  return result?.ok?{salt:row.salt}:result?.locked_until||!result?locked():denied()
+}
+
+// Only an explicitly allowed private draft save can skip password verification.
+// Strip the credential before passing the payload to application logic.
+export async function operationRequest(req,env,limit,allowDraft=false){
+ if(!validPost(req,limit))return {error:denied()}
+ const payload=await req.json().catch(()=>null)
+ if(!payload||typeof payload.action!=='string')return {error:json({},400)}
+ const {password,...body}=payload
+ if(allowDraft&&body.action==='draft')return {body}
+ const check=await checkOperation(env,password,Date.now())
+ return check.error?check:{body,salt:check.salt}
 }

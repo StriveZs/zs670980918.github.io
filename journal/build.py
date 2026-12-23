@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import sys
 reuse_published = "--reuse-published" in sys.argv
-import radar,markets,timeline
+import radar,markets,timeline,english
 from lab import build_lab
 from knowledge import prepare, archive_view, related, topic
 from front import controls, atmosphere, hero_tools, front
@@ -119,16 +119,17 @@ def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',su
     descriptions={0:'探索人工智能前沿、热门论文与金融市场。阅读每日简报、每周回顾和技术笔记，使用论文对比与研究工具。',4:'按北京时间查询本周新番排期、播放平台和追番进度，浏览动漫、影视与游戏资讯。'}
     path=filename or (key+'.html' if i else '')
     meta=metadata(path,issue_title or (title if i else '人工智能、金融与技术笔记'), summary or descriptions.get(i,sub),image,bool(issue_title),published)
+    if i==0:meta+=english.ALTERNATES
     write(filename or key+'.html',f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark"><script src="theme.js"></script>{meta}
-<link rel="alternate" type="application/rss+xml" href="{rss_file}"><link rel="icon" href="mark.svg">{extra_css}<link rel="stylesheet" href="style.css?v=20261223r1"></head>
+<meta name="color-scheme" content="light dark"><script src="theme.js?v=3"></script>{meta}
+<link rel="alternate" type="application/rss+xml" href="{rss_file}"><link rel="icon" href="mark.svg">{extra_css}<link rel="stylesheet" href="style.css?v=20261223r2"></head>
 <body><div id="szd" class="{key}{" lab lab-detail" if key.startswith("lab-") else ""}" data-lang="zh">
 <a class="skip" href="#main">跳到正文</a><header><a class="brand" href="index.html"><img width="36" height="36" alt="" src="mark.svg">{BRAND}</a><button id="menu-toggle" aria-controls="navigation" aria-label="栏目菜单" aria-expanded="false">☰</button><nav id="navigation" aria-label="栏目">{nav}</nav>{controls(subscription or ("reports.xml" if i==0 else rss_file))}</header>
 <dialog id="finder" aria-label="全站检索"><div class="bar"><input id="query" type="search" placeholder="搜论文、文章、资讯…" aria-label="全站关键词"><button id="quit">关闭</button></div><div id="scope"></div><div id="matches" aria-live="polite"></div></dialog>
 <main id="main" tabindex="-1">{hero}{body}</main>
 <footer><div class="footer-line"><div>© {BRAND}　 ·　 <a href="{rss_file}">RSS 订阅</a></div><div class="friend-links"><a href="briefs.html">简报档案</a><a href="friends.html">友情链接</a><a href="index.html#visitors">访客地图</a>{ICP}</div></div>{note}</footer>
-</div><script src="site.js?v=20261223r1"></script>{scripts}<script src="visits.js?v=20261222"></script></body></html>''')
+</div><script src="site.js?v=20261223r2"></script>{scripts}<script src="visits.js?v=20261222"></script></body></html>''')
 
 def public_name(a):
     return 'S. Zhang' if a=='S. Zhang' else a
@@ -218,6 +219,8 @@ for n,(day,groups) in enumerate(list(days.items())[:1]):
         home+=f'<h3 class="group-title"><a href="{slug}.html">{title} →</a></h3>'+feed_list(rows)
     home+='</div>'
 home+='<p id="edition-status" role="status"></p></section>'
+(base/'en').mkdir(exist_ok=True)
+write('en/index.html',english.homepage(feeds,books,papers,read('companion.inc'),len(data)))
 page(0,home+read('visitors.inc')+friend_strip(),scripts='<script src="notes.js?v=20261223"></script>')
 sections.append(('briefs','简报档案',None,'BRIEFING ARCHIVE','简报档案','按出刊日期回看 AI 与金融动态，检索历期日报、周报和月报。'))
 page(len(sections)-1,read('briefs.inc'),scripts='<script src="brief-catalog.js"></script><script src="briefs.js"></script>',subscription='reports.xml')

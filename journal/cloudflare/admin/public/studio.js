@@ -36,7 +36,7 @@ function articles(data){
  metrics(['全部文稿',all.length],['已发布',active.length],['未发布',all.length-active.length],['有新草稿',active.filter(r=>r.live_revision!==r.revision).length])
  const box=panel('文稿与公开版本')
  box.append(button('＋ 新建文章',()=>openArticle(null),'primary'))
- if(!data.passwordSet)box.append(button('先设置操作密码，解锁下架与删除',()=>location.hash='password'))
+ if(!data.passwordSet)box.append(button('设置管理员操作密码',()=>location.hash='password'))
  const q=element('input');q.type='search';q.placeholder='搜索标题或分类';box.append(q)
  const list=element('div');box.append(list)
  function drawList(){
@@ -58,9 +58,7 @@ function articles(data){
  q.oninput=drawList;drawList()
  const trash=panel('回收站 · '+bin.length)
  if(!bin.length)trash.append(element('p','回收站为空。恢复的文稿会进入草稿箱。'))
- for(const r of bin)line(trash,r.title||'未命名',button('恢复到草稿',async()=>{
-  try{await studioRequest('',{action:'restore',id:r.id,revision:r.revision});draw()}catch(e){reportError(e)}
- }))
+ for(const r of bin)line(trash,r.title||'未命名',button('恢复到草稿',()=>destructive(r,'restore',data.passwordSet)))
 }
 function publicNote(id){
  return (location.hostname==='127.0.0.1'?'/site/':root)+'notes.html?id='+id
@@ -130,6 +128,10 @@ async function writeArticle(data,token){
   dialog.onclose=()=>dialog.remove()
   dialog.append(form);box.append(dialog);dialog.showModal();url.focus()
  }
+ bar.append(button('图片库 · 上传',()=>chooseMedia(markdown=>{
+  input.setRangeText('\n\n'+markdown+'\n\n',input.selectionStart,input.selectionEnd,'end')
+  input.focus();change()
+ }),'primary'))
  const file=element('input');file.type='file';file.accept='image/png,image/jpeg,image/webp';file.hidden=true
  file.onchange=()=>{insertFile(file.files[0]);file.value=''}
  input.onpaste=e=>{
@@ -148,22 +150,25 @@ async function writeArticle(data,token){
    const key='img-'+crypto.randomUUID();images[key]=raw;insert('\n![','配图',']['+key+']\n')
   }catch(e){reportError(e)}
  }
- bar.append(file,button('插入图片',()=>file.click()),button('外链图片',externalImage),button('切换预览',()=>wrap.classList.toggle('reading')))
+ bar.append(file,button('内嵌图片',()=>file.click()),button('外链图片',externalImage),button('切换预览',()=>wrap.classList.toggle('reading')))
  const draft=()=>({title:title.value,category:category.value,summary:summary.value,body:content()})
  async function save(publish){
   if(locked)return
   if(publish&&(!title.value.trim()||!input.value.trim()))return reportError(Error('发布前请填写标题和正文。'))
-  if(publish&&!confirm('确认将当前版本公开到「文章与笔记」？'))return
   const snapshot=draft()
   if(new TextEncoder().encode(JSON.stringify(snapshot)).length>500000||snapshot.body.length>480000)return reportError(Error('文稿超过容量，请精简或分篇保存。'))
-  locked=true
-  try{
-   const result=await studioRequest('',{action:publish?'publish-note':'draft',id:doc.id,revision:doc.revision,draft:snapshot})
-   if(token!==epoch)return
-   Object.assign(doc,result);dirty=JSON.stringify(snapshot)!==JSON.stringify(draft());refreshView()
-   notice.textContent=publish?'已发布。':'草稿已保存，公开内容未更改。'
-   if(publish){const a=element('a','查看文章 ↗');a.href=publicNote(result.id);notice.append(a)}
-  }catch(e){reportError(e)}finally{locked=false}
+  const commit=async password=>{
+   locked=true
+   try{
+    const result=await studioRequest('',{action:publish?'publish-note':'draft',id:doc.id,revision:doc.revision,draft:snapshot,password})
+    if(token!==epoch)return
+    Object.assign(doc,result);dirty=JSON.stringify(snapshot)!==JSON.stringify(draft());refreshView()
+    notice.textContent=publish?'已发布。':'草稿已保存，公开内容未更改。'
+    if(publish){const a=element('a','查看文章 ↗');a.href=publicNote(result.id);notice.append(a)}
+   }finally{locked=false}
+  }
+  if(publish)return confirmOperation('发布文章','《'+snapshot.title+'》的当前版本将公开到「文章与笔记」。',commit)
+  try{await commit()}catch(e){reportError(e)}
  }
  actions.append(button('保存草稿',()=>save(false)),button('导出 Markdown',()=>download((title.value||'draft')+'.md',content())),button('发布文章',()=>save(true),'primary'))
  input.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save(false)}}
@@ -198,13 +203,13 @@ function sources(data,token){
  const settings=()=>Object.fromEntries(Object.entries(selections).map(([name,s])=>[name,s.value]))
  controls.append(button('保存采集设置',async()=>{
   const snapshot=settings()
-  try{
-   const res=await studioRequest('',{action:'sources',settings:snapshot,revision:data.policy.revision})
+  confirmOperation('保存采集设置','新配置将用于下一次自动采集。',async password=>{
+   const res=await studioRequest('',{action:'sources',settings:snapshot,revision:data.policy.revision,password})
    if(token!==epoch)return
    dirty=JSON.stringify(snapshot)!==JSON.stringify(settings());data.policy.revision=res.revision
    if(!dirty)draw()
    notice.textContent='已保存，下次采集时生效。'
-  }catch(e){reportError(e)}
+  })
  },'primary'))
  if(data.versions.length){
   const history=optionList([['','载入历史配置'],...data.versions.map(r=>[r.revision,'版本 '+r.revision+' · '+date(r.stamp)])],'')
@@ -222,24 +227,25 @@ function sources(data,token){
 }
 function backup(data){
  const box=panel('导出文稿和信息源')
- box.append(element('p','包含草稿、公开版、随文图片和当前采集设置。请将下载文件存放在私人位置。最近 5 次文稿和 10 次配置修改另有数据库历史版本。'))
- const save=button('下载内容备份',async()=>{
-  save.disabled=true
-  try{
+ box.append(element('p','包含草稿、公开版、内嵌图片和当前采集设置。图床只备份链接，图片文件需单独保管。请将下载文件存放在私人位置。最近 5 次文稿和 10 次配置修改另有数据库历史版本。'))
+ const save=button('下载内容备份',()=>{
+  confirmOperation('导出备份','文件包含未发表的草稿、回收站文稿和信息源设置，请妥善保管。',async(password,progress)=>{
    const posts=[]
    let last=''
-   while(posts.length<data.posts.length){
-    const batch=await studioRequest('?backup='+last)
+   while(!last||posts.length<data.posts.length){
+    if(!progress.closest('dialog')?.open)return
+    const batch=await studioRequest('',{action:'backup',last,password})
+    if(!progress.closest('dialog')?.open)return
     if(!batch.length)break
     posts.push(...batch);last=batch[batch.length-1].id
-    notice.textContent='已读取 '+posts.length+' 篇'
-    if(posts.length%36===0)await new Promise(resolve=>setTimeout(resolve,61000))
+    progress.textContent='已读取 '+posts.length+' / '+data.posts.length+' 篇'
+    if(posts.length<data.posts.length&&posts.length%36===0)await new Promise(resolve=>setTimeout(resolve,61000))
    }
    const revisions=new Map(data.posts.map(row=>[row.id,row.revision]))
    if(posts.length!==revisions.size||posts.some(r=>r.revision!==revisions.get(r.id)))throw Error('文稿刚刚发生变化，请刷新后再试。')
    download('strivezs-'+Date.now()+'.json',JSON.stringify({format:'strivezs-v1',time:Date.now(),policy:data.policy,posts}))
    notice.textContent='已导出 '+posts.length+' 篇文稿和信息源设置。'
-  }catch(e){reportError(e)}finally{save.disabled=false}
+  },{cancellable:true})
  },'primary');box.append(save)
  const load=panel('从备份恢复')
  load.append(element('p','先检查备份内容。文章将作为新草稿打开，信息源恢复需要另行确认。'))
@@ -261,8 +267,10 @@ function backup(data){
     line(results,row.draft.title||'未命名',actions)
    }
    results.append(button('恢复信息源配置',async()=>{
-    if(!confirm('将备份中的采集配置替换当前设置？可在信息源页面载入历史版本。'))return
-    try{await studioRequest('',{action:'sources',settings:bundle.policy.settings,revision:data.policy.revision});location.hash='sources'}catch(e){reportError(e)}
+    confirmOperation('恢复信息源配置','备份中的采集配置将替换当前设置。',async password=>{
+     await studioRequest('',{action:'sources',settings:bundle.policy.settings,revision:data.policy.revision,password})
+     location.hash='sources'
+    })
    }))
   }catch(e){results.textContent='';reportError(e)}
  }
@@ -275,7 +283,7 @@ function backup(data){
   }catch(e){reportError(e)}
  }))
 }
-const studioPages={}
+const studioPages={media:()=>mediaLibrary(view)}
 for(const [name,render] of Object.entries({write:writeArticle,articles,sources,backup})){
  studioPages[name]=async()=>{
   const token=epoch
@@ -299,7 +307,7 @@ studioPages.password=async()=>{
   if(token!==epoch)return
   const card=panel(data.passwordSet?'修改操作密码':'设置操作密码')
   card.classList.add('password-panel')
-  card.append(element('p','文章下架或移入回收站时，每次都需验证操作密码。设置和修改密码只能使用管理员邮箱收到的专用验证码。'))
+  card.append(element('p','发布、下架、回收与恢复文章，管理图片和友链，修改采集配置，手动补录或发布简报，导出内容备份都需验证管理员操作密码。连续输错 5 次会暂停 15 分钟。设置或重置密码需通过管理员邮箱验证。'))
   const local=location.hostname==='127.0.0.1'
   const info=element('p',local?'本地模拟邮箱 · 请使用临时测试密码，不要输入真实密码。':'验证码有效期 5 分钟，仅本次登录有效。','warn')
   const send=button(local?'获取模拟验证码':'发送邮箱验证码',async()=>{
@@ -321,32 +329,55 @@ studioPages.password=async()=>{
    submit.disabled=true
    try{
     await passwordRequest({action:'set',code:code.value.trim(),password:a.value})
-    form.reset();notice.textContent='操作密码已保存。下架或移入回收站时需重新输入。';draw()
+    form.reset();notice.textContent='操作密码已保存。敏感操作每次都需验证。';draw()
    }catch(e){info.textContent=e.message}finally{submit.disabled=false}
   }
  }catch(e){reportError(e)}
 }
 function destructive(row,action,enabled){
  if(!enabled){location.hash='password';return}
- const label=action==='trash'?'移入回收站':'下架'
- const dlg=element('dialog'),form=element('form')
- const title=element('h2',label+'《'+(row.title||'未命名')+'》')
- const help=element('p',action==='trash'?'公开链接将停止展示，文稿保留在回收站。':'公开链接将停止展示，保留文稿和编辑记录。')
- form.append(title,help)
- const secret=field(form,location.hostname==='127.0.0.1'?'本地测试密码':'操作密码',element('input'))
+ const [label,help]={
+  trash:['移入回收站','公开链接将停止展示，文稿保留在回收站。'],
+  unpublish:['下架','公开链接将停止展示，保留文稿和编辑记录。'],
+  restore:['恢复到草稿','恢复后不会自动发布。']
+ }[action]
+ confirmOperation(label,'《'+(row.title||'未命名')+'》 · '+help,async password=>{
+  await studioRequest('',{action,id:row.id,revision:row.revision,password})
+  notice.textContent='已'+label;draw()
+ },{danger:action!=='restore'})
+}
+function confirmOperation(label,description,run,{danger=false,fields,cancellable=false}={}){
+ const dlg=element('dialog','','operation'),form=element('form')
+ dlg.setAttribute('aria-label',label)
+ form.append(element('h2',label),element('p',description))
+ if(fields)fields(form)
+ const secret=field(form,location.hostname==='127.0.0.1'?'本地测试密码 · 请勿输入真实密码':'管理员操作密码',element('input'))
  secret.type='password';secret.autocomplete='off';secret.maxLength=128;secret.required=true
  const error=element('p','','warn');error.setAttribute('role','alert');error.hidden=true
+ const progress=element('p');progress.setAttribute('role','status')
  const cancel=button('取消',()=>dlg.close());cancel.type='button'
- const submit=element('button','验证并'+label,'danger')
- const forgot=element('a','忘记密码？');forgot.href='#password';forgot.onclick=()=>dlg.close()
- form.append(error,cancel,submit,forgot);dlg.append(form);document.body.append(dlg)
- dlg.onclose=()=>{secret.value='';dlg.remove()}
+ const submit=element('button','验证并'+label,danger?'danger':'primary')
+ const forgot=element('a','设置或重置密码 ↗');forgot.href='#password'
+ forgot.target='_blank';forgot.rel='noopener noreferrer'
+ forgot.onclick=e=>{if(submit.disabled)e.preventDefault();else secret.value=''}
+ form.append(error,progress,cancel,submit,forgot);dlg.append(form);document.body.append(dlg)
+ const close=()=>dlg.close()
+ window.addEventListener('hashchange',close)
+ dlg.onclose=()=>{secret.value='';window.removeEventListener('hashchange',close);dlg.remove()}
+ dlg.oncancel=e=>{if(submit.disabled&&!cancellable)e.preventDefault()}
  form.onsubmit=async event=>{
-  event.preventDefault();submit.disabled=true
+  event.preventDefault()
+  if(submit.disabled||!secret.value)return
+  submit.disabled=secret.disabled=true;cancel.disabled=!cancellable
+  const password=secret.value
+  secret.value='';error.hidden=true;progress.textContent='正在验证并执行…'
   try{
-   await studioRequest('',{action,id:row.id,revision:row.revision,password:secret.value})
-   dlg.close();notice.textContent='已'+label;draw()
-  }catch(e){error.hidden=false;error.textContent=e.message;secret.value='';secret.focus()}finally{submit.disabled=false}
+   await run(password,progress)
+   dlg.close()
+  }catch(e){
+   progress.textContent='';error.hidden=false;error.textContent=e.message
+   submit.disabled=cancel.disabled=secret.disabled=false;secret.focus()
+  }
  }
- dlg.showModal();secret.focus()
+ dlg.showModal();(fields?form.querySelector('input'):secret).focus()
 }

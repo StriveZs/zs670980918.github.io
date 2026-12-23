@@ -80,6 +80,7 @@ def export(groups, papers, posts, pages, issues):
             results.append([name,title,validate(url),date,source+' '+kind])
     rss('index','综合订阅',sorted(combined,key=lambda r:r[3],reverse=True))
     urls=[key+'.html' if key!='index' else '' for key,*_ in pages if key!='research']
+    urls.append('en/')
     urls.extend(row[2] for row in issues)
     for path,title,tags in posts:
         urls.append(quote(path))
@@ -94,20 +95,21 @@ def week_dates(monday):
     start=datetime.fromisoformat(monday).date()
     return [(start+timedelta(days=i)).isoformat() for i in range(7)]
 
-def metadata(path,title,description,cover='home',article=False,published=None):
+def metadata(path,title,description,cover='home',article=False,published=None,lang='zh-CN'):
     """All URLs in the published document and sitemap use the same origin."""
     url=ROOT+path
     img=ROOT+'media/'+(cover or 'home')+'-1560.jpg'
-    full=title+' · '+BRAND
+    brand='StriveZs · Field Notes' if lang=='en' else BRAND
+    full=title+' · '+brand
     desc=' '.join(description.split())[:155]
     obj={'@context':'https://schema.org','@type':'Article' if article else ('WebSite' if not path else 'WebPage'),
-         'url':url,'name':full,'description':desc,'inLanguage':'zh-CN','image':img}
+         'url':url,'name':full,'description':desc,'inLanguage':lang,'image':img}
     if article:
         obj.update(headline=title,author={'@type':'Person','name':'StriveZs'},mainEntityOfPage=url)
         if published:obj['datePublished']=published
-    properties={'og:title':full,'og:description':desc,'og:url':url,'og:site_name':BRAND,
-                'og:type':'article' if article else 'website','og:locale':'zh_CN','og:image':img,
-                'og:image:alt':title+' · 栏目插画','og:image:width':'1560','og:image:height':'520'}
+    properties={'og:title':full,'og:description':desc,'og:url':url,'og:site_name':brand,
+                'og:type':'article' if article else 'website','og:locale':'en_US' if lang=='en' else 'zh_CN','og:image':img,
+                'og:image:alt':title if lang=='en' else title+' · 栏目插画','og:image:width':'1560','og:image:height':'520'}
     twitter={'twitter:card':'summary_large_image','twitter:title':full,'twitter:description':desc,'twitter:image':img}
     tags=[f'<title>{escape(full)}</title>',f'<link rel="canonical" href="{escape(url)}">',f'<meta name="description" content="{escape(desc)}">']
     tags.extend(f'<meta property="{k}" content="{escape(v)}">' for k,v in properties.items())

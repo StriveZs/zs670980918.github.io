@@ -19,6 +19,8 @@
   "vars": {
     "FORM_VERIFIED": "no"
   },
+  "triggers": {"crons":["*/15 * * * *"]},
+  "r2_buckets": [{"binding":"IMAGES","bucket_name":"strivezs-images"}],
   "d1_databases": [
     {
       "binding": "DB",

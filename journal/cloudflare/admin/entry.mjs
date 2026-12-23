@@ -1,5 +1,9 @@
 import {EmailMessage} from 'cloudflare:email'
 import {handler} from './worker.mjs'
+import {checkImages} from './image-monitor.mjs'
 
-export default {fetch:handler((env,from,message)=>
-  env.MAIL.send(new EmailMessage(from,env.ADMIN_EMAIL,message)))}
+const send=(env,from,message)=>env.MAIL.send(new EmailMessage(from,env.ADMIN_EMAIL,message))
+export default {
+ fetch:handler(send),
+ scheduled:(_event,env,ctx)=>ctx.waitUntil(checkImages(env,send))
+}

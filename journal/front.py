@@ -19,12 +19,17 @@ GLYPHS={
 def icon(k):
     return f'<svg class="glyph-{k}" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{GLYPHS[k]}</svg>'
 
-def controls(rss):
-    return f'''<div class="actions">
+def controls(rss,en=False):
+    switch='<a class="language" lang="zh-CN" hreflang="zh-CN" href="../index.html" aria-label="中文首页">中文</a>' if en else '<a class="language" lang="en" hreflang="en" href="en/" aria-label="English homepage">EN</a>'
+    markup= f'''<div class="actions">
     <button id="find" aria-label="全站搜索" title="全站搜索">{icon('search')}</button>
     <button id="saved" aria-label="我的收藏" title="我的收藏">{icon('saved')}</button>
     <a aria-label="订阅 RSS" title="订阅 RSS" href="{rss}">{icon('rss')}</a>
-    <button id="theme" aria-label="切换主题">{icon('system')}{icon('light')}{icon('dark')}</button></div>'''
+    <button id="theme" aria-label="切换主题">{icon('system')}{icon('light')}{icon('dark')}</button>{switch}</div>'''
+    if en:
+        for zh,label in [('全站搜索','Search'),('我的收藏','Saved'),('订阅 RSS','RSS feed'),('切换主题','Change theme')]:
+            markup=markup.replace(zh,label)
+    return markup
 
 def hero_tools():
     return f'''<button id="hero-search">{icon('search')}搜索论文、文章、简报…<kbd>⌘ K</kbd></button>'''

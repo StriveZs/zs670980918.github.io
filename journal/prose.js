@@ -12,7 +12,9 @@
      return url.href
    }catch{return ''}
  }
- window.noteImages={hosts,imageURL}
+ const displayURL=url=>window.location?.hostname==='127.0.0.1'&&url.startsWith('https://img.strivezs.com/library/')
+   ?'/local-images/'+url.slice('https://img.strivezs.com/'.length):url
+ window.noteImages={hosts,imageURL,displayURL}
  const normalize=md.normalizeLink
  md.normalizeLink=src=>normalize(inline.test(src)?src:imageURL(src)||src)
  md.validateLink=url=>/^https:\/\//i.test(url)||inline.test(url)
@@ -20,6 +22,7 @@
  md.renderer.rules.image=(tokens,i,...args)=>{
    const token=tokens[i],src=token.attrGet('src')
    if(!inline.test(src)&&!imageURL(src))return '[图片域名未获允许]'
+   token.attrSet('src',displayURL(src))
    token.attrSet('loading','lazy')
    token.attrSet('decoding','async')
    token.attrSet('referrerpolicy','no-referrer')

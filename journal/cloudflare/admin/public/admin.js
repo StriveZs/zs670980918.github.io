@@ -88,7 +88,7 @@ $('#cancel').onclick=()=>modal.close()
 $('form').onsubmit=e=>{
  e.preventDefault()
  const req={action:mode,id:editing,...Object.fromEntries(new FormData(e.target))}
- modal.close();submit(req)
+ submit(req,req.name,true)
 }
 function friends(){
  const pending=panel('待审核 · '+state.inbox.length)
@@ -97,14 +97,14 @@ function friends(){
    const item=panel(a.payload.name,pending)
    item.append(element('p',a.payload.url),element('p',a.payload.bio),element('p',date(a.created)+' · 通知状态 '+a.state))
    item.append(button('审核并编辑',()=>edit({...a.payload,id:a.id},'approve'),'primary'),button('拒绝',()=>{
-     if(confirm('拒绝这条申请？'))submit({action:'reject',id:a.id})
+     submit({action:'reject',id:a.id},a.payload.name)
    }))
  }
  const active=panel('已展示的网站')
  active.append(button('＋ 新增友链',()=>edit(),'primary'))
  for(const p of state.links){
   const actions=element('div')
-  actions.append(button('修改',()=>edit(p)),button('下架',()=>{if(confirm('确认下架 '+p.name+'？'))submit({action:'remove',id:p.id})}))
+  actions.append(button('修改',()=>edit(p)),button('下架',()=>{submit({action:'remove',id:p.id},p.name)}))
   line(active,p.name,actions);active.append(link(p.url,p.url))
  }
 }
@@ -113,7 +113,7 @@ function briefs(){
  line(box,'历史总数',state.total+' 期');line(box,'待补录',h?.missing)
  line(box,'最近备份',date(h?.backup));line(box,'历史阅读',link('打开简报档案',root+'briefs.html'))
  box.append(button('补录已出刊简报',()=>submit({action:'sync'}),'primary'))
- if(state.dispatch)box.append(button('立即采集并发布',()=>{if(confirm('触发一次主站采集与发布？'))submit({action:'publish'})}))
+ if(state.dispatch)box.append(button('立即采集并发布',()=>{submit({action:'publish'})}))
  else box.append(link('在 GitHub 手动运行更新',repo))
 }
 function scholar(){
@@ -126,6 +126,10 @@ function scholar(){
 }
 function system(){
  const h=state.health;health()
+ const mediaPanel=panel('R2 图床与用量保护')
+ if(state.images)renderBudget(mediaPanel,state.images)
+ else mediaPanel.append(element('p','图床尚未启用或用量暂时不可用。'))
+ mediaPanel.append(button('进入图片管理',()=>location.hash='media'))
  const box=panel('资源与发布')
  line(box,'今日访客统计预算',state.usage+' / '+state.budget)
  box.append(element('p','按 UTC 每日重置。此项是本站为访客统计预留的事件数，达到 85% 后降采样，95% 后停止。'))
@@ -156,7 +160,7 @@ function draw(){
    a.classList.toggle('active',a.hash==='#'+key)
    if(a.classList.contains('active'))$('h1').textContent=a.textContent
  }
- view.textContent='';pages[key]()
+ view.onpaste=null;view.textContent='';pages[key]()
 }
 function expired(){
  state=null
@@ -183,16 +187,27 @@ async function reload(){
    state=await r.json();draw();notice.textContent='更新时间 '+date(Date.now())+' · 北京时间'
  }catch{notice.textContent='暂时无法读取。请检查网络和登录状态。'}
 }
-async function submit(input){
+function submit(input,name,editingLink=false){
  if(busy)return
- busy=true;notice.textContent='正在保存…'
- try{
-  const r=await fetch('/api/action',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Operation':'1'},body:JSON.stringify(input),redirect:'error'})
-  if(r.status===403)return expired()
-  if(!r.ok)throw Error()
-  const result=await r.json();await reload()
-  if(state)notice.textContent=input.action==='sync'?'新增归档 '+result.added+' 期':'操作已完成'
- }catch{notice.textContent='操作未确认，请检查资料并刷新后核对。'}
- finally{busy=false}
+ const [label,description]={
+  save:['发布友链',name+' · '+input.url],
+  approve:['通过并发布友链',name+' · '+input.url],
+  reject:['拒绝申请',name+' 将从待审核列表中移除。'],
+  remove:['下架友链',name+' 将从友链页移除。'],
+  sync:['补录简报','将已出刊的简报写入归档库。'],
+  publish:['采集并发布','将立即触发一次主站采集和发布流程。']
+ }[input.action]
+ confirmOperation(label,description,async password=>{
+  busy=true
+  try{
+   const r=await fetch('/api/action',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-Admin-Operation':'1'},body:JSON.stringify({...input,password}),redirect:'error'})
+   const result=await r.json()
+   if(r.status===403&&result.error==='Forbidden')return expired()
+   if(!r.ok)throw Error(result.error||'操作未确认，请检查资料并刷新后核对。')
+   if(editingLink)modal.close()
+   await reload()
+   if(state)notice.textContent=input.action==='sync'?'新增归档 '+result.added+' 期':'操作已完成'
+  }finally{busy=false}
+ },{danger:['reject','remove'].includes(input.action)})
 }
 window.onhashchange=draw;$('#refresh').onclick=reload;reload()
