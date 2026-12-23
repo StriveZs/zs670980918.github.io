@@ -169,7 +169,7 @@ def bundle():
             page=page.replace('<a class="icp"', '<a href="../../../../index.html#visitors">访客地图</a>　<a class="icp"',1)
             page=page.replace('← 返回技术笔记</a>', '历史笔记</a><a href="../../../../notes.html">文章与笔记 →</a>',1)
             page=page.replace('</head>','<link rel="stylesheet" href="../../../../reader/reader.css"></head>',1)
-            page=page.replace('</body>','<script src="../../../../reader/reader.js"></script></body>',1)
+            page=page.replace('</body>','<script src="../../../../reader/reader.js?v=p1b"></script></body>',1)
             page=page.replace('</body>', '<script src="../../../../visits.js?v=20261222"></script></body>')
             dest.write_text(page,encoding='utf8')
         else:

@@ -52,7 +52,7 @@
   for(const n of nodes){
    const fragment=document.createDocumentFragment()
    let last=0
-   for(const m of n.data.matchAll(/(\2)([^$\n]{1,5000}?)\1/g)){
+   for(const m of n.data.matchAll(/([$]{1,2})([^$\n]{1,5000}?)\1/g)){
     if(n.data[m.index-1]==='\\'||!/[a-zA-Z\\^_{}]/.test(m[2])||/^\s|\s$/.test(m[2])&&m[1]==='$')continue
     fragment.append(n.data.slice(last,m.index),formula(m[2],m[1]==='$$'));last=m.index+m[0].length
    }

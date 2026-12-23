@@ -208,7 +208,7 @@ page(len(sections)-1,f'''<section id="notes">
 <select id="note-order" aria-label="文章排序"><option value="new">最新发布</option><option value="old">最早发布</option></select></div>
 </div><div class="note-shelf" id="note-list"></div><button id="note-more" hidden>加载更多 ↓</button>
 </section><a class="shelf" href="archive.html"><strong>历史技术笔记</strong><span>2018 — 2022　 /　 {len(data)} 篇　 ·　 时间线与知识地图 →</span></a>''',
-scripts='<script src="markdown-it.js"></script><script src="reader/reader.js"></script><script src="prose.js?v=p1"></script><script src="notes.js?v=p1"></script>')
+scripts='<script src="markdown-it.js"></script><script src="reader/reader.js?v=p1b"></script><script src="prose.js?v=p1"></script><script src="notes.js?v=p1"></script>')
 page(7,'<div class="quick">'+history_link+'</div>'+radar.render(feeds,papers),scripts='<script src="extras.js"></script>')
 home='''<div class="season-panel"><button id="restore" hidden>显示星野</button><select id="season" aria-label="头图季节"><option value="">跟随季节</option><option value="spring">春 · 樱花</option><option value="summer">夏 · 萤火</option><option value="autumn">秋 · 落叶</option><option value="winter">冬 · 飘雪</option></select></div>'''+front(books,papers,data,feeds)
 home=home.replace('<a href="https://huggingface.co/papers" target="_blank" rel="noopener noreferrer">更多新论文 ↗','<a href="radar.html">更多新论文 ↗')
