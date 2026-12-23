@@ -110,7 +110,7 @@ def verify_site():
             seen.add(guid)
 
 def bundle():
-    names=['timeline.html','timeline.js','events.js','notes.html','notes.js','markdown-it.js','prose.js','briefs.html','briefs.js','brief-catalog.js','brief-data/index.json','friends.html','visits.js','atlas.js','globe.js','extras.js','lab.html','radar.html','index.html','research.html','archive.html','cinema.html','ai.html','finance.html',
+    names=['timeline.html','timeline.js','events.js','notes.html','notes.js','note-index.js','markdown-it.js','prose.js','briefs.html','briefs.js','brief-catalog.js','brief-data/index.json','friends.html','visits.js','atlas.js','globe.js','extras.js','lab.html','radar.html','index.html','research.html','archive.html','cinema.html','ai.html','finance.html',
            'publications.bib','mark.svg','style.css','library.js','markdown.js','theme.js','site.js','calendar.js','schedule.js',
            'search-index.js','rss.xml','ai.xml','finance.xml','cinema.xml','sitemap.xml',
            'robots.txt','editions.js','ai-stream.js','finance-stream.js','cinema-stream.js']
@@ -156,6 +156,7 @@ def bundle():
             page=src.read_text(encoding='utf8')
             page=page.replace("script-src 'self';", "script-src 'self'; connect-src 'self';",1)
             page=page.replace('<a class="icp"', '<a href="../../../../index.html#visitors">访客地图</a>　<a class="icp"',1)
+            page=page.replace('← 返回技术笔记</a>', '历史笔记</a><a href="../../../../notes.html">文章与笔记 →</a>',1)
             page=page.replace('</body>', '<script src="../../../../visits.js?v=20261222"></script></body>')
             dest.write_text(page,encoding='utf8')
         else:

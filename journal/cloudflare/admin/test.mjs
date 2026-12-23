@@ -244,3 +244,27 @@ test('trash and unpublish fail closed; lockout and rotation; restoring never rep
  assert.equal(await publicContent(db,'notes/'+id),null)
  assert.equal((await get('?id='+id)).draft.body,draft.body)
 })
+
+test('Markdown preview accepts only the configured HTTPS image hosts and local raster images',async()=>{
+ const {runInNewContext}=await import('node:vm')
+ const {secure}=await import('./auth.mjs')
+ const files=['markdown-it.js','prose.js'].map(name=>readFileSync(new URL('public/'+name,import.meta.url),'utf8'))
+ const context={URL}
+ context.window=context
+ runInNewContext(files.join('\n;'),context)
+ const target={querySelectorAll:()=>[]}
+ const render=text=>{context.renderNote(target,text);return target.innerHTML}
+ const policy=secure['Content-Security-Policy'].match(/img-src ([^;]+)/)[1]
+ assert.equal(policy,"'self' data: "+context.noteImages.hosts.map(h=>'https://'+h).join(' '))
+ const src='image-storage-zs.test.upcdn.net/C5V6nu.png'
+ for(const value of [src,'https://'+src]){
+   const html=render('![图]('+value+')')
+   assert.ok(html.includes('src="https://'+src+'"'))
+   assert.match(html,/loading="lazy".*referrerpolicy="no-referrer"/)
+ }
+ for(const value of ['http://'+src,'javascript:alert(1)','https://strivezs.com.bad.example/a','https://user@strivezs.com/a','https://img.strivezs.com:8000/a','data:image/svg+xml;base64,YWJj']){
+   assert.doesNotMatch(render('![图]('+value+')'),/<img/)
+ }
+ assert.match(render('![图](data:image/jpeg;base64,YWJj)'),/<img/)
+ assert.doesNotMatch(render('`![图]('+src+')`'),/<img/)
+})

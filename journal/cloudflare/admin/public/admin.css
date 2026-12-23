@@ -63,3 +63,10 @@ details+details{border-top:1px solid var(--line)}
 [hidden]{display:none!important}
 @media(min-width:841px){.write-actions{position:sticky;bottom:0;background:var(--card);padding:10px 0}}
 @media(max-width:370px){aside strong{font-size:17px}aside strong img{width:26px;height:26px}footer{font-size:11px;top:13px}footer #logout{font-size:11px;padding:6px}}
+
+.prose img[role=button]{cursor:zoom-in;height:auto}
+.prose .note-missing{display:inline-block;padding:10px 14px;border:1px dashed var(--line);border-radius:8px;color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+dialog.note-zoom{padding:0;border:0;background:transparent;width:fit-content;max-width:96vw;max-height:96vh;cursor:zoom-out;margin:auto}
+dialog.note-zoom::backdrop{background:#050e20de}
+dialog.note-zoom img{display:block;max-width:95vw;max-height:88vh;width:auto;object-fit:contain}
+dialog.note-zoom button{display:block;margin:0 0 6px auto;padding:7px 14px;background:#16253a;border:1px solid #ffffff66;border-radius:8px;color:white;cursor:pointer}

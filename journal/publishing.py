@@ -60,8 +60,9 @@ def rss(key,title,items,filename='',limit=60):
     ET.ElementTree(root).write(BASE/(filename or ('rss.xml' if key=='index' else key+'.xml')),encoding='utf-8',xml_declaration=True)
 
 def export(groups, papers, posts, pages, issues):
+    from knowledge import topic
     results=issues.copy()
-    results.extend([['AI 前沿','AI 技术演进时间轴','timeline.html','站点','机构 技术方向 模型 论文 开源项目'],['技术笔记','研究手记 · 原创文章','notes.html','站点','论文精读 工程实践 博士随笔']])
+    results.extend([['AI 前沿','AI 技术演进时间轴','timeline.html','站点','机构 技术方向 模型 论文 开源项目'],['文章与笔记','文章与笔记 · 原创与历史归档','notes.html','站点','研究手记 论文精读 工程实践 博士随笔']])
     results.append(['简报档案','简报档案与历史日历','briefs.html','站点','历史日报 周报 月报 全文检索 收藏'])
     results.append(['友情链接','友情链接与友链申请','friends.html','站点','友站 个人博客 交换链接'])
     for name,url,_,intro in FRIENDS:
@@ -82,7 +83,7 @@ def export(groups, papers, posts, pages, issues):
     urls.extend(row[2] for row in issues)
     for path,title,tags in posts:
         urls.append(quote(path))
-        results.append(['技术笔记',title,quote(path)+'index.html',path[:10].replace('/','-'),' '.join(tags)])
+        results.append(['文章与笔记',title,quote(path)+'index.html',path[:10].replace('/','-'),'历史笔记 技术笔记 '+topic(title,tags)+' '+' '.join(tags)])
     (BASE/'search-index.js').write_text('window.siteIndex='+json.dumps(results,ensure_ascii=False)+';\n',encoding='utf-8')
     sitemap=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for url in urls:

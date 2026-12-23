@@ -8,6 +8,7 @@ from reports import PERIODS, story_image
 from publishing import SECTIONS
 
 GLYPHS={
+    'calendar':'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m3 0h3m-9 3h3"/>',
     'search':'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
     'saved':'<path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4z"/>',
     'rss':'<circle cx="5" cy="19" r="1"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/>',
@@ -26,7 +27,7 @@ def controls(rss):
     <button id="theme" aria-label="切换主题">{icon('system')}{icon('light')}{icon('dark')}</button></div>'''
 
 def hero_tools():
-    return f'''<button id="hero-search">{icon('search')}搜索论文、技术笔记、简报…<kbd>⌘ K</kbd></button>'''
+    return f'''<button id="hero-search">{icon('search')}搜索论文、文章、简报…<kbd>⌘ K</kbd></button>'''
 
 def atmosphere():
     lights=''.join(f'<i style="left:{46+j*19%53}%;top:{12+j*31%85}%;animation-delay:-{j*1.7}s;animation-duration:{9+j%7}s"></i>' for j in range(21))
@@ -93,7 +94,7 @@ def today_focus(books,feeds,picks):
 
 def front(books,papers,posts,feeds):
     picks=popular(feeds,papers)
-    stats=[('archive.html',len(posts),'技术笔记')]
+    stats=[('archive.html',len(posts),'历史笔记')]
     for i in (2,3):
         slug,name=SECTIONS[i]
         count=sum(e['closed'] for editions in books[i].values() for e in editions)
@@ -102,7 +103,8 @@ def front(books,papers,posts,feeds):
     totals='<div class="totals">'+''.join(f'<a href="{url}"><b>{value}</b>{name}</a>' for url,value,name in stats)+'</div>'
     periods=[(p,l) for p,l in PERIODS.items() if any(p in b for b in books.values())]
     out=today_focus(books,feeds,picks)
-    out+='<section id="briefs"><div class="bar"><h2>前沿简报</h2>'+tabs('period',periods)+'</div>'
+    out+=f'''<section id="briefs"><div class="bar brief-head"><h2>前沿简报</h2>{tabs('period',periods)}
+    <a class="archive-link" href="briefs.html?period={periods[0][0]}">{icon('calendar')}历史简报</a></div>'''
     for n,(p,label) in enumerate(periods):
         out+=f'<div class="pair" data-pair="{p}" {"hidden" if n else ""}>'
         for i,book in books.items():
@@ -117,8 +119,10 @@ def front(books,papers,posts,feeds):
             {image}<div><small>{p.upper()}　 /　{status}</small>
             <h3>{name} · {label}</h3><p>{esc(headline)}</p><time>{e['span']}</time></div><span>↗</span></a>'''
         out+='</div>'
-    out+=f'''<div class="bar stamp"><a class="archive-link" href="briefs.html">简报档案 · 历史日历 →</a><a href="reports.xml">订阅全部简报 ↗</a></div></section>'''
+    out+=f'''<div class="bar stamp"><a href="reports.xml">订阅全部简报 ↗</a></div></section>'''
     out+=totals
+    out+=f'''<section id="originals"><div class="bar news"><h2>最新原创</h2><a href="notes.html">全部文章与笔记 →</a></div>
+    <div id="latest-notes"><a href="archive.html">浏览 {len(posts)} 篇历史技术笔记 →</a></div></section>'''
     out+='<div class="discover"><section><div class="bar news"><h2>阅读精选</h2>'+tabs('mode',[('pick','推荐'),('recent','最新'),('random','随机')])+'</div>'
     entries=[]
     pictures=feeds.get('pictures',{})

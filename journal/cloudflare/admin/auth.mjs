@@ -4,7 +4,7 @@ export const secure={
   'X-Robots-Tag':'noindex, nofollow',
   'Referrer-Policy':'no-referrer',
   'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff',
-  'Content-Security-Policy':"default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+  'Content-Security-Policy':"default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data: https://image-storage-zs.test.upcdn.net https://img.strivezs.com https://strivezs.com https://raw.githubusercontent.com https://i.imgur.com; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
 }
 const challengeCookie='__Host-sz-challenge',sessionCookie='__Host-sz-session'
 const codeTTL=300,sessionTTL=8*3600

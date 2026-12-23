@@ -105,9 +105,38 @@ async function writeArticle(data,token){
  for(const [label,before,example,after] of [['标题','\n## ','小节标题'],['加粗','**','重点','**'],['列表','\n- ','要点'],['引用','\n> ','引文'],['代码','\n```\n','代码','\n```\n'],['链接','[','说明','](https://)']]){
   bar.append(button(label,()=>insert(before,example,after)))
  }
+ function externalImage(){
+  const dialog=element('dialog'),form=element('form')
+  dialog.setAttribute('aria-label','插入外链图片')
+  form.append(element('h2','插入外链图片'))
+  const url=field(form,'图片地址',element('input')),alt=field(form,'图片描述',element('input'))
+  url.required=true;url.placeholder='https://…';url.inputMode='url';url.autocomplete='off'
+  alt.value=input.value.slice(input.selectionStart,input.selectionEnd).split('\n')[0].slice(0,100)
+  alt.maxLength=100;alt.placeholder='图片内容或图注'
+  const error=element('p','','danger');error.setAttribute('role','alert')
+  const cancel=button('取消',()=>dialog.close()),ok=element('button','插入','primary')
+  cancel.type='button';ok.type='submit'
+  form.append(element('p','支持以下图床，可省略 https://。'+noteImages.hosts.join('、')),error,cancel,ok)
+  form.onsubmit=e=>{
+   e.preventDefault()
+   const href=noteImages.imageURL(url.value)
+   if(!href){error.textContent='请检查图片路径，并使用列表中的 HTTPS 图床。';url.focus();return}
+   const label=(alt.value.trim()||'配图').replace(/[\\[\]]/g,'\\$&')
+   const src=href.replace(/\(/g,'%28').replace(/\)/g,'%29')
+   dialog.close()
+   input.setRangeText('\n\n!['+label+']('+src+')\n\n',input.selectionStart,input.selectionEnd,'end')
+   input.focus();change()
+  }
+  dialog.onclose=()=>dialog.remove()
+  dialog.append(form);box.append(dialog);dialog.showModal();url.focus()
+ }
  const file=element('input');file.type='file';file.accept='image/png,image/jpeg,image/webp';file.hidden=true
- file.onchange=async()=>{
-  const f=file.files[0];file.value=''
+ file.onchange=()=>{insertFile(file.files[0]);file.value=''}
+ input.onpaste=e=>{
+  const image=Array.from(e.clipboardData?.files||[]).find(f=>f.type.startsWith('image/'))
+  if(image){e.preventDefault();insertFile(image)}
+ }
+ async function insertFile(f){
   if(!f)return
   try{
    if(!/^image\/(png|webp|jpeg)$/.test(f.type)||f.size>12000000)throw Error('请选择 12 MB 内的 JPEG、PNG 或 WebP 图片。')
@@ -119,12 +148,12 @@ async function writeArticle(data,token){
    const key='img-'+crypto.randomUUID();images[key]=raw;insert('\n![','配图',']['+key+']\n')
   }catch(e){reportError(e)}
  }
- bar.append(file,button('插入图片',()=>file.click()),button('切换预览',()=>wrap.classList.toggle('reading')))
+ bar.append(file,button('插入图片',()=>file.click()),button('外链图片',externalImage),button('切换预览',()=>wrap.classList.toggle('reading')))
  const draft=()=>({title:title.value,category:category.value,summary:summary.value,body:content()})
  async function save(publish){
   if(locked)return
   if(publish&&(!title.value.trim()||!input.value.trim()))return reportError(Error('发布前请填写标题和正文。'))
-  if(publish&&!confirm('确认将当前版本公开到研究手记？'))return
+  if(publish&&!confirm('确认将当前版本公开到「文章与笔记」？'))return
   const snapshot=draft()
   if(new TextEncoder().encode(JSON.stringify(snapshot)).length>500000||snapshot.body.length>480000)return reportError(Error('文稿超过容量，请精简或分篇保存。'))
   locked=true

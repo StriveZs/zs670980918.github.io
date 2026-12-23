@@ -995,3 +995,60 @@ body{margin:0;background:light-dark(#fff,#101725)}
  #szd #history-list h3:before{left:-24px}
  #szd #history-list article a:first-of-type{font-size:16px}
 }
+
+/* Article catalogue and date-aware archive entry points */
+#szd .brief-head .switches{margin-right:auto}
+#szd .brief-head h2{margin-right:16px}
+#szd .bar .archive-link,#szd .periods .archive-link{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font-weight:600;background:var(--soft);border-radius:9px;padding:0 14px;line-height:38px;white-space:nowrap}
+#szd.notes .cover{min-height:186px;background:linear-gradient(110deg,#162740,#22536a 60%,#308080)}
+#szd.notes .cover:before{content:"";position:absolute;inset:-34% -10% -64% 40%;background:repeating-radial-gradient(ellipse 68% 110% at 60% 100%,transparent 0 16px,#aaf3d94d 17px 18px,transparent 19px 25px);transform:rotate(24deg);z-index:-2}
+#szd #notes:not(.note-reader){max-width:none;margin:22px auto}
+#szd #notes.note-reader>h1{color:var(--ink);font-size:clamp(26px,4vw,36px);margin:28px 0 12px}
+#szd #notes .note-tools{padding-bottom:15px;border-bottom:1px solid var(--line)}
+#szd #note-query{font:inherit;background:var(--soft);padding:9px 15px;border:1px solid transparent;color:var(--ink);width:260px;max-width:100%;border-radius:10px}
+#szd .note-info{font-size:13px;color:var(--mut);margin:12px 0}
+#szd #notes .note-shelf .note-card{padding:21px 8px}
+#szd .note-card{display:block;min-width:0;color:var(--ink);overflow-wrap:anywhere}
+#szd .note-card:hover{text-decoration:none}
+#szd .note-card:hover h3{color:var(--accent)}
+#szd .note-card small,#szd #notes .note-card small{display:flex;gap:16px;flex-wrap:wrap;color:var(--mark);font-size:13px;font-weight:600;margin-bottom:7px}
+#szd .note-card time{font:12px/2 var(--mono);color:var(--mut)}
+#szd .note-card h3{font-size:20px;margin:0;line-height:1.5}
+#szd .note-card p{font-size:14px;color:var(--mut);line-height:1.8;margin:8px 0 0}
+#szd #notes .note-shelf .lead-note{padding:28px 4%;border:0;border-radius:14px;background:var(--soft);margin:16px 0 6px}
+#szd .lead-note h3{font:700 clamp(22px,3vw,32px)/1.45 Georgia,"Songti SC",serif}
+#szd .lead-note p{max-width:760px;font-size:15px}
+#szd .read-note{display:block;margin-top:16px;color:var(--accent);font-weight:600}
+#szd #note-more{display:block;margin:20px auto;padding:10px 26px;background:var(--soft);color:var(--accent);border-radius:10px}
+#szd #note-more[hidden]{display:none}
+#szd .note-empty{text-align:center;padding:32px 0}
+#szd .note-empty button{margin-left:8px;color:var(--accent)}
+#szd #latest-notes{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr))}
+#szd #latest-notes .note-card{background:var(--soft);padding:20px;border-radius:12px}
+#szd #latest-notes p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@container(min-width:931px){
+ #szd header nav{gap:clamp(12px,calc(10cqw - 81px),24px)}
+}
+@container(max-width:820px){
+ #szd #note-query{width:100%;order:-1}
+ #szd #notes .switches{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:100%}
+ #szd #note-tabs button{min-height:42px;background:var(--soft);border-radius:7px}
+ #szd #note-tabs button[aria-pressed=true]{background:var(--accent);color:var(--bg);text-decoration:none}
+}
+@container(max-width:620px){
+ #szd header nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #szd header nav a{font-size:clamp(11px,3.6cqw,14px)}
+ #szd .brief-head .switches{order:3;width:100%;gap:28px}
+ #szd .periods{gap:6px 14px}
+ #szd .periods .archive-link{padding:0 8px;margin-left:auto}
+ #szd .periods a{font-size:13px}
+ #szd.notes .cover{min-height:150px}
+ #szd #notes .note-shelf .lead-note{padding:20px}
+}
+
+.prose img[role=button]{cursor:zoom-in;height:auto}
+.prose .note-missing{display:inline-block;padding:10px 14px;border:1px dashed var(--line);border-radius:8px;color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+dialog.note-zoom{padding:0;border:0;background:transparent;width:fit-content;max-width:96vw;max-height:96vh;cursor:zoom-out;margin:auto}
+dialog.note-zoom::backdrop{background:#050e20de}
+dialog.note-zoom img{display:block;max-width:95vw;max-height:88vh;width:auto;object-fit:contain}
+dialog.note-zoom button{display:block;margin:0 0 6px auto;padding:7px 14px;background:#16253a;border:1px solid #ffffff66;border-radius:8px;color:white;cursor:pointer}

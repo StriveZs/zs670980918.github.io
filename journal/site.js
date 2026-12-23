@@ -190,20 +190,48 @@ if ($('#szd-items')) {
   countMatches(total);
 }
 
+// One public projection per page, shared by the home shelf, catalogue and search.
+let noteRequest, noteRows=[], notesPending=false;
+function publishedNotes(){
+  if(!noteRequest){
+    notesPending=true;
+    noteRequest=(async()=>{
+      if(location.protocol==='file:'||!window.fetch)return null;
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),8000);
+      try{
+        const response=await fetch('/api/community/notes',{cache:'no-store',redirect:'error',signal:controller.signal});
+        if(!response.ok)return null;
+        const data=await response.json();
+        return data.filter(row=>/^[a-f0-9-]{36}$/.test(row.id)&&Number.isFinite(row.stamp)).map(row=>({
+          url:'notes.html?id='+row.id, title:row.title, category:row.category, summary:row.summary||'',
+          date:new Date(row.stamp+28800000).toISOString().slice(0,10)
+        }));
+      }finally{clearTimeout(timer)}
+    })().catch(()=>null).then(rows=>{
+      notesPending=false;
+      noteRows=(rows||[]).map(r=>['文章与笔记',r.title,r.url,r.date,r.category+' '+r.summary]);
+      if(window.document&&finder.open)displayMatches();
+      return rows;
+    });
+  }
+  return noteRequest;
+}
+
 // Build the search index only when the user opens search.
 const finder=$('#finder'), searchBox=$('#query');
 let scope='全部', matchLimit=25, pending=false;
 function displayMatches(){
   const term=searchBox.value.trim().toLowerCase().split(/\s+/);
-  const rows=scope==='收藏'?Object.values(bookmarks).reverse():(window.siteIndex||[]);
+  const rows=scope==='收藏'?Object.values(bookmarks).reverse():noteRows.concat(window.siteIndex||[]);
   const results=rows.filter(r=>(scope==='全部'||scope==='收藏'||scope===r[0])&&term.every(t=>(r[0]+' '+r[1]+' '+r[3]+' '+r[4]).toLowerCase().includes(t)));
   const list=$('#matches');
   list.textContent='';
-  if(!results.length)list.textContent=scope==='收藏'?'没有符合条件的收藏':pending?'正在载入…':'没有匹配结果';
+  if(!results.length)list.textContent=scope==='收藏'?'没有符合条件的收藏':pending||notesPending?'正在载入…':'没有匹配结果';
   for(const [group,title,url,when,,key] of results.slice(0,matchLimit)){
     const row=document.createElement('div'), a=document.createElement('a'), by=document.createElement('small');
     const external=url.startsWith('https://');
-    if(!external&&!/^((ai|finance)-(daily|weekly|monthly)-\d{4}-\d{2}-\d{2}\.html(?:#story-\d+)?|briefs\.html|lab-[a-z]+\.html|friends\.html|research\.html#p-[\w-]+|20\d\d\/\d\d\/\d\d\/[^/]+\/index\.html)$/.test(url)) continue;
+    if(!external&&!/^((ai|finance)-(daily|weekly|monthly)-\d{4}-\d{2}-\d{2}\.html(?:#story-\d+)?|briefs\.html|timeline\.html|notes\.html(?:\?id=[a-f0-9-]{36})?|lab-[a-z]+\.html|friends\.html|research\.html#p-[\w-]+|20\d\d\/\d\d\/\d\d\/[^/]+\/index\.html)$/.test(url)) continue;
     a.href=academicURL(url);
     if(external){a.target='_blank';a.rel='noopener noreferrer'}
     by.textContent=group+' · '+when;
@@ -225,6 +253,7 @@ function displayMatches(){
 }
 function setScope(next) {
   scope=next;matchLimit=25;
+  if(scope==='全部'||scope==='文章与笔记')publishedNotes();
   $$('#scope button').forEach(b=>b.setAttribute('aria-pressed',String(scope===b.textContent)));
   if(scope!=='收藏'&&!window.siteIndex&&!pending){
     pending=true;
@@ -235,7 +264,7 @@ function setScope(next) {
   }
   displayMatches();$('#matches').scrollTop=0;
 }
-for(const name of ['全部','学术','AI 前沿','金融前沿','夜间放映室','技术笔记','实验室','收藏']){
+for(const name of ['全部','学术','AI 前沿','金融前沿','夜间放映室','文章与笔记','实验室','收藏']){
   const b=document.createElement('button');b.textContent=name;
   b.onclick=()=>setScope(name);$('#scope').append(b);
 }
@@ -312,7 +341,10 @@ if ($('#hero-search')) {
       show(b.dataset[attr]);
     };
   }
-  switcher('period',p=>$$('.pair').forEach(row=>row.hidden=row.dataset.pair!==p));
+  switcher('period',p=>{
+    $$('.pair').forEach(row=>row.hidden=row.dataset.pair!==p);
+    $('#briefs .archive-link').href='briefs.html?period='+p;
+  });
   const stories=$$('.story'), reading=$('#reading');
   function selectStories(mode){
     const order=stories.slice();
@@ -331,7 +363,7 @@ if ($('#hero-search')) {
   switcher('mode',selectStories);
   $('#shuffle').onclick=()=>selectStories('random');
   for(const b of $$('.keywords button'))b.onclick=()=>{
-    find('技术笔记');searchBox.value=b.dataset.tag;displayMatches();
+    find('文章与笔记');searchBox.value=b.dataset.tag;displayMatches();
   };
 }
 

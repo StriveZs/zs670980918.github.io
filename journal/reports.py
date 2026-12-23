@@ -384,7 +384,7 @@ def render(i,book,period,n,checked):
     markdown=tools(e['title'],'\n\n'.join(lines))
     glance_box=f'<div class="recap"><b>{digest}</b>{"".join(glance)}</div>' if len(rows)>1 else ''
     opening=f'<p class="standfirst">{"AI 导读 · " if e["generated"] and not annotated else ""}{esc(intro)}</p>' if intro else ''
-    return f'''<div class="periods" id="issue-start">{tabs}<a href="{slug}.html#stream">全部快讯</a><a href="briefs.html?channel={slug}">简报档案</a>
+    return f'''<div class="periods" id="issue-start">{tabs}<a href="{slug}.html#stream">全部快讯</a><a class="archive-link" href="briefs.html?channel={slug}&amp;period={period}">历史简报</a>
     <select class="issue-picker" aria-label="选择期次">{options}</select></div>
     <div class="read-progress" aria-hidden="true"><i></i></div>
     <div class="reader-nav"><button aria-controls="toc-pop" aria-expanded="false">本期目录 ☰</button>
