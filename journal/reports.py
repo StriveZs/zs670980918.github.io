@@ -4,7 +4,8 @@ from reading import clean_text
 from article_photos import illustration, pick
 from editorial import FEATURES, CHARTS, SHORT, REVIEWS
 from math import ceil
-from perspective import lens, thread
+from perspective import lenses, thread, TRACKS
+from coverage_news import cluster, citations, pulse, fingerprint
 from intelligence import signature
 from providers import MARK,FOLLOW
 from pathlib import Path
@@ -83,6 +84,8 @@ def priority(row,info):
     if kind in ('论文','研究','模型','工程'):quality+=2
     if source in ('Hacker News','llama.cpp'):quality-=4
     if re.search(r'展销|博览会|启动仪式|消费季|招商会|揭牌|文旅|签约仪式',title):quality-=6
+    if re.search(r'^.{0,5}(?:早报|晚报|每日速览|早知道|一周回顾)|weekly roundup|named head of|named dean of|签约仪式|智汇行',title,re.I):quality-=16
+    if re.search(r'推理成本|智能体|基准测试|开源模型|大模型|大规模生产|多模态|对外直接投资|货币政策|经济数据|净投放|补贴|以旧换新',title):quality+=3
     if not body:quality-=12
     if kind=='中国' and re.search(r'共议|讲科普|展销|开幕|年终特别报道|成立|最后一公里|名酒|重器|试点启动|海洋装备|耕地资源',title) and not re.search(r'规模|利率|成本|收入|同比|营收',title):quality-=8
     if len(body)<62 and not re.search('[一-龥]',body):quality-=2
@@ -119,20 +122,28 @@ def topic(i,row,title):
 def distinct(rows):
     seen=set()
     for row in rows:
-        key=re.sub(r'[^\w]','',row[2].casefold())
+        key=fingerprint(row[2])
         keys={row[5]}
-        if len(key)>=10:keys.add(key)
+        if len(key[0])>=10:keys.add(key)
         if keys.isdisjoint(seen):
             seen.update(keys)
             yield row
 
 def guide(i,period,rows,texts):
+    if period=='daily':
+        # When a model is unavailable, surface the key question and its reasoning.
+        # Stay anchored to the lead and keep the story text in full below.
+        annotations=lenses(dict(path=SECTIONS[i][0]+'-daily',rows=rows,texts=texts),1)
+        if 0 in annotations:
+            question,explanation=annotations[0]
+            first=explanation.partition('。')[0]
+            if len(first)<=110:return question+first+'。'
     seen=set()
     picks=[]
     for row in rows:
         title=texts[row[5]][0].rstrip('。')
         group=topic(i,row,title)
-        if group in seen:continue
+        if group in seen or len(title)>80:continue
         seen.add(group)
         picks.append((group,title))
         if len(picks)==3:break
@@ -196,7 +207,11 @@ def snapshot(state):
         archive=state.setdefault('editions',{}).setdefault(str(i),{})
         for d,rows in by_day.items():
             if d in archive and archive[d]['closed']:continue
-            archive[d]={'closed':state['checked']>=d+' 21:00','rows':choose(rows,12,state.get('source_boosts'))}
+            boosts=state.get('source_boosts',{})
+            pool,links=cluster(rows,lambda r:(priority(r,copy_for(r,state.get('extracts',{})))+boosts.get(r[1],0),len(r[4])))
+            selected=choose(pool,12,boosts)
+            archive[d]={'closed':state['checked']>=d+' 21:00','rows':selected,
+                        'related':{r[5]:links[r[5]] for r in selected if r[5] in links}}
         for d in list(archive):
             if date.fromisoformat(d)<today-timedelta(days=120):del archive[d]
             elif state['checked']>=d+' 21:00':archive[d]['closed']=True
@@ -242,7 +257,12 @@ def issues(state,i):
             chosen.sort(key=lambda r:priority(r,texts[r[5]])+state.get('source_boosts',{}).get(r[1],0),reverse=True)
             useful=[r for r in chosen if texts[r[5]][1] and priority(r,texts[r[5]])>=0]
             chosen=useful or [r for r in chosen if texts[r[5]][1]] or chosen
-            sources=len({r[1] for r in chosen})
+            related={}
+            for row in chosen:
+                entry=state['editions'][str(i)].get(str(edition_day(row[3])),{})
+                extra=entry.get('related',{}).get(row[5])
+                if extra:related[row[5]]=extra
+            sources=len({r[1] for r in chosen}|{a[0] for group in related.values() for a in group})
             count=len({edition_day(r[3]) for r in chosen})
             overview=''
             terms,review=LEADS.get((i,period,str(end)),([],None))
@@ -268,7 +288,7 @@ def issues(state,i):
             if not overview:
                 overview=guide(i,period,chosen,texts) or texts[chosen[0][5]][1].split('\n')[0] or texts[chosen[0][5]][0]
             lead=' '.join(dict.fromkeys([texts[chosen[0][5]][0],overview]+[texts[r[5]][0] for r in highlights[1:]]))
-            editions.append(dict(path=path,texts=texts,pictures=state.get("pictures",{}),generated=generated,context=context,extracts=quoted,title=f'{name} {label} · {span}',
+            editions.append(dict(path=path,related=related,texts=texts,pictures=state.get("pictures",{}),generated=generated,context=context,extracts=quoted,title=f'{name} {label} · {span}',
                 stamp=stamp,closed=state['checked']>=stamp,span=span,rows=chosen,lead=lead,overview=overview,highlights=highlights,
                 stats=('' if period=='daily' else f'涵盖 {count} 天 · ')+f'{sources} 个来源 · 精选 {len(chosen)} 条'))
         if editions:book[period]=editions
@@ -334,13 +354,18 @@ def render(i,book,period,n,checked):
         label=topic(i,row,e['texts'][row[5]][0]) if daily else edition_day(row[3]).strftime('%m/%d')
         glance.append(f'<a href="#story-{j}"><span>{esc(label)}</span>{esc(SHORT.get(row[5],e["texts"][row[5]][0]))}</a>')
     words=' '.join(' '.join(e['texts'][r[5]]) for r in rows)
-    note=lens(e)
-    if note:words+=' '+note[1]+note[2]
+    notes=lenses(e,3 if daily else 1)
+    for question,explanation in notes.values():words+=' '+question+explanation
     minutes=max(1,ceil(len(re.findall('[一-龥]',words))/390+len(re.findall(r'[A-Za-z0-9]+',words))/195))
     lines=['# '+e['title'],status,f'约 {minutes} 分钟']
     intro=e['overview'] if e['overview'] not in (e['texts'][rows[0][5]][0],e['texts'][rows[0][5]][1].split('\n')[0]) else ''
     if not intro and not e['generated']:intro=guide(i,period,rows,e['texts'])
     if intro:lines.append(esc(intro))
+    if 0 in notes and intro.startswith(notes[0][0]):
+        question,explanation=notes[0]
+        rest=explanation.partition('。')[-1]
+        if rest:notes[0]=('如何进一步验证？',rest)
+        else:del notes[0]
     if not daily:
         lines.append('## '+digest)
         lines.extend(edition_day(rows[j][3]).strftime('%m/%d')+' · '+esc(e['texts'][rows[j][5]][0]) for j in picks)
@@ -356,7 +381,10 @@ def render(i,book,period,n,checked):
         picked[row[5]]=item
         used.add(item['path'])
         if len(picked)>={'daily':3,'weekly':5,'monthly':6}[period]:break
-    history=thread(book,e,period)
+    tracking=[]
+    spotlight=pulse(book,e,TRACKS[slug],tracking) if daily else ''
+    history='' if daily else thread(book,e,period)
+    if spotlight:toc+='<a href="#hot-coverage">热点追踪</a>'
     if history:
         toc+='<a href="#related-coverage">连续报道</a>'
         history=history.replace('<section ','<section id="related-coverage" ',1)
@@ -381,15 +409,16 @@ def render(i,book,period,n,checked):
             tag=next((label for label in (MARK,FOLLOW) if annotated and part.startswith(label)),None)
             if tag:paragraphs+=f'<p class="editor-note"><b>{tag}</b>{esc(part[len(tag):])}</p>'
             else:paragraphs+=f'<p>{esc(part)}</p>'
-        if note and j==note[0]:
-            _,question,explanation=note
+        if j in notes:
+            question,explanation=notes[j]
             paragraphs+=f'<div class="reading-lens"><small>阅读提示</small><h5>{esc(question)}</h5><p>{esc(explanation)}</p></div>'
             lines.extend(['**阅读提示 · '+question+'**',explanation])
+        more=citations(e.get('related',{}).get(url),lines)
         role='focus-story' if j==0 else 'report-story'
         kicker=f'<div class="kicker"><i></i>{focus}　/　{esc(topic(i,rows[j],title))}</div>' if j==0 else ''
         if label:label=' · '+label
         return f'''<article id="story-{j}" class="{role}" data-source="{esc(source)}" data-day="{stamp[:10]}">
-        {kicker}<h4><strong>{esc(title)}</strong></h4>{paragraphs}{graphic}
+        {kicker}<h4><strong>{esc(title)}</strong></h4>{paragraphs}{graphic}{more}
         <div class="byline"><span>{esc(source)} · {esc(stamp)}{label}</span>
         <a href="{esc(validate(url))}" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
         <button class="save-news" data-url="{esc(url)}">收藏</button></div></article>'''
@@ -399,6 +428,8 @@ def render(i,book,period,n,checked):
         lines.append('## '+heading)
         content+=f'<h3 id="topic-{k}"><small>{k:02}</small>{esc(heading)}</h3>'
         content+=''.join(story(j) for j in group)
+    if tracking:lines.extend(['## 热点追踪',*tracking])
+    if spotlight:spotlight=spotlight.replace('<section ','<section id="hot-coverage" ',1)
     markdown=tools(e['title'],'\n\n'.join(lines))
     glance_box=f'<div class="recap"><b>{digest}</b>{"".join(glance)}</div>' if len(rows)>1 else ''
     opening=f'<p class="standfirst">{"AI 导读 · " if e["generated"] and not annotated else ""}{esc(intro)}</p>' if intro else ''
@@ -409,7 +440,7 @@ def render(i,book,period,n,checked):
     <a href="#issue-start">返回顶部 ↑</a><div id="toc-pop" hidden>{toc}</div></div>
     <div class="dispatch"><div class="issue-body">
     <div class="issue-meta"><button type="button" class="save-edition" data-path="{e['path']}" data-title="{esc(e['title'])}">☆ 收藏本期</button><span>{esc(status)}　·　约 {minutes} 分钟</span>{markdown}</div>
-    <h2 class="issue-title">{e['title']}</h2>{opening}{trace(book,e,period)}<div class="small-recap">{glance_box}</div>{content}{history}
+    <h2 class="issue-title">{e['title']}</h2>{opening}{trace(book,e,period)}<div class="small-recap">{glance_box}</div>{spotlight}{content}{history}
     <div class="bar issue-ends">{prev}<a href="#issue-start">回到本期 ↑</a>{nxt}</div></div>
     <aside>{glance_box}<div class="toc"><b>本期目录</b>{toc}</div>
     <div class="subscriptions"><a href="{slug}-{period}.xml">订阅{PERIODS[period]} ↗</a>

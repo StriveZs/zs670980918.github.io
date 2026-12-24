@@ -12,7 +12,7 @@ UNSAFE = re.compile(
     r'(^|/)(node_modules|\.wrangler|\.env[^/]*|\.dev\.vars[^/]*|db\.json|_config\.yml|'
     r'wrangler\.jsonc?|[^/]+\.(?:log|zip|bundle|key|pem|p12|sqlite3?|bak|xml))($|/)', re.I)
 MARKERS = re.compile(
-    rb'<wp:(?:comment_author|author_email|post_password)|-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----'
+    rb'\A\s*\{\s*"format"\s*:\s*"strivezs-v1"|<wp:(?:comment_author|author_email|post_password)|-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----'
     rb'|/Users/[\w.-]+/|https?://(?:\d{1,3}\.){3}\d{1,3}/wp-content/', re.I)
 
 

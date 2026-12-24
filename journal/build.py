@@ -136,7 +136,7 @@ def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',su
     write(filename or key+'.html',f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><script src="theme.js?v=3"></script>{meta}
-<link rel="alternate" type="application/rss+xml" href="{rss_file}"><link rel="icon" href="mark.svg">{extra_css}<link rel="stylesheet" href="style.css?v=p2"></head>
+<link rel="alternate" type="application/rss+xml" href="{rss_file}"><link rel="icon" href="mark.svg">{extra_css}<link rel="stylesheet" href="style.css?v=p4"></head>
 <body><div id="szd" class="{key}{" lab lab-detail" if key.startswith("lab-") else ""}" data-lang="zh">
 <a class="skip" href="#main">跳到正文</a><header><a class="brand" href="index.html"><img width="36" height="36" alt="" src="mark.svg">{BRAND}</a><button id="menu-toggle" aria-controls="navigation" aria-label="栏目菜单" aria-expanded="false">☰</button><nav id="navigation" aria-label="栏目">{nav}</nav>{actions}</header>
 <dialog id="finder" aria-label="全站检索"><div class="bar"><input id="query" type="search" placeholder="搜论文、文章、资讯…" aria-label="全站关键词"><button id="quit">关闭</button></div><div id="scope"></div><div id="matches" aria-live="polite"></div></dialog>

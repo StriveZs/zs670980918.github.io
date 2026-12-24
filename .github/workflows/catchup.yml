@@ -31,5 +31,6 @@ jobs:
       id-token: write
     uses: ./.github/workflows/strivezs.yml
     secrets:
+      MODEL_REPORT_KEY: ${{ secrets.MODEL_REPORT_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

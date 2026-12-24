@@ -154,7 +154,7 @@ function system(){
 }
 function draw(){
  if(!state)return
- const pages={...studioPages,home:overview,analytics:()=>dashboard("analytics"),operations:()=>dashboard("operations"),security,friends,briefs,scholar,system}
+ const pages={...studioPages,home:overview,models:()=>maintenancePage('models'),storage:()=>maintenancePage('storage'),analytics:()=>dashboard("analytics"),operations:()=>dashboard("operations"),security,friends,briefs,scholar,system}
  const key=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home'
  if(!leaveStudio()){
   history.replaceState(null,'','#'+currentPage)

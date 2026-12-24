@@ -12,6 +12,7 @@ function database(){
  db.exec(readFileSync(new URL('../briefs/schema.sql',import.meta.url),'utf8'))
  db.exec(readFileSync(new URL('../studio.sql',import.meta.url),'utf8'))
  db.exec(readFileSync(new URL('media.sql',import.meta.url),'utf8'))
+ db.exec(readFileSync(new URL('maintenance.sql',import.meta.url),'utf8'))
  db.exec(readFileSync(new URL('auth.sql',import.meta.url),'utf8'))
  function prepare(sql,params=[]){
   const stmt=db.prepare(sql)
@@ -43,7 +44,7 @@ function fixture(context={...env,DB:database()}){
 }
 test('anonymous root goes to login, no private files or APIs, no trust in proxy headers',async()=>{
  const {fn,context}=fixture()
- for(const path of ['/','/index.html','/admin.css','/admin.js','/dashboard.js','/api/analytics','/api/operations','/studio.js','/prose.js','/media.js','/api/media','/api/studio','/api/studio?backup=','/api/operation-password','/api/overview','/api/action']){
+ for(const path of ['/','/index.html','/admin.css','/admin.js','/dashboard.js','/api/analytics','/api/operations','/api/maintenance','/internal/model-report','/maintenance.js','/studio.js','/prose.js','/media.js','/api/media','/api/studio','/api/studio?backup=','/api/operation-password','/api/overview','/api/action']){
   const res=await fn(new Request(origin+path,{headers:{'CF-Access-Authenticated-User-Email':env.ADMIN_EMAIL}}),context)
   assert.equal(res.status,path==='/'?302:403)
   if(path==='/')assert.equal(res.headers.get('location'),'/login')
@@ -545,4 +546,74 @@ test('historical aggregates, period comparisons and operation-password protected
  const title='  =SUM(1,2)"'
  const safe=reportCSV({...data,articles:[{title,pv:2,path:'notes.html',lang:'zh'}]})
  assert.ok(safe.includes(`"'  =SUM(1,2)"""`))
+})
+
+import {maintain} from './maintenance.mjs'
+import {modelStatus} from './models.mjs'
+import {createHmac} from 'node:crypto'
+test('model reporting is write-only, signature checked, bounded, idempotent and excludes untrusted fields',async()=>{
+ const {db,context,fn,session}=await loggedIn()
+ const now=Math.floor(Date.now()/1000)
+ const payload={run:'101-1',stamp:now,events:[{type:'start',keys:[true,true]},
+  {type:'call',issue:'ai-daily-2026-12-20.html',at:now,model:'gemini-helium',ms:320,notes:0,result:'http503',error:'private response'},
+  {type:'call',issue:'ai-daily-2026-12-20.html',at:now,model:'openrouter/free',ms:5900,notes:3,result:'accepted'},
+  {type:'finish',counts:[1,1]}]}
+ function send(obj,key='a'.repeat(64)){
+  const body=JSON.stringify(obj)
+  const signature=createHmac('sha256',key).update(body).digest('hex')
+  return fn(new Request(origin+'/internal/model-report',{method:'POST',body,headers:{'Content-Length':String(Buffer.byteLength(body)),
+   'Content-Type':'application/json','X-Report-Signature':signature}}),context)
+ }
+ assert.equal((await send(payload)).status,403)
+ context.MODEL_REPORT_KEY='a'.repeat(64)
+ assert.equal((await send(payload,'b'.repeat(64))).status,403)
+ assert.equal((await send({...payload,stamp:now-400})).status,403)
+ assert.equal((await send({...payload,events:[payload.events[0],{...payload.events[1],model:'paid'}]})).status,403)
+ assert.equal((await send(payload)).status,204)
+ assert.equal((await send(payload)).status,204)
+ assert.equal(db.prepare('select count(*) n from model_runs').first().n,1)
+ assert.doesNotMatch(db.prepare('select events from model_runs').first().events,/private/)
+ const status=await modelStatus(context)
+ assert.equal(status.providers[0].ok,0);assert.equal(status.providers[1].ok,1)
+ const path=origin+'/api/maintenance'
+ const get=await fn(new Request(path,{headers:{cookie:session}}),context)
+ assert.equal(get.status,200);assert.match(get.headers.get('cache-control'),/no-store/)
+ assert.equal((await get.json()).models.events.length,2)
+ assert.equal((await fn(new Request(path,{headers:{Authorization:'Bearer '+context.MODEL_REPORT_KEY}}),context)).status,403)
+ assert.equal((await modelStatus(context,(now+86405)*1000)).providers[0].count,0)
+ await maintain(context,(now+31*86400)*1000)
+ assert.equal(db.prepare('select count(*) n from model_runs').first().n,0)
+})
+test('capacity monitoring needs no object storage and exposes read-only, authenticated data',async()=>{
+ const {context,db,fn,session}=await loggedIn()
+ context.BRIEFS=database()
+ const prepare=db.prepare
+ const now=Date.parse('2026-12-03T03:00Z')
+ assert.deepEqual(await maintain(context,now),[])
+ assert.deepEqual(await maintain(context,now+900000),[])
+ assert.equal(db.prepare('SELECT COUNT(*) n FROM storage_days').first().n,1)
+ const path=origin+'/api/maintenance'
+ const data=await (await fn(new Request(path,{headers:{cookie:session}}),context)).json()
+ assert.equal(data.history[0].briefs,114688)
+ assert.equal(data.history[0].community,114688)
+ assert.deepEqual(data.errors,[])
+ assert.deepEqual(Object.keys(data).sort(),['errors','history','limit','models'])
+ assert.equal((await fn(request('/api/maintenance',{action:'restore'},session),context)).status,405)
+ for(const [n,label] of [[350000000,'70%'],[425000000,'85%'],[475000000,'95%']]){
+  db.prepare=sql=>sql.includes('sqlite_master')?{all:()=>({meta:{size_after:n}})}:prepare(sql)
+  const errors=await maintain(context,now)
+  assert.equal(errors.length,1)
+  assert.ok(errors[0].includes(label))
+ }
+})
+test('failed measurements and stale telemetry do not mask a healthy database',async()=>{
+ const {context,db}=await loggedIn()
+ context.MODEL_REPORT_KEY='a'.repeat(64)
+ const now=Date.parse('2026-12-04T03:00Z')
+ db.prepare("INSERT INTO model_runs VALUES('1-1',?,'[]')").bind(now-13*3600000).run()
+ context.BRIEFS={prepare:()=>{throw Error('unavailable')}}
+ const errors=await maintain(context,now)
+ assert.ok(errors.includes('简报库容量暂时无法核实'))
+ assert.ok(errors.includes('模型用量已超过 12 小时未同步'))
+ assert.equal(db.prepare('SELECT briefs FROM storage_days').first().briefs,null)
 })

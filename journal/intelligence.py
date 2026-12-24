@@ -4,6 +4,7 @@ from pathlib import Path
 from datetime import date
 from urllib.error import HTTPError
 import providers
+from model_report import record
 
 def signature(issue):
     inputs=['analysis-v1',providers.sources(issue)]
@@ -22,6 +23,7 @@ def enrich(state,locked=None,budget=330):
     for name in providers.ENV:
         history[name]=[stamp for stamp in history.get(name,[]) if stamp>time.time()-86400]
     disabled=set()
+    record(dict(type='start',keys=[bool(os.getenv(providers.ENV[k])) for k in ('gemini','openrouter')]))
     for i in (2,3):
         for editions in issues(state,i).values():
             live.update(e['path'] for e in editions)
@@ -37,19 +39,33 @@ def enrich(state,locked=None,budget=330):
                 if stop-time.monotonic()<pause+10:continue
                 if pause:time.sleep(pause)
                 calls.append(int(time.time()))
+                start=time.monotonic()
+                outcome='failure'
+                accepted=0
                 try:
                     result=providers.call(e,model,key,timeout=min(65,max(5,int(stop-time.monotonic()))))
                     cache[e['path']]=dict(result,digest=signature(e),model=model)
+                    accepted=len(result['notes'])
+                    outcome='accepted'
                     print(e['path'],model,'解读通过',len(result['notes']),'/',len(providers.sources(e)))
                     break
                 except HTTPError as err:
+                    outcome='http'+str(err.code)
                     print(e['path'],model,'HTTP',err.code)
                     if err.code in (401,402,403) or (err.code in (429,503) and name=='gemini'):disabled.add(name)
                 except Exception as err:
+                    outcome='rejected' if isinstance(err,(ValueError,KeyError,TypeError)) else 'network' if isinstance(err,OSError) else 'failure'
                     print(e['path'],model,type(err).__name__)
-            else:print(e['path'],'保留原文与规则导读')
+                finally:
+                    record(dict(type='call',at=calls[-1],issue=e['path'],model=model,result=outcome,
+                                ms=min(420000,round((time.monotonic()-start)*1000)),notes=accepted))
+            else:
+                record(dict(type='fallback',issue=e['path'],at=int(time.time())))
+                print(e['path'],'保留原文与规则导读')
     for path in set(cache)-live:del cache[path]
-    return {k:len(history[k]) for k in providers.ENV}
+    counts={k:len(history[k]) for k in providers.ENV}
+    record(dict(type='finish',counts=[counts[k] for k in ('gemini','openrouter')]))
+    return counts
 
 if __name__=='__main__':
     target=Path(__file__).with_name('feeds.json')

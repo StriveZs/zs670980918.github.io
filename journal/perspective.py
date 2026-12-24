@@ -57,21 +57,46 @@ def trade_share(body):
             f'用同期民营企业进出口额 {part} 亿元除以全市进出口总额 {total} 亿元，得到约 {pct}%。这表示民企在当地进出口总额中的份额。要判断电动汽车对增长的贡献，还需要该品类本期和上年同期的出口额。' if '电动汽车' in body else
             f'按原文金额计算，{part} ÷ {total} 约为 {pct}%。这个比例表示民企在当地进出口总额中的份额。要判断民企对增长的贡献，还需要把民企的同比增量与全市的同比增量作比较。')
 
-def lens(edition):
+LENSES['ai'].extend([
+ (r'模型|智能体|agent',r'异常行为|失控|越权|安全评估',
+  '实验中的异常行为能推到日常使用吗？','先核对实验给了智能体哪些权限、它能与谁交互，以及是否有人刻意诱导。个案可以暴露一种失败方式。要判断风险有多常见，还需要相同设置下的总试验次数、失败次数，以及收紧权限后的对照结果。'),
+ (r'访问量|访问次数|流量',r'官网|网站|网页',
+  '访问量能代表有多少人在用吗？','网站访问量会把同一个人的多次访问计入，也可能漏掉客户端和 API 的使用。判断增长来自新增用户还是老用户更频繁地使用，可以对照同口径的独立访客数和人均访问次数。'),
+ (r'视频|跨帧',r'生成|多模态|合成',
+  '怎样区分单帧质量和跨帧稳定性？','可以固定输入和采样设置，观察物体经过遮挡、转身或镜头移动后，纹理和位置能否接续。单帧细节清晰并不能说明时间一致性。比较速度时还要对齐分辨率、帧数和硬件。'),
+ (r'语音|录音|音频|声音',r'识别|还原|推断|辨字',
+  '识别结果对录制条件有多敏感？','需要核对训练和测试是否使用同一批人、同一设备或同一房间。若测试样本与训练环境相似，模型可能利用背景噪声等额外线索。换人、换设备和加入环境噪声后的准确率更能说明适用范围。')])
+LENSES['finance'].extend([
+ (r'以旧换新|消费补贴',r'人次|交易额|销售额',
+  '补贴覆盖面如何衡量？','同一个人多次购买可能贡献多个人次。判断政策覆盖了多少人，需要去重后的参与人数。估算新增消费还要对照没有补贴时的销售趋势，并观察活动结束后是否出现需求回落。'),
+ (r'投资|外贸|出口',r'累计|前.{1,3}个月|1[-至—]\d+月',
+  '累计增长能说明最近一个月的变化吗？','用本期累计额减去上期累计额，才能得到当月金额。再对照上年同月，就能判断最近一个月的增速。两期数据的币种、统计范围和修订口径要一致，累计增速之间不能直接相减。')])
+
+def lenses(edition,limit=3):
+    """At most one distinct explanation per article. Prefer reproducible calculations."""
     channel=edition['path'].split('-')[0]
-    for i,row in enumerate(edition['rows'][:4]):
-        title,body=edition['texts'][row[5]]
-        if 'AI 解读 · ' in body:continue
-        result=calculation(body) if channel=='ai' else trade_share(body)
-        if result:return i,*result
-    for i,row in enumerate(edition['rows'][:4]):
-        title,body=edition['texts'][row[5]]
-        if not body or 'AI 解读 · ' in body:continue
-        text=title+' '+body
-        for subject,signal,question,explanation in LENSES[channel]:
-            if any(piece in body for piece in ('按权重计算','给每只股票相同的一票','证券权重')) and '涨跌家数' in question:continue
-            if re.search(subject,text,re.I) and re.search(signal,text,re.I):
-                return i,question,explanation
+    found={}
+    used=set()
+    for calculate in (True,False):
+        for i,row in enumerate(edition['rows']):
+            if len(found)>=limit:return found
+            title,body=edition['texts'][row[5]]
+            if i in found or not body or 'AI 解读 · ' in body:continue
+            if calculate:
+                result=calculation(body) if channel=='ai' else trade_share(body)
+                if result and result[0] not in used:
+                    found[i]=result
+                    used.add(result[0])
+                continue
+            text=title+' '+body
+            for subject,signal,question,explanation in LENSES[channel]:
+                if question in used:continue
+                if any(piece in body for piece in ('按权重计算','给每只股票相同的一票','证券权重')) and '涨跌家数' in question:continue
+                if re.search(subject,text,re.I) and re.search(signal,text,re.I):
+                    found[i]=(question,explanation)
+                    used.add(question)
+                    break
+    return found
 
 def thread(book,e,period):
     channel=e['path'].split('-')[0]

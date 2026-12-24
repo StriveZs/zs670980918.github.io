@@ -22,7 +22,9 @@ def freeze(issue):
     for kind,source,_,stamp,_,url in issue['rows']:
         headline,body=issue['texts'][url]
         stories.append([kind,source,headline,stamp,body,url,url in issue['extracts']])
-    return dict(path=issue['path'],overview=issue['overview'],generated=issue['generated'],stories=stories)
+    item=dict(path=issue['path'],overview=issue['overview'],generated=issue['generated'],stories=stories)
+    if issue.get('related'):item['related']=issue['related']
+    return item
 
 def thaw(item,pictures):
     slug,period,ymd=KEY.fullmatch(item['path']).groups()
@@ -37,8 +39,15 @@ def thaw(item,pictures):
         rows.append([kind,source,headline,stamp,body,validate(url)])
         texts[url]=[headline,body]
         if quoted:extracts.add(url)
+    related=item.get('related',{})
+    if not isinstance(related,dict) or not set(related)<=texts.keys():raise ValueError('Unexpected citation')
+    for group in related.values():
+        if not isinstance(group,list) or not 1<=len(group)<=3:raise ValueError('Bad citation count')
+        for source,headline,url in group:
+            if not all(isinstance(v,str) for v in [source,headline,url]):raise ValueError('Bad citation')
+            validate(url)
     lead=' '.join(dict.fromkeys([rows[0][2],item['overview']]+[r[2] for r in rows[1:4]]))
-    return dict(path=item['path'],title=title,span=span,closed=True,stamp=ymd+' 21:00',
+    return dict(path=item['path'],related=related,title=title,span=span,closed=True,stamp=ymd+' 21:00',
         overview=item['overview'],lead=lead,stats=f'精选 {len(rows)} 条',texts=texts,
         rows=rows,highlights=rows[:4],extracts=extracts,generated=item['generated'],pictures=pictures)
 

@@ -1170,3 +1170,13 @@ dialog.note-zoom button{display:block;margin:0 0 6px auto;padding:7px 14px;backg
  #szd .library-tools{gap:7px}
  #szd .shelf-actions{gap:7px;font-size:12px}
 }
+
+#szd .news-pulse{background:var(--soft);border:1px solid var(--line);padding:18px 22px;margin:20px 0;border-radius:16px}
+#szd .news-pulse small{float:right;color:var(--mut);margin-top:5px;font-size:12px}
+#szd .issue-body .news-pulse h3{border:0;margin:0 0 10px;padding:0;font-size:18px}
+#szd .news-pulse details{border-top:1px solid var(--line);padding:8px 0}
+#szd .news-pulse summary,#szd .other-reports summary{display:flex;justify-content:space-between;align-items:center;padding:4px 0;color:var(--accent);font-weight:650;cursor:pointer;font-size:14px}
+#szd .news-pulse a,#szd .other-reports a{display:flex;gap:16px;font-size:14px;line-height:1.65;padding:8px 0}
+#szd .news-pulse time,#szd .other-reports b{color:var(--accent);flex:none}
+#szd .other-reports{margin:15px 0}
+@media(max-width:530px){#szd .news-pulse small{display:block;float:none;margin:0 0 4px}#szd .news-pulse{padding:12px 16px}}

@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 from reports import snapshot
+from coverage_news import fingerprint
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -164,7 +165,7 @@ def cinema_stream(rows,boosts):
     # Keep dates in order. Unlike AI and finance, cinema has no digest to rank.
     return sorted(rows,key=lambda r:(r[3][:10],boosts.get(r[1],0),r[3]),reverse=True)
 
-def merge(previous, incoming, now):
+def merge(previous, incoming, now, *, digest=False):
     # Keep manually translated headlines if the corresponding original is unchanged.
     known={canonical(r[5]):r for r in previous}
     for row in incoming:
@@ -177,11 +178,12 @@ def merge(previous, incoming, now):
     cutoff=(now.date()-timedelta(days=89)).isoformat()
     for row in sorted(known.values(),key=lambda r:r[3],reverse=True):
         key=re.sub(r'[\W_]','',row[2].casefold())
+        token=(row[1],fingerprint(row[2])) if digest else key
         day=row[3][:10]
         bucket=(row[1],day)
-        if not key or key in seen or day<cutoff or row[3]>clock(now) or counts[bucket]>=15 or counts[row[1]]>=100:
+        if not key or token in seen or day<cutoff or row[3]>clock(now) or counts[bucket]>=15 or counts[row[1]]>=100:
             continue
-        seen.add(key)
+        seen.add(token)
         counts[bucket]+=1
         counts[row[1]]+=1
         keep.append(row)
@@ -291,10 +293,10 @@ def refresh(state,now,proxy='',force=False,active=None):
             if rows is None:continue
             group=sources[name][0]
             if group<2:state['schedule'][group]=rows
-            else:state['news'][group]=merge(state['news'][group],rows,now)
+            else:state['news'][group]=merge(state['news'][group],rows,now,digest=group in (2,3))
             print(name, len(rows) if group>=2 else sum(map(len,rows)))
     if not (successes or fresh):raise RuntimeError('所有来源均失败，保留上一次构建')
-    for i in [2,3,4]:state['news'][i]=merge(state['news'][i],[],now)
+    for i in [2,3,4]:state['news'][i]=merge(state['news'][i],[],now,digest=i in (2,3))
     state['checked']=clock(now)
     snapshot(state)
     print('刷新成功 %d/%d，仍在有效期内 %d，资讯保留量'%(successes,attempts,fresh),[len(s) for s in state['news'][2:]])

@@ -101,6 +101,11 @@ export async function monitor(env,send,now=Date.now()){
     spike:prev?.utc===utc&&visits-prev.visits>500,
     missing:Array.isArray(files)?files.filter(path=>!names.has(path)).length:null}
   state.errors=detect(state,now)
+  const maintenance=await optional(readState(db,'maintenance'))
+  if(maintenance){
+    if(now-maintenance.stamp>2*hour)state.errors.push('数据库容量巡检已超过两小时未更新')
+    else state.errors.push(...maintenance.errors)
+  }
   state.reported=prev?.reported||0
   // Keep urgent failures and overdue daily editions independent of scheduler lag.
   state.delayReported=state.errors.includes(delayed)&&prev?.errors?.includes(delayed)?prev?.delayReported||0:0

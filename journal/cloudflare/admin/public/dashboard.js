@@ -284,7 +284,7 @@ function drawOperations({content,pending,audit,checks}){
  }
  view.append(shortcuts)
  const tools=element('div','','dash-actions')
- for(const [name,key] of [['＋ 写文章','write'],['图片管理','media'],['调整信息源','sources'],['备份内容','backup']])tools.append(dashLink(name,key))
+ for(const [name,key] of [['＋ 写文章','write'],['图片管理','media'],['调整信息源','sources'],['模型监控','models'],['数据库容量','storage'],['备份内容','backup']])tools.append(dashLink(name,key))
  view.append(tools)
  const panelTasks=panel('自动任务')
  const stale=!h||Date.now()-h.stamp>2*3600000

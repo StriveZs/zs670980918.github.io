@@ -2,6 +2,8 @@ name: StriveZs updates
 on:
   workflow_call:
     secrets:
+      MODEL_REPORT_KEY:
+        required: false
       GEMINI_API_KEY:
         required: false
       OPENROUTER_API_KEY:
@@ -72,7 +74,16 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          WRITER_EVENTS: ${{ runner.temp }}/writer.jsonl
         run: python -B journal/intelligence.py
+      - name: Send model activity to private dashboard
+        if: always() && (github.event_name == 'schedule' || !inputs.verify_only)
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          WRITER_EVENTS: ${{ runner.temp }}/writer.jsonl
+          MODEL_REPORT_KEY: ${{ secrets.MODEL_REPORT_KEY }}
+        run: python -B journal/model_report.py
       - name: Build and verify all pages
         run: |
           python -B journal/build.py --reuse-published

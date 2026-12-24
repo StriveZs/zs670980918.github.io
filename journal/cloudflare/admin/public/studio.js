@@ -226,6 +226,8 @@ function sources(data,token){
  }
 }
 function backup(data){
+ const recovery=panel('按时间点恢复数据库')
+ recovery.append(element('p','整库恢复使用 Cloudflare D1 Time Travel。只恢复单篇文稿时，可直接载入下方的手动备份。'),button('查看数据库与恢复说明',()=>location.hash='storage'))
  const box=panel('导出文稿和信息源')
  box.append(element('p','包含草稿、公开版、内嵌图片和当前采集设置。图床只备份链接，图片文件需单独保管。请将下载文件存放在私人位置。最近 5 次文稿和 10 次配置修改另有数据库历史版本。'))
  const save=button('下载内容备份',()=>{

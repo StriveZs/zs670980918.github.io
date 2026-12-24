@@ -33,3 +33,6 @@ __pycache__/
 /journal/en/
 /journal/en-files.json
 /journal/full-*.js
+# Private admin exports and model activity
+strivezs-[0-9]*.json
+writer.jsonl

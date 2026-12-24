@@ -602,4 +602,63 @@ class SourcePictures(unittest.TestCase):
             run.assert_not_called()
             self.assertFalse(state['pictures'])
 
+class EditorialChecks(unittest.TestCase):
+    def test_digest_headlines_keep_symbols_and_sources(self):
+        from coverage_news import same_event
+        phrase='本年度财报显示主营业务收入首次超过一千万元'
+        self.assertFalse(same_event('甲公司'+phrase,'乙公司'+phrase))
+        self.assertFalse(same_event(phrase+'−12%',phrase+'12%'))
+        rows=[['金融',src,'营业收入同比'+change,'2026-12-18 12:00','',f'https://example.org/{n}']
+              for n,(src,change) in enumerate([('甲','1.2%'),('甲','12%'),('乙','1.2%')])]
+        self.assertEqual(len(merge([],rows,iso('2026-12-18 17:00'),digest=True)),3)
+        self.assertEqual(len(merge([],rows,iso('2026-12-18 17:00'))),1)
+
+    def test_cluster_and_archive(self):
+        import brief_store,reports
+        from coverage_news import same_event
+        a='OpenAI 正式发布 GPT-6.1 模型，支持实时多模态语音交互'
+        b='OpenAI 推出 GPT-6.1 模型，支持实时多模态语音交互'
+        self.assertTrue(same_event(a,b.replace('推出','宣布推出')))
+        for title in [a.replace('6.1','6.2'),a.replace('正式','拟'),a.replace('正式','否认')]:
+            self.assertFalse(same_event(a,title))
+        for x,y in [('上涨','下跌'),('午盘','收盘'),('同比','环比'),('1.2%','12%')]:
+            self.assertFalse(same_event('企业财报披露营业收入同比变化'+x,'企业财报披露营业收入同比变化'+y))
+        rows=[['模型',name,title,'2026-05-31 18:00',SOURCE,'https://example.org/'+str(i)] for i,(name,title) in enumerate([('甲',a),('乙',a),('丙',a.replace('6.1','6.2'))])]
+        state=dict(checked='2026-05-31 21:01',news=[[],[],rows,[]])
+        snapshot(state)
+        book=issues(state,2)
+        e=book['daily'][0]
+        self.assertEqual(len(e['rows']),2)
+        self.assertIn('同题报道',reports.render(2,book,'daily',0,state['checked']))
+        frozen=brief_store.freeze(e)
+        self.assertEqual(brief_store.freeze(brief_store.thaw(frozen,{})),frozen)
+        frozen['related'][rows[0][5]][0][2]='javascript:invalid'
+        with self.assertRaises(ValueError):brief_store.thaw(frozen,{})
+    def test_pulse(self):
+        from coverage_news import pulse
+        def item(n):
+            url='https://example.org/'+str(n)
+            return dict(span=f'2026-12-{n}',path=f'ai-daily-2026-12-{n}.html',closed=True,
+                rows=[['模型','报刊','',None,None,url]],texts={url:[f'OpenAI <{n}>','']})
+        items=list(map(item,[12,14,15,18,20,21]))
+        html=pulse({'daily':items},items[-2],['OpenAI'],[])
+        self.assertIn('4 天 · 4 篇报道',html)
+        self.assertEqual(html.count('<a href='),4)
+        self.assertIn('&lt;18&gt;',html)
+        for t in ['12-12','12-21']:self.assertNotIn(t,html)
+    def test_model_report_is_redacted(self):
+        from urllib.error import HTTPError
+        from providers import PRIMARY
+        row=['模型','来源','新模型','2026-05-31 18:00',SOURCE,'https://example.org/a']
+        state=dict(checked='2026-05-31 21:01',news=[[],[],[row],[]])
+        snapshot(state)
+        with patch.dict(os.environ,{'GEMINI_API_KEY':'PRIVATE_VALUE','OPENROUTER_API_KEY':''}),patch('intelligence.record') as log,patch('providers.call',side_effect=HTTPError('',503,'PRIVATE_RESPONSE',{},None)):
+            intelligence.enrich(state,set())
+        items=[x.args[0] for x in log.call_args_list]
+        self.assertEqual(items[1]['result'],'http503')
+        self.assertEqual(items[1]['model'],PRIMARY)
+        self.assertEqual(items[-1]['counts'],[1,0])
+        self.assertNotIn('PRIVATE',json.dumps(items))
+        self.assertNotIn('example.org',json.dumps(items))
+
 if __name__=='__main__':unittest.main()
