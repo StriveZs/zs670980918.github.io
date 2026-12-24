@@ -2,6 +2,7 @@
 import hashlib,hmac,json,os,time
 from pathlib import Path
 from urllib import request
+from urllib.error import HTTPError
 from providers import NoRedirect
 
 def record(event):
@@ -25,12 +26,14 @@ def deliver():
     raw=json.dumps(dict(run=run,stamp=int(time.time()),events=rows),separators=(',',':')).encode()
     signature=hmac.new(key.encode('ascii'),raw,hashlib.sha256).hexdigest()
     req=request.Request('https://admin.strivezs.com/internal/model-report',data=raw,
-        headers={'Content-Type':'application/json','X-Report-Signature':signature})
+        headers={'User-Agent':'StriveZs-Publisher/1.0 (+https://strivezs.com/)',
+                 'Content-Type':'application/json','X-Report-Signature':signature})
     with request.build_opener(request.ProxyHandler({}),NoRedirect()).open(req,timeout=12) as response:
         if response.status!=204:raise ValueError('Report not accepted')
 
 if __name__=='__main__':
     try:deliver()
-    except Exception:
-        print('::warning::Model report unavailable. Publishing can continue.')
+    except Exception as err:
+        reason='HTTP '+str(err.code) if isinstance(err,HTTPError) else type(err).__name__
+        print(f'::warning::Model report unavailable ({reason}). Publishing can continue.')
         raise SystemExit(1)

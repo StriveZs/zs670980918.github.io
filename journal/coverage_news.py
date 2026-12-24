@@ -60,12 +60,15 @@ def pulse(book,issue,terms,lines):
     recent=sorted((d for d in book['daily'] if start<=d['span']<=issue['span']
                    and (d['closed'] or d['path']==issue['path'])),key=lambda d:d['span'])
     groups=[]
-    for word in terms:
+    topics=[(word,None) for word in terms]
+    if issue['path'].startswith('finance-'):
+        topics.append(('A 股行情',re.compile(r'沪指|上证指数|深成指|创业板指|(?<![a-z])a\s*股(?:市场)?(?:开盘|午评|收评|收盘|早盘|午盘|盘中|三大指数)',re.I)))
+    for word,pattern in topics:
         matches={}
         for d in recent:
             for j,row in enumerate(d['rows']):
                 title=d['texts'][row[5]][0]
-                if word.casefold() in title.casefold():
+                if (pattern.search(title) if pattern else word.casefold() in title.casefold()):
                     matches.setdefault(row[5],(d['span'],d['path'],j,title,row[1]))
         if not any(r[0]==issue['span'] for r in matches.values()):continue
         dates={r[0] for r in matches.values()}

@@ -646,6 +646,31 @@ class EditorialChecks(unittest.TestCase):
         self.assertEqual(html.count('<a href='),4)
         self.assertIn('&lt;18&gt;',html)
         for t in ['12-12','12-21']:self.assertNotIn(t,html)
+    def test_market_pulse_groups_index_and_market_close(self):
+        from coverage_news import pulse
+        def edition(day,title):
+            url='https://example.org/'+day
+            return dict(span=day,path='finance-daily-'+day+'.html',closed=True,
+                rows=[['金融','市场','',None,None,url]],texts={url:[title,'']})
+        data=[edition('2026-12-18','沪指微涨'),edition('2026-12-19','A股公司年报'),
+              edition('2026-12-24','A股收评：三大指数收涨')]
+        html=pulse({'daily':data},data[-1],['沪指'],[])
+        self.assertIn('A 股行情 · 2 天 · 2 篇报道',html)
+        self.assertNotIn('公司年报',html)
+
+    def test_model_report_identifies_publisher(self):
+        import model_report,tempfile
+        with tempfile.TemporaryDirectory() as folder:
+            env=dict(WRITER_EVENTS=folder+'/events',MODEL_REPORT_KEY='a'*64,GITHUB_RUN_ID='123',GITHUB_RUN_ATTEMPT='1')
+            with patch.dict(os.environ,env),patch('model_report.request.build_opener') as opener:
+                model_report.record(dict(type='start',keys=[False,False]))
+                opener.return_value.open.return_value.__enter__.return_value.status=204
+                model_report.deliver()
+                req=opener.return_value.open.call_args.args[0]
+                self.assertIn('StriveZs-Publisher',req.get_header('User-agent'))
+                self.assertEqual(len(req.get_header('X-report-signature')),64)
+                self.assertNotIn(env['MODEL_REPORT_KEY'].encode(),req.data)
+
     def test_model_report_is_redacted(self):
         from urllib.error import HTTPError
         from providers import PRIMARY
