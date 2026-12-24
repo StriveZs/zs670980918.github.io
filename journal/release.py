@@ -51,7 +51,7 @@ class Links(HTMLParser):
         url=urlsplit(src)
         if url.scheme in ('http','https','mailto'):return
         target=(self.page.parent/unquote(url.path)).resolve() if url.path else self.page
-        if target==OUTPUT/'en':target=target/'index.html'
+        if target.is_dir():target=target/'index.html'
         if url.scheme or url.netloc or not target.is_relative_to(OUTPUT) or not target.is_file():
             raise ValueError(f'Broken link {src} in {self.page}')
         if url.fragment:self.fragments.append((target,unquote(url.fragment)))
@@ -124,6 +124,13 @@ def bundle():
     issues=json.loads((BASE/'issue-files.json').read_text())
     if not all(re.fullmatch(r'(ai|finance)-(daily|weekly|monthly)-\d{4}-\d{2}-\d{2}\.html',f) for f in issues):
         raise ValueError('Invalid issue path')
+    from fieldnotes import GUIDES
+    original_links={x[0]:'note-'+x[1]+'.html' for x in GUIDES}
+    translated={path:original_links[title] for path,title,_ in json.loads((BASE/'archive.json').read_text()) if title in original_links}
+    english=json.loads((BASE/'en-files.json').read_text())
+    fixed={'en/'+k+'.html' for k in ['ai','finance','briefs','lab','notes']+['lab-'+k for k in TOOLS]+['note-'+g[1] for g in GUIDES]}
+    if not fixed<=set(english)<=fixed|{'en/'+p for p in issues}:raise ValueError('Invalid English page list')
+    names+=english+['en/edition.js','en/tools.js','en/extras.js','shelf.js','full-briefs.js','full-notes.js','full-english.js']
     names+=issues+['reports.xml']+[f'{slug}-{period}.xml' for slug in ('ai','finance') for period in ('daily','weekly','monthly')]
     archived=json.loads((BASE/'brief-data/index.json').read_text())
     if not set(archived)<=set(issues):raise ValueError('Archive paths missing')
@@ -134,7 +141,7 @@ def bundle():
         names.append(name)
     # Copy only the validated image files referenced by the current issue set.
     photos=set()
-    for name in issues+['ai.html','finance.html','index.html','en/index.html']:
+    for name in issues+english+['ai.html','finance.html','index.html','en/index.html']:
         photos.update(re.findall(r'<img [^>]*src="(?:\.\./)?(article-images/[^"]+)"',(BASE/name).read_text(encoding='utf8')))
     registered={item['path'] for item in published_images().values()}
     if photos-registered:raise ValueError('Missing or invalid article image. Rebuild the pages.')
@@ -169,8 +176,16 @@ def bundle():
             page=page.replace('<a class="icp"', '<a href="../../../../index.html#visitors">访客地图</a>　<a class="icp"',1)
             page=page.replace('← 返回技术笔记</a>', '历史笔记</a><a href="../../../../notes.html">文章与笔记 →</a>',1)
             page=page.replace('</head>','<link rel="stylesheet" href="../../../../reader/reader.css"></head>',1)
-            page=page.replace('</body>','<script src="../../../../reader/reader.js?v=p1b"></script></body>',1)
+            page=page.replace('</body>','<script src="../../../../reader/reader.js?v=p2"></script></body>',1)
             page=page.replace('</body>', '<script src="../../../../visits.js?v=20261222"></script></body>')
+            page=page.replace('</header>','<a href="../../../../index.html#find">搜索</a></header>')
+            path=src.relative_to(BASE).as_posix().removesuffix('index.html')
+            if path in translated:
+                from english import alternatives
+                page=page.replace('</head>',alternatives(quote(path),translated[path])+'</head>')
+                page=page.replace('</header>',f'<a class="language" lang="en" href="../../../../en/{translated[path]}">EN</a></header>')
+            page=page.replace('style.css"','style.css?v=p2"')
+            page=page.replace('</body>','<script src="../../../../shelf.js?v=p2"></script></body>')
             dest.write_text(page,encoding='utf8')
         else:
             shutil.copyfile(src,dest)

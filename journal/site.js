@@ -6,7 +6,7 @@ const englishHome=document.documentElement.lang==='en';
 const basePath=englishHome?'../':'';
 const language=$('.language');
 if(language){
-  if(location.protocol==='file:'&&!englishHome)language.href='en/index.html';
+  if(location.protocol==='file:'&&!englishHome)language.href=language.href.replace(/en\/$/,'en/index.html');
   language.addEventListener('click',()=>persist('language',{code:englishHome?'zh':'en'}));
 }
 // Use the sibling preview only on a local copy of the site.
@@ -30,7 +30,7 @@ function persist(key,value) {
     if (!$('#temporary')) {
       const warning=document.createElement('p');
       warning.id='temporary';warning.setAttribute('role','status');
-      warning.textContent='浏览器禁止了本地存储，本次更改仅在当前页面有效。';
+      warning.textContent=englishHome?'Storage unavailable. Changes only last on this page.':'浏览器禁止了本地存储，本次更改仅在当前页面有效。';
       $('header').after(warning);
     }
   }
@@ -127,12 +127,12 @@ window.addEventListener('storage',e=>{if(e.key==='sz.favorites')refreshFavorites
 function updateStars(){
   for(const b of $$('.save-edition')){
     const saved=!!bookmarks[b.dataset.path];
-    b.textContent=saved?'★ 已收藏':'☆ 收藏本期';
+    b.textContent=englishHome?(saved?'★ Saved':'☆ Save issue'):(saved?'★ 已收藏':'☆ 收藏本期');
     b.setAttribute('aria-pressed',String(saved));
   }
   for(const b of $$('.save-news')){
     const saved=!!bookmarks[b.dataset.url];
-    b.textContent=saved?'★ 已收藏':'☆ 收藏';
+    b.textContent=englishHome?(saved?'★ Saved':'☆ Save'):(saved?'★ 已收藏':'☆ 收藏');
     b.setAttribute('aria-pressed',String(saved));
   }
 }
@@ -151,14 +151,19 @@ document.addEventListener('click',event=>{
   const row=b.closest('details,article'),url=b.dataset.url;
   if(bookmarks[url]) delete bookmarks[url];
   else {
-    const parent=row.closest('.dispatch'),issue=parent&&parent.querySelector('.save-edition');
+    const parent=row.closest('.dispatch,.en-issue'),issue=parent&&parent.querySelector('.save-edition');
     const link=issue&&row.id?issue.dataset.path+'#'+row.id:url;
     bookmarks[url]=[row.dataset.source,row.querySelector('strong').textContent,link,row.dataset.day,'',url];
   }
   persist('favorites',bookmarks);updateStars();
+  document.dispatchEvent(new Event('favorites-changed'));
 });
 updateStars();
 if(edition)edition.onchange();
+if($('.save-edition,.essay')||($('#notes')&&new URLSearchParams(location.search).has('id'))){
+  const helper=document.createElement('script');helper.src=basePath+'shelf.js?v=p2';
+  document.head.append(helper);
+}
 
 if ($('#szd-items')) {
   const container=$('#szd-items'),tags=$$('#szd-tags button'),hits=$('#hits'),more=$('#next-items');
@@ -201,7 +206,7 @@ if ($('#szd-items')) {
 }
 
 // One public projection per page, shared by the home shelf, catalogue and search.
-let noteRequest, noteRows=[], notesPending=false;
+let noteRequest, noteRows=[], notesPending=false, notesAvailable=false;
 function publishedNotes(){
   if(!noteRequest){
     notesPending=true;
@@ -219,7 +224,7 @@ function publishedNotes(){
         }));
       }finally{clearTimeout(timer)}
     })().catch(()=>null).then(rows=>{
-      notesPending=false;
+      notesPending=false;notesAvailable=!!rows;
       noteRows=(rows||[]).map(r=>['文章与笔记',r.title,r.url,r.date,r.category+' '+r.summary]);
       if(window.document&&finder.open)displayMatches();
       return rows;
@@ -228,68 +233,297 @@ function publishedNotes(){
   return noteRequest;
 }
 
-// Build the search index only when the user opens search.
+// Search public copies on this device. Never put a reader's query in a network request.
 const finder=$('#finder'), searchBox=$('#query');
-const scopeNames={'全部':'All','学术':'Research','AI 前沿':'AI','金融前沿':'Finance','夜间放映室':'Screen','文章与笔记':'Notes','实验室':'Lab','收藏':'Saved','简报档案':'Archive','友情链接':'Blogroll','站点':'Site','工具':'Tool'};
+const tr=(zh,en)=>englishHome?en:zh;
+const scopeNames={'全部':'All','学术':'Research','AI 前沿':'AI','金融前沿':'Finance','夜间放映室':'Screen','文章与笔记':'Notes','实验室':'Lab','收藏':'Saved','稍后读':'Read later','历史':'History','简报':'Briefing','简报档案':'Archive','友情链接':'Blogroll','站点':'Site','工具':'Tool'};
 const labelFor=key=>englishHome?(scopeNames[key]||key):key;
-let scope='全部', matchLimit=25, pending=false;
+const privateScopes={'收藏':'favorites','稍后读':'later','历史':'history'};
+const searchGroups=['全部','文章与笔记','AI 前沿','金融前沿','学术','实验室','夜间放映室'];
+let scope='全部', matchLimit=20, pending=false, inputTimer;
+const loadedText=new Set(),failedText=new Set(),publicBodies=new Map();
+let originalOffset=0,loadingBodies=false,missingBodies=false;
+const filters=element('div'),searchInfo=element('div'),libraryTools=element('div');
+filters.className='search-refine';searchInfo.className='search-status';libraryTools.className='library-tools';
+
+const switchView=element('button');
+switchView.className='library-mode';
+$('#quit').before(switchView);
+switchView.onclick=()=>find(privateScopes[scope]?'全部':'收藏');
+function dropdown(id,name,items){
+  const select=element('select');
+  select.id='search-'+id;select.setAttribute('aria-label',name);
+  for(const [value,text] of items)select.add(new Option(text,value));
+  select.onchange=()=>setScope(scope);
+  filters.append(select);
+  return select;
+}
+const kinds={'':tr('全部类型','All types'),note:tr('文章','Notes'),daily:tr('日报','Daily'),weekly:tr('周报','Weekly'),monthly:tr('月报','Monthly'),news:tr('快讯','News'),paper:tr('论文','Papers'),tool:tr('工具','Tools')};
+const searchKind=dropdown('kind',tr('内容类型','Type'),Object.entries(kinds));
+const searchYear=dropdown('year',tr('年份','Year'),[['',tr('所有年份','All years')]]);
+const searchLang=dropdown('lang',tr('内容语言','Language'),[['',tr('全部语言','All languages')],['zh','中文'],['en','English']]);
+const searchOrder=dropdown('order',tr('排序','Order'),[['',tr('相关度','Relevance')],['new',tr('最新优先','Newest')],['old',tr('最早优先','Oldest')]]);
+function resetFacets(){for(const s of filters.querySelectorAll('select'))s.value=''}
+const resetSearch=element('button',tr('重置','Reset'));
+resetSearch.onclick=()=>{resetFacets();searchBox.value='';setScope(privateScopes[scope]?scope:'全部');searchBox.focus()};
+filters.append(resetSearch);
+function typeFor(group,url){
+  const edition=url.match(/^(?:en\/)?(?:ai|finance)-(daily|weekly|monthly)-/);
+  if(edition)return edition[1];
+  if(group==='文章与笔记')return 'note';
+  if(group==='学术')return 'paper';
+  if(group==='实验室')return 'tool';
+  return url.startsWith('https://')?'news':'page';
+}
+function destination(url){
+  if(typeof url!=='string')return '';
+  if(/^https:\/\/[^\s]+$/i.test(url))return academicURL(url);
+  if(!/^(?:en\/)?(?:(?:ai|finance)-(daily|weekly|monthly)-\d{4}-\d{2}-\d{2}\.html(?:#story-\d+)?|briefs\.html|timeline\.html|notes\.html(?:\?id=[a-f0-9-]{36})?|note-[a-z-]+\.html|lab-[a-z]+\.html|friends\.html|research\.html#p-[\w-]+|20\d\d\/\d\d\/\d\d\/[^/?#\\]+\/index\.html)$/.test(url))return '';
+  return basePath+url;
+}
+function textAt(url){
+  if(url.startsWith('notes.html?id='))return publicBodies.get(url);
+  return (window.full_notes?.[url]||window.full_briefs?.[url]||window.full_english?.[url]);
+}
+function highlight(parent,value,terms){
+  if(!terms.length){parent.textContent=value;return}
+  const lower=value.toLowerCase();
+  let pos=0;
+  while(pos<value.length){
+    let at=value.length,word='';
+    for(const t of terms){
+      const i=lower.indexOf(t,pos);
+      if(i>=0&&i<at){at=i;word=t}
+    }
+    parent.append(document.createTextNode(value.slice(pos,at)));
+    if(!word)break;
+    parent.append(element('mark',value.slice(at,at+word.length)));
+    pos=at+word.length;
+  }
+}
+function loadPart(name){
+  if(window['full_'+name]||loadedText.has(name))return;
+  loadedText.add(name);
+  const s=element('script');
+  s.src=basePath+'full-'+name+'.js';
+  s.onload=()=>{loadedText.delete(name);if(finder.open)displayMatches()};
+  s.onerror=()=>{loadedText.delete(name);failedText.add(name);if(finder.open)displayMatches()};
+  document.head.append(s);
+}
+async function fetchOriginals(){
+  if(loadingBodies||!noteRows.length||originalOffset>=noteRows.length)return;
+  loadingBodies=true;
+  // Fetch at most four public articles per batch. No draft endpoint or data URIs.
+  const batch=noteRows.slice(originalOffset,originalOffset+4);
+  originalOffset+=batch.length;
+  await Promise.all(batch.map(async row=>{
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+    try{
+      const res=await fetch('/api/community/notes/'+row[2].split('=')[1],{cache:'no-store',redirect:'error',signal:controller.signal});
+      if(!res.ok)throw Error();
+      const doc=await res.json();
+      publicBodies.set(row[2],[doc.body.replace(/data:image\/[^;\s]+;base64,[a-zA-Z0-9+/=]+/gi,'').replace(/\s+/g,' ')]);
+    }catch{missingBodies=true}
+    finally{clearTimeout(timer)}
+  }));
+  loadingBodies=false;
+  if(finder.open)displayMatches();
+}
+function wantNotes(){
+  return !privateScopes[scope]&&['全部','文章与笔记'].includes(scope)&&['','note'].includes(searchKind.value)&&searchLang.value!=='en';
+}
+function requestText(){
+  if(!finder.open||!searchBox.value.trim()||privateScopes[scope])return;
+  if(wantNotes()){
+    loadPart('notes');
+    if(originalOffset===0)publishedNotes().then(()=>{if(wantNotes()&&finder.open&&searchBox.value.trim())fetchOriginals()});
+  }
+  const issues=['全部','AI 前沿','金融前沿'].includes(scope)&&['','daily','weekly','monthly'].includes(searchKind.value);
+  if(issues&&searchLang.value!=='en')loadPart('briefs');
+  if(searchLang.value!=='zh'&&(issues||['全部','文章与笔记'].includes(scope)))loadPart('english');
+}
+function removeSaved(key){
+  const name=privateScopes[scope],map=name==='favorites'?bookmarks:stored(name);
+  delete map[key];persist(name,map);updateStars();
+  document.dispatchEvent(new Event('favorites-changed'));
+  document.dispatchEvent(new Event('shelf-change'));displayMatches();
+}
+function librarySettings(){
+  libraryTools.textContent='';
+  if(!privateScopes[scope])return;
+  libraryTools.append(element('small',tr('仅保存在此浏览器','On this browser only')));
+  if(scope!=='历史')return;
+  const options=stored('preferences');
+  const pause=element('button',options.pauseHistory?tr('恢复记录','Resume history'):tr('暂停记录','Pause history'));
+  pause.onclick=()=>{
+    options.pauseHistory=!options.pauseHistory;persist('preferences',options);
+    if(!options.pauseHistory)document.dispatchEvent(new Event('history-resume'));
+    librarySettings();
+  };
+  const clear=element('button',tr('清空历史','Clear history'));
+  clear.onclick=()=>{
+    if(!confirm(tr('清空此浏览器的阅读历史？收藏和稍后读会保留。','Clear history on this browser? Saved items and your reading list will stay.')))return;
+    persist('history',{});displayMatches();
+  };
+  libraryTools.append(pause,clear);
+}
 function displayMatches(){
-  const term=searchBox.value.trim().toLowerCase().split(/\s+/);
-  const rows=scope==='收藏'?Object.values(bookmarks).reverse():noteRows.concat(window.siteIndex||[]);
-  const results=rows.filter(r=>(scope==='全部'||scope==='收藏'||scope===r[0])&&term.every(t=>(labelFor(r[0])+' '+r[0]+' '+r[1]+' '+r[3]+' '+r[4]).toLowerCase().includes(t)));
+  const personal=privateScopes[scope];
+  const terms=[...new Set(searchBox.value.trim().toLowerCase().split(/\s+/).filter(Boolean))];
+  const rows=personal?Object.values(personal==='favorites'?bookmarks:stored(personal)).reverse():noteRows.concat(window.siteIndex||[]);
+  const results=[],years=new Set();
+  for(const row of rows){
+    if(!Array.isArray(row))continue;
+    const [group,title,url,when='',info='',,alias='']=row;
+    if(typeof title!=='string'||typeof when!=='string'||!destination(url))continue;
+    if(!personal&&scope!=='全部'&&scope!==group)continue;
+    const kind=typeFor(group,url);
+    const lang=url.startsWith('en/')||group==='学术'||(url.startsWith('https://')&&!/[一-龥]/.test(title))?'en':'zh';
+    if(!personal&&((searchKind.value&&searchKind.value!==kind)||(searchLang.value&&lang!==searchLang.value)))continue;
+    const year=when.match(/^\d{4}/)?.[0];
+    if(year)years.add(year);
+    if(!personal&&searchYear.value&&searchYear.value!==year)continue;
+    const meta=[title,alias,group,scopeNames[group],when,info,kinds[kind]].join(' ').toLowerCase();
+    const missing=terms.filter(t=>!meta.includes(t));
+    let copy=info,anchor='',score=!personal&&lang===(englishHome?'en':'zh')?2:0;
+    if(!personal&&terms.length){
+      const text=textAt(url);
+      let best=0;
+      if(text){
+        const found=new Set();
+        for(const [key,part] of Object.entries(text)){
+          const lower=part.toLowerCase();
+          let n=0;
+          for(const t of terms)if(lower.includes(t)){found.add(t);n+=missing.includes(t)?3:1}
+          if(n>best){best=n;copy=part;anchor=key.startsWith('story-')?'#'+key:''}
+        }
+        if(missing.some(t=>!found.has(t)))continue;
+      }else if(missing.length)continue;
+      score+=terms.reduce((a,t)=>a+(title.toLowerCase().includes(t)?12:meta.includes(t)?3:1),0);
+    }else if(missing.length)continue;
+    results.push({row,lang,score,copy,anchor});
+  }
+  if(!personal){
+    const chosen=searchYear.value;
+    if(chosen)years.add(chosen);
+    if([...years].sort().join()!==searchYear.dataset.values){
+      searchYear.dataset.values=[...years].sort().join();
+      searchYear.length=1;
+      for(const year of [...years].sort().reverse())searchYear.add(new Option(year,year));
+      searchYear.value=chosen;
+    }
+    const order=searchOrder.value;
+    results.sort((a,b)=>{
+      if(!order&&a.score!==b.score)return b.score-a.score;
+      const ad=a.row[3],bd=b.row[3];
+      if(!/^\d/.test(ad)||!/^\d/.test(bd))return Number(/^\d/.test(bd))-Number(/^\d/.test(ad));
+      return (order==='old'?1:-1)*ad.localeCompare(bd);
+    });
+  }
   const list=$('#matches');
   list.textContent='';
-  if(!results.length)list.textContent=englishHome?(pending||notesPending?'Loading…':'No matches'):scope==='收藏'?'没有符合条件的收藏':pending||notesPending?'正在载入…':'没有匹配结果';
-  for(const [group,title,url,when,,key] of results.slice(0,matchLimit)){
-    const row=document.createElement('div'), a=document.createElement('a'), by=document.createElement('small');
+  const busy=!personal&&(pending||notesPending||loadingBodies||loadedText.size);
+  searchInfo.textContent=results.length+tr(' 条结果',' results')+(busy?tr(' · 正在检索…',' · Searching…'):'');
+  if(!personal&&(missingBodies||failedText.size||(wantNotes()&&noteRequest&&!notesPending&&!notesAvailable)))searchInfo.append(tr(' · 部分正文不可用',' · Some text unavailable'));
+  if(terms.length&&wantNotes()&&!loadingBodies&&originalOffset>0&&originalOffset<noteRows.length){
+    const next=element('button',tr('继续检索原创正文','Scan more notes'));
+    next.onclick=fetchOriginals;searchInfo.append(next);
+  }
+  if(!results.length&&!busy){
+    const message=personal&&!terms.length?({
+      '收藏':tr('还没有收藏。打开文章或简报，点击 ☆ 收藏。','Open a note or briefing and select Save.'),
+      '稍后读':tr('在文章或简报上选择「稍后读」，就能在这里找到它。','Choose Read later on an article or issue to add it here.'),
+      '历史':tr('阅读过的文章和简报会保留最近 100 条。','Your last 100 reads will appear here.')
+    })[scope]:tr('没有匹配结果，试试更短的关键词或重置筛选。','No matches. Try fewer words or reset filters.');
+    list.append(element('p',message));
+  }
+  for(const {row,lang,copy,anchor} of results.slice(0,matchLimit)){
+    const [group,title,url,when,,key,percent,stamp]=row;
+    const line=element('div'),a=element('a'),by=element('small'),headline=element('strong');
     const external=url.startsWith('https://');
-    if(!external&&!/^((ai|finance)-(daily|weekly|monthly)-\d{4}-\d{2}-\d{2}\.html(?:#story-\d+)?|briefs\.html|timeline\.html|notes\.html(?:\?id=[a-f0-9-]{36})?|lab-[a-z]+\.html|friends\.html|research\.html#p-[\w-]+|20\d\d\/\d\d\/\d\d\/[^/]+\/index\.html)$/.test(url)) continue;
-    a.href=external?academicURL(url):basePath+url;
+    a.href=destination(url)+anchor;
     if(external){a.target='_blank';a.rel='noopener noreferrer'}
-    by.textContent=labelFor(group)+' · '+labelFor(when)+(englishHome&&!external?' · In Chinese':'');
-    a.append(by,document.createTextNode(title+(external?' ↗':'')));
-    a.onclick=()=>finder.close();
-    row.append(a);
-    if(scope==='收藏'){
-      const remove=document.createElement('button');remove.textContent=englishHome?'Remove':'移除';
-      remove.onclick=()=>{delete bookmarks[key||url];persist('favorites',bookmarks);updateStars();displayMatches();document.dispatchEvent(new Event('favorites-changed'))};
-      row.append(remove);
+    by.textContent=labelFor(group)+' · '+labelFor(when)+(lang==='en'?' · EN':englishHome?' · 中文':'');
+    if(scope==='历史'&&stamp)by.textContent=new Date(stamp).toLocaleDateString(englishHome?'en-US':'zh-CN')+' · '+percent+'%';
+    highlight(headline,((englishHome&&!personal&&row[6])||title)+(external?' ↗':''),terms);
+    a.append(by,headline);
+    if(!personal&&terms.length&&copy){
+      const lower=copy.toLowerCase(),word=terms.find(t=>lower.includes(t));
+      if(word){
+        const start=Math.max(0,lower.indexOf(word)-32),excerpt=element('span');
+        highlight(excerpt,(start?'…':'')+copy.slice(start,start+126)+(copy.length>start+126?'…':''),terms);
+        a.append(excerpt);
+      }
     }
-    list.append(row);
+    a.onclick=()=>finder.close();line.append(a);
+    if(personal){
+      const remove=element('button',tr('移除','Remove'));
+      remove.onclick=()=>removeSaved(key||url);line.append(remove);
+    }
+    list.append(line);
   }
   if(results.length>matchLimit){
-    const more=document.createElement('button');more.textContent=englishHome?'Show more ↓':'显示更多 ↓';
-    more.onclick=()=>{matchLimit+=25;displayMatches()};
-    list.append(more);
+    const more=element('button',tr('显示更多 ↓','Show more ↓'));
+    more.onclick=()=>{matchLimit+=20;displayMatches()};list.append(more);
   }
 }
 function setScope(next) {
-  scope=next;matchLimit=25;
-  if(scope==='全部'||scope==='文章与笔记')publishedNotes();
-  $$('#scope button').forEach(b=>b.setAttribute('aria-pressed',String(labelFor(scope)===b.textContent)));
-  if(scope!=='收藏'&&!window.siteIndex&&!pending){
+  scope=next;matchLimit=20;
+  const personal=!!privateScopes[scope];
+  filters.hidden=personal;libraryTools.hidden=!personal;
+  switchView.textContent=personal?tr('搜索全站','Search site'):tr('我的阅读','My library');
+  searchBox.placeholder=personal?tr('筛选我的阅读…','Filter my library…'):tr('搜索标题、正文、代码…','Search titles, text and code…');
+  for(const b of $$('#scope button')){
+    b.hidden=personal!==!!privateScopes[b.dataset.group];
+    b.setAttribute('aria-pressed',String(scope===b.dataset.group));
+  }
+  librarySettings();
+  if(wantNotes())publishedNotes();
+  if(!personal&&!window.siteIndex&&!pending){
     pending=true;
-    const script=document.createElement('script');script.src=basePath+'search-index.js';
+    const script=element('script');script.src=basePath+'search-index.js?v=p2';
     script.onload=()=>{pending=false;displayMatches()};
-    script.onerror=()=>{pending=false;$('#matches').textContent=englishHome?'Search is unavailable. Please try again.':'索引载入失败，请重新打开搜索。'};
+    script.onerror=()=>{pending=false;$('#matches').textContent=tr('索引载入失败，请重新打开搜索。','Search unavailable. Please try again.')};
     document.head.append(script);
   }
-  displayMatches();$('#matches').scrollTop=0;
+  requestText();displayMatches();$('#matches').scrollTop=0;
 }
-for(const name of ['全部','学术','AI 前沿','金融前沿','夜间放映室','文章与笔记','实验室','收藏']){
-  const b=document.createElement('button');b.textContent=labelFor(name);
-  b.onclick=()=>setScope(name);$('#scope').append(b);
+for(const name of [...searchGroups,...Object.keys(privateScopes)]){
+  const b=element('button',labelFor(name));b.dataset.group=name;
+  b.onclick=()=>{searchKind.value='';setScope(name)};$('#scope').append(b);
 }
 function find(group='全部'){
+  clearTimeout(inputTimer);
+  if(!filters.isConnected)$('#scope').after(filters,libraryTools,searchInfo);
   if(!finder.open)finder.showModal();
-  searchBox.value='';setScope(group);searchBox.focus();
+  searchBox.value='';resetFacets();failedText.clear();setScope(group);searchBox.focus();
 }
 $('#find').onclick=()=>find();
 $('#saved').onclick=()=>find('收藏');
+$('#saved').title=tr('我的阅读','My library');
+$('#saved').setAttribute('aria-label',$('#saved').title);
 $('#quit').onclick=()=>finder.close();
-searchBox.oninput=()=>setScope(scope);
+searchBox.maxLength=180;
+searchBox.oninput=()=>{
+  clearTimeout(inputTimer);
+  // Show metadata matches immediately. Debounce scans of the larger body indexes.
+  if(!window.full_notes&&!window.full_briefs&&!window.full_english)displayMatches();
+  inputTimer=setTimeout(()=>setScope(scope),140);
+};
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();find()}
+});
+if(location.hash==='#library')find('稍后读');
+if(location.hash==='#find')find();
+addEventListener('storage',e=>{
+  if(['sz.history','sz.later','sz.preferences'].includes(e.key)){
+    memory.delete(e.key.slice(3));
+    if(finder.open){displayMatches();librarySettings()}
+  }
+});
+document.addEventListener('shelf-change',()=>{
+  for(const k of ['later','history'])memory.delete(k);
+  if(finder.open)displayMatches();
 });
 
 for(const picker of $$('.issue-picker')) picker.onchange=()=>{
@@ -355,7 +589,7 @@ if ($('#hero-search')) {
   }
   switcher('period',p=>{
     $$('.pair').forEach(row=>row.hidden=row.dataset.pair!==p);
-    $('#briefs .archive-link').href=basePath+'briefs.html?period='+p;
+    $('#briefs .archive-link').href='briefs.html?period='+p;
   });
   const stories=$$('.story'), reading=$('#reading');
   function selectStories(mode){
@@ -375,7 +609,7 @@ if ($('#hero-search')) {
   switcher('mode',selectStories);
   if($('#shuffle'))$('#shuffle').onclick=()=>selectStories('random');
   for(const b of $$('.keywords button'))b.onclick=()=>{
-    find('文章与笔记');searchBox.value=b.dataset.tag;displayMatches();
+    find('文章与笔记');searchBox.value=b.dataset.tag;setScope('文章与笔记');
   };
 }
 

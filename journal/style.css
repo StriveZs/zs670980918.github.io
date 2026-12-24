@@ -1074,14 +1074,15 @@ dialog.note-zoom button{display:block;margin:0 0 6px auto;padding:7px 14px;backg
  #szd.english .brand{font-size:16px;letter-spacing:-.04em}
 }
 @container(max-width:370px){
- #szd .actions #saved{display:none}
+ #szd .actions #saved{width:31px}
  #szd .menu-ready .brand{font-size:14px;gap:4px}
  #szd .menu-ready .brand img{width:24px;height:24px}
  #szd .actions>*,#szd .actions #find{width:31px}
  #szd .menu-ready #menu-toggle{width:32px}
 }
-@container(max-width:306px){
- #szd .actions #find{display:none}
+@container(max-width:341px){
+ #szd .menu-ready .brand{font-size:0;gap:3px}
+ #szd .menu-ready .brand:after{content:"StriveZs";font-size:16px}
  #szd.english header nav a{font-size:11px}
 }
 
@@ -1094,3 +1095,78 @@ dialog.note-zoom button{display:block;margin:0 0 6px auto;padding:7px 14px;backg
 #szd .issue-body .follow-thread h3{font-size:18px;margin:0 0 10px;padding:0;border:0}
 #szd .follow-thread a{display:flex;align-items:baseline;gap:16px;font-size:15px;line-height:1.65;padding:8px 0}
 #szd .follow-thread time{font:600 13px var(--mono);color:var(--accent);flex:none}
+
+/* Reading editions and bilingual catalogue */
+#szd.journal-en .cover .caption p{max-width:490px}
+#szd.journal-en .cover{min-height:180px}
+#szd.journal-en .cover h1{line-height:1.08;margin-bottom:12px}
+#szd .essay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+#szd .essay-card{display:block;text-decoration:none;color:var(--ink);padding:26px 4px;border-bottom:1px solid var(--line)}
+#szd .essay-card small,#szd .en-copy small,#szd .en-row em{color:var(--accent);font:600 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+#szd .essay-card h3,#szd .en-copy h2{font:600 clamp(21px,2.45cqw,29px)/1.16 Georgia,serif;letter-spacing:-.025em;margin:10px 0}
+#szd .essay-card p,#szd .essay-head p{color:var(--mut);margin:0;font:16px/1.6 system-ui}
+#szd .essay-card:hover h3,#szd .en-row:hover strong{color:var(--accent)}
+#szd .essay-head{max-width:780px;padding:38px 0 22px}
+#szd .essay-head h1{color:var(--ink);font:600 clamp(34px,5.25cqw,56px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:17px 0}
+#szd .essay-head p{font-size:18px}
+#szd .essay-info,#szd .en-tools,#szd .en-links,#szd .shelf-actions,#szd .en-filter{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+#szd .essay-info{border-top:1px solid var(--line);padding-top:14px}
+#szd .essay code:not(pre code),#szd .en-row time{font:13px/1.6 var(--mono);color:var(--mut)}
+#szd .en-filter,#szd .en-tools{margin:24px 0 16px}
+#szd .en-filter input{flex:1;min-width:160px}
+#szd .en-row{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:12px;align-items:center;padding:18px 4px;border-top:1px solid var(--line);font-size:16px;text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+#szd .en-row em{display:block;margin-bottom:5px}
+#szd .en-row small{color:var(--mut)}
+#szd .en-more{display:block;margin:18px auto 36px;color:var(--accent);font-weight:600}
+#szd .en-columns{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:7%;border-top:1px solid var(--ink)}
+#szd .en-columns aside{align-self:start;position:sticky;top:30px;margin-top:28px;max-height:74vh;overflow:auto;border-left:1px solid var(--line);padding-left:20px}
+#szd .en-columns aside a{display:block;font-size:13px;margin-top:11px;text-decoration:none;overflow-wrap:anywhere}
+#szd .en-copy article{padding:28px 0;border-bottom:1px solid var(--line);scroll-margin-top:32px;overflow-wrap:anywhere}
+#szd .en-copy article:first-child h2{font-size:clamp(27px,3.1cqw,38px)}
+#szd .en-copy img{width:100%;max-height:360px;object-fit:contain;border-radius:12px;background:var(--soft);margin:12px 0}
+#szd .en-copy p{font-size:17px;line-height:1.75}
+#szd .en-links,#szd .en-ends{margin-top:20px}
+#szd .en-links a,#szd .en-tools a,#szd .shelf-actions a{font-weight:550;text-decoration:none}
+#szd .shelf-actions{gap:7px 12px}
+#szd .shelf-actions small:empty{display:none}
+#szd .reading-layout + .shelf-actions,#szd .essay-info + .shelf-actions,#szd .note-reader>.shelf-actions,#szd.reader .shelf-actions{margin:15px 0}
+#szd .shelf-actions button{padding:5px 10px;border:1px solid var(--line);border-radius:8px;white-space:nowrap}
+#szd .shelf-actions button[aria-pressed=true]{color:var(--accent);background:var(--soft)}
+#szd .shelf-actions button:hover{border-color:var(--accent)}
+#szd #finder{width:min(760px,94vw);padding-top:19px;max-height:88dvh}
+#szd #finder .bar{gap:14px}
+#szd #finder .library-mode,#szd .library-tools button,#szd .search-status button{color:var(--accent);font-weight:600}
+#szd .search-refine,#szd .library-tools,#szd .search-status{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;font-size:13px}
+#szd .search-refine select{padding:6px 8px;min-width:0;flex:1}
+#szd .library-tools small{margin-right:auto;font-size:13px;color:var(--mut)}
+#szd .search-status{font:12px/1.5 var(--mono);color:var(--mut);margin:16px 0 8px}
+#szd #matches a{text-decoration:none;min-width:0;padding:15px 2px}
+#szd #matches a:hover strong{color:var(--accent)}
+#szd #matches strong{font-size:16px;line-height:1.45}
+#szd #matches span{display:block;margin-top:5px;font-size:13px;line-height:1.65;color:var(--mut)}
+#szd #matches mark{color:inherit;background:light-dark(#ffebba,#704c1b);border-radius:3px}
+#szd #matches>p{margin:28px auto;font-size:14px;text-align:center;color:var(--mut)}
+#szd #matches>button{display:block;margin:12px auto;color:var(--accent)}
+#szd #matches{overscroll-behavior:contain;max-height:min(52vh,520px)}
+#szd.journal-en .tool-cards h3{line-height:1.25}
+@media(max-width:760px){
+ #szd .essay-grid,#szd .en-columns{display:block}
+ #szd .en-columns aside{display:none}
+ #szd .essay-card{padding:20px 2px}
+ #szd .en-row{grid-template-columns:1fr auto;gap:4px}
+ #szd .en-row strong{grid-row:2;grid-column:span 2}
+ #szd .en-filter{gap:8px}
+ #szd .en-filter input{flex-basis:100%;min-width:0}
+ #szd .en-filter select{max-width:100%}
+ #szd.journal-en .cover .caption p{max-width:100%;font-size:14px}
+ #szd.journal-en .cover{min-height:150px}
+ #szd #finder{padding:14px;max-width:96vw}
+ #szd #finder .bar{gap:9px;font-size:12px}
+ #szd .search-refine{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
+ #szd .search-refine button{grid-column:3;grid-row:1/3}
+ #szd #scope{margin:9px 0;gap:3px}
+ #szd #scope button{font-size:12px;padding:5px}
+ #szd #matches{max-height:42dvh}
+ #szd .library-tools{gap:7px}
+ #szd .shelf-actions{gap:7px;font-size:12px}
+}

@@ -59,7 +59,7 @@ def rss(key,title,items,filename='',limit=60):
         ET.SubElement(item,'pubDate').text=format_datetime(date)
     ET.ElementTree(root).write(BASE/(filename or ('rss.xml' if key=='index' else key+'.xml')),encoding='utf-8',xml_declaration=True)
 
-def export(groups, papers, posts, pages, issues):
+def export(groups, papers, posts, pages, issues, english_paths):
     from knowledge import topic
     results=issues.copy()
     results.extend([['AI 前沿','AI 技术演进时间轴','timeline.html','站点','机构 技术方向 模型 论文 开源项目'],['文章与笔记','文章与笔记 · 原创与历史归档','notes.html','站点','研究手记 论文精读 工程实践 博士随笔']])
@@ -76,15 +76,18 @@ def export(groups, papers, posts, pages, issues):
     for i,(slug,name) in SECTIONS.items():
         rss(slug,name,groups[i])
         combined.extend(groups[i])
-        for kind,source,title,date,_,url in groups[i]:
-            results.append([name,title,validate(url),date,source+' '+kind])
+        for kind,source,title,date,copy,url in groups[i]:
+            results.append([name,title,validate(url),date,source+' '+kind+' '+copy])
     rss('index','综合订阅',sorted(combined,key=lambda r:r[3],reverse=True))
     urls=[key+'.html' if key!='index' else '' for key,*_ in pages if key!='research']
     urls.append('en/')
+    urls.extend(english_paths)
     urls.extend(row[2] for row in issues)
     for path,title,tags in posts:
         urls.append(quote(path))
         results.append(['文章与笔记',title,quote(path)+'index.html',path[:10].replace('/','-'),'历史笔记 技术笔记 '+topic(title,tags)+' '+' '.join(tags)])
+    from discovery import index
+    index(results,posts,issues,english_paths)
     (BASE/'search-index.js').write_text('window.siteIndex='+json.dumps(results,ensure_ascii=False)+';\n',encoding='utf-8')
     sitemap=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for url in urls:

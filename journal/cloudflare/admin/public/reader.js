@@ -1,6 +1,7 @@
 (function(){
  'use strict'
  const base=new URL('.',document.currentScript?.src||document.baseURI)
+ const en=document.documentElement.lang==='en'
  const libs={}
  function library(name,key){
   if(window[key])return Promise.resolve(window[key])
@@ -93,12 +94,12 @@
    const src=pre.textContent
    const lang=langFor(src,pre.querySelector('code'))
    const frame=node('div','code-frame'),bar=node('div','code-label')
-   const copy=node('button','copy-source','复制代码')
+   const copy=node('button','copy-source',(en?'Copy code':'复制代码'))
    copy.type='button'
    copy.onclick=async()=>{
-    try{await navigator.clipboard.writeText(src);copy.textContent='已复制'}
-    catch{const selection=getSelection();selection.removeAllRanges();selection.selectAllChildren(pre);copy.textContent='已选中，请复制'}
-    setTimeout(()=>copy.textContent='复制代码',1800)
+    try{await navigator.clipboard.writeText(src);copy.textContent=(en?'Copied':'已复制')}
+    catch{const selection=getSelection();selection.removeAllRanges();selection.selectAllChildren(pre);copy.textContent=(en?'Selected. Copy now':'已选中，请复制')}
+    setTimeout(()=>copy.textContent=(en?'Copy code':'复制代码'),1800)
    }
    bar.append(node('span','',({cpp:'C++',js:'JavaScript',javascript:'JavaScript',py:'Python',python:'Python'})[lang]||lang.toUpperCase()||'TEXT'),copy)
    const fig=pre.closest('figure')
@@ -132,12 +133,12 @@
   }
   const headings=[...root.querySelectorAll('h1,h2,h3,h4')].filter(h=>h.textContent.trim())
   const shell=node('div','reading-layout'),rail=node('aside','chapter-rail')
-  const panel=node('details','chapter-index'),toggle=node('summary','','目录')
+  const panel=node('details','chapter-index'),toggle=node('summary','',(en?'Contents':'目录'))
   const list=node('div','chapter-links')
-  const meter=node('progress','reading-meter');meter.max=100;meter.value=0;meter.setAttribute('aria-label','阅读进度')
+  const meter=node('progress','reading-meter');meter.max=100;meter.value=0;meter.setAttribute('aria-label',(en?'Reading progress':'阅读进度'))
   const stats=node('div','reading-stats'),percent=node('span','','0%')
-  stats.append(node('span','','约 '+minutes+' 分钟'),percent)
-  const top=node('a','reading-top','返回开头 ↑');top.href='#main'
+  stats.append(node('span','',en?minutes+' min read':'约 '+minutes+' 分钟'),percent)
+  const top=node('a','reading-top',(en?'Back to top ↑':'返回开头 ↑'));top.href='#main'
   const baseLevel=Math.min(...headings.map(h=>Number(h.tagName[1])))
   const links=headings.map((h,i)=>{
    h.id=h.id||'part-'+(i+1)
@@ -148,7 +149,7 @@
    return a
   })
   panel.append(toggle,list);panel.hidden=!headings.length
-  rail.setAttribute('aria-label','文章导航')
+  rail.setAttribute('aria-label',(en?'Article navigation':'文章导航'))
   rail.append(stats,meter,panel,top)
   root.replaceWith(shell);shell.append(root,rail)
   const wide=matchMedia('(min-width: 1000px)')

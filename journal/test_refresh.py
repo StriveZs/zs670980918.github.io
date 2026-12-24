@@ -54,6 +54,54 @@ class CatchupTests(unittest.TestCase):
             self.assertTrue(catchup.check())
 
 
+class InternationalReading(unittest.TestCase):
+    def test_english_edition_links_and_guides(self):
+        from fieldnotes import GUIDES
+        from lab import TOOLS
+        files=set(json.loads((BASE/'en-files.json').read_text()))
+        for tool in TOOLS:
+            path='en/lab-'+tool+'.html'
+            self.assertIn(path,files)
+            self.assertIn('Runs in your browser',(BASE/path).read_text())
+        for original,slug,*_ in GUIDES:
+            page=(BASE/'en'/('note-'+slug+'.html')).read_text()
+            self.assertIn('Chinese original',page)
+            self.assertIn('hreflang="zh-CN"',page)
+            self.assertIn('class="prose essay"',page)
+        for page in files:
+            self.assertIn('<html lang="en">',(BASE/page).read_text())
+        self.assertIn('href="notes.html"',(BASE/'en/index.html').read_text())
+
+    def test_search_body_indexes(self):
+        def index(group):
+            data=(BASE/('full-'+group+'.js')).read_text()
+            return json.loads(data.removeprefix('window.full_'+group+'=').strip().removesuffix(';'))
+        notes=index('notes')
+        self.assertEqual(len(notes),len(json.loads((BASE/'archive.json').read_text())))
+        self.assertTrue(any('先验概率' in text for body in notes.values() for text in body))
+        self.assertIn('coin',' '.join(index('english')['en/note-maximum-likelihood.html']))
+        briefs=index('briefs')
+        self.assertEqual(set(briefs),set(json.loads((BASE/'issue-files.json').read_text())))
+        for key,parts in briefs.items():
+            page=(BASE/key).read_text()
+            self.assertIn('story-0',parts)
+            for anchor in parts:
+                if anchor:self.assertIn('id="'+anchor+'"',page)
+
+    def test_english_sources_remain_in_period(self):
+        from english import select_editions
+        row=['kind','Source','A local research release','2026-12-20 12:00','An English summary.','https://example.org/a']
+        zh=['类别','来源','中文标题','2026-12-20 13:00','正文','https://example.org/b']
+        issue=dict(path='ai-daily-2026-12-20.html',closed=True,rows=[zh],texts={zh[-1]:[zh[2],zh[4]]})
+        def items():
+            return select_editions({2:{'daily':[issue]}},{'news':{2:[row]}})[2]
+        self.assertEqual(items(),{})
+        issue['closed']=False
+        self.assertEqual(items()['daily'][0]['rows'][0][1],row[2])
+        row[3]='2026-12-20 21:00'
+        self.assertEqual(items(),{})
+
+
 class ReaderUpdates(unittest.TestCase):
     def test_photo_ranking_uses_subject_and_visible_context(self):
         from article_photos import candidates
