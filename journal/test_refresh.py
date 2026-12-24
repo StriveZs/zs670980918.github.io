@@ -34,6 +34,20 @@ class CatchupTests(unittest.TestCase):
         self.assertTrue(reason(after, t+timedelta(hours=3), titles[1:]))
         self.assertTrue(reason(t+timedelta(days=1), t+timedelta(hours=23), titles))
 
+    def test_fresh_archive_client_skips_duplicate_release(self):
+        import catchup
+        from datetime import datetime, timezone, timedelta
+        from email.utils import format_datetime
+        from io import BytesIO
+        now = datetime.now(timezone.utc)
+        deadline = (now - timedelta(hours=13)).date()
+        files = [f'{name}-daily-{deadline}.html' for name in ('ai', 'finance')]
+        response = BytesIO(json.dumps(files).encode())
+        response.headers = {'Last-Modified': format_datetime(now, usegmt=True)}
+        with patch('catchup.urllib.request.urlopen', return_value=response) as fetch:
+            self.assertFalse(catchup.check())
+            self.assertTrue(fetch.call_args.args[0].get_header('User-agent').startswith('StriveZs-Archive/'))
+
     def test_unknown_publication_gets_a_normal_checked_build(self):
         import catchup
         with patch('catchup.urllib.request.urlopen', side_effect=TimeoutError()):

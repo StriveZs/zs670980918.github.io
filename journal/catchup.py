@@ -26,7 +26,11 @@ def reason(now, modified, files):
 
 
 def check():
-    request = urllib.request.Request(INDEX, headers={'Cache-Control': 'no-cache'})
+    # Use the same identifiable client as the archive restore step.
+    request = urllib.request.Request(INDEX, headers={
+        'User-Agent': 'StriveZs-Archive/1.0 (+https://strivezs.com/)',
+        'Cache-Control': 'no-cache',
+    })
     try:
         with urllib.request.urlopen(request, timeout=15) as response:
             stamp = parsedate_to_datetime(response.headers.get('Last-Modified', ''))
