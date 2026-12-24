@@ -1,5 +1,11 @@
 name: StriveZs updates
 on:
+  workflow_call:
+    secrets:
+      GEMINI_API_KEY:
+        required: false
+      OPENROUTER_API_KEY:
+        required: false
   workflow_dispatch:
     inputs:
       verify_only:

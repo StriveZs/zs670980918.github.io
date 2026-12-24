@@ -6,7 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 ALLOWED = {'CNAME', '.gitattributes', '.gitignore', 'README.md',
-           'check_source.py', '.github/workflows/strivezs.yml'}
+           'check_source.py', '.github/workflows/strivezs.yml',
+           '.github/workflows/catchup.yml'}
 UNSAFE = re.compile(
     r'(^|/)(node_modules|\.wrangler|\.env[^/]*|\.dev\.vars[^/]*|db\.json|_config\.yml|'
     r'wrangler\.jsonc?|[^/]+\.(?:log|zip|bundle|key|pem|p12|sqlite3?|bak|xml))($|/)', re.I)

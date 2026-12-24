@@ -102,7 +102,7 @@ test('verify is bound to host and action, missing token never enqueues',async()=
   env.FORM_LIMIT=env.READ_LIMIT=env.VISIT_LIMIT={limit:async()=>({success:false})}
   for(const [path,body] of [['visit',{}],['stats'],['apply',valid]])assert.equal((await call(path,body)).status,429)
 })
-import {monitor,readState} from './monitor.mjs'
+import {monitor,readState,publication,detect} from './monitor.mjs'
 test('encrypted Turnstile pair exposes only the site key and fails closed on a bad pair',async()=>{
   const {call,env,messages}=setup()
   const site='0x'+'A'.repeat(22),secret='0x'+'B'.repeat(33)
@@ -163,7 +163,9 @@ test('Workers-compatible requests, published manifest and successful checks',asy
     assert.equal(fallback.job.source,'pages')
     assert.deepEqual(fallback.errors,[])
     await monitor(env,()=>{},now+5*3600000)
-    assert.ok((await readState(env.DB,'health')).errors.some(x=>x.includes('四小时')))
+    assert.deepEqual((await readState(env.DB,'health')).errors,[])
+    await monitor(env,()=>{},now+10*3600000)
+    assert.ok((await readState(env.DB,'health')).errors.some(x=>x.includes('10 小时')))
     assert.equal(await verify({TURNSTILE_SITE:'sample',TURNSTILE_SECRET:'mock'},'ok',async()=>new Response(null,{status:302})),false)
   }finally{globalThis.fetch=original}
 })
@@ -205,4 +207,51 @@ test('Published HTML and sitemap exclude drafts, survive hostile Markdown and fo
  env.READ_LIMIT={limit:()=>({success:false})}
  assert.equal((await call(path)).status,429)
  assert.equal((await call('/sitemap-notes.xml')).status,429)
+})
+
+test('publication signal distinguishes failure, stale schedule, skipped backup and recovery',()=>{
+ const now=Date.parse('2026-12-23T20:17:08.909Z')
+ const before={at:'2026-12-23T14:56:54Z',status:'success'}
+ const latest={at:'2026-12-23T19:22:00Z',status:'failure',id:412}
+ const ok={web:true,academic:true,missing:0}
+ const issues=(job)=>detect({...ok,job},now)
+ assert.deepEqual(issues(publication(before,null,now)),[])
+ assert.deepEqual(issues(publication(null,before,now)),[])
+ assert.equal(publication(null,null,now,{...latest,status:'success'}),null)
+ assert.equal(publication({at:'invalid',status:'success'},null,now),null)
+ assert.deepEqual(issues(publication(latest,before,now)),['主站定时发布任务失败'])
+ assert.deepEqual(issues(publication(before,before,now,latest)),['主站定时发布任务失败'])
+ assert.deepEqual(issues(publication(latest,{at:'2026-12-23T20:04:00Z'},now)),[])
+ assert.deepEqual(detect({...ok,job:before,dailyLag:true},now),['最近一期日报未按预期出刊'])
+})
+test('replay December alert, prolonged delay, suppression and independent real failures',async t=>{
+ const {db,env}=setup(),out=[]
+ env.BRIEFS=env.DB;env.ALERTS='on'
+ const files=['ai-daily-2026-12-23.html','finance-daily-2026-12-23.html']
+ db.exec("CREATE TABLE editions(path TEXT);INSERT INTO editions VALUES('ai-daily-2026-12-23.html'),('finance-daily-2026-12-23.html')")
+ const at=Date.parse('2026-12-23T20:17:08.909Z')
+ let last='2026-12-23T14:56:50Z',failure=null
+ t.mock.method(globalThis,'fetch',async url=>{
+   if(url.endsWith('/index.json'))return Response.json(files,{headers:{'Last-Modified':new Date(last).toUTCString()}})
+   if(url.includes('strivezs.yml/runs?')&&failure&&url.includes('event=schedule'))return Response.json({workflow_runs:[failure]})
+   if(url.includes('api.github.com'))return new Response(null,{status:403})
+   return Response.json({})
+ })
+ const check=n=>monitor(env,async(_,sender,raw)=>out.push(Buffer.from(raw.split('\r\n\r\n')[1],'base64').toString()),at+n*3600000)
+ for(const n of [-1,0,1,2,3,4,5])await check(n)
+ assert.equal(out.length,0)
+ await check(6)
+ assert.equal(out.length,1)
+ assert.match(out[0],/10 小时/)
+ assert.match(out[0],/2026-12-23 22:56 北京时间/)
+ await check(13)
+ assert.equal(out.length,1)
+ last='2026-12-24T09:44:00Z'
+ await check(14)
+ assert.equal((await readState(env.DB,'health')).delayReported,0)
+ failure={updated_at:'2026-12-24T10:45:00Z',conclusion:'failure',id:105}
+ await check(15);await check(16)
+ assert.equal(out.length,2)
+ assert.match(out[1],/定时发布任务失败/)
+ assert.match(out[1],/actions\/runs\/105/)
 })

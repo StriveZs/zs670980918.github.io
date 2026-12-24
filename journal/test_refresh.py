@@ -16,6 +16,30 @@ INTRO='厂商披露的评测结果给出了理解模型能力的起点。判断�
 def example():
     return dict(overview=INTRO,items=[dict(id=0,explanation=NOTE,watch=WATCH)])
 
+class CatchupTests(unittest.TestCase):
+    def test_schedule_gaps_and_cutoff(self):
+        from catchup import reason
+        from datetime import datetime, timezone, timedelta
+        t = datetime(2026, 12, 23, 13, 39, tzinfo=timezone.utc)
+        titles = [f'{name}-daily-2026-12-23.html' for name in ('ai', 'finance')]
+        self.assertFalse(reason(t, t-timedelta(minutes=119), titles))
+        self.assertTrue(reason(t, t-timedelta(hours=2), titles))
+        self.assertTrue(reason(t, None, titles))
+        self.assertTrue(reason(t, t, {}))
+        self.assertTrue(reason(t, t-timedelta(minutes=39), titles[:1]))
+        self.assertFalse(reason(t, t-timedelta(minutes=12), titles[:1]))
+        # Local midnight must not move the deadline to the next evening.
+        after = t+timedelta(hours=4)
+        self.assertFalse(reason(after, t+timedelta(hours=3), titles))
+        self.assertTrue(reason(after, t+timedelta(hours=3), titles[1:]))
+        self.assertTrue(reason(t+timedelta(days=1), t+timedelta(hours=23), titles))
+
+    def test_unknown_publication_gets_a_normal_checked_build(self):
+        import catchup
+        with patch('catchup.urllib.request.urlopen', side_effect=TimeoutError()):
+            self.assertTrue(catchup.check())
+
+
 class ReaderUpdates(unittest.TestCase):
     def test_photo_ranking_uses_subject_and_visible_context(self):
         from article_photos import candidates

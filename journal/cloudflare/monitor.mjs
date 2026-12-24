@@ -19,8 +19,8 @@ async function check(url){
     return r.ok
   }catch{return false}
 }
-async function run(name){
-  const r=await load(repo+name+'.yml/runs?per_page=1&status=completed')
+async function run(name,scheduled=false){
+  const r=await load(repo+name+'.yml/runs?per_page=1&status=completed'+(scheduled?'&event=schedule':''))
   const job=r.workflow_runs[0]
   return {at:job.updated_at,status:job.conclusion,id:job.id}
 }
@@ -31,6 +31,24 @@ export async function readState(db,key){
 function store(db,key,record,now){
   return db.prepare('INSERT OR REPLACE INTO ops_state VALUES(?,?,?)').bind(key,JSON.stringify(record),now).run()
 }
+const hour=3600000
+const delayed='主站已超过 10 小时未确认新发布'
+const failedUpdate='主站定时发布任务失败'
+const beijing=at=>new Date(at+8*hour).toISOString().slice(0,16).replace('T',' ')+' 北京时间'
+
+// Only a scheduled run can stand in for a missing Pages timestamp. A
+// verify-only build is not a publish. Catch-up runs also update Pages.
+export function publication(workflow,release,now,backup){
+  const valid=at=>Number.isFinite(Date.parse(at))&&Date.parse(at)<=now+300000
+  // An on-time check that skips its build does not establish a publication.
+  const failure=status=>['failure','timed_out','startup_failure','action_required'].includes(status)
+  if(failure(backup?.status)&&valid(backup.at)&&(!valid(workflow?.at)||Date.parse(backup.at)>Date.parse(workflow.at)))workflow=backup
+  const page=valid(release?.at)?{at:release.at,status:'success',source:'pages'}:null
+  if(!valid(workflow?.at))return page
+  if(page&&Date.parse(page.at)>=Date.parse(workflow.at))return page
+  if(failure(workflow.status))return workflow
+  return workflow.status==='success'?workflow:page
+}
 export function detect(s,now){
   const errors=[]
   if(!s.web)errors.push('主站 HTTPS 检查失败')
@@ -38,8 +56,9 @@ export function detect(s,now){
   if(s.missing>0)errors.push('有已出刊简报未归档')
   if(s.missing==null)errors.push('简报目录检查失败')
   if(s.dailyLag)errors.push('最近一期日报未按预期出刊')
-  if(!s.job)errors.push('无法核实主站发布时间')
-  else if(s.job.status!=='success'||now-Date.parse(s.job.at)>4*3600000)errors.push('主站更新异常或超过四小时未成功运行')
+  if(!s.job||!Number.isFinite(Date.parse(s.job.at)))errors.push('无法核实主站发布时间')
+  else if(s.job.status!=='success')errors.push(failedUpdate)
+  else if(now-Date.parse(s.job.at)>=10*hour)errors.push(delayed)
   if(s.research?.status==='failure')errors.push('学术更新任务失败')
   if(s.expires&&Date.parse(s.expires)-now<30*86400000)errors.push('域名剩余时间不足 30 天')
   if(s.visits>=budget*.7)errors.push('访客统计预算已用达 70%')
@@ -52,9 +71,10 @@ export async function monitor(env,send,now=Date.now()){
   const db=env.DB,utc=new Date(now).toISOString().slice(0,10)
   const prev=await readState(db,'health')
   const optional=p=>p.catch(()=>null)
-  const [web,academic,workflow,research,scholar,release,backups,registration]=await Promise.all([
+  const [web,academic,workflow,catchup,research,scholar,release,backups,registration]=await Promise.all([
     check(site),check('https://research.strivezs.com/'),
-    optional(run('zs670980918.github.io/actions/workflows/strivezs')),
+    optional(run('zs670980918.github.io/actions/workflows/strivezs',true)),
+    optional(run('zs670980918.github.io/actions/workflows/catchup',true)),
     optional(run('research/actions/workflows/scholar')),
     optional(load('https://raw.githubusercontent.com/StriveZs/research/main/.github/scholar/scholar.json')),
     optional(published()),
@@ -62,7 +82,7 @@ export async function monitor(env,send,now=Date.now()){
     prev?.expires&&prev?.registryDay===utc?null:optional(load('https://rdap.verisign.com/com/v1/domain/strivezs.com'))
   ])
   const files=release?.files
-  const job=workflow||(release?.at?{at:release.at,status:'success',source:'pages'}:null)
+  const job=publication(workflow,release,now,catchup)
   const [usage,blocks,failed]=await db.batch([
     db.prepare('SELECT accepted FROM visit_budget WHERE day=?').bind(utc),
     db.prepare("SELECT COUNT(*) AS n FROM security_windows WHERE slot>? AND reason NOT IN ('bot','sample')").bind(Math.floor(now/600000)-6),
@@ -82,17 +102,27 @@ export async function monitor(env,send,now=Date.now()){
     missing:Array.isArray(files)?files.filter(path=>!names.has(path)).length:null}
   state.errors=detect(state,now)
   state.reported=prev?.reported||0
+  // Keep urgent failures and overdue daily editions independent of scheduler lag.
+  state.delayReported=state.errors.includes(delayed)&&prev?.errors?.includes(delayed)?prev?.delayReported||0:0
   const persistent=state.errors.filter(msg=>prev?.errors?.includes(msg)||msg.includes('预算')||msg.includes('异常增长'))
+    .filter(msg=>msg!==delayed||!state.delayReported||now-state.delayReported>=24*hour)
   if(persistent.length&&now-state.reported>6*3600000&&env.ALERTS==='on'){
     const subject='StriveZs · 站点运行告警'
     const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)))
-    const body=persistent.join('\n')+'\n'+new Date(now).toISOString()+'\n请查看 Cloudflare 和 GitHub Actions 运行状态。'
+    const lines=[...persistent,'检查时间 '+beijing(now)]
+    if(job?.status==='success')lines.push('最近确认发布 '+beijing(Date.parse(job.at)))
+    if(persistent.includes(failedUpdate)&&Number.isSafeInteger(job?.id)){
+      lines.push('失败记录 https://github.com/StriveZs/zs670980918.github.io/actions/runs/'+job.id)
+    }
+    lines.push('运行记录 https://github.com/StriveZs/zs670980918.github.io/actions')
+    const body=lines.join('\n')
     const from='alerts@strivezs.com'
     try{
       await send(env,from,['From: StriveZs <'+from+'>','To: '+env.RECIPIENT,'Subject: =?UTF-8?B?'+b64(subject)+'?=',
         'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',
         b64(body).match(/.{1,76}/g).join('\r\n'),''].join('\r\n'))
       state.reported=now
+      if(persistent.includes(delayed))state.delayReported=now
     }catch{state.errors.push('告警邮件未发送')}
   }
   await store(db,'health',state,now)

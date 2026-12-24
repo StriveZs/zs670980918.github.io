@@ -1,0 +1,35 @@
+name: Check for delayed updates
+on:
+  workflow_dispatch:
+  schedule:
+    # Offset from the hourly update. Includes 21:39 in Asia/Shanghai.
+    - cron: '39 1-23/2 * * *'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      due: ${{ steps.watch.outputs.due }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: journal/catchup.py
+          sparse-checkout-cone-mode: false
+      - id: watch
+        run: python3 -B journal/catchup.py
+        shell: bash
+  publish:
+    needs: check
+    if: needs.check.outputs.due == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/strivezs.yml
+    secrets:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
