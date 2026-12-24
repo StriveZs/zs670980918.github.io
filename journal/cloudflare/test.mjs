@@ -80,7 +80,7 @@ test('failed mail is durable, retried once when due and not re-sent',async()=>{
 import {count,verify,budget} from './guard.mjs'
 test('budget, UTC reset and atomic sample exclusion',async()=>{
   const {env,db}=setup()
-  const now=Date.parse('2026-12-31T23:59Z'),record=(at,x)=>count(env.DB,at,'2027-01-01','abc','CN',x)
+  const now=Date.parse('2026-12-31T23:59Z'),record=(at,x)=>count(env.DB,at,'2027-01-01','abc','CN',x,{source:'direct',article:'z:ai-daily-2026-12-20'})
   assert.equal(await record(now,1),1)
   db.exec('UPDATE visit_budget SET accepted='+budget*.85)
   assert.equal(await record(now,.6),0)
@@ -90,6 +90,7 @@ test('budget, UTC reset and atomic sample exclusion',async()=>{
   assert.equal(await record(now+60000,1),1)
   assert.equal(db.prepare('SELECT pv FROM daily').get().pv,3)
   assert.equal(db.prepare('SELECT pv FROM regions').get().pv,3)
+  for(const table of ['traffic_articles','traffic_sources'])assert.equal(db.prepare('SELECT pv FROM '+table).get().pv,3)
 })
 test('verify is bound to host and action, missing token never enqueues',async()=>{
   const {call,env,messages}=setup()
@@ -254,4 +255,76 @@ test('replay December alert, prolonged delay, suppression and independent real f
  assert.equal(out.length,2)
  assert.match(out[1],/定时发布任务失败/)
  assert.match(out[1],/actions\/runs\/105/)
+})
+
+import catalog from './reading-catalog.json' with {type:'json'}
+import {runInNewContext} from 'node:vm'
+test('client sends only a source bucket and public ID, no URLs, unrelated query fields or local history',()=>{
+ const js=readFileSync(new URL('../visits.js',import.meta.url),'utf8')
+ const id=crypto.randomUUID(),tech=Object.keys(catalog)[0]
+ function event(path,referrer,key='',published=false){
+  const window={fetch:true};window.top=window
+  let data
+  runInNewContext(js,{window,navigator:{},location:new URL(site+path),URL,
+   document:{referrer,querySelector:()=>({getAttribute:()=>'ai-daily-2026-10-10.html'}),currentScript:{getAttribute:()=>key},getElementById:k=>k==='published-note'&&published},
+   fetch:async(url,opts)=>{
+    assert.equal(url,'/api/community/visit')
+    assert.equal(opts.referrerPolicy,'no-referrer');assert.equal(opts.credentials,'omit')
+    data=JSON.parse(opts.body)
+   }})
+  return data
+ }
+ assert.deepEqual(event('/en/ai-daily-2026-10-10.html?query=private#secret','https://www.google.com/search?q=abc'),{source:'search',article:'e:ai-daily-2026-10-10'})
+ assert.deepEqual(event('/ai.html','https://gemini.google.com/app/abc'),{source:'ai',article:'z:ai-daily-2026-10-10'})
+ assert.deepEqual(event('/notes.html?id='+id+'&key=private',site,'',true),{source:'internal',article:'m:'+id})
+ assert.deepEqual(event('/notes.html?id='+id,'https://google.com.example/'),{source:'other',article:''})
+ assert.deepEqual(event('/','https://github.com/example',tech),{source:'github',article:tech})
+ assert.deepEqual(event('/?id=private',''),{source:'direct',article:''})
+})
+test('only bounded dimensions, separate aggregates, no drafts or public analytics, retention and idempotent schema',async()=>{
+ const {db,call,cron}=setup()
+ db.exec(readFileSync(new URL('schema.sql',import.meta.url),'utf8'))
+ db.exec(readFileSync(new URL('studio.sql',import.meta.url),'utf8'))
+ const key=Object.keys(catalog)[1],id=crypto.randomUUID()
+ db.prepare("INSERT INTO manuscripts(id,revision,edited,draft) VALUES(?,1,0,'{}')").run(id)
+ const post=(article,headers)=>call('visit',{source:'search',article},headers)
+ for(const article of ['https://secret.example/','t:bad','z:ai-daily-2099-01-01',3,'__proto__'])assert.equal((await post(article)).status,400)
+ assert.equal((await call('visit',{source:'search',query:'private'})).status,400)
+ assert.equal((await call('visit',{source:'google.com'})).status,400)
+ assert.equal((await post('x'.repeat(150))).status,413)
+ for(const h of [{DNT:'1'},{'Sec-GPC':'1'},{'User-Agent':'Googlebot'}])await post(key,h)
+ await post(key);await post('m:'+id)
+ assert.equal(db.prepare('SELECT count(*) n FROM traffic_articles').get().n,1)
+ db.prepare("UPDATE manuscripts SET published='{}' WHERE id=?").run(id)
+ await post('m:'+id)
+ assert.equal(db.prepare('SELECT count(*) n FROM traffic_articles').get().n,2)
+ assert.deepEqual({...db.prepare('SELECT source,pv FROM traffic_sources').get()},{source:'search',pv:3})
+ assert.deepEqual(Object.keys(await (await call('stats')).json()).sort(),['date','pv','regions','today'])
+ assert.equal((await call('analytics')).status,404)
+ db.exec("INSERT INTO traffic_sources VALUES('2000-01-01','direct',9); INSERT INTO traffic_articles VALUES('2000-01-01','a',1); INSERT INTO ops_checks VALUES(0,0,'[]',0)")
+ await cron()
+ assert.equal(db.prepare('SELECT count(*) n FROM traffic_sources').get().n,2)
+ assert.equal(db.prepare('SELECT count(*) n FROM traffic_articles').get().n,3)
+ assert.equal(db.prepare('SELECT count(*) n FROM ops_checks').get().n,0)
+})
+test('retention errors do not interrupt hourly monitoring or change email delivery',async t=>{
+ const {env,db,cron,call,messages}=setup()
+ env.fail=true;await call('apply',valid);env.fail=false
+ db.exec("UPDATE applications SET due=0; CREATE TRIGGER reject_clean BEFORE DELETE ON ops_checks BEGIN SELECT RAISE(ABORT,'test'); END; INSERT INTO ops_checks VALUES(0,0,'[]',0); CREATE TABLE editions(path TEXT)")
+ env.BRIEFS=env.DB
+ t.mock.method(globalThis,'fetch',async url=>url.endsWith('/index.json')?Response.json([]):new Response(null,{status:403}))
+ await cron()
+ assert.equal(messages.length,2)
+ assert.ok(await readState(env.DB,'health'))
+ assert.equal(db.prepare('SELECT count(*) n FROM ops_checks WHERE slot>0').get().n,1)
+ await cron()
+ assert.equal(db.prepare('SELECT count(*) n FROM ops_checks WHERE slot>0').get().n,1)
+})
+
+import {dimensions} from './traffic.mjs'
+test('active periods count before publication, future and malformed editions never count',()=>{
+ const now=Date.parse('2026-12-24T01:00Z')
+ const valid=article=>dimensions({source:'internal',article},now)
+ for(const key of ['z:ai-daily-2026-12-24','e:ai-weekly-2026-12-27','z:finance-monthly-2026-12-31'])assert.equal(valid(key).article,key)
+ for(const key of ['z:ai-daily-2026-12-25','z:ai-weekly-2026-12-23','e:ai-weekly-2027-01-03','z:finance-monthly-2026-11-29','z:ai-daily-2026-11-31'])assert.equal(valid(key),null)
 })

@@ -124,6 +124,11 @@ def bundle():
     issues=json.loads((BASE/'issue-files.json').read_text())
     if not all(re.fullmatch(r'(ai|finance)-(daily|weekly|monthly)-\d{4}-\d{2}-\d{2}\.html',f) for f in issues):
         raise ValueError('Invalid issue path')
+    from traffic import reading_catalog, CATALOG
+    catalog=reading_catalog()
+    if json.loads(CATALOG.read_text())!=catalog:
+        raise ValueError('Update public reading IDs with python traffic.py')
+    articles={path:key for key,(path,_) in catalog.items()}
     from fieldnotes import GUIDES
     original_links={x[0]:'note-'+x[1]+'.html' for x in GUIDES}
     translated={path:original_links[title] for path,title,_ in json.loads((BASE/'archive.json').read_text()) if title in original_links}
@@ -177,7 +182,8 @@ def bundle():
             page=page.replace('← 返回技术笔记</a>', '历史笔记</a><a href="../../../../notes.html">文章与笔记 →</a>',1)
             page=page.replace('</head>','<link rel="stylesheet" href="../../../../reader/reader.css"></head>',1)
             page=page.replace('</body>','<script src="../../../../reader/reader.js?v=p2"></script></body>',1)
-            page=page.replace('</body>', '<script src="../../../../visits.js?v=20261222"></script></body>')
+            key=articles[quote(src.parent.relative_to(BASE).as_posix()+'/')]
+            page=page.replace('</body>', f'<script data-article="{key}" src="../../../../visits.js?v=p3"></script></body>')
             page=page.replace('</header>','<a href="../../../../index.html#find">搜索</a></header>')
             path=src.relative_to(BASE).as_posix().removesuffix('index.html')
             if path in translated:
@@ -187,6 +193,9 @@ def bundle():
             page=page.replace('style.css"','style.css?v=p2"')
             page=page.replace('</body>','<script src="../../../../shelf.js?v=p2"></script></body>')
             dest.write_text(page,encoding='utf8')
+        elif src.relative_to(BASE).as_posix() in articles:
+            key=articles[src.relative_to(BASE).as_posix()]
+            dest.write_text(src.read_text().replace('<script src="../visits.js',f'<script data-article="{key}" src="../visits.js'))
         else:
             shutil.copyfile(src,dest)
     (OUTPUT/'.nojekyll').touch()

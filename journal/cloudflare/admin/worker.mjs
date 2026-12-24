@@ -1,3 +1,4 @@
+import {analytics,operations,reportCSV} from './dashboard.mjs'
 import {usage as imageUsage} from '../images/budget.mjs'
 import {media} from './media.mjs'
 import {studio} from './studio.mjs'
@@ -18,7 +19,7 @@ async function overview(env){
     all(db,'SELECT slot,reason FROM security_windows WHERE slot>? ORDER BY slot DESC LIMIT 100',Math.floor(now/600000)-144),
     all(db,'SELECT * FROM partners WHERE active=1 ORDER BY updated DESC'),
     all(db,'SELECT a.id,a.created,a.payload,a.state FROM applications a LEFT JOIN reviews r ON r.id=a.id WHERE r.id IS NULL ORDER BY a.created DESC LIMIT 100'),
-    all(db,'SELECT * FROM audit ORDER BY stamp DESC LIMIT 25'),
+    all(db,'SELECT stamp,action FROM audit ORDER BY stamp DESC LIMIT 25'),
     readState(db,'health'),env.BRIEFS.prepare('SELECT COUNT(*) n FROM editions').all()
   ])
   const images=env.IMAGES?await imageUsage(db).catch(()=>null):null
@@ -79,7 +80,7 @@ export function handler(send){
         if(req.method==='GET'&&path==='/')return new Response(null,{status:302,headers:{...secure,Location:'/login'}})
         return json({error:'Forbidden'},403)
       }
-      if(req.method==='GET'&&(publicFile||['/','/admin.js','/admin.css','/studio.js','/media.js','/markdown-it.js','/prose.js','/reader.js','/reader.css','/highlight.min.js','/katex.min.js'].includes(path))){
+      if(req.method==='GET'&&(publicFile||['/','/admin.js','/dashboard.js','/admin.css','/studio.js','/media.js','/markdown-it.js','/prose.js','/reader.js','/reader.css','/highlight.min.js','/katex.min.js'].includes(path))){
         const file=await env.ASSETS.fetch(new Request(host+path))
         if(file.status!==200)return json({},404)
         return new Response(file.body,{headers:{...secure,'Content-Type':file.headers.get('content-type')}})
@@ -88,6 +89,22 @@ export function handler(send){
       if(path==='/api/operation-password')return await operationSettings(req,env,send)
       if(path==='/api/media')return await media(req,env)
       if(path==='/api/studio')return await studio(req,env)
+      if(path==='/api/analytics'&&['GET','POST'].includes(req.method)){
+        const exporting=req.method==='POST'
+        if(exporting){
+          const {error,body}=await operationRequest(req,env,1024)
+          if(error)return error
+          if(body.action!=='export-analytics')return json({},400)
+        }
+        const data=await analytics(env,new URL(req.url).searchParams)
+        if(!data)return json({error:'请选择有效日期范围。'},400)
+        if(!exporting)return json(data)
+        const report=reportCSV(data)
+        await env.DB.prepare("INSERT INTO audit VALUES(?,'export-analytics','traffic')").bind(Date.now()).run()
+        return new Response(report,{headers:{...secure,'Content-Type':'text/csv; charset=utf-8',
+          'Content-Disposition':'attachment; filename="traffic-'+data.first+'-'+data.last+'.csv"'}})
+      }
+      if(req.method==='GET'&&path==='/api/operations')return json(await operations(env))
       if(req.method==='GET'&&path==='/api/overview')return json(await overview(env))
       if(req.method==='POST'&&path==='/api/action'){
         const {error,body}=await operationRequest(req,env,6500)

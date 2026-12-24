@@ -53,6 +53,11 @@ function health(){
 function overview(){
  const today=state.daily.find(r=>r.day===state.day)
  metrics(['今日浏览',today?.pv||0],['今日访客',today?.uv||0],['已归档简报',state.total],['等待审核',state.inbox.length])
+ const actions=element('div','','dash-actions')
+ for(const [key,label] of [['analytics','访问分析 · 来源与热门文章 →'],['operations','运营中心 · 任务与日志 →']]){
+  const a=element('a',label);a.href='#'+key;actions.append(a)
+ }
+ view.append(actions)
  const chart=panel('近 14 天浏览趋势'),g=element('div','','trend')
  const data=Array.from({length:14},(_,i)=>{
    const day=new Date(Date.parse(state.day)-(13-i)*86400000).toISOString().slice(0,10)
@@ -149,7 +154,7 @@ function system(){
 }
 function draw(){
  if(!state)return
- const pages={...studioPages,home:overview,security,friends,briefs,scholar,system}
+ const pages={...studioPages,home:overview,analytics:()=>dashboard("analytics"),operations:()=>dashboard("operations"),security,friends,briefs,scholar,system}
  const key=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home'
  if(!leaveStudio()){
   history.replaceState(null,'','#'+currentPage)

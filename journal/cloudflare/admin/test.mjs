@@ -43,7 +43,7 @@ function fixture(context={...env,DB:database()}){
 }
 test('anonymous root goes to login, no private files or APIs, no trust in proxy headers',async()=>{
  const {fn,context}=fixture()
- for(const path of ['/','/index.html','/admin.css','/admin.js','/studio.js','/prose.js','/media.js','/api/media','/api/studio','/api/studio?backup=','/api/operation-password','/api/overview','/api/action']){
+ for(const path of ['/','/index.html','/admin.css','/admin.js','/dashboard.js','/api/analytics','/api/operations','/studio.js','/prose.js','/media.js','/api/media','/api/studio','/api/studio?backup=','/api/operation-password','/api/overview','/api/action']){
   const res=await fn(new Request(origin+path,{headers:{'CF-Access-Authenticated-User-Email':env.ADMIN_EMAIL}}),context)
   assert.equal(res.status,path==='/'?302:403)
   if(path==='/')assert.equal(res.headers.get('location'),'/login')
@@ -450,4 +450,99 @@ test('R2 inventory, threshold alerts, deduplication, retry and automatic recover
  bucket.list=async()=>({objects:[]})
  assert.equal((await checkImages(context,send,now)).healthy,true)
  assert.equal((await change(file)).status,201)
+})
+
+test('dashboard reads are private, time bounded, filter unpublished and omit sensitive audit data',async()=>{
+ const {db,context,fn,session}=await loggedIn()
+ const get=path=>fn(new Request(origin+'/api/'+path,{headers:{cookie:session}}),context)
+ const now=Date.now(),day=ago=>new Date(now+28800000-ago*86400000).toISOString().slice(0,10)
+ const id=crypto.randomUUID(),article='m:'+id
+ db.prepare('INSERT INTO manuscripts(id,revision,edited,draft,published,published_at,live_revision) VALUES(?,2,?,?,?,?,1)')
+   .bind(id,now,'{"title":"private"}','{"title":"Published"}',now).run()
+ db.prepare('INSERT INTO audit VALUES(?,?,?)').bind(now,'draft','private').run()
+ db.prepare('INSERT INTO ops_checks VALUES(?,?,?,0)').bind(1,now,'["issue"]').run()
+ for(const n of [0,6,7,29,30]){
+  db.prepare('INSERT INTO daily VALUES(?,7,4)').bind(day(n)).run()
+  db.prepare('INSERT INTO traffic_articles VALUES(?,?,3)').bind(day(n),article).run()
+  db.prepare("INSERT INTO traffic_sources VALUES(?,'search',7)").bind(day(n)).run()
+ }
+ db.prepare("INSERT INTO traffic_articles VALUES(?,'e:ai-daily-2026-10-10',2)").bind(day(0)).run()
+ db.prepare("INSERT INTO traffic_articles VALUES(?,'z:finance-daily-2026-10-11',9)").bind(day(0)).run()
+ db.prepare("INSERT INTO editions(path,month,payload) VALUES('ai-daily-2026-10-10.html','2026-10','{}')").run()
+ for(const [range,n] of [[7,2],[14,3],[30,4]]){
+  const res=await get('analytics?days='+range)
+  assert.equal(res.status,200);assert.match(res.headers.get('cache-control'),/no-store/)
+  const result=await res.json()
+  assert.equal(result.articles.length,2);assert.equal(result.articles[0].pv,n*3)
+  assert.equal(result.articles[0].title,'Published')
+  assert.equal(result.articles[1].path,'en/ai-daily-2026-10-10.html')
+  assert.equal(result.sources[0].pv,n*7)
+  assert.equal(result.daily.length,n)
+  assert.ok(!JSON.stringify(result).includes('private'))
+ }
+ assert.equal((await get('analytics?days=365')).status,400)
+ const ops=await (await get('operations')).json()
+ assert.equal(ops.content.changes,1)
+ assert.equal(ops.content.published,1)
+ assert.deepEqual(ops.checks[0].issues,['issue'])
+ assert.ok(!JSON.stringify(ops).includes('private'))
+ db.prepare('UPDATE manuscripts SET published=NULL WHERE id=?').bind(id).run()
+ assert.equal((await (await get('analytics')).json()).articles.length,1)
+ assert.equal((await fn(request('/api/operations',{},session),context)).status,404)
+})
+
+import {ranges,analytics,reportCSV} from './dashboard.mjs'
+test('Beijing periods cover full calendar months, rolling windows, leap years and strict custom dates',async()=>{
+ const period=(s,now='2025-03-02')=>ranges(new URLSearchParams(s),now,'2023-07-12')
+ assert.deepEqual(period('days=previousMonth').yearAgo,{first:'2024-02-01',last:'2024-02-29',days:29})
+ assert.deepEqual(period('days=previousMonth').previous,{first:'2025-01-01',last:'2025-01-31',days:31})
+ assert.equal(period('days=previousYear').days,366)
+ assert.equal(period('days=year').days,61)
+ assert.equal(period('days=90').first,'2024-12-03')
+ assert.equal(period('days=all').first,'2023-07-12')
+ assert.equal(period('days=month','2026-01-01').first,'2026-01-01')
+ assert.equal(period('days=previousMonth','2026-01-01').last,'2025-12-31')
+ const leap=period('days=custom&from=2024-02-29&to=2024-02-29')
+ assert.equal(leap.days,1);assert.equal(leap.yearAgo.first,'2023-02-28')
+ assert.deepEqual(leap.previous,{first:'2024-02-28',last:'2024-02-28',days:1})
+ for(const query of ['days=custom','days=7&days=30','days=all&from=2024-01-01','days=custom&from=2024-02-30&to=2024-03-01',
+  'days=custom&from=2025-01-10&to=2025-01-01','days=custom&from=2024-01-01&to=2025-03-03'])assert.equal(period(query),null)
+ const db=database()
+ const data=await analytics({DB:db},new URLSearchParams('days=year'),Date.parse('2025-12-31T16:00Z'))
+ assert.equal(data.first,'2026-01-01');assert.equal(data.last,data.first)
+ assert.equal(data.earliest,null);assert.deepEqual(data.daily,[])
+})
+test('historical aggregates, period comparisons and operation-password protected CSV export',async()=>{
+ const auth=await loggedIn()
+ const {db,fn,session,context}=auth
+ const url='/api/analytics?days=custom&from=2024-03-01&to=2024-03-03'
+ const post=(password,site=origin)=>fn(request(url,{action:'export-analytics',password},session,site),context)
+ for(const [d,n] of [['2023-03-02',10],['2024-02-27',12],['2024-02-28',16],['2024-02-29',20],['2024-03-01',40],['2024-03-03',60],['2024-03-04',999]]){
+  db.prepare('INSERT INTO daily VALUES(?,?,?)').bind(d,n,n/2).run()
+  db.prepare("INSERT INTO regions VALUES(?,'CN',?)").bind(d,n).run()
+  db.prepare("INSERT INTO traffic_sources VALUES(?,'search',?)").bind(d,n).run()
+ }
+ const get=await fn(new Request(origin+url,{headers:{cookie:session}}),context)
+ const data=await get.json()
+ assert.equal(data.daily.length,2);assert.equal(data.days,3)
+ assert.equal(data.previous.pv,48);assert.equal(data.previous.uv,8)
+ assert.equal(data.yearAgo.recorded,1);assert.equal(data.yearAgo.pv,10)
+ assert.equal(data.sources[0].pv,100);assert.equal(data.countries[0].pv,100)
+ assert.equal((await post('')).status,428)
+ const password=await setTestPassword(auth)
+ assert.equal((await post('wrong')).status,403)
+ assert.equal((await post(password,'https://example.org')).status,403)
+ assert.equal((await fn(request(url,{action:'export-analytics',password}),context)).status,403)
+ const res=await post(password)
+ assert.equal(res.status,200)
+ assert.match(res.headers.get('content-type'),/text\/csv/);assert.match(res.headers.get('cache-control'),/no-store/)
+ assert.match(res.headers.get('content-disposition'),/2024-03-01-2024-03-03/)
+ const csv=await res.text()
+ assert.match(csv,/"每月","2024-03-01","2024-03-03","2024-03","100","25","2"/)
+ assert.match(csv,/"每年".*"2024","100","25","2"/)
+ assert.doesNotMatch(csv,/999|private|password|local-fixture-only/)
+ assert.equal(db.prepare("SELECT count(*) n FROM audit WHERE action='export-analytics'").first().n,1)
+ const title='  =SUM(1,2)"'
+ const safe=reportCSV({...data,articles:[{title,pv:2,path:'notes.html',lang:'zh'}]})
+ assert.ok(safe.includes(`"'  =SUM(1,2)"""`))
 })

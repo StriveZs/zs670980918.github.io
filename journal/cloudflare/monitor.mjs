@@ -95,7 +95,7 @@ export async function monitor(env,send,now=Date.now()){
   const dailyLag=Array.isArray(files)&&['ai','finance'].some(type=>!files.some(p=>p.startsWith(type+'-daily-')&&p.slice(-15,-5)>=expected))
   const backup=backups?.artifacts?.find(a=>a.name.startsWith('brief-history-')&&!a.expired)?.created_at||prev?.backup||null
   const expires=registration?.events?.find(e=>e.eventAction==='expiration')?.eventDate||prev?.expires||null
-  const state={web,academic,job,research,backup,expires,registryDay:registration?utc:prev?.registryDay,
+  const state={web,academic,job,workflow,catchup,research,backup,expires,registryDay:registration?utc:prev?.registryDay,
     scholar:scholar?{date:scholar.date,citations:scholar.citations,h:scholar.h,i10:scholar.i10,years:scholar.years,papers:Object.keys(scholar.papers||{}).length}:prev?.scholar,
     visits,utc,blocks:blocks.results[0].n,failed:failed.results[0].n,dailyLag,
     spike:prev?.utc===utc&&visits-prev.visits>500,
@@ -126,4 +126,9 @@ export async function monitor(env,send,now=Date.now()){
     }catch{state.errors.push('告警邮件未发送')}
   }
   await store(db,'health',state,now)
+  // Keep the health check and notifications independent of the optional log.
+  try{
+    await db.prepare('INSERT OR REPLACE INTO ops_checks VALUES(?,?,?,?)')
+      .bind(Math.floor(now/hour),now,JSON.stringify(state.errors),Number(state.reported===now)).run()
+  }catch{console.warn('Hourly check history unavailable')}
 }

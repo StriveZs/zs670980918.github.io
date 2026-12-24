@@ -1,4 +1,4 @@
--- Local days in Asia/Shanghai. Only the two aggregate tables survive cleanup.
+-- Local days in Asia/Shanghai. Only aggregates survive visitor cleanup.
 CREATE TABLE IF NOT EXISTS daily (
   day TEXT PRIMARY KEY, pv INTEGER NOT NULL, uv INTEGER NOT NULL
 );
@@ -36,3 +36,16 @@ CREATE TABLE IF NOT EXISTS reviews(id TEXT PRIMARY KEY, result TEXT NOT NULL, st
 CREATE TABLE IF NOT EXISTS ops_state(key TEXT PRIMARY KEY, value TEXT NOT NULL, stamp INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS audit(stamp INTEGER NOT NULL, action TEXT NOT NULL, target TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS audit_recent ON audit(stamp);
+
+-- Independent daily totals. Never attach these counters to a visitor or to each other.
+CREATE TABLE IF NOT EXISTS traffic_sources (
+ day TEXT NOT NULL, source TEXT NOT NULL, pv INTEGER NOT NULL,
+ PRIMARY KEY(day,source)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS traffic_articles (
+ day TEXT NOT NULL, article TEXT NOT NULL, pv INTEGER NOT NULL,
+ PRIMARY KEY(day,article)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS ops_checks (
+ slot INTEGER PRIMARY KEY, stamp INTEGER NOT NULL, issues TEXT NOT NULL, alerted INTEGER NOT NULL
+);

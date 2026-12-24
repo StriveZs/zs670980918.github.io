@@ -102,7 +102,7 @@ def homepage(feeds,books,papers,companion,count):
     <a href="notes.html">Field notes and {count} archived posts →</a></aside></div></main>
     <footer><div class="footer-line"><div>© StriveZs · Field Notes　<a href="../reports.xml">RSS (Chinese)</a></div>
     <div class="friend-links"><a href="../friends.html">Blogroll</a><a href="../index.html#visitors">Visitor map</a>{ICP}</div></div></footer>
-    </div><script src="../site.js?v=p2"></script><script src="../visits.js?v=20261222"></script></body></html>'''
+    </div><script src="../site.js?v=p2"></script><script src="../visits.js?v=p3"></script></body></html>'''
     return out
 
 from datetime import date
@@ -157,7 +157,7 @@ def shell(path,active,title,desc,cover,body,original='',scripts='',article=False
 <main id="main" tabindex="-1">{banner}{body}</main>
 <footer><div class="footer-line"><div>© StriveZs · Field Notes　 <a href="../reports.xml">RSS (Chinese)</a></div>
 <div class="friend-links"><a href="briefs.html">Archive</a><a href="../{original}" hreflang="zh-CN">中文</a>{ICP}</div></div></footer>
-</div><script src="../site.js?v=p2"></script>{scripts}<script src="edition.js?v=p2"></script><script src="../visits.js?v=20261222"></script></body></html>'''
+</div><script src="../site.js?v=p2"></script>{scripts}<script src="edition.js?v=p2"></script><script src="../visits.js?v=p3"></script></body></html>'''
 
 def lab_pages(feeds,papers):
     labels=json.loads((BASE/'lab-en.json').read_text())

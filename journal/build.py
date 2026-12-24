@@ -142,7 +142,7 @@ def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',su
 <dialog id="finder" aria-label="全站检索"><div class="bar"><input id="query" type="search" placeholder="搜论文、文章、资讯…" aria-label="全站关键词"><button id="quit">关闭</button></div><div id="scope"></div><div id="matches" aria-live="polite"></div></dialog>
 <main id="main" tabindex="-1">{hero}{body}</main>
 <footer><div class="footer-line"><div>© {BRAND}　 ·　 <a href="{rss_file}">RSS 订阅</a></div><div class="friend-links"><a href="briefs.html">简报档案</a><a href="friends.html">友情链接</a><a href="index.html#visitors">访客地图</a>{ICP}</div></div>{note}</footer>
-</div><script src="site.js?v=p2"></script>{scripts}<script src="visits.js?v=20261222"></script></body></html>''')
+</div><script src="site.js?v=p2"></script>{scripts}<script src="visits.js?v=p3"></script></body></html>''')
 
 def public_name(a):
     return 'S. Zhang' if a=='S. Zhang' else a

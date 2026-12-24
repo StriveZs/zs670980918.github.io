@@ -13,18 +13,27 @@ export async function allow(req,limiter){
   const ip=req.headers.get('CF-Connecting-IP')
   return !!ip&&(await limiter.limit({key:ip})).success
 }
-export async function count(db,now,date,id,country,sample=Math.random()){
+export async function count(db,now,date,id,country,sample=Math.random(),{source,article}={}){
   const utc=new Date(now).toISOString().slice(0,10),ticket=crypto.randomUUID()
-  // D1 executes this batch atomically. A denied request cannot write either aggregate.
+  // D1 executes this batch atomically. A denied request cannot write any aggregate.
   const permitted='EXISTS (SELECT 1 FROM visit_budget WHERE day=? AND ticket=?)'
-  const [result]=await db.batch([
+  const ops=[
     db.prepare(`INSERT INTO visit_budget VALUES(?,1,?)
       ON CONFLICT(day) DO UPDATE SET accepted=accepted+1,ticket=excluded.ticket
       WHERE accepted<? AND (accepted<? OR ?=1) RETURNING accepted`)
       .bind(utc,ticket,Math.floor(budget*.95),Math.floor(budget*.85),sample<.25?1:0),
     db.prepare('INSERT INTO seen SELECT ?,?,1 WHERE '+permitted+' ON CONFLICT(day,visitor) DO UPDATE SET hits=hits+1').bind(date,id,utc,ticket),
     db.prepare('INSERT INTO regions SELECT ?,?,1 WHERE '+permitted+' ON CONFLICT(day,country) DO UPDATE SET pv=pv+1').bind(date,country,utc,ticket)
-  ])
+  ]
+  if(source)ops.push(db.prepare('INSERT INTO traffic_sources SELECT ?,?,1 WHERE '+permitted+
+    ' ON CONFLICT(day,source) DO UPDATE SET pv=pv+1').bind(date,source,utc,ticket))
+  if(article){
+    const note=article.startsWith('m:')
+    const live=note?' AND EXISTS(SELECT 1 FROM manuscripts WHERE id=? AND published IS NOT NULL AND removed IS NULL)':''
+    ops.push(db.prepare('INSERT INTO traffic_articles SELECT ?,?,1 WHERE '+permitted+live+
+      ' ON CONFLICT(day,article) DO UPDATE SET pv=pv+1').bind(date,article,utc,ticket,...(note?[article.slice(2)]:[])))
+  }
+  const [result]=await db.batch(ops)
   return result.results[0]?.accepted||0
 }
 export function challenge(env){

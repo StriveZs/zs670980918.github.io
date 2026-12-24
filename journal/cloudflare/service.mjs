@@ -1,4 +1,5 @@
 import {publicContent} from './studio.mjs'
+import {dimensions} from './traffic.mjs'
 import {monitor} from './monitor.mjs'
 import {allow,count,record,verify,challenge} from './guard.mjs'
 const root = 'https://strivezs.com'
@@ -24,7 +25,12 @@ async function visit(req,env,now,ctx) {
   const date=day(now), id=await identifier(env,req,'visit',date)
   const country=/^[A-Z]{2}$/.test(req.cf?.country||'') ? req.cf.country : 'XX'
   if(!await allow(req,env.VISIT_LIMIT)){record(env,ctx,'visit-limit');return json({},429)}
-  if(!await count(env.DB,now,date,id,country))record(env,ctx,'sample')
+  const input=await req.text()
+  if(enc.encode(input).length>128)return json({},413)
+  let info
+  try{info=dimensions(JSON.parse(input),now)}catch{}
+  if(!info)return json({},400)
+  if(!await count(env.DB,now,date,id,country,undefined,info))record(env,ctx,'sample')
   return new Response(null,{status:204})
 }
 async function stats(req,env,now,ctx) {
@@ -134,7 +140,7 @@ export function createService(send,renderPage){
         if(!['visit','apply'].includes(path)||req.method!=='POST') return json({},404)
         if(h.get('Origin')!==root||!/^application\/json(?:;|$)/i.test(h.get('content-type')||''))return json({},403)
         const size=h.get('content-length')
-        if(!size||Number(size)>(path==='apply'?7000:8))return json({},413)
+        if(!size||!/^\d+$/.test(size)||Number(size)>(path==='apply'?7000:128))return json({},413)
         return path==='visit'?await visit(req,env,now,ctx):await apply(req,env,now,send,ctx)
       } catch {
         if(path==='visit')return new Response(null,{status:204})
@@ -155,6 +161,9 @@ export function createService(send,renderPage){
       ])
       const pending=await env.DB.prepare("SELECT id FROM applications WHERE state='pending' AND due<=? LIMIT 10").bind(now).all()
       for(const item of pending.results)await deliver(env,item.id,now,send)
+      try{
+        await env.DB.prepare('DELETE FROM ops_checks WHERE slot<?').bind(Math.floor(now/3600000)-719).run()
+      }catch{console.warn('Dashboard retention cleanup unavailable')}
       if(env.BRIEFS)await monitor(env,send,now)
     }
   }
