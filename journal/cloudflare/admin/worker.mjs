@@ -1,3 +1,4 @@
+import {searchReport} from './search.mjs'
 import {maintenance} from './maintenance.mjs'
 import {receive} from './models.mjs'
 import {analytics,operations,reportCSV} from './dashboard.mjs'
@@ -83,13 +84,14 @@ export function handler(send){
         if(req.method==='GET'&&path==='/')return new Response(null,{status:302,headers:{...secure,Location:'/login'}})
         return json({error:'Forbidden'},403)
       }
-      if(req.method==='GET'&&(publicFile||['/','/admin.js','/dashboard.js','/maintenance.js','/admin.css','/studio.js','/media.js','/markdown-it.js','/prose.js','/reader.js','/reader.css','/highlight.min.js','/katex.min.js'].includes(path))){
+      if(req.method==='GET'&&(publicFile||['/','/admin.js','/dashboard.js','/maintenance.js','/search.js','/admin.css','/studio.js','/media.js','/markdown-it.js','/prose.js','/reader.js','/reader.css','/highlight.min.js','/katex.min.js'].includes(path))){
         const file=await env.ASSETS.fetch(new Request(host+path))
         if(file.status!==200)return json({},404)
         return new Response(file.body,{headers:{...secure,'Content-Type':file.headers.get('content-type')}})
       }
       if(env.ADMIN_LIMIT&&!(await env.ADMIN_LIMIT.limit({key:'owner'})).success)return json({},429)
       if(path==='/api/operation-password')return await operationSettings(req,env,send)
+      if(path==='/api/search'&&req.method==='GET')return await searchReport(env)
       if(path==='/api/maintenance')return await maintenance(req,env)
       if(path==='/api/media')return await media(req,env)
       if(path==='/api/studio')return await studio(req,env)

@@ -73,3 +73,68 @@ for page in [7, 0, 1, 2, 0, 3, 0, 4]:
 <p>$$\ell(p)=7\log p+3\log(1-p)$$</p><p>Setting the derivative $7/p-3/(1-p)$ to zero gives $p=0.7$. The log likelihood is concave on the open interval. For ten heads the maximum instead lies at the boundary, at one.</p>
 <h2>Where a prior enters</h2><p>Likelihood compares parameter values for a fixed sample. A posterior distribution also needs a prior. With a uniform prior the posterior mode agrees with the maximum likelihood estimate here, while the posterior mean is 8/12.</p>""")
 ]
+
+# English reading editions retain the original examples and add reproducible checks.
+GUIDES[:0]=[
+('PyTorch中nn.Linear()理解','pytorch-linear','Machine learning','PyTorch nn.Linear and the shape of its weights',
+ 'Trace a batch of 140 examples through a layer with 100 inputs and 50 outputs.',
+ """<h2>Read the last axis</h2><p>Each output has its own row of weights. With 50 outputs and 100 inputs, the layer stores a 50 by 100 matrix and a bias vector of length 50. For a batch of input rows, PyTorch multiplies the input by the transpose of that matrix and adds the same bias to every row.</p>
+<pre><code class="language-python">import torch
+layer = torch.nn.Linear(100, 50)
+x = torch.randn(140, 100)
+y = layer(x)
+assert y.shape == (140, 50)
+torch.testing.assert_close(y, x @ layer.weight.T + layer.bias)</code></pre>
+<h2>Keep the sequence dimension</h2><p>For a 2 by 16 by 100 tensor, the same layer returns 2 by 16 by 50. Each token is projected separately with shared weights. If the multiplication fails, compare the last dimension of the input with the second dimension of the stored weight.</p>"""),
+('Whitening 白化和归一化','whitening','Machine learning','Whitening, standardization and min–max scaling',
+ 'Two features can each have unit variance and still carry almost the same information.',
+ """<h2>Start with scale</h2><p>Min–max scaling subtracts the minimum and divides by the range. A new extreme can change every scaled value. For a reproducible experiment, estimate those bounds on the training split and reuse them on the validation split. A new value may then fall outside the unit interval.</p>
+<h2>Remove correlation</h2><p>A z-score subtracts the mean and divides by the standard deviation. This gives each nonconstant feature unit variance but leaves its distribution shape and its correlations intact. For PCA whitening, center the training data, rotate into covariance eigenvectors and divide each coordinate by the square root of its eigenvalue.</p>
+<h2>Check a nearly redundant feature</h2><p>When two measurements are almost copies, the difference direction has very small variance. Scaling it to unit variance can amplify noise. Drop small eigenvalues or regularize the denominator, then check the covariance of the retained coordinates.</p>"""),
+('MVSNet depthfusion配置流程','mvsnet-fusion','Computer vision','From MVSNet depth maps to a fused point cloud',
+ 'Separate dependency errors in the original depth-fusion workflow from camera and depth alignment errors.',
+ """<h2>What the network produces</h2><p>In the original MVSNet workflow the network predicts depth for each reference camera. Fusion takes those separate maps, filters inconsistent pixels and combines surviving observations in a shared frame. A complete set of depth files can still produce a poor point cloud.</p>
+<h2>Check the build first</h2><p>The original Linux setup used a compiler, OpenGL development headers and locally installed libraries. A missing <code>GL/gl.h</code> is a compile-time problem. Install the appropriate development headers for the distribution. A library that cannot be found at runtime is a separate loader problem. Check the binary with <code>ldd</code> and inspect the installation prefix before changing system settings.</p>
+<h2>Test two cameras</h2><p>Use a small overlapping pair. Back-project a depth pixel into world coordinates, then project it into the other camera. Verify the image scale, the direction of the camera transform and the depth units before loosening a consistency threshold.</p>"""),
+('TensorFlow-静态图和PyTorch-动态图区别','autograd','Machine learning','How a PyTorch computation graph follows control flow',
+ 'Revisit the contrast between TensorFlow graph construction and eager PyTorch with a small branching example.',
+ """<h2>Where the graph comes from</h2><p>The original comparison used the TensorFlow 1 graph-and-session model. Operations were described before a session ran them. Modern TensorFlow also supports eager execution. The distinction is easier to see by following which operations a particular input executes.</p>
+<pre><code class="language-python">import torch
+for value in (-2.0, 2.0):
+    x = torch.tensor(value, requires_grad=True)
+    y = x.square() if x.item() &gt; 0 else 3 * x
+    y.backward()
+    print(x.grad.item())</code></pre>
+<h2>Read the derivatives</h2><p>The negative input follows a linear branch with derivative 3. The positive input follows the square branch with derivative 4 at 2. The branch decision is outside the differentiable path. Each pass creates a new tensor so the gradients do not accumulate across these examples.</p>"""),
+('logistic回归之梯度上升算法','logistic-ascent','Statistics','Gradient ascent for logistic regression',
+ 'Follow the sign of a single update from predicted probability to fitted coefficient.',
+ r"""<h2>Compute a residual</h2><p>For binary labels, pass the linear score through the sigmoid to obtain a probability. Subtract that probability from the observed label. A positive example assigned probability 0.2 contributes a residual of 0.8.</p>
+<h2>Update the coefficients</h2><p>Stack observations as rows of X. For the sum of log likelihoods the gradient is $X^T(y-p)$. A batch ascent step adds a positive learning rate times this gradient to the coefficient vector.</p>
+<pre><code class="language-python">scores = X @ weights
+p = 1 / (1 + np.exp(-scores))
+weights += rate * (X.T @ (labels - p))</code></pre>
+<p>Keep labels and probabilities the same shape. A column and a flat vector may broadcast into a square array. When minimizing negative log likelihood, reverse the gradient sign and subtract the resulting gradient.</p>"""),
+('机器学习之朴素贝叶斯','naive-bayes','Machine learning','Building a binary vocabulary for naive Bayes',
+ 'Turn tokens into document features and see what the independence assumption buys you.',
+ """<h2>Fix the vocabulary</h2><p>Build one vocabulary from the training documents. Assign each word a stable position. A document then becomes a vector recording which words appeared. Repeating a word still sets just one bit in this representation.</p>
+<pre><code class="language-python">vocab = ["dog", "park", "food"]
+words = set(["dog", "dog", "food"])
+features = [int(w in words) for w in vocab]
+assert features == [1, 0, 1]</code></pre>
+<h2>Score a class</h2><p>Bernoulli naive Bayes treats those bits as conditionally independent given the class. Add the log class prior and a log probability for each observed bit, including absences. With add-one smoothing, a word present in three out of five documents in a class has estimated probability four sevenths. This keeps a previously unseen word in that class from zeroing out the entire score.</p>""")]
+
+GUIDES[:0]=[
+('Word Embedding','word-embeddings','Language models','From one-hot vectors to word embeddings',
+ 'A ten-word vocabulary is enough to see why token IDs are poor measures of similarity.',
+ r"""<h2>Ten words, ten coordinates</h2><p>Give each word its own coordinate and set just that coordinate to one. The first two words become $(1,0,\ldots,0)$ and $(0,1,\ldots,0)$. Their dot product is zero. The same holds for any other distinct pair, whether the words are synonyms or completely unrelated.</p>
+<h2>Learn a table of features</h2><p>Let a table have ten rows and three columns. Multiplying a one-hot row by this table simply selects one row. That observation lets a program look up the vector by its integer ID without materializing a one-hot vector.</p>
+<pre><code class="language-python">import torch
+E = torch.randn(10, 3)
+one_hot = torch.eye(10)[4]
+torch.testing.assert_close(one_hot @ E, E[4])</code></pre>
+<h2>Where similarity comes from</h2><p>The table above is random. Its geometry becomes useful only through training. A task that rewards predicting neighboring words can bring vectors with similar contexts closer. Even then, two words that appear in similar sentences can have opposite meanings. Check actual neighbors before interpreting a distance.</p>"""),
+('Learning In RNN Part II','recurrent-gradients','Language models','Why gradients fade in recurrent networks',
+ 'Follow the path from a late loss to an early state and see where an LSTM can help.',
+ r"""<h2>A small derivative repeated many times</h2><p>Backpropagation through time multiplies derivatives at successive steps. In a scalar example with a local derivative of 0.8, the contribution after 20 steps is $0.8^{20}$, or roughly 0.012. Change the factor to 1.2 and the product grows to about 38. A full network uses matrices, but the example explains the sensitivity to sequence length.</p>
+<h2>Give the state a direct path</h2><p>An LSTM updates its cell state by retaining part of the old state and adding a gated proposal. Along the direct cell path, the derivative is the forget gate value when the gates are held fixed. A gate near one can preserve a signal across many steps.</p>
+<h2>Check the other direction</h2><p>Gates do not guarantee small gradients throughout the network. Track gradient norms against sequence length. Clipping can limit an excessively large update, but it cannot restore information that vanished earlier in the sequence.</p>""")]

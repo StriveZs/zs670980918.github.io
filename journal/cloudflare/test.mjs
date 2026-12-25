@@ -328,3 +328,18 @@ test('active periods count before publication, future and malformed editions nev
  for(const key of ['z:ai-daily-2026-12-24','e:ai-weekly-2026-12-27','z:finance-monthly-2026-12-31'])assert.equal(valid(key).article,key)
  for(const key of ['z:ai-daily-2026-12-25','z:ai-weekly-2026-12-23','e:ai-weekly-2027-01-03','z:finance-monthly-2026-11-29','z:ai-daily-2026-11-31'])assert.equal(valid(key),null)
 })
+test('HTTP and www requests preserve paths and queries on the canonical HTTPS origin',async()=>{
+  const app=createService(()=>assert.fail('unexpected side effect'))
+  for(const origin of ['http://strivezs.com','http://www.strivezs.com','https://www.strivezs.com']){
+    for(const method of ['GET','HEAD']){
+      const suffix='/en/topic-llm.html?x=a%2Fb&lang=en'
+      const res=await app.fetch(new Request(origin+suffix,{method}),{}, {})
+      assert.equal(res.status,301)
+      assert.equal(res.headers.get('Location'),site+suffix)
+    }
+    const write=await app.fetch(new Request(origin+'/api/community/visit',{method:'POST'}),{}, {})
+    assert.equal(write.status,405)
+    assert.equal(write.headers.has('Location'),false)
+  }
+  assert.equal((await app.fetch(new Request('https://another.example/'),{},{})).status,404)
+})

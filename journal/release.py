@@ -22,6 +22,9 @@ class Links(HTMLParser):
         self.fragments=[]
         self.meta={}
         self.canonical=[]
+        self.alternates={}
+        self.title=[]
+        self.in_title=False
         self.structured=[]
         self.reading=False
 
@@ -30,6 +33,9 @@ class Links(HTMLParser):
         if 'id' in data:self.ids.add(data['id'])
         if tag=='meta':
             self.meta[data.get('property') or data.get('name')]=data.get('content')
+        if tag=='title':self.in_title=True
+        if tag=='link' and 'hreflang' in data:
+            self.alternates[data['hreflang']]=data['href']
         if tag=='link' and data.get('rel')=='canonical':
             self.canonical.append(data['href'])
         if tag=='script' and data.get('type')=='application/ld+json':
@@ -41,9 +47,11 @@ class Links(HTMLParser):
                 self.check_link(candidate.split()[0])
 
     def handle_data(self,data):
+        if self.in_title:self.title.append(data)
         if self.reading:self.structured.append(json.loads(data))
 
     def handle_endtag(self,tag):
+        if tag=='title':self.in_title=False
         if tag=='script':self.reading=False
 
     def check_link(self,src):
@@ -73,6 +81,14 @@ class Links(HTMLParser):
 
 def verify_site():
     ids,urls,anchors={},set(),[]
+    localized={}
+    titles=set()
+    published={}
+    english_count=0
+    english_articles=0
+    roundups=0
+    dated=0
+    closed=set(json.loads((OUTPUT/'brief-data/index.json').read_text()))
     for page in OUTPUT.rglob('*.html'):
         parser=Links(page)
         parser.feed(page.read_text(encoding='utf8'))
@@ -84,7 +100,27 @@ def verify_site():
             if parser.canonical!=[RESEARCH] or parser.meta.get('robots')!='noindex':
                 raise ValueError('Invalid research redirect')
         else:
-            urls.add(parser.verify_metadata())
+            url=parser.verify_metadata()
+            urls.add(url)
+            if parser.alternates:localized[url]=parser.alternates
+            path=page.relative_to(OUTPUT).as_posix()
+            if path.startswith('en/'):english_count+=1
+            if re.fullmatch(r'(?:en/)?(?:ai|finance)-(?:weekly|daily|monthly)-[0-9-]+\.html',path):
+                title=''.join(parser.title)
+                if title in titles or path[-15:-5] not in title:raise ValueError('Ambiguous issue title '+path)
+                titles.add(title)
+                stamp=parser.structured[0].get('datePublished')
+                if path.removeprefix('en/') in closed:
+                    if stamp!=path[-15:-5]+'T21:00:00+08:00':raise ValueError('Wrong publication time '+path)
+                    published[url]=stamp
+                    dated+=1
+                elif stamp:raise ValueError('Premature publication time '+path)
+                if path.startswith('en/'):
+                    english_articles+=1
+                    roundups+=int('Headline roundup ·' in page.read_text())
+    for url,alts in localized.items():
+        for language in ('zh-CN','en'):
+            if localized.get(alts.get(language))!=alts:raise ValueError('Unpaired language link '+url)
     # Timeline links are rendered client-side, so the HTML parser cannot see them.
     feed=(OUTPUT/'events.js').read_text(encoding='utf8')
     for event in json.loads(feed.removeprefix('window.aiHistory=').strip().removesuffix(';')):
@@ -98,6 +134,12 @@ def verify_site():
     locations=[node.text for node in ET.parse(OUTPUT/'sitemap.xml').findall('.//{*}loc')]
     if len(ids)!=len(urls)+1 or len(locations)!=len(urls) or set(locations)!=urls:
         raise ValueError('Sitemap does not match published pages')
+    modified={node.findtext('{*}loc'):node.findtext('{*}lastmod') for node in ET.parse(OUTPUT/'sitemap.xml').findall('.//{*}url') if node.findtext('{*}lastmod')}
+    if modified!=published:raise ValueError('Sitemap edition dates do not match')
+    report=dict(pages=len(urls),english=english_count,paired=len(localized)//2,issues=len(titles),dated=dated,
+                englishIssues=english_articles,headlines=roundups,guides=len(list((OUTPUT/'en').glob('note-*.html'))),
+                topics=len(list(OUTPUT.glob('topic-*.html'))),checked=json.loads((BASE/'feeds.json').read_text())['checked'])
+    (OUTPUT/'search-health.json').write_text(json.dumps(report))
     if 'Sitemap: '+ROOT+'sitemap.xml' not in (OUTPUT/'robots.txt').read_text().splitlines():
         raise ValueError('Sitemap missing in robots.txt')
     for feed in OUTPUT.glob('*.xml'):
@@ -115,6 +157,8 @@ def bundle():
            'publications.bib','mark.svg','style.css','library.js','markdown.js','theme.js','site.js','calendar.js','schedule.js',
            'search-index.js','rss.xml','ai.xml','finance.xml','cinema.xml','sitemap.xml',
            'robots.txt','editions.js','ai-stream.js','finance-stream.js','cinema-stream.js']
+    from topics import paths
+    names+=paths()
     names.extend(icon for _,_,icon,_ in FRIENDS)
     names+=[f'media/{k}-{size}.jpg' for k in ('home','research','coast','ai','finance') for size in (480,900,1560)]
     names+=['reader/'+name for name in ('reader.js','reader.css','highlight.min.js','highlight.LICENSE','katex.min.js','katex.LICENSE')]
@@ -134,6 +178,7 @@ def bundle():
     translated={path:original_links[title] for path,title,_ in json.loads((BASE/'archive.json').read_text()) if title in original_links}
     english=json.loads((BASE/'en-files.json').read_text())
     fixed={'en/'+k+'.html' for k in ['ai','finance','briefs','lab','notes']+['lab-'+k for k in TOOLS]+['note-'+g[1] for g in GUIDES]}
+    fixed.update('en/'+path for path in paths())
     if not fixed<=set(english)<=fixed|{'en/'+p for p in issues}:raise ValueError('Invalid English page list')
     names+=english+['en/edition.js','en/tools.js','en/extras.js','shelf.js','full-briefs.js','full-notes.js','full-english.js']
     names+=issues+['reports.xml']+[f'{slug}-{period}.xml' for slug in ('ai','finance') for period in ('daily','weekly','monthly')]

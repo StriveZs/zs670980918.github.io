@@ -686,4 +686,63 @@ class EditorialChecks(unittest.TestCase):
         self.assertNotIn('PRIVATE',json.dumps(items))
         self.assertNotIn('example.org',json.dumps(items))
 
+class SearchAndTopics(unittest.TestCase):
+    def test_bilingual_is_optional_validated_and_preserved(self):
+        import providers,brief_store,english
+        url='https://example.org/a'
+        row=['模型','来源','多模态模型测试','2026-05-31 18:00',SOURCE,url]
+        state=dict(checked='2026-05-31 21:01',news=[[],[],[row],[]])
+        snapshot(state)
+        issue=issues(state,2)['daily'][0]
+        answer=example()
+        item=answer['items'][0]
+        item.update(en_title='Multimodal models under review',en_summary='The team documented the test conditions and the compute budget. The comparison still depends on how the authors selected the baseline.')
+        result=providers.compose(issue,answer)
+        self.assertIn(url,result['translations'])
+        state['writing']={issue['path']:dict(result,digest=intelligence.signature(issue))}
+        current=issues(state,2)['daily'][0]
+        frozen=brief_store.freeze(current)
+        restored=brief_store.thaw(frozen,{})
+        self.assertEqual(frozen,brief_store.freeze(restored))
+        en=english.select_editions({2:{'daily':[restored]}},{})[2]['daily'][0]
+        self.assertEqual(en['rows'][0][1],item['en_title'])
+        for invalid in [' unsafe <script>',' invented 157%',' https://example.org',' unsupported $125']:
+            item['en_summary']=result['translations'][url][1]+invalid
+            self.assertNotIn('translations',providers.compose(issue,answer))
+        frozen['translations']['https://unlisted.org/']=['bad','body']
+        with self.assertRaises(ValueError):brief_store.thaw(frozen,{})
+
+    def test_topic_deduplication_and_language_specific_anchors(self):
+        from topics import stories
+        def issue(day,closed):
+            return dict(span=day,path='ai-daily-'+day+'.html',closed=closed,rows=[
+                ('src','A general headline',day,'','https://example.org/plain'),
+                ('src','An LLM benchmark',day,'','https://example.org/llm')])
+        book={'daily':[issue('2026-02-02',True),issue('2026-02-03',True),issue('2026-02-04',False)]}
+        result=list(stories('LLM',book,True))
+        self.assertEqual(len(result),1)
+        self.assertEqual(result[0][1],'ai-daily-2026-02-03.html#story-1')
+
+    def test_verification_fields_only_accept_public_tokens(self):
+        import seo
+        with patch.dict(os.environ,{'GOOGLE_SITE_VERIFICATION':'x'*42,'BING_SITE_VERIFICATION':'a'*32}):
+            self.assertIn('google-site-verification',seo.verification())
+            self.assertIn('msvalidate.01',seo.verification())
+            os.environ['BING_SITE_VERIFICATION']='"><script>'
+            with self.assertRaises(ValueError):seo.verification()
+        self.assertIn('source media="(max-width: 700px)" srcset="media/home-900.jpg"',seo.banner('home'))
+
+    def test_public_topics_and_issue_titles(self):
+        from topics import paths
+        for path in paths():
+            for prefix in ('','en/'):
+                html=(BASE/(prefix+path)).read_text()
+                self.assertIn('CollectionPage',html)
+                self.assertIn('topic-tabs',html)
+                self.assertIn('hreflang="zh-CN"',html)
+        import re
+        for path in json.loads((BASE/'issue-files.json').read_text()):
+            title=re.search(r'<title>(.*?)</title>',(BASE/path).read_text())[1]
+            self.assertIn(path[-15:-5],title)
+
 if __name__=='__main__':unittest.main()

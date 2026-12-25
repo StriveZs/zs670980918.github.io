@@ -4,10 +4,10 @@ import shutil
 from pathlib import Path
 import sys
 reuse_published = "--reuse-published" in sys.argv
-import radar,markets,timeline,english
+import radar,markets,timeline,english,seo,topics
 from lab import build_lab
 from knowledge import prepare, archive_view, related, topic
-from front import controls, atmosphere, hero_tools, front
+from front import popular,controls, atmosphere, hero_tools, front
 import brief_store
 from reports import PERIODS, story_image
 from publishing import metadata, ROOT, BRAND, daily, export, status, validate, week_dates, SECTIONS
@@ -94,10 +94,10 @@ def friend_page():
         <span role="status" id="draft-status"></span>
         <textarea id="draft-text" aria-label="申请资料" rows="5" readonly hidden></textarea>
       </form></section></div>'''
-def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',summary='',published=None,photo=None):
+def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',summary='',published=None,photo=None,span=''):
     key,name,image,label,title,sub=sections[i]
     extra_css='<link rel="stylesheet" href="katex/katex.min.css">' if key=='lab-latex' else '<link rel="stylesheet" href="reader/reader.css">' if key=='notes' else ''
-    active='lab' if key.startswith('lab-') else {'radar':'ai','timeline':'ai','archive':'notes'}.get(key,key)
+    active='ai' if key.startswith('topic-') else 'lab' if key.startswith('lab-') else {'radar':'ai','timeline':'ai','archive':'notes'}.get(key,key)
     nav=''
     for slug,tab in [('index','首页'),('ai','AI 前沿'),('finance','金融前沿'),('briefs','简报档案'),
                      ('research','学术主页'),('notes','文章与笔记'),('lab','实验室'),('cinema','放映室')]:
@@ -111,8 +111,8 @@ def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',su
         period=filename.split('-')[1]
         label=f'{period.upper()}  /  STRIVEZS'
         title=name+' · '+PERIODS[period]
-        sub=issue_title.split(' · ')[-1]
-    banner=f'<img src="media/{image}-900.jpg" srcset="media/{image}-900.jpg 900w, media/{image}-1560.jpg 1560w" sizes="(max-width: 700px) 760px, 1100px" width="1560" height="520" alt="" fetchpriority="high">' if image else ''
+        sub=span
+    banner=seo.banner(image)
     hero=f'<div class="cover" data-period-art="{period}">{banner}<div class="caption"><span>{label}</span><h1>{title}</h1><p>{sub}</p>{hero_tools() if i==0 else ""}</div>{atmosphere() if i==0 else ""}</div>'
     if key=='friends':
         hero=hero.replace('</p>','</p><a href="#apply">申请友链 ↓</a>')
@@ -125,10 +125,10 @@ def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',su
     descriptions={0:'探索人工智能前沿、热门论文与金融市场。阅读每日简报、每周回顾和技术笔记，使用论文对比与研究工具。',4:'按北京时间查询本周新番排期、播放平台和追番进度，浏览动漫、影视与游戏资讯。'}
     path=filename or (key+'.html' if i else '')
     meta=metadata(path,issue_title or (title if i else '人工智能、金融与技术笔记'), summary or descriptions.get(i,sub),image,bool(issue_title),published,photo=photo)
-    if i==0:meta+=english.ALTERNATES
+    if i==0:meta+=english.ALTERNATES+seo.verification()
     destination='en/'
     if i or filename:
-        if key in ('ai','finance','briefs','notes','lab') or key.startswith('lab-'):
+        if key in ('ai','finance','briefs','notes','lab') or key.startswith(('lab-','topic-')):
             target=path if not filename or ('en/'+filename in english_issues) else key+'.html'
             destination+=target
             if target==path:meta+=english.alternatives(path,target)
@@ -136,12 +136,12 @@ def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',su
     write(filename or key+'.html',f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><script src="theme.js?v=3"></script>{meta}
-<link rel="alternate" type="application/rss+xml" href="{rss_file}"><link rel="icon" href="mark.svg">{extra_css}<link rel="stylesheet" href="style.css?v=p4"></head>
+<link rel="alternate" type="application/rss+xml" href="{rss_file}"><link rel="icon" href="mark.svg">{extra_css}<link rel="stylesheet" href="style.css?v=p5"></head>
 <body><div id="szd" class="{key}{" lab lab-detail" if key.startswith("lab-") else ""}" data-lang="zh">
 <a class="skip" href="#main">跳到正文</a><header><a class="brand" href="index.html"><img width="36" height="36" alt="" src="mark.svg">{BRAND}</a><button id="menu-toggle" aria-controls="navigation" aria-label="栏目菜单" aria-expanded="false">☰</button><nav id="navigation" aria-label="栏目">{nav}</nav>{actions}</header>
 <dialog id="finder" aria-label="全站检索"><div class="bar"><input id="query" type="search" placeholder="搜论文、文章、资讯…" aria-label="全站关键词"><button id="quit">关闭</button></div><div id="scope"></div><div id="matches" aria-live="polite"></div></dialog>
 <main id="main" tabindex="-1">{hero}{body}</main>
-<footer><div class="footer-line"><div>© {BRAND}　 ·　 <a href="{rss_file}">RSS 订阅</a></div><div class="friend-links"><a href="briefs.html">简报档案</a><a href="friends.html">友情链接</a><a href="index.html#visitors">访客地图</a>{ICP}</div></div>{note}</footer>
+<footer><div class="footer-line"><div>© StriveZs · 保留所有权利（All Rights Reserved）　 ·　 <a href="{rss_file}">RSS 订阅</a></div><div class="friend-links"><a href="briefs.html">简报档案</a><a href="friends.html">友情链接</a><a href="index.html#visitors">访客地图</a>{ICP}</div></div>{note}</footer>
 </div><script src="site.js?v=p2"></script>{scripts}<script src="visits.js?v=p3"></script></body></html>''')
 
 def public_name(a):
@@ -192,8 +192,9 @@ for i,book in books.items():
     slug=SECTIONS[i][0]
     for period,versions in book.items():
         for n,issue in enumerate(versions):
-            page(i,render(i,book,period,n,feeds['checked']),filename=issue['path'],
-                 issue_title=issue['title'],summary=issue['lead'],photo=story_image(issue,issue['rows'][0]),published=issue['stamp'].replace(' ','T')+':00+08:00' if issue['closed'] else None,subscription=slug+'-'+period+'.xml')
+            search_title,summary=seo.snippet(issue)
+            page(i,render(i,book,period,n,feeds['checked']),filename=issue['path'],span=issue['span'],
+                 issue_title=search_title,summary=summary,photo=story_image(issue,issue['rows'][0]),published=issue['stamp'].replace(' ','T')+':00+08:00' if issue['closed'] else None,subscription=slug+'-'+period+'.xml')
 rss('index','综合简报',sorted(combined,key=lambda r:r[3],reverse=True),'reports.xml',limit=240)
 write('issue-files.json',json.dumps([row[2] for row in issue_index]))
 samples='上次采集 '+esc(feeds['checked'])+' · 北京时间'
@@ -235,6 +236,13 @@ for n,(day,groups) in enumerate(list(days.items())[:1]):
     home+='</div>'
 home+='<p id="edition-status" role="status"></p></section>'
 (base/'en').mkdir(exist_ok=True)
+picks=popular(feeds,papers)
+for slug,(_,names,subtitles,*_) in topics.TOPICS.items():
+    title=names[0]+'专题'
+    image={'llm':'ai','multimodal':'research','aigc':'coast'}[slug]
+    sections.append(('topic-'+slug,title,image,'AI  /  RESEARCH TOPICS',title,subtitles[0]))
+    page(len(sections)-1,topics.view(slug,books[2],picks,data),summary=subtitles[0]+'。阅读专题导读、最新报道、热门论文和相关技术笔记。',subscription='ai-daily.xml')
+home=home.replace('<section id="briefs">',topics.links()+'<section id="briefs">',1)
 english_paths=english.build(feeds,english_books,papers,data,read('companion.inc'))
 write('en-files.json',json.dumps(english_paths))
 page(0,home+read('visitors.inc')+friend_strip(),scripts='<script src="notes.js?v=p1"></script>')
@@ -255,7 +263,7 @@ for i,heading,filters in [(2,'AI 快讯',['论文','模型','应用']),(3,'金�
         body=render(i,books[i],period,0,feeds['checked'])
     if i==3:body=markets.board(feeds)+body
     if i==2:
-        body=radar.leaderboard(feeds,papers,True)+'<div class="quick"><a href="timeline.html">AI 技术时间轴 →</a><a href="radar.html">热门论文 ↗</a><a href="radar.html#day">GitHub 趋势 ↗</a><a href="radar.html#models">模型上新 ↗</a><a href="radar.html#news">发布动态 ↗</a></div>'+body
+        body=topics.links()+radar.leaderboard(feeds,papers,True)+'<div class="quick"><a href="timeline.html">AI 技术时间轴 →</a><a href="radar.html">热门论文 ↗</a><a href="radar.html#day">GitHub 趋势 ↗</a><a href="radar.html#models">模型上新 ↗</a><a href="radar.html#news">发布动态 ↗</a></div>'+body
     sources=[name for name,(g,*_) in REGISTRY.items() if g==i and name in feeds.get('source_boosts',SOURCES)]
     options=''.join(f'<option>{esc(name)}</option>' for name in sources if any(r[1]==name for r in rows))
     body+=f'<section id="stream"><div class="bar news"><h2>{heading}</h2><div id="szd-tags">{buttons}</div></div>'
@@ -282,6 +290,9 @@ if not reuse_published:
 # Published notes are versioned alongside this generator.
 for note in base.glob('20[0-9][0-9]/*/*/*/index.html'):
     content=note.read_text(encoding='utf8')
+    if 'All Rights Reserved' not in content:
+        content=content.replace('<footer>','<footer>© StriveZs · 保留所有权利（All Rights Reserved）　',1)
+        note.write_text(content,encoding='utf8')
     if 'class="icp"' not in content:
         content=content.replace('</footer>',f'　<a href="../../../../friends.html">友情链接</a>　{ICP}</footer>')
         note.write_text(content,encoding='utf8')

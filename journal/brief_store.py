@@ -23,6 +23,7 @@ def freeze(issue):
         headline,body=issue['texts'][url]
         stories.append([kind,source,headline,stamp,body,url,url in issue['extracts']])
     item=dict(path=issue['path'],overview=issue['overview'],generated=issue['generated'],stories=stories)
+    if issue.get('translations'):item['translations']=issue['translations']
     if issue.get('related'):item['related']=issue['related']
     return item
 
@@ -39,6 +40,11 @@ def thaw(item,pictures):
         rows.append([kind,source,headline,stamp,body,validate(url)])
         texts[url]=[headline,body]
         if quoted:extracts.add(url)
+    translations=item.get('translations',{})
+    if not isinstance(translations,dict) or not set(translations)<=texts.keys():raise ValueError('Unexpected English entry')
+    for pair in translations.values():
+        if not isinstance(pair,list) or len(pair)!=2 or not all(isinstance(s,str) and len(s)<=650 and not re.search(r'[<>\x00-\x1f]',s) for s in pair):
+            raise ValueError('Invalid English text')
     related=item.get('related',{})
     if not isinstance(related,dict) or not set(related)<=texts.keys():raise ValueError('Unexpected citation')
     for group in related.values():
@@ -47,7 +53,7 @@ def thaw(item,pictures):
             if not all(isinstance(v,str) for v in [source,headline,url]):raise ValueError('Bad citation')
             validate(url)
     lead=' '.join(dict.fromkeys([rows[0][2],item['overview']]+[r[2] for r in rows[1:4]]))
-    return dict(path=item['path'],related=related,title=title,span=span,closed=True,stamp=ymd+' 21:00',
+    return dict(path=item['path'],translations=translations,related=related,title=title,span=span,closed=True,stamp=ymd+' 21:00',
         overview=item['overview'],lead=lead,stats=f'精选 {len(rows)} 条',texts=texts,
         rows=rows,highlights=rows[:4],extracts=extracts,generated=item['generated'],pictures=pictures)
 

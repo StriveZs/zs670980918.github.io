@@ -92,3 +92,12 @@ robots.txt 同时声明静态站点地图与原创文章地图。部署后验证
 - 每 15 分钟读取两库容量，按北京时间存每日最后一次结果。每库 500 MB 为本站保护线，70%、85%、95% 及任务异常纳入原有小时巡检和告警冷却。容量不含其他数据库及账户读写开销。本次只增加 D1 运行记录和容量统计，不新增 R2 存储或定时快照任务。保留图床原有配置和用量告警。
 - 整库恢复使用 [D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/)。免费版的恢复窗口为最近七天，业务数据原有留存规则保持不变。可分别运行 `wrangler d1 time-travel info strivezs-community` 和 `wrangler d1 time-travel info strivezs-briefs` 只读核对当前书签。两个库独立恢复。整库回滚会影响所选时间之后的所有写入，包括权限、会话和计数。回滚前应保存现状并核对目标库、时间和时区，回滚后须复核管理登录与密钥安全。后台不提供整库回滚接口。
 - 单篇文稿和信息源可使用后台手动导出与恢复，已出刊简报可按月下载。长期备份请私下保存，图床文件需另行保管。
+
+## 搜索表现与双语出刊
+
+- 主站的标准地址为 https://strivezs.com/。Google 使用域名资源 sc-domain:strivezs.com。Bing 当前使用 https://www.strivezs.com/，需在站长平台确认该资源是否覆盖不带 www 的主站。上线时核对 www 版本直接 301 到 HTTPS 主站并保留路径和查询串，避免中转 HTTP。检查并提交 https://strivezs.com/sitemap.xml 和 https://strivezs.com/sitemap-notes.xml。已有 DNS 验证记录应保留。只有改用 HTML 验证时，才需要把公开 meta 标签中的 content 分别填入 GitHub Actions Variables 的 GOOGLE_SITE_VERIFICATION 或 BING_SITE_VERIFICATION。
+- 发布构建为每期生成标题、摘要、结构化数据和中英文对应链接。仅已出刊的简报标注出刊时间。未出刊页面不会提前登记未来日期。search-health.json 仅包含静态文件的统计和本次构建数据时间。动态原创文章的更新时间仍由社区 Worker 单独提供。公开地图和构建统计不能证明已经收录。
+- 英文简报复用出刊请求，携带可选的 en_title 和 en_summary。校验长度、标记和数字，按原文网址写入该期存档。英文不合格时仍可使用中文结果。无模型可用时只保留现成英文或编校稿。专题按日报标题筛选，限已出刊内容，每个专题最多展示最近 18 条，旧文章仍保留在简报档案。关键词和专题导读在 topics.py，英文阅读版在 fieldnotes.py。增删阅读版后运行 python -B traffic.py，同步更新社区和管理 Worker。
+- 后台「搜索表现」通过受会话保护的 GET /api/search 读取近 28 天的已分类浏览。Google 和 Bing 单独统计截至 UTC 三天前的 28 天，日期按各平台返回值，平台延迟会影响最近几天。没有 API 授权时可选择站长平台导出的 UTF-8 CSV 或 TSV，在浏览器内查看热门和零点击关键词。报表不会上传，也不会写入数据库。
+- 自动读取只需在管理 Worker 设置加密变量。Google Cloud 项目启用 Search Console API 后，创建专用服务账号，将服务账号邮箱以受限用户添加到 Search Console 的域名资源。把服务账号 JSON 通过 Cloudflare 的 Secrets 存为 GSC_SERVICE_ACCOUNT。Worker 仅申请 webmasters.readonly 作用域。Bing Webmaster Tools 的 API Key 存为 BING_WEBMASTER_KEY。Bing 的密钥可能具有写权限，本实现只调用 GetRankAndTrafficStats，调试时不要记录请求 URL。平台账号登录和站点验证不会自动授予 API 访问权。两边可独立配置，失败互不影响。
+- 不要把上述密钥放入网页、GitHub 变量、仓库、预览或聊天。上线时保留已有绑定、限流和定时任务。先在本地构建与执行 release.py 验证，再更新 Pages 和两个 Worker。管理端仅在打开搜索面板时请求服务商，不使用本机代理，不新增定时任务或 R2。

@@ -1915,6 +1915,38 @@
   "2018/03/03/hello-world/",
   "世界，您好！"
  ],
+ "t:ca59cdf4ea26b0a8": [
+  "en/note-word-embeddings.html",
+  "From one-hot vectors to word embeddings"
+ ],
+ "t:73e98cb87f70b75f": [
+  "en/note-recurrent-gradients.html",
+  "Why gradients fade in recurrent networks"
+ ],
+ "t:822d27c7f7be3eb3": [
+  "en/note-pytorch-linear.html",
+  "PyTorch nn.Linear and the shape of its weights"
+ ],
+ "t:b00de8eed153b855": [
+  "en/note-whitening.html",
+  "Whitening, standardization and min–max scaling"
+ ],
+ "t:2901646af234b566": [
+  "en/note-mvsnet-fusion.html",
+  "From MVSNet depth maps to a fused point cloud"
+ ],
+ "t:893d9293cfba4abe": [
+  "en/note-autograd.html",
+  "How a PyTorch computation graph follows control flow"
+ ],
+ "t:5299db4fa7edfa52": [
+  "en/note-logistic-ascent.html",
+  "Gradient ascent for logistic regression"
+ ],
+ "t:e50754b6795efce5": [
+  "en/note-naive-bayes.html",
+  "Building a binary vocabulary for naive Bayes"
+ ],
  "t:2d8fc7a97e9da5ea": [
   "en/note-repeating-decimals.html",
   "Where does a decimal start repeating?"

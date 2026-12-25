@@ -44,7 +44,7 @@ function fixture(context={...env,DB:database()}){
 }
 test('anonymous root goes to login, no private files or APIs, no trust in proxy headers',async()=>{
  const {fn,context}=fixture()
- for(const path of ['/','/index.html','/admin.css','/admin.js','/dashboard.js','/api/analytics','/api/operations','/api/maintenance','/internal/model-report','/maintenance.js','/studio.js','/prose.js','/media.js','/api/media','/api/studio','/api/studio?backup=','/api/operation-password','/api/overview','/api/action']){
+ for(const path of ['/','/index.html','/admin.css','/admin.js','/dashboard.js','/api/analytics','/api/operations','/api/maintenance','/api/search','/search.js','/internal/model-report','/maintenance.js','/studio.js','/prose.js','/media.js','/api/media','/api/studio','/api/studio?backup=','/api/operation-password','/api/overview','/api/action']){
   const res=await fn(new Request(origin+path,{headers:{'CF-Access-Authenticated-User-Email':env.ADMIN_EMAIL}}),context)
   assert.equal(res.status,path==='/'?302:403)
   if(path==='/')assert.equal(res.headers.get('location'),'/login')
@@ -616,4 +616,52 @@ test('failed measurements and stale telemetry do not mask a healthy database',as
  assert.ok(errors.includes('简报库容量暂时无法核实'))
  assert.ok(errors.includes('模型用量已超过 12 小时未同步'))
  assert.equal(db.prepare('SELECT briefs FROM storage_days').first().briefs,null)
+})
+
+import {searchReport} from './search.mjs'
+test('SEO keeps site referrals distinct from missing provider reports and never returns credentials',async()=>{
+ const {context,db,fn,session}=await loggedIn()
+ db.prepare("INSERT INTO traffic_sources VALUES('2026-12-20','search',2),('2026-12-20','direct',8),('2026-01-01','search',13)").run()
+ const report=await searchReport(context,Date.parse('2026-12-24T03:00Z'),async()=>({pages:847}))
+ assert.match(report.headers.get('cache-control'),/no-store/)
+ const data=await report.json()
+ assert.equal(data.traffic.length,1)
+ assert.equal(data.traffic[0].search,2);assert.equal(data.traffic[0].total,10)
+ assert.equal(data.google.status,'unconfigured')
+ assert.equal(data.bing.status,'unconfigured')
+ assert.equal(data.site.pages,847)
+ assert.equal((await fn(request('/api/search',{action:'change'},session),context)).status,404)
+})
+test('read-only provider integration filters time ranges, uses the verified property and isolates failures',async t=>{
+ const {context}=await loggedIn()
+ const pair=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify'])
+ const key=Buffer.from(await crypto.subtle.exportKey('pkcs8',pair.privateKey)).toString('base64')
+ context.GSC_SERVICE_ACCOUNT=JSON.stringify({client_email:'example@example.org',private_key:key})
+ context.BING_WEBMASTER_KEY='sample-key'
+ const calls=[]
+ t.mock.method(globalThis,'fetch',async(url,options)=>{
+  const u=new URL(url)
+  calls.push(u.pathname)
+  assert.equal(options.redirect,'error')
+  if(u.hostname==='www.bing.com'){
+   assert.equal(u.searchParams.get('siteUrl'),'https://www.strivezs.com/')
+   return Response.json({d:[{Date:'/Date('+Date.parse('2026-12-20')+')/',Clicks:7,Impressions:22},{Date:'2026-01-01',Clicks:99,Impressions:999}]})
+  }
+  if(u.hostname==='oauth2.googleapis.com'){
+   const claims=JSON.parse(Buffer.from(options.body.get('assertion').split('.')[1],'base64url'))
+   assert.ok(claims.scope.endsWith('/webmasters.readonly'))
+   return Response.json({access_token:'local-only'})
+  }
+  assert.ok(u.pathname.includes('sc-domain%3Astrivezs.com'))
+  if(u.pathname.endsWith('/sitemaps'))return Response.json({sitemap:[{path:'https://strivezs.com/sitemap.xml'}]})
+  return Response.json({rows:[{keys:['2026-12-12'],clicks:5,impressions:18}]})
+ })
+ const now=Date.parse('2026-12-24T06:00Z')
+ const report=await (await searchReport(context,now,async()=>null)).json()
+ assert.equal(report.google.clicks,5);assert.equal(report.google.submitted,1)
+ assert.equal(report.bing.clicks,7);assert.equal(calls.length,4)
+ assert.doesNotMatch(JSON.stringify(report),/sample-key|local-only|private_key/)
+ context.GSC_SERVICE_ACCOUNT='invalid'
+ const again=await (await searchReport(context,now,async()=>{throw Error()})).json()
+ assert.equal(again.site,null);assert.equal(again.google.status,'error');assert.equal(again.bing.status,'ok')
 })

@@ -85,6 +85,9 @@ jobs:
           MODEL_REPORT_KEY: ${{ secrets.MODEL_REPORT_KEY }}
         run: python -B journal/model_report.py
       - name: Build and verify all pages
+        env:
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
         run: |
           python -B journal/build.py --reuse-published
           python -B journal/test_refresh.py

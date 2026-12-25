@@ -113,6 +113,11 @@ export function createService(send,renderPage){
   return {
     async fetch(req,env,ctx){
       const url=new URL(req.url),h=req.headers,now=Date.now()
+      // Canonicalize aliases at the edge, before any database access. Never forward a write.
+      if(!env.TEST_MODE&&['http://strivezs.com','http://www.strivezs.com','https://www.strivezs.com'].includes(url.origin)){
+        if(!['GET','HEAD'].includes(req.method))return json({},405)
+        return new Response(null,{status:301,headers:{Location:root+url.pathname+url.search,'Cache-Control':'public, max-age=600'}})
+      }
       if(url.origin!==root||env.TEST_MODE&&h.get('Authorization')!=='Bearer '+env.TEST_KEY)return json({},404)
       if(renderPage&&(url.pathname==='/notes.html'||url.pathname==='/sitemap-notes.xml'))return renderPage(req,env)
       if(!url.pathname.startsWith(prefix))return json({},404)

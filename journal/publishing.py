@@ -62,6 +62,10 @@ def rss(key,title,items,filename='',limit=60):
 def export(groups, papers, posts, pages, issues, english_paths):
     from knowledge import topic
     results=issues.copy()
+    from topics import TOPICS
+    for slug,(_,names,subtitles,*_) in TOPICS.items():
+        results.append(['AI 前沿',names[0]+'专题','topic-'+slug+'.html','站点',subtitles[0]+' '+names[1]])
+        results.append(['AI 前沿',names[1],'en/topic-'+slug+'.html','Site',subtitles[1]])
     results.extend([['AI 前沿','AI 技术演进时间轴','timeline.html','站点','机构 技术方向 模型 论文 开源项目'],['文章与笔记','文章与笔记 · 原创与历史归档','notes.html','站点','研究手记 论文精读 工程实践 博士随笔']])
     results.append(['简报档案','简报档案与历史日历','briefs.html','站点','历史日报 周报 月报 全文检索 收藏'])
     results.append(['友情链接','友情链接与友链申请','friends.html','站点','友站 个人博客 交换链接'])
@@ -90,8 +94,13 @@ def export(groups, papers, posts, pages, issues, english_paths):
     index(results,posts,issues,english_paths)
     (BASE/'search-index.js').write_text('window.siteIndex='+json.dumps(results,ensure_ascii=False)+';\n',encoding='utf-8')
     sitemap=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    closed=set(json.loads((BASE/'brief-data/index.json').read_text()))
     for url in urls:
-        ET.SubElement(ET.SubElement(sitemap,'url'),'loc').text=ROOT+url
+        node=ET.SubElement(sitemap,'url')
+        ET.SubElement(node,'loc').text=ROOT+url
+        # Only frozen editions have a known final editorial timestamp.
+        if url.removeprefix('en/') in closed:
+            ET.SubElement(node,'lastmod').text=url[-15:-5]+'T21:00:00+08:00'
     ET.ElementTree(sitemap).write(BASE/'sitemap.xml',encoding='utf-8',xml_declaration=True)
 
 def week_dates(monday):
@@ -107,7 +116,9 @@ def metadata(path,title,description,cover='home',article=False,published=None,la
     desc=' '.join(description.split())[:155]
     obj={'@context':'https://schema.org','@type':'Article' if article else ('WebSite' if not path else 'WebPage'),
          'url':url,'name':full,'description':desc,'inLanguage':lang,'image':img}
+    if path.startswith(('topic-','en/topic-')):obj['@type']='CollectionPage'
     if article:
+        obj.update(publisher={'@type':'Organization','name':'StriveZs','url':ROOT})
         obj.update(headline=title,author={'@type':'Person','name':'StriveZs'},mainEntityOfPage=url)
         if published:obj['datePublished']=published
     properties={'og:title':full,'og:description':desc,'og:url':url,'og:site_name':brand,

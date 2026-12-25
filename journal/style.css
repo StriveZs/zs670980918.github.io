@@ -1180,3 +1180,31 @@ dialog.note-zoom button{display:block;margin:0 0 6px auto;padding:7px 14px;backg
 #szd .news-pulse time,#szd .other-reports b{color:var(--accent);flex:none}
 #szd .other-reports{margin:15px 0}
 @media(max-width:530px){#szd .news-pulse small{display:block;float:none;margin:0 0 4px}#szd .news-pulse{padding:12px 16px}}
+
+/* Static bilingual topic guides */
+#szd .topic-tabs{display:flex;align-items:center;gap:9px 28px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:17px 0}
+#szd .topic-tabs b{font-size:13px;color:var(--mut)}
+#szd .topic-tabs a{color:var(--ink);font-weight:600;padding:4px 0;border-bottom:2px solid transparent}
+#szd .topic-tabs a:hover,#szd .topic-tabs [aria-current]{color:var(--accent);border-color:currentColor}
+#szd .topic-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,26%);gap:5%;padding:30px 0;overflow-wrap:anywhere}
+#szd .topic-lead{font-size:clamp(17px,2cqw,21px);line-height:1.75;margin:0 0 24px}
+#szd .topic-lenses{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#szd .topic-lenses>div{padding:20px;border-radius:12px;background:var(--soft)}
+#szd .topic-lenses small{font:600 13px var(--mono);color:var(--mark)}
+#szd .topic-grid h2{font-size:19px;margin:6px 0 12px}
+#szd .topic-grid h2.topic-heading{margin-top:36px}
+#szd .topic-grid p:not(.topic-lead){color:var(--mut);margin:6px 0;line-height:1.78}
+#szd .topic-item{display:grid;grid-template-columns:98px 1fr;border-top:1px solid var(--line);padding:19px 0;color:var(--ink)}
+#szd .topic-item time{font:12px/2 var(--mono);color:var(--mut)}
+#szd .topic-item h3{font-size:18px;line-height:1.5;margin:0}
+#szd .topic-item:hover h3{color:var(--accent)}
+#szd .topic-grid aside a{display:block;padding:14px 0;border-top:1px solid var(--line);line-height:1.6}
+#szd .topic-grid aside a+h2{margin-top:26px}
+#szd .topic-grid .topic-back{font-weight:bold}
+#szd .en-copy img{height:auto}
+@media(max-width:780px){
+ #szd .topic-grid,#szd .topic-lenses,#szd .topic-item{display:block}
+ #szd .topic-lenses>div{margin-bottom:10px}
+ #szd .topic-grid aside{margin-top:24px}
+ #szd .topic-tabs{gap:5px 16px;padding:12px 0}
+}

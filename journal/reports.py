@@ -288,7 +288,7 @@ def issues(state,i):
             if not overview:
                 overview=guide(i,period,chosen,texts) or texts[chosen[0][5]][1].split('\n')[0] or texts[chosen[0][5]][0]
             lead=' '.join(dict.fromkeys([texts[chosen[0][5]][0],overview]+[texts[r[5]][0] for r in highlights[1:]]))
-            editions.append(dict(path=path,related=related,texts=texts,pictures=state.get("pictures",{}),generated=generated,context=context,extracts=quoted,title=f'{name} {label} · {span}',
+            editions.append(dict(path=path,translations=writing.get('translations',{}) if generated else {},related=related,texts=texts,pictures=state.get("pictures",{}),generated=generated,context=context,extracts=quoted,title=f'{name} {label} · {span}',
                 stamp=stamp,closed=state['checked']>=stamp,span=span,rows=chosen,lead=lead,overview=overview,highlights=highlights,
                 stats=('' if period=='daily' else f'涵盖 {count} 天 · ')+f'{sources} 个来源 · 精选 {len(chosen)} 条'))
         if editions:book[period]=editions
