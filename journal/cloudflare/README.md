@@ -1,6 +1,6 @@
 # StriveZs 主站接口
 
-主站在 GitHub Pages，只有 `strivezs.com/api/community/*` 交给 Worker。学术站独立。无需第三方分析服务或付费邮件服务。
+主站在 GitHub Pages，社区 API、原创文章、旧链接与域名跳转交给 Worker。学术站独立。无需第三方分析服务或付费邮件服务。
 
 - `POST visit` 兼容旧空对象，接收来源分类与公开文章编号（至多 128 字节）。北京时间零点换日，用服务端密钥和日期对边缘 IP 做 HMAC，按天估算访客数。共享网络会合并，网络切换可能多计。DNT、GPC 和已知机器人跳过。区域取 Cloudflare 国家或地区代码，不保存原始 IP、来源网址、查询参数或坐标。限流按边缘节点执行。
 - `GET stats` 仅返回当日 PV、UV 及近 30 天 PV 和地区汇总，缓存 60 秒。未知地区只计入总量。汇总长期保留。
@@ -101,3 +101,7 @@ robots.txt 同时声明静态站点地图与原创文章地图。部署后验证
 - 后台「搜索表现」通过受会话保护的 GET /api/search 读取近 28 天的已分类浏览。Google 和 Bing 单独统计截至 UTC 三天前的 28 天，日期按各平台返回值，平台延迟会影响最近几天。没有 API 授权时可选择站长平台导出的 UTF-8 CSV 或 TSV，在浏览器内查看热门和零点击关键词。报表不会上传，也不会写入数据库。
 - 自动读取只需在管理 Worker 设置加密变量。Google Cloud 项目启用 Search Console API 后，创建专用服务账号，将服务账号邮箱以受限用户添加到 Search Console 的域名资源。把服务账号 JSON 通过 Cloudflare 的 Secrets 存为 GSC_SERVICE_ACCOUNT。Worker 仅申请 webmasters.readonly 作用域。Bing Webmaster Tools 的 API Key 存为 BING_WEBMASTER_KEY。Bing 的密钥可能具有写权限，本实现只调用 GetRankAndTrafficStats，调试时不要记录请求 URL。平台账号登录和站点验证不会自动授予 API 访问权。两边可独立配置，失败互不影响。
 - 不要把上述密钥放入网页、GitHub 变量、仓库、预览或聊天。上线时保留已有绑定、限流和定时任务。先在本地构建与执行 release.py 验证，再更新 Pages 和两个 Worker。管理端仅在打开搜索面板时请求服务商，不使用本机代理，不新增定时任务或 R2。
+
+## 旧站目录兼容
+
+社区 Worker 在读取数据库之前处理已知的 Hexo 分类、标签、归档和分页链接。仅处理 GET 和 HEAD。映射表 legacy-index.json 只包含旧站公开列表路径和对应的公开笔记 ID，按原始页面顺序保存。不要从旧站复制 HTML、日志、评论或用户资料。单条记录指向原文，多个条目指向 archive.html 中的定位点或原列表筛选。没有对应内容的地址保留 404。更新时先发布静态站并确认定位点存在，再发布 Worker。不要把旧链接加入站点地图。

@@ -31,7 +31,7 @@ def homepage(feeds,books,papers,companion,count):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><script src="../theme.js?v=3"></script>{meta}{ALTERNATES}
 <link rel="alternate" type="application/rss+xml" href="../reports.xml"><link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../style.css?v=p5"></head><body>
+<link rel="stylesheet" href="../style.css?v=p6"></head><body>
 <div id="szd" class="index english" data-lang="en">
 <a class="skip" href="#main">Skip to content</a><header>
 <a class="brand" href="./"><img width="36" height="36" alt="" src="../mark.svg">StriveZs · Field Notes</a>
@@ -104,7 +104,7 @@ def homepage(feeds,books,papers,companion,count):
     <a href="notes.html">Field notes and {count} archived posts →</a></aside></div></main>
     <footer><div class="footer-line"><div>© StriveZs · All Rights Reserved　<a href="../reports.xml">RSS (Chinese)</a></div>
     <div class="friend-links"><a href="../friends.html">Blogroll</a><a href="../index.html#visitors">Visitor map</a>{ICP}</div></div></footer>
-    </div><script src="../site.js?v=p2"></script><script src="../visits.js?v=p3"></script></body></html>'''
+    </div><script src="../site.js?v=p6"></script><script src="../visits.js?v=p3"></script></body></html>'''
     return out
 
 from datetime import date
@@ -151,7 +151,7 @@ def shell(path,active,title,desc,cover,body,original='',scripts='',article=False
     latex='<link rel="stylesheet" href="../katex/katex.min.css">' if path=='lab-latex.html' else ''
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><script src="../theme.js?v=3"></script>{meta}{links}
-<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css?v=p5"><link rel="stylesheet" href="../reader/reader.css">{latex}</head>
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css?v=p6"><link rel="stylesheet" href="../reader/reader.css">{latex}</head>
 <body><div id="szd" class="{active}{detail} english journal-en" data-lang="en">
 <a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html"><img width="36" height="36" alt="" src="../mark.svg">StriveZs · Field Notes</a>
 <button id="menu-toggle" aria-controls="navigation" aria-label="Sections" aria-expanded="false">☰</button>
@@ -160,7 +160,7 @@ def shell(path,active,title,desc,cover,body,original='',scripts='',article=False
 <main id="main" tabindex="-1">{banner}{body}</main>
 <footer><div class="footer-line"><div>© StriveZs · All Rights Reserved　 <a href="../reports.xml">RSS (Chinese)</a></div>
 <div class="friend-links"><a href="briefs.html">Archive</a><a href="../{original}" hreflang="zh-CN">中文</a>{ICP}</div></div></footer>
-</div><script src="../site.js?v=p2"></script>{scripts}<script src="edition.js?v=p2"></script><script src="../visits.js?v=p3"></script></body></html>'''
+</div><script src="../site.js?v=p6"></script>{scripts}<script src="edition.js?v=p2"></script><script src="../visits.js?v=p3"></script></body></html>'''
 
 def lab_pages(feeds,papers):
     labels=json.loads((BASE/'lab-en.json').read_text())

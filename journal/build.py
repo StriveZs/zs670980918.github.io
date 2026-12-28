@@ -136,13 +136,13 @@ def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',su
     write(filename or key+'.html',f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><script src="theme.js?v=3"></script>{meta}
-<link rel="alternate" type="application/rss+xml" href="{rss_file}"><link rel="icon" href="mark.svg">{extra_css}<link rel="stylesheet" href="style.css?v=p5"></head>
+<link rel="alternate" type="application/rss+xml" href="{rss_file}"><link rel="icon" href="mark.svg">{extra_css}<link rel="stylesheet" href="style.css?v=p6"></head>
 <body><div id="szd" class="{key}{" lab lab-detail" if key.startswith("lab-") else ""}" data-lang="zh">
 <a class="skip" href="#main">跳到正文</a><header><a class="brand" href="index.html"><img width="36" height="36" alt="" src="mark.svg">{BRAND}</a><button id="menu-toggle" aria-controls="navigation" aria-label="栏目菜单" aria-expanded="false">☰</button><nav id="navigation" aria-label="栏目">{nav}</nav>{actions}</header>
 <dialog id="finder" aria-label="全站检索"><div class="bar"><input id="query" type="search" placeholder="搜论文、文章、资讯…" aria-label="全站关键词"><button id="quit">关闭</button></div><div id="scope"></div><div id="matches" aria-live="polite"></div></dialog>
 <main id="main" tabindex="-1">{hero}{body}</main>
 <footer><div class="footer-line"><div>© StriveZs · 保留所有权利（All Rights Reserved）　 ·　 <a href="{rss_file}">RSS 订阅</a></div><div class="friend-links"><a href="briefs.html">简报档案</a><a href="friends.html">友情链接</a><a href="index.html#visitors">访客地图</a>{ICP}</div></div>{note}</footer>
-</div><script src="site.js?v=p2"></script>{scripts}<script src="visits.js?v=p3"></script></body></html>''')
+</div><script src="site.js?v=p6"></script>{scripts}<script src="visits.js?v=p3"></script></body></html>''')
 
 def public_name(a):
     return 'S. Zhang' if a=='S. Zhang' else a
@@ -282,7 +282,7 @@ for i,heading,filters in [(2,'AI 快讯',['论文','模型','应用']),(3,'金�
         note+='<p>日本常规周播据 '+link('https://github.com/bangumi-data/bangumi-data','bangumi-data')+'（'+link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+'）推算。平台排期来自哔哩哔哩，受地区、会员及临时调整影响。</p>'
     page(i,body,note,'<script src="schedule.js"></script><script src="calendar.js"></script>' if i==4 else '')
 
-page(5,'<div class="quick"><a href="notes.html">← 全部文章与笔记</a>'+history_link+'</div>'+archive_view(data),'<p>保留原文日期与路径，部分早期配图依赖外部图床。</p>', '<script src="library.js"></script>')
+page(5,'<div class="quick"><a href="notes.html">← 全部文章与笔记</a>'+history_link+'</div>'+archive_view(data),'<p>保留原文日期与路径，部分早期配图依赖外部图床。</p>', '<script src="library.js?v=6"></script>')
 if not reuse_published:
     from legacy import convert
     convert(base,data,related(data,papers))

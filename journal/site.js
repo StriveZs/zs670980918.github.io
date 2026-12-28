@@ -37,7 +37,7 @@ function persist(key,value) {
 }
 
 if(!englishHome&&!$('#hero-search')&&stored('language').code==='en'){
-  for(const home of $$('.brand, #navigation a[href="index.html"]'))home.href=location.protocol==='file:'?'en/index.html':'en/';
+  for(const home of $$('.brand, #navigation a[href="index.html"], #navigation a[href="./"]'))home.href=location.protocol==='file:'?'en/index.html':'en/';
 }
 const menu=$('#menu-toggle');
 if(menu){
@@ -279,7 +279,7 @@ function destination(url){
   if(typeof url!=='string')return '';
   if(/^https:\/\/[^\s]+$/i.test(url))return academicURL(url);
   if(!/^(?:en\/)?(?:(?:ai|finance)-(daily|weekly|monthly)-\d{4}-\d{2}-\d{2}\.html(?:#story-\d+)?|briefs\.html|timeline\.html|notes\.html(?:\?id=[a-f0-9-]{36})?|note-[a-z-]+\.html|lab-[a-z]+\.html|friends\.html|research\.html#p-[\w-]+|20\d\d\/\d\d\/\d\d\/[^/?#\\]+\/index\.html)$/.test(url))return '';
-  return basePath+url;
+  return basePath+(location.protocol==='file:'?url:url.replace(/\/index\.html$/,'/'));
 }
 function textAt(url){
   if(url.startsWith('notes.html?id='))return publicBodies.get(url);

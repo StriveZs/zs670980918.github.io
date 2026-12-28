@@ -343,3 +343,47 @@ test('HTTP and www requests preserve paths and queries on the canonical HTTPS or
   }
   assert.equal((await app.fetch(new Request('https://another.example/'),{},{})).status,404)
 })
+
+import legacyPages from './legacy-index.json' with {type:'json'}
+import {legacyTarget} from './legacy.mjs'
+test('every historical Hexo listing resolves to the original post or its archive position',async()=>{
+ const app=createService(()=>assert.fail('unexpected side effect'))
+ const routes=JSON.parse(readFileSync(new URL('wrangler.template.json',import.meta.url))).routes.map(r=>r.pattern)
+ assert.equal(Object.keys(legacyPages).length,1160)
+ const notes=new Set()
+ for(const [key,ids] of Object.entries(legacyPages)){
+   assert.match(key,/^(?:archives|categories|page|tags)(?:\/|$)/)
+   assert.doesNotMatch(key,/[?%#@\\]|\.\./)
+   for(const id of ids){assert.ok(catalog['t:'+id][0].startsWith('20'));notes.add(id)}
+   const path='/'+key.split('/').map(encodeURIComponent).join('/')+'/'
+   assert.ok(routes.includes(site+'/'+key.split('/')[0]+'/*'))
+   const expected=['tags','categories','archives'].includes(key)?'/archive.html':
+     ids.length===1?'/'+catalog['t:'+ids[0]][0]:
+     /^(archives|page)\//.test(key)?'/archive.html#note-'+ids[0]:'/archive.html#'+path.slice(1,-1)
+   for(const alias of [path,path+'index.html',path.slice(0,-1)])assert.equal(legacyTarget(alias),expected)
+   const r=await app.fetch(new Request(site+path),{}, {})
+   assert.equal(r.status,301)
+   assert.equal(r.headers.get('location'),site+expected)
+   assert.equal(legacyTarget(new URL(site+expected).pathname),null)
+ }
+ assert.equal(notes.size,479)
+})
+test('recover only proven paths, including identical doubled paths, never email or unrelated suffixes',async()=>{
+ const app=createService(()=>assert.fail('unexpected side effect'))
+ const fetch=(path,method='GET')=>app.fetch(new Request(path,{method}),{}, {})
+ const archives='/archives/page/76/'
+ for(const base of [site,'http://strivezs.com','https://www.strivezs.com']){
+   const r=await fetch(base+archives+'www.strivezs.com'+archives+'?tag=bad','HEAD')
+   assert.equal(r.headers.get('location'),site+legacyTarget(archives))
+   for(const path of ['/index.html','/en/index.html']){
+     assert.equal((await fetch(base+path+'?lang=en')).headers.get('location'),site+path.slice(0,-10)+'?lang=en')
+   }
+ }
+ for(const p of ['/categories/unknown/','/tags/not-here/','/archives/page/9999/','/archives/page/76/www.strivezs.com/archives/page/7/','/tags/Flask/nobody%40example.org','/tags/Flask%2Fpage/2','/tags/%EF%AA/','/tags/__proto__/']){
+   const r=await fetch(site+p)
+   assert.equal(r.status,404)
+   assert.equal(r.headers.get('location'),null)
+ }
+ assert.equal((await fetch(site+'/tags/Flask/','POST')).status,405)
+ assert.equal((await fetch('https://unrelated.example/archives/')).status,404)
+})

@@ -1,9 +1,10 @@
 """Build the archive index, explicit research links and related reading."""
 import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict
+from traffic import CATALOG
 from html import escape as esc
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 ALIASES={'programing':'编程','pat':'PAT','algorithm':'算法','算法那':'算法','ga':'遗传算法',
          'machine learnig':'机器学习','machine learning':'机器学习','pytorch':'PyTorch',
@@ -62,14 +63,32 @@ def topic(title,tags):
 def options(items):
     return ''.join(f'<option value="{esc(t)}">{esc(t)} · {n}</option>' for t,n in items.most_common())
 
+def archive_anchors(posts):
+    # Only IDs already present in the public reading catalogue may be linked.
+    catalog=json.loads(CATALOG.read_text())
+    keys={unquote(path):key[2:] for key,(path,_) in catalog.items()}
+    valid={keys[path] for path,_,_ in posts}
+    pages=json.loads((CATALOG.parent/'legacy-index.json').read_text())
+    markers=defaultdict(list)
+    for path,ids in pages.items():
+        if not set(ids)<=valid or (not ids and path not in {'tags','categories'}):
+            raise ValueError('Unresolved historical archive '+path)
+        if len(ids)<2 or not path.startswith(('tags/','categories/')):continue
+        label=re.sub(r'/page/(\d+)$',r' · 第 \1 页',path.split('/',1)[1]).replace('/',' / ')
+        markers[ids[0]].append(f'<span class="legacy-jump" id="{esc(path)}" data-notes="{" ".join(ids)}" data-label="{esc(label)}"></span>')
+    return keys,markers
+
 def archive_view(posts):
+    keys,markers=archive_anchors(posts)
     years=sorted({p[:4] for p,_,_ in posts},reverse=True)
     groups=Counter(topic(t,l) for _,t,l in posts)
     tags=Counter(t for _,_,l in posts for t in l)
     rows=[]
     for path,title,labels in posts:
         group=topic(title,labels)
-        rows.append(f'<a class="post" data-tags="{esc(json.dumps(labels,ensure_ascii=False))}" data-topic="{group}" data-date="{path[:10].replace("/","-")}" href="{quote(path)}index.html"><time>{path[:10].replace("/",".")}</time><strong>{esc(title)}</strong><small>{group}</small></a>')
+        key=keys[path]
+        jumps="".join(markers[key])
+        rows.append(f'<a class="post" id="note-{key}" data-tags="{esc(json.dumps(labels,ensure_ascii=False))}" data-topic="{group}" data-date="{path[:10].replace("/","-")}" href="{quote(path)}index.html">{jumps}<time>{path[:10].replace("/",".")}</time><strong>{esc(title)}</strong><small>{group}</small></a>')
     return f'''<section class="library"><div class="bar"><h2>知识库 <sup id="results"></sup></h2>
     <div class="switches"><button data-view="heat" aria-pressed="true">发布热力图</button><button data-view="map" aria-pressed="false">知识地图</button></div></div>
     <div class="library-tools"><input type="search" id="terms" placeholder="搜索文章、标签或主题" aria-label="检索笔记">

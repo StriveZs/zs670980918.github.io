@@ -118,6 +118,13 @@ def verify_site():
                 if path.startswith('en/'):
                     english_articles+=1
                     roundups+=int('Headline roundup ·' in page.read_text())
+    legacy=json.loads((BASE/'cloudflare/legacy-index.json').read_text(encoding='utf8'))
+    archive=ids[OUTPUT/'archive.html']
+    for path,keys in legacy.items():
+        if not all('note-'+key in archive for key in keys):
+            raise ValueError('Missing archive note for '+path)
+        if len(keys)>1 and path.startswith(('categories/','tags/')) and path not in archive:
+            raise ValueError('Missing archive group for '+path)
     for url,alts in localized.items():
         for language in ('zh-CN','en'):
             if localized.get(alts.get(language))!=alts:raise ValueError('Unpaired language link '+url)
@@ -151,6 +158,16 @@ def verify_site():
             if not guid or guid in seen or (link.startswith(ROOT) and link not in urls):
                 raise ValueError(f'Invalid RSS item in {feed}: {link}')
             seen.add(guid)
+
+def canonical_links(html):
+    # Directory URLs match sitemap.xml. Leave file:// preview and storage keys intact.
+    def clean(match):
+        start,href=match.groups()
+        url=urlsplit(href)
+        if url.scheme or url.netloc or not re.fullmatch(r'(?:[^/?#]+/)*index\.html',url.path):
+            return match[0]
+        return start+(url.path[:-10] or './')+href[len(url.path):]+'"'
+    return re.sub(r'(<a\b[^>]*?\shref=")([^"]*)"',clean,html)
 
 def bundle():
     names=['en/index.html','timeline.html','timeline.js','events.js','notes.html','notes.js','note-index.js','markdown-it.js','prose.js','briefs.html','briefs.js','brief-catalog.js','brief-data/index.json','friends.html','visits.js','atlas.js','globe.js','extras.js','lab.html','radar.html','index.html','research.html','archive.html','cinema.html','ai.html','finance.html',
@@ -243,6 +260,8 @@ def bundle():
             dest.write_text(src.read_text().replace('<script src="../visits.js',f'<script data-article="{key}" src="../visits.js'))
         else:
             shutil.copyfile(src,dest)
+    for page in OUTPUT.rglob('*.html'):
+        page.write_text(canonical_links(page.read_text(encoding='utf8')),encoding='utf8')
     (OUTPUT/'.nojekyll').touch()
     verify_site()
     print('Verified',len(list(OUTPUT.rglob('*.html'))),'pages,',sum(p.stat().st_size for p in OUTPUT.rglob('*') if p.is_file()),'bytes')

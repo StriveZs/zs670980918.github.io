@@ -7,6 +7,16 @@
   "routes": [
     {"pattern":"www.strivezs.com/*","zone_name":"strivezs.com"},
     {"pattern":"http://strivezs.com/*","zone_name":"strivezs.com"},
+    {"pattern":"https://strivezs.com/archives","zone_name":"strivezs.com"},
+    {"pattern":"https://strivezs.com/archives/*","zone_name":"strivezs.com"},
+    {"pattern":"https://strivezs.com/page","zone_name":"strivezs.com"},
+    {"pattern":"https://strivezs.com/page/*","zone_name":"strivezs.com"},
+    {"pattern":"https://strivezs.com/categories","zone_name":"strivezs.com"},
+    {"pattern":"https://strivezs.com/categories/*","zone_name":"strivezs.com"},
+    {"pattern":"https://strivezs.com/tags","zone_name":"strivezs.com"},
+    {"pattern":"https://strivezs.com/tags/*","zone_name":"strivezs.com"},
+    {"pattern":"https://strivezs.com/index.html*","zone_name":"strivezs.com"},
+    {"pattern":"https://strivezs.com/en/index.html*","zone_name":"strivezs.com"},
     {"pattern":"strivezs.com/notes.html*","zone_name":"strivezs.com"},
     {"pattern":"strivezs.com/sitemap-notes.xml","zone_name":"strivezs.com"},
     {
