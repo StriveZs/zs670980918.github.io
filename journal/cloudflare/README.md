@@ -99,7 +99,7 @@ robots.txt 同时声明静态站点地图与原创文章地图。部署后验证
 - 发布构建为每期生成标题、摘要、结构化数据和中英文对应链接。仅已出刊的简报标注出刊时间。未出刊页面不会提前登记未来日期。search-health.json 仅包含静态文件的统计和本次构建数据时间。动态原创文章的更新时间仍由社区 Worker 单独提供。公开地图和构建统计不能证明已经收录。
 - 英文简报复用出刊请求，携带可选的 en_title 和 en_summary。校验长度、标记和数字，按原文网址写入该期存档。英文不合格时仍可使用中文结果。无模型可用时只保留现成英文或编校稿。专题按日报标题筛选，限已出刊内容，每个专题最多展示最近 18 条，旧文章仍保留在简报档案。关键词和专题导读在 topics.py，英文阅读版在 fieldnotes.py。增删阅读版后运行 python -B traffic.py，同步更新社区和管理 Worker。
 - 后台「搜索表现」通过受会话保护的 GET /api/search 读取近 28 天的已分类浏览。Google 和 Bing 单独统计截至 UTC 三天前的 28 天，日期按各平台返回值，平台延迟会影响最近几天。没有 API 授权时可选择站长平台导出的 UTF-8 CSV 或 TSV，在浏览器内查看热门和零点击关键词。报表不会上传，也不会写入数据库。
-- 自动读取只需在管理 Worker 设置加密变量。Google Cloud 项目启用 Search Console API 后，创建专用服务账号，将服务账号邮箱以受限用户添加到 Search Console 的域名资源。把服务账号 JSON 通过 Cloudflare 的 Secrets 存为 GSC_SERVICE_ACCOUNT。Worker 仅申请 webmasters.readonly 作用域。Bing Webmaster Tools 的 API Key 存为 BING_WEBMASTER_KEY。Bing 的密钥可能具有写权限，本实现仅读取 GetRankAndTrafficStats、GetQueryStats、GetPageStats 和 GetCrawlStats，调试时不要记录请求 URL。平台账号登录和站点验证不会自动授予 API 访问权。两边可独立配置，失败互不影响。
+- 自动读取只需在管理 Worker 设置加密变量。Google Cloud 项目启用 Search Console API 后，优先使用专用桌面 OAuth 客户端，通过本机回环、PKCE 和随机 state 完成离线授权，只请求 webmasters.readonly。此权限涵盖授权账号可访问的所有资源，Worker 固定查询 sc-domain:strivezs.com。正式模式下授权，外部应用在测试模式下的刷新令牌通常 7 天过期。验证刷新令牌和报表后将 client_id、client_secret、refresh_token 三个字段作为单个 JSON 存入管理 Worker 的 GSC_OAUTH Secret。不要提交凭据或记录回调 URL。若授权失效，重新授权并替换该 Secret。旧服务账号配置 GSC_SERVICE_ACCOUNT 仅在未设置 GSC_OAUTH 时使用。Bing Webmaster Tools 的 API Key 存为 BING_WEBMASTER_KEY。Bing 的密钥可能具有写权限，本实现仅读取 GetRankAndTrafficStats、GetQueryStats、GetPageStats 和 GetCrawlStats，调试时不要记录请求 URL。平台账号登录和站点验证不会自动授予 API 访问权。两边可独立配置，失败互不影响。
 - 不要把上述密钥放入网页、GitHub 变量、仓库、预览或聊天。上线时保留已有绑定、限流和定时任务。先在本地构建与执行 release.py 验证，再更新 Pages 和两个 Worker。管理端仅在打开搜索面板时请求服务商，不使用本机代理，不新增定时任务或 R2。
 
 ## 旧站目录兼容

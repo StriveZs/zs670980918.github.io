@@ -755,3 +755,50 @@ test('Workers rejects redirects without forwarding credentials or reading a redi
  assert.equal(data.bing.status,'error')
  assert.doesNotMatch(JSON.stringify(data),/mock-bing-value|other\.example|apikey/)
 })
+
+test('OAuth refresh is used by both live and scheduled reports and sends no credential to the browser or D1',async t=>{
+ const {context,transport}=fixture()
+ const now=Date.parse('2026-12-24T06:00Z')
+ context.GSC_OAUTH=JSON.stringify({client_id:'mock-client',client_secret:'mock-private',refresh_token:'mock-refresh'})
+ context.GSC_SERVICE_ACCOUNT='unused'
+ let tokens=0
+ t.mock.method(globalThis,'fetch',async(url,options)=>{
+  assert.equal(options.redirect,'manual')
+  if(String(url)==='https://oauth2.googleapis.com/token'){
+   assert.equal(options.method,'POST')
+   assert.deepEqual(Object.fromEntries(options.body),{...JSON.parse(context.GSC_OAUTH),grant_type:'refresh_token'})
+   tokens++
+   return Response.json({scope:'https://www.googleapis.com/auth/webmasters.readonly',access_token:'mock-access'})
+  }
+  assert.equal(options.headers.Authorization,'Bearer mock-access')
+  assert.match(String(url),/^https:\/\/(www\.googleapis\.com\/webmasters\/v3\/sites\/sc-domain%3Astrivezs.com\/|searchconsole\.googleapis\.com\/v1\/urlInspection\/)/)
+  return Response.json({rows:[{keys:['2026-12-16'],clicks:2,impressions:8}]})
+ })
+ const result=await (await searchReport(context,now,async()=>null)).json()
+ assert.equal(result.google.clicks,2)
+ await monitorSearch(context,transport,now)
+ const row=context.DB.prepare("SELECT value FROM ops_state WHERE key='search-monitor'").first()
+ assert.equal(JSON.parse(row.value).Google.status,'ok')
+ assert.equal(tokens,2)
+ assert.doesNotMatch(JSON.stringify(result)+row.value,/mock-|refresh_token|client_secret|access_token/)
+})
+
+test('revoked or excessive OAuth grants fail closed and keep Bing available',async t=>{
+ const {context}=fixture()
+ context.GSC_OAUTH=JSON.stringify({client_id:'sample',client_secret:'private',refresh_token:'credential'})
+ context.BING_WEBMASTER_KEY='test-only'
+ let revoked=true
+ t.mock.method(globalThis,'fetch',async url=>{
+  if(new URL(url).hostname==='www.bing.com')return Response.json({d:[]})
+  assert.equal(url,'https://oauth2.googleapis.com/token')
+  return revoked?Response.json({error:'invalid_grant',error_description:'credential'},{status:400}):
+   Response.json({access_token:'sensitive',scope:'https://www.googleapis.com/auth/webmasters'})
+ })
+ for(const state of [true,false]){
+  revoked=state
+  const result=await (await searchReport(context,Date.now(),async()=>null)).json()
+  assert.deepEqual(result.google,{status:'error',reason:'auth'})
+  assert.equal(result.bing.status,'empty')
+  assert.doesNotMatch(JSON.stringify(result),/credential|sensitive|private|invalid_grant/)
+ }
+})

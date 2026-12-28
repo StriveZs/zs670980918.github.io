@@ -18,10 +18,26 @@ async function read(url,options={}){
 // Only a read-only Search Console scope is requested. No user-supplied URLs.
 const encode=s=>btoa(s).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
 const utf8=s=>new TextEncoder().encode(s)
-async function google(secret,startDate,endDate,details){
+const tokenEndpoint='https://oauth2.googleapis.com/token'
+export const searchScope='https://www.googleapis.com/auth/webmasters.readonly'
+async function refreshGoogle(secret){
+ const {client_id,client_secret,refresh_token}=JSON.parse(secret)
+ if(![client_id,client_secret,refresh_token].every(v=>typeof v==='string'&&v.trim()))throw new ApiError(401)
+ const body=new URLSearchParams({client_id,client_secret,refresh_token,grant_type:'refresh_token'})
+ let result
+ try{result=await read(tokenEndpoint,{method:'POST',body})}catch(e){
+  // Google returns 400 invalid_grant for expired or revoked consent.
+  if(e instanceof ApiError&&e.reason==='request')throw new ApiError(401)
+  throw e
+ }
+ if(typeof result.access_token!=='string'||!result.access_token||
+    (result.scope!==undefined&&result.scope!==searchScope))throw new ApiError(401)
+ return result.access_token
+}
+async function serviceToken(secret){
  const {client_email,private_key}=JSON.parse(secret)
- const aud='https://oauth2.googleapis.com/token',iat=Math.floor(Date.now()/1000)
- const claims={iss:client_email,aud,scope:'https://www.googleapis.com/auth/webmasters.readonly',iat,exp:iat+600}
+ const aud=tokenEndpoint,iat=Math.floor(Date.now()/1000)
+ const claims={iss:client_email,aud,scope:searchScope,iat,exp:iat+600}
  const token=encode(JSON.stringify({alg:'RS256',typ:'JWT'}))+'.'+encode(JSON.stringify(claims))
  const bytes=Uint8Array.from(atob(private_key.replace(/-----[^-]+-----|\s/g,'')),c=>c.charCodeAt(0))
  const key=await crypto.subtle.importKey('pkcs8',bytes,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign'])
@@ -29,8 +45,16 @@ async function google(secret,startDate,endDate,details){
  const assertion=token+'.'+encode(String.fromCharCode(...new Uint8Array(sig)))
  const result=await read(aud,{method:'POST',body:new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion})})
  if(!result.access_token)throw Error()
+ return result.access_token
+}
+function googleAuth(env){
+ if(env.GSC_OAUTH)return ()=>refreshGoogle(env.GSC_OAUTH)
+ if(env.GSC_SERVICE_ACCOUNT)return ()=>serviceToken(env.GSC_SERVICE_ACCOUNT)
+}
+async function google(getToken,startDate,endDate,details){
+ const access=await getToken()
  const root='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property)
- const headers={'Authorization':'Bearer '+result.access_token,'Content-Type':'application/json'}
+ const headers={'Authorization':'Bearer '+access,'Content-Type':'application/json'}
  const query=async dimension=>{
   const body={startDate,endDate,dimensions:[dimension],type:'web',rowLimit:dimension==='date'?28:25}
   const data=await read(root+'/searchAnalytics/query',{method:'POST',headers,body:JSON.stringify(body)})
@@ -145,7 +169,7 @@ function range(now){return {start:iso(now-30*day),end:iso(now-3*day)}}
 export async function searchReport(env,now=Date.now(),load=()=>read(base+'search-health.json')){
  const {start,end}=range(now)
  const [site,googleReport,bingReport,traffic,monitor]=await Promise.all([
-  load().catch(()=>null),provider(google,env.GSC_SERVICE_ACCOUNT,start,end),provider(bing,env.BING_WEBMASTER_KEY,start,end),
+  load().catch(()=>null),provider(google,googleAuth(env),start,end),provider(bing,env.BING_WEBMASTER_KEY,start,end),
   env.DB.prepare("SELECT day,sum(pv) total,sum(CASE WHEN source='search' THEN pv ELSE 0 END) search FROM traffic_sources WHERE day BETWEEN ? AND ? GROUP BY day ORDER BY day").bind(iso(now+28800000-27*day),iso(now+28800000)).all(),
   readMonitor(env.DB)
  ])
@@ -180,12 +204,12 @@ async function sendWarning(env,send,end,lines){
  await send(env,from,message)
 }
 export async function monitorSearch(env,send,now=Date.now()){
- if(!env.GSC_SERVICE_ACCOUNT&&!env.BING_WEBMASTER_KEY)return
+ if(!googleAuth(env)&&!env.BING_WEBMASTER_KEY)return
  const db=env.DB,prev=await readMonitor(db),{start,end}=range(now)
- const setup=[!!env.GSC_SERVICE_ACCOUNT,!!env.BING_WEBMASTER_KEY].join(',')
+ const setup=[env.GSC_OAUTH?'oauth':!!env.GSC_SERVICE_ACCOUNT,!!env.BING_WEBMASTER_KEY].join(',')
  if(prev?.setup===setup&&prev.end===end&&(!prev.failed||now-prev.at<day/4))return
  const state={setup,at:now,end,failed:false}
- const [g,b]=await Promise.all([provider(google,env.GSC_SERVICE_ACCOUNT,start,end,false),provider(bing,env.BING_WEBMASTER_KEY,start,end,false)])
+ const [g,b]=await Promise.all([provider(google,googleAuth(env),start,end,false),provider(bing,env.BING_WEBMASTER_KEY,start,end,false)])
  const warnings=[]
  for(const [name,result] of [['Google',g],['Bing',b]]){
   const last=prev?.[name]
