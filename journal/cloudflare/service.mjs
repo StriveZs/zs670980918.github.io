@@ -1,4 +1,4 @@
-import {canonicalResponse} from './legacy.mjs'
+import {canonicalResponse,noteTarget} from './legacy.mjs'
 import {publicContent} from './studio.mjs'
 import {dimensions} from './traffic.mjs'
 import {monitor} from './monitor.mjs'
@@ -110,7 +110,7 @@ async function apply(req,env,now,send,ctx){
   const sent=await deliver(env,id,now,send)
   return json({received:true,notification:sent?'sent':'pending'},sent?201:202)
 }
-export function createService(send,renderPage){
+export function createService(send,renderPage,originFetch=fetch){
   return {
     async fetch(req,env,ctx){
       const url=new URL(req.url),h=req.headers,now=Date.now()
@@ -119,6 +119,12 @@ export function createService(send,renderPage){
         if(redirect)return redirect
       }
       if(url.origin!==root||env.TEST_MODE&&h.get('Authorization')!=='Bearer '+env.TEST_KEY)return json({},404)
+      if(!env.TEST_MODE&&noteTarget(url.pathname)===url.pathname){
+        // Forward only exact public canonical files to Pages, never a user-selected host.
+        if(!['GET','HEAD'].includes(req.method))return json({},405)
+        ctx?.passThroughOnException?.()
+        return originFetch(req)
+      }
       if(renderPage&&(url.pathname==='/notes.html'||url.pathname==='/sitemap-notes.xml'))return renderPage(req,env)
       if(!url.pathname.startsWith(prefix))return json({},404)
       const path=url.pathname.slice(prefix.length)

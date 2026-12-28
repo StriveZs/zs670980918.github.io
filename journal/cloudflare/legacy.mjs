@@ -19,6 +19,18 @@ export function legacyTarget(pathname){
   return '/archive.html#'+path.split('/').map(encodeURIComponent).join('/')
 }
 
+// Only the three confirmed duplicates have dedicated edge routes. The rest
+// of the static archive stays independent of Worker availability and quota.
+const notes=['ac4902be35bed3bf','b71db8f98c021d55','2b37da220d9dcbb1'].map(id=>'/'+catalog['t:'+id][0])
+const bySlug=new Map(notes.map(path=>[decodeURIComponent(path),path]))
+export function noteTarget(path){
+  if(!path.startsWith('/20')||path.length>2048||/%2f|%5c/i.test(path))return null
+  try{
+    const slug=decodeURIComponent(path).replace(/\/index\.html$/,'/').replace(/\/?$/,'/')
+    return bySlug.get(slug)||null
+  }catch{return null}
+}
+
 const root='https://strivezs.com'
 const aliases=['http://strivezs.com','http://www.strivezs.com','https://www.strivezs.com']
 export function canonicalResponse(url,method){
@@ -27,10 +39,11 @@ export function canonicalResponse(url,method){
   const path=url.pathname
   const index=path==='/index.html'||path==='/en/index.html'
   const old=/^\/(?:tags|categories|archives|page)(?:\/|$)/.test(path)
-  if(!alias&&!index&&!old)return null
+  const note=noteTarget(path)
+  if(!alias&&!index&&!old&&(!note||note===path))return null
   if(method!=='GET'&&method!=='HEAD')return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}})
   // Old filters no longer apply. Do not propagate them to canonical articles.
-  const target=old?legacyTarget(path):(index?path.slice(0,-10):path)+url.search
+  const target=old?legacyTarget(path):(index?path.slice(0,-'index.html'.length):note||path)+url.search
   if(!target)return new Response(method==='HEAD'?null:'找不到该页面。',{status:404,headers:{
     'Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':'noindex','Cache-Control':'public, max-age=300'}})
   return new Response(null,{status:301,headers:{Location:root+target,'Cache-Control':'public, max-age=600'}})

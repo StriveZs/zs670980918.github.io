@@ -387,3 +387,26 @@ test('recover only proven paths, including identical doubled paths, never email 
  assert.equal((await fetch(site+'/tags/Flask/','POST')).status,405)
  assert.equal((await fetch('https://unrelated.example/archives/')).status,404)
 })
+
+test('only verified encoded note aliases redirect and the canonical article passes through once',async()=>{
+  const loaded=[]
+  const app=createService(()=>assert.fail(),null,req=>{loaded.push(req.url);return new Response('post')})
+  const call=(path,method='GET')=>app.fetch(new Request(site+path,{method}),{}, {})
+  const routes=JSON.parse(readFileSync(new URL('wrangler.template.json',import.meta.url))).routes
+  for(const id of ['ac4902be35bed3bf','b71db8f98c021d55','2b37da220d9dcbb1']){
+    const path='/'+catalog['t:'+id][0]
+    const raw=path.replaceAll('%2B','+').replaceAll('%28','(').replaceAll('%29',')')
+    assert.notEqual(path,raw)
+    assert.ok(routes.some(r=>r.pattern.startsWith(site+'/20')&&(site+raw).startsWith(r.pattern.slice(0,-1))))
+    for(const alt of [raw,raw+'index.html',path+'index.html',raw.slice(0,-1),path.slice(0,-1)]){
+      const r=await call(alt+'?from=old','HEAD')
+      assert.equal(r.status,301)
+      assert.equal(r.headers.get('Location'),site+path+'?from=old')
+    }
+    assert.equal(await (await call(path)).text(),'post')
+    assert.equal(loaded.at(-1),site+path)
+    assert.equal((await call(path,'POST')).status,405)
+    assert.equal((await call(raw+'unknown')).status,404)
+  }
+  assert.equal(loaded.length,3)
+})
