@@ -1213,3 +1213,50 @@ dialog.note-zoom button{display:block;margin:0 0 6px auto;padding:7px 14px;backg
 #szd .post:target{outline:2px solid var(--accent);outline-offset:2px}
 #szd .post .legacy-jump{position:absolute;scroll-margin-top:7rem}
 #szd .legacy-clear{margin-left:1em;font-size:14px;font-weight:500;text-decoration:underline;cursor:pointer;color:inherit}
+
+/* Reading paths, interpretation and local share cards */
+#szd .read-rank{margin:28px 0 38px}
+#szd .rank-switch{display:flex;gap:3px;padding:3px;background:var(--soft);border-radius:10px}
+#szd .rank-switch button{padding:5px 14px;font-size:13px;border-radius:7px}
+#szd .rank-switch button[aria-pressed=true]{background:var(--bg);font-weight:650;box-shadow:0 1px 4px #152b4d12}
+#szd .rank-rows>a,#szd .read-more>a{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:15px 0;text-decoration:none;color:var(--ink);font:550 15px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+#szd .rank-rows em,#szd .read-more em{font:italic bold 21px Georgia,serif;color:var(--mark)}
+#szd .rank-rows a:hover,#szd .read-more a:hover{color:var(--accent)}
+#szd .rank-rows small,#szd .rank-status,#szd .read-more small{font:12px/1.6 system-ui,sans-serif;color:var(--mut)}
+#szd .rank-status{display:block;margin-top:10px}
+#szd .read-more:not(:empty){margin:36px 0 24px;padding:20px 0;border-top:2px solid var(--ink)}
+#szd .read-more h2{font:700 20px/1.5 system-ui;margin:0 0 8px;letter-spacing:0}
+#szd .read-more>a{grid-template-columns:48px minmax(0,1fr) 22px}
+#szd .read-more em{font:18px system-ui;color:var(--accent)}
+#szd .read-more small{color:var(--accent)}
+#szd .share-anchor{display:block;scroll-margin-top:64px}
+#szd .issue-insight{margin:22px 0 26px;padding:20px 24px;background:var(--soft);border-radius:4px 14px 14px 4px;border-left:3px solid var(--accent);font:15px/1.82 system-ui,sans-serif}
+#szd .issue-insight small{font:600 12px var(--mono);letter-spacing:.08em;color:var(--accent)}
+#szd .issue-body .issue-insight h3{margin:6px 0 15px;padding:0;border:0;font-size:21px;line-height:1.48}
+#szd .issue-insight>div{display:grid;grid-template-columns:6.6em minmax(0,1fr);margin-top:10px;gap:10px;overflow-wrap:anywhere}
+#szd .issue-insight>div>b{font-size:13px;color:var(--mut);padding-top:2px}
+#szd .issue-insight a{text-underline-offset:4px;text-decoration-thickness:1px}
+#szd .poster-bar{margin:12px 0}
+#szd button.share-action{font:550 13px/1.65 system-ui,sans-serif;color:var(--accent);padding:5px 0}
+#szd .poster-bar button,#szd .issue-meta .share-action{border:1px solid var(--line);padding:5px 13px;border-radius:20px}
+#szd .poster-pop{background:var(--bg);color:var(--ink);border:1px solid var(--line);box-shadow:0 20px 100px #00153742;border-radius:18px;width:min(420px,94vw);padding:18px;max-height:94vh;overflow:auto}
+#szd .poster-pop::backdrop{background:#061326a3;backdrop-filter:blur(5px)}
+#szd .poster-pop canvas{display:block;width:min(100%,45vh);height:auto;border-radius:8px;margin:12px auto}
+#szd .poster-pop input{box-sizing:border-box;display:block;width:100%;background:var(--soft);color:var(--mut);padding:9px;border:1px solid var(--line);border-radius:7px;font:12px var(--mono)}
+#szd .poster-head,#szd .poster-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#szd .poster-actions button{flex:1;padding:10px 0;background:var(--soft);border-radius:10px;margin-top:12px;font-size:14px}
+#szd .poster-actions button:last-child{background:var(--accent);color:var(--bg)}
+#szd .poster-actions button:disabled{opacity:.5}
+#szd .poster-pop small{display:block;margin-top:5px;color:var(--mut);font-size:12px}
+@media(max-width:620px){
+ #szd .issue-insight{padding:17px 16px}
+ #szd .issue-insight>div{display:block}
+ #szd .issue-insight>div>b{display:block;margin-bottom:2px}
+ #szd .rank-rows>a{grid-template-columns:25px minmax(0,1fr);gap:4px 12px}
+ #szd .rank-rows small{grid-column:2}
+ #szd .rank-switch button{padding:6px 10px}
+ #szd .issue-meta,#szd .en-tools{flex-wrap:wrap}
+}
+#szd .issue-insight .edition-evidence{display:block;color:var(--mut);margin-top:12px;padding-top:10px;border-top:1px solid var(--line);letter-spacing:0;line-height:1.6}
+#szd .rank-rows em{white-space:nowrap;overflow-wrap:normal}
+@media(max-width:620px){#szd .rank-rows>a{grid-template-columns:31px minmax(0,1fr)}#szd .rank-rows em{font-size:19px}}

@@ -275,7 +275,7 @@ test('client sends only a source bucket and public ID, no URLs, unrelated query 
   return data
  }
  assert.deepEqual(event('/en/ai-daily-2026-10-10.html?query=private#secret','https://www.google.com/search?q=abc'),{source:'search',article:'e:ai-daily-2026-10-10'})
- assert.deepEqual(event('/ai.html','https://gemini.google.com/app/abc'),{source:'ai',article:'z:ai-daily-2026-10-10'})
+ assert.deepEqual(event('/ai.html','https://gemini.google.com/app/abc'),{source:'ai',channel:'ai'})
  assert.deepEqual(event('/notes.html?id='+id+'&key=private',site,'',true),{source:'internal',article:'m:'+id})
  assert.deepEqual(event('/notes.html?id='+id,'https://google.com.example/'),{source:'other',article:''})
  assert.deepEqual(event('/','https://github.com/example',tech),{source:'github',article:tech})
@@ -409,4 +409,67 @@ test('only verified encoded note aliases redirect and the canonical article pass
     assert.equal((await call(raw+'unknown')).status,404)
   }
   assert.equal(loaded.length,3)
+})
+
+test('channel visits do not inflate articles; valid foreground receipt is counted at most once',async t=>{
+ const {call,db,cron}=setup()
+ const article=Object.keys(catalog)[0],start=Date.parse('2026-12-24T07:15:10Z')
+ let now=start
+ t.mock.method(Date,'now',()=>now)
+ assert.equal((await call('visit',{source:'social',channel:'ai'})).status,204)
+ assert.equal((await call('visit',{source:'direct',channel:'finance'})).status,204)
+ assert.equal((await call('visit',{source:'direct',channel:'finance',article})).status,400)
+ assert.equal(db.prepare('SELECT count(*) n FROM traffic_articles').get().n,0)
+ const receipt=(await call('visit',{source:'search',article})).headers.get('X-Read-Receipt')
+ assert.ok(receipt)
+ const data={article,receipt,seconds:18,end:1,back:1}
+ assert.equal((await call('read',data)).status,400)
+ now+=19000
+ for(const extra of [{seconds:9},{seconds:100},{end:2},{back:-1},{article:Object.keys(catalog)[1]},{receipt:receipt+'a'},{url:'https://example.org'}]){
+   assert.equal((await call('read',{...data,...extra})).status,400)
+ }
+ assert.equal((await call('read',data,{'CF-Connecting-IP':'192.0.2.2'})).status,400)
+ assert.equal((await call('read',data,{DNT:'1'})).status,204)
+ assert.equal(db.prepare('SELECT count(*) n FROM read_hours').get().n,0)
+ assert.equal((await call('read',data)).status,204)
+ await call('read',data)
+ const copy=(await call('visit',{source:'search',article})).headers.get('X-Read-Receipt')
+ now+=20000
+ await call('read',{...data,receipt:copy})
+ assert.equal(db.prepare('SELECT reads FROM read_hours').get().reads,1)
+ assert.deepEqual({...db.prepare('SELECT * FROM reading_days').get()},{day:'2026-12-24',ai:1,finance:1,reads:1,seconds:18,finishes:1,returns:1})
+ assert.equal(db.prepare('SELECT pv FROM daily').get().pv,4)
+ assert.doesNotMatch(JSON.stringify(db.prepare('SELECT * FROM read_receipts').all()),/192\.0|t:|search/)
+ now+=3600001
+ assert.equal((await call('read',data)).status,400)
+ now+=32*86400000
+ await cron()
+ for(const table of ['read_hours','read_receipts'])assert.equal(db.prepare('SELECT count(*) n FROM '+table).get().n,0)
+ assert.equal(db.prepare('SELECT reads FROM reading_days').get().reads,1)
+})
+
+test('public rankings use the requested window, hide counts, drafts, removed notes and unarchived issues',async t=>{
+ const {call,db,env}=setup()
+ db.exec(readFileSync(new URL('studio.sql',import.meta.url),'utf8'))
+ db.exec(readFileSync(new URL('briefs/schema.sql',import.meta.url),'utf8'))
+ env.BRIEFS=env.DB
+ const slot=Math.floor(Date.parse('2026-12-27T00:00:00Z')/3600000)
+ t.mock.method(Date,'now',()=>slot*3600000)
+ const [a,b,c,d]=Object.keys(catalog)
+ const id=crypto.randomUUID()
+ db.prepare("INSERT INTO manuscripts(id,revision,edited,draft,published) VALUES(?,1,0,'{}',?)").run(id,JSON.stringify({title:'Public'}))
+ db.prepare('INSERT INTO editions(path,month,payload) VALUES(?,?,?)').run('ai-daily-2026-12-22.html','2026-12',JSON.stringify({stories:[[0,0,'Headline']]}))
+ for(const [ago,key,reads] of [[0,a,2],[24,b,4],[168,c,6],[720,d,9],[0,'m:'+id,3],[2,'z:ai-daily-2026-12-22',5],[1,'z:ai-daily-2026-12-23',12],[0,b,1]])
+  db.prepare('INSERT INTO read_hours VALUES(?,?,?)').run(slot-ago,key,reads)
+ const {refreshRanks}=await import('./engagement.mjs')
+ await refreshRanks(env.DB,Date.now())
+ db.exec("DELETE FROM read_hours")
+ const fetchTop=async choice=>(await (await call('popular?window='+choice)).json()).entries
+ assert.equal((await call('popular?window=1m')).status,400)
+ const today=await fetchTop('24h')
+ assert.deepEqual(today.map(r=>r.title),['Headline','Public',catalog[a][1]])
+ assert.deepEqual(Object.keys(today[0]).sort(),['label','path','title'])
+ db.prepare('UPDATE manuscripts SET removed=10 WHERE id=?').run(id)
+ assert.deepEqual((await fetchTop('7d')).map(r=>r.title),[catalog[b][1],'Headline',catalog[a][1]])
+ assert.deepEqual((await fetchTop('30d')).map(r=>r.title),[catalog[c][1],catalog[b][1],'Headline',catalog[a][1]])
 })

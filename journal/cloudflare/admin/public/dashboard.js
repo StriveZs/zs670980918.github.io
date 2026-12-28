@@ -116,6 +116,26 @@ function drawAnalytics(data){
   grid.append(k)
  }
  view.append(grid)
+ const activity=data.activity||[],reads=sum(activity,'reads')
+ const summary=panel('阅读质量')
+ const stats=element('div','','metrics dash-kpi reading-kpi')
+ for(const [label,value,unit] of [
+   ['栏目浏览',sum(activity,'ai')+' / '+sum(activity,'finance'),'AI / 金融，独立计数'],
+   ['有效阅读',reads,'每篇每小时按网络去重'],
+   ['到达文末',reads?Math.round(sum(activity,'finishes')*100/reads)+'%':'—','到达正文 90% 的有效阅读'],
+   ['平均阅读时长',reads?Math.round(sum(activity,'seconds')/reads)+' 秒':'—','仅前台时间，最多 30 分钟'],
+   ['回访阅读占比',reads?Math.round(sum(activity,'returns')*100/reads)+'%':'—','此前日期在本机读过文章']
+ ]){
+   const item=element('section')
+   item.append(element('small',label),element('strong',activity.length?String(value):'—'),element('small',unit))
+   stats.append(item)
+ }
+ summary.append(stats,element('p',(activity.length?'首条记录 '+activity[0].day+'。':'等待新版页面上报。')+'详情页前台至少 10 秒，在首次离开时结算。每日 UTC 前 4500 次获准访问可参与阅读统计。旧数据可能将栏目访问计入当期日报。回访按浏览器本地标记估算。','dash-help'))
+ const spikes=data.spikes||[]
+ if(spikes.length){
+   summary.append(element('p','流量异常 · 与所选范围内前 7 天的中位数比较，至少 3 天有记录、当日达到 100 次且不低于中位数的 3 倍。仅提示核查，保留原始计数。','dash-help'))
+   for(const row of spikes.slice(-8))summary.append(element('p',row.day+'　'+row.pv+' 次浏览 · 基准 '+row.median+' 次','warn'))
+ }
  if(data.sampled)view.append(element('p','部分时段已降采样或暂停统计，浏览量和访客数可能偏低。','warn'))
  if(daily.length)compareTraffic(data,pv,uv)
  const chart=panel('访问趋势')

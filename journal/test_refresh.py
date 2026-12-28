@@ -745,4 +745,35 @@ class SearchAndTopics(unittest.TestCase):
             title=re.search(r'<title>(.*?)</title>',(BASE/path).read_text())[1]
             self.assertIn(path[-15:-5],title)
 
+
+class ReadingUpgradeTest(unittest.TestCase):
+    def test_stable_story_url(self):
+        from insight import story_id
+        a,b=['https://example.com/'+x for x in ['a','b']]
+        self.assertNotEqual(story_id(a),story_id(b))
+        self.assertEqual(story_id(a),list(map(story_id,[b,a]))[1])
+        self.assertRegex(story_id(a),r'^item-[0-9a-f]{16}$')
+
+    def test_context_is_bounded_escaped_and_factual(self):
+        from insight import analysis
+        from providers import MARK,FOLLOW
+        def issue(day,title,body='材料',closed=True):
+            return dict(path='ai-daily-'+day+'.html',span=day,closed=closed,
+                rows=[['模型','消息','',day,'',day]],texts={day:[title,body]})
+        today=issue('2026-12-21','OpenAI 智能体 <测试>')
+        book={'daily':[today,issue('2026-12-20','OpenAI 前情'),issue('2026-12-22','OpenAI 未来'),
+                      issue('2026-12-16','OpenAI 未发布',closed=False)]}
+        html,lines=analysis(book,today,'daily',{},MARK,FOLLOW)
+        self.assertIn('前情',html)
+        self.assertIn('&lt;测试&gt;',html)
+        self.assertNotIn('未来',html)
+        self.assertNotIn('未发布',html)
+        self.assertIn('后续观察',''.join(lines))
+        self.assertEqual(analysis(book,issue('2026-12-21','GPT 模型',''),'daily',{},MARK,FOLLOW),('',[]))
+        for period in ('weekly','monthly'):
+            report={**today,'span':'2026-12-15 — 2026-12-21','path':'ai-'+period+'-2026-12-21.html'}
+            html,_=analysis(book,report,period,{},MARK,FOLLOW)
+            self.assertIn('2 期日报',html)
+            self.assertNotIn('未来',html)
+
 if __name__=='__main__':unittest.main()

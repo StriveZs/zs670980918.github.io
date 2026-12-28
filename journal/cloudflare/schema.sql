@@ -49,3 +49,18 @@ CREATE TABLE IF NOT EXISTS traffic_articles (
 CREATE TABLE IF NOT EXISTS ops_checks (
  slot INTEGER PRIMARY KEY, stamp INTEGER NOT NULL, issues TEXT NOT NULL, alerted INTEGER NOT NULL
 );
+
+-- One-way, per-hour and per-article deduplication. No visitor key on aggregates.
+CREATE TABLE IF NOT EXISTS read_receipts (
+ slot INTEGER NOT NULL, marker TEXT NOT NULL, ticket TEXT NOT NULL,
+ PRIMARY KEY(slot,marker)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS read_hours (
+ slot INTEGER NOT NULL, article TEXT NOT NULL, reads INTEGER NOT NULL,
+ PRIMARY KEY(slot,article)
+) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS reading_days (
+ day TEXT PRIMARY KEY, ai INTEGER NOT NULL DEFAULT 0, finance INTEGER NOT NULL DEFAULT 0,
+ reads INTEGER NOT NULL DEFAULT 0, finishes INTEGER NOT NULL DEFAULT 0,
+ seconds INTEGER NOT NULL DEFAULT 0, returns INTEGER NOT NULL DEFAULT 0
+);

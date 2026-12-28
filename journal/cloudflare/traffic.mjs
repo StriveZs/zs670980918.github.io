@@ -5,6 +5,10 @@ const sources=new Set(['direct','internal','search','social','github','ai','othe
 export function dimensions(raw,now){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null
  if(!Object.keys(raw).length)return {} // cached clients
+ if(Object.hasOwn(raw,'channel')){
+  if(!sources.has(raw.source)||!['ai','finance'].includes(raw.channel)||Object.keys(raw).length!==2)return null
+  return {source:raw.source,channel:raw.channel}
+ }
  if(Object.keys(raw).some(k=>k!=='article'&&k!=='source')||!sources.has(raw.source))return null
  const {source,article=''}=raw
  if(typeof article!=='string')return null

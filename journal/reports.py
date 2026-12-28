@@ -1,5 +1,6 @@
 """Bounded Beijing-time editions, generated from local snapshots."""
 from markdown_tools import tools
+from insight import analysis, story_id
 from reading import clean_text
 from article_photos import illustration, pick
 from editorial import FEATURES, CHARTS, SHORT, REVIEWS
@@ -355,6 +356,8 @@ def render(i,book,period,n,checked):
         glance.append(f'<a href="#story-{j}"><span>{esc(label)}</span>{esc(SHORT.get(row[5],e["texts"][row[5]][0]))}</a>')
     words=' '.join(' '.join(e['texts'][r[5]]) for r in rows)
     notes=lenses(e,3 if daily else 1)
+    insight,commentary=analysis(book,e,period,notes,MARK,FOLLOW)
+    words+=' '.join(commentary)
     for question,explanation in notes.values():words+=' '+question+explanation
     minutes=max(1,ceil(len(re.findall('[一-龥]',words))/390+len(re.findall(r'[A-Za-z0-9]+',words))/195))
     lines=['# '+e['title'],status,f'约 {minutes} 分钟']
@@ -369,6 +372,7 @@ def render(i,book,period,n,checked):
     if not daily:
         lines.append('## '+digest)
         lines.extend(edition_day(rows[j][3]).strftime('%m/%d')+' · '+esc(e['texts'][rows[j][5]][0]) for j in picks)
+    lines.extend(esc(part) for part in commentary)
     used=set()
     picked={}
     # Give the lead first choice, then illustrate different stories without repeating a file.
@@ -418,7 +422,7 @@ def render(i,book,period,n,checked):
         kicker=f'<div class="kicker"><i></i>{focus}　/　{esc(topic(i,rows[j],title))}</div>' if j==0 else ''
         if label:label=' · '+label
         return f'''<article id="story-{j}" class="{role}" data-source="{esc(source)}" data-day="{stamp[:10]}">
-        {kicker}<h4><strong>{esc(title)}</strong></h4>{paragraphs}{graphic}{more}
+        <span id="{story_id(url)}" class="share-anchor"></span>{kicker}<h4><strong>{esc(title)}</strong></h4>{paragraphs}{graphic}{more}
         <div class="byline"><span>{esc(source)} · {esc(stamp)}{label}</span>
         <a href="{esc(validate(url))}" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
         <button class="save-news" data-url="{esc(url)}">收藏</button></div></article>'''
@@ -440,7 +444,7 @@ def render(i,book,period,n,checked):
     <a href="#issue-start">返回顶部 ↑</a><div id="toc-pop" hidden>{toc}</div></div>
     <div class="dispatch"><div class="issue-body">
     <div class="issue-meta"><button type="button" class="save-edition" data-path="{e['path']}" data-title="{esc(e['title'])}">☆ 收藏本期</button><span>{esc(status)}　·　约 {minutes} 分钟</span>{markdown}</div>
-    <h2 class="issue-title">{e['title']}</h2>{opening}{trace(book,e,period)}<div class="small-recap">{glance_box}</div>{spotlight}{content}{history}
+    <h2 class="issue-title">{e['title']}</h2>{opening}{trace(book,e,period)}<div class="small-recap">{glance_box}</div>{insight}{spotlight}{content}{history}
     <div class="bar issue-ends">{prev}<a href="#issue-start">回到本期 ↑</a>{nxt}</div></div>
     <aside>{glance_box}<div class="toc"><b>本期目录</b>{toc}</div>
     <div class="subscriptions"><a href="{slug}-{period}.xml">订阅{PERIODS[period]} ↗</a>

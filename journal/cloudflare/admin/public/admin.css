@@ -314,3 +314,6 @@ details.dash-help summary{color:var(--accent);cursor:pointer}
 .seo-item b{font-size:14px}
 .seo-item small{font-variant-numeric:tabular-nums;line-height:1.65}
 @media(max-width:480px){.seo-source .dash-tabs button{padding:5px 9px}}
+.metrics.reading-kpi{align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:10px}
+.metrics.reading-kpi strong{font-size:clamp(18px,1.65vw,25px)}
+.metrics.reading-kpi section{padding:12px}

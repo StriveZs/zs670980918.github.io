@@ -802,3 +802,14 @@ test('revoked or excessive OAuth grants fail closed and keep Bing available',asy
   assert.doesNotMatch(JSON.stringify(result),/credential|sensitive|private|invalid_grant/)
  }
 })
+
+test('reading quality is aggregated independently and incomplete days do not fire traffic spikes',async()=>{
+ const {context}=fixture(),db=context.DB
+ for(const [day,pv] of [[1,20],[2,35],[3,40],[4,300],[5,900]])
+   await db.prepare('INSERT INTO daily VALUES(?,?,1)').bind('2026-10-0'+day,pv).run()
+ await db.prepare("INSERT INTO reading_days VALUES('2026-10-04',20,10,7,5,190,3)").run()
+ const data=await analytics(context,new URLSearchParams('days=7'),Date.parse('2026-10-05T02:00Z'))
+ assert.deepEqual(data.spikes,[{day:'2026-10-04',pv:300,median:35}])
+ assert.equal(data.activity[0].finishes,5)
+ assert.doesNotMatch(JSON.stringify(data),/marker|receipt/)
+})

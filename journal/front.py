@@ -126,6 +126,10 @@ def front(books,papers,posts,feeds):
         out+='</div>'
     out+=f'''<div class="bar stamp"><a href="reports.xml">订阅全部简报 ↗</a></div></section>'''
     out+=totals
+    out+='''<section class="read-rank" id="most-read"><div class="bar news"><h2>热门阅读</h2>
+    <div class="rank-switch" aria-label="榜单时段" role="group"><button data-window="24h" aria-pressed="false">24 小时</button>
+    <button data-window="7d" aria-pressed="true">7 天</button><button data-window="30d" aria-pressed="false">30 天</button></div></div>
+    <div class="rank-rows" aria-live="polite"></div><small class="rank-status">按有效阅读排序，过滤短暂停留和重复访问。</small></section>'''
     out+=f'''<section id="originals"><div class="bar news"><h2>最新原创</h2><a href="notes.html">全部文章与笔记 →</a></div>
     <div id="latest-notes"><a href="archive.html">浏览 {len(posts)} 篇历史技术笔记 →</a></div></section>'''
     out+='<div class="discover"><section><div class="bar news"><h2>阅读精选</h2>'+tabs('mode',[('pick','推荐'),('recent','最新'),('random','随机')])+'</div>'

@@ -13,7 +13,7 @@ export async function allow(req,limiter){
   const ip=req.headers.get('CF-Connecting-IP')
   return !!ip&&(await limiter.limit({key:ip})).success
 }
-export async function count(db,now,date,id,country,sample=Math.random(),{source,article}={}){
+export async function count(db,now,date,id,country,sample=Math.random(),{source,article,channel}={}){
   const utc=new Date(now).toISOString().slice(0,10),ticket=crypto.randomUUID()
   // D1 executes this batch atomically. A denied request cannot write any aggregate.
   const permitted='EXISTS (SELECT 1 FROM visit_budget WHERE day=? AND ticket=?)'
@@ -27,6 +27,9 @@ export async function count(db,now,date,id,country,sample=Math.random(),{source,
   ]
   if(source)ops.push(db.prepare('INSERT INTO traffic_sources SELECT ?,?,1 WHERE '+permitted+
     ' ON CONFLICT(day,source) DO UPDATE SET pv=pv+1').bind(date,source,utc,ticket))
+  if(channel)ops.push(db.prepare('INSERT INTO reading_days(day,ai,finance) SELECT ?,?,? WHERE '+permitted+
+    ' ON CONFLICT(day) DO UPDATE SET ai=ai+excluded.ai,finance=finance+excluded.finance')
+    .bind(date,Number(channel==='ai'),Number(channel==='finance'),utc,ticket))
   if(article){
     const note=article.startsWith('m:')
     const live=note?' AND EXISTS(SELECT 1 FROM manuscripts WHERE id=? AND published IS NOT NULL AND removed IS NULL)':''

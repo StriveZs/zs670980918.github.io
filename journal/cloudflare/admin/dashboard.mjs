@@ -66,7 +66,7 @@ export async function analytics(env,params,now=Date.now()){
  const {first,last,previous,yearAgo}=range
  const query=sql=>env.DB.prepare(sql).bind(first,last)
  const totals=period=>env.DB.prepare('SELECT count(*) recorded,sum(pv) pv,avg(uv) uv FROM daily WHERE day BETWEEN ? AND ?').bind(period.first,period.last)
- const [daily,sources,ranked,sampled,countries,prior,annual]=await env.DB.batch([
+ const [daily,sources,ranked,sampled,countries,prior,annual,activity]=await env.DB.batch([
   query('SELECT day,pv,uv FROM daily WHERE day BETWEEN ? AND ? ORDER BY day'),
   query('SELECT source,sum(pv) pv FROM traffic_sources WHERE day BETWEEN ? AND ? GROUP BY source ORDER BY pv DESC,source'),
   query(`WITH ranked AS (SELECT article,sum(pv) pv FROM traffic_articles WHERE day BETWEEN ? AND ? GROUP BY article)
@@ -76,7 +76,8 @@ export async function analytics(env,params,now=Date.now()){
   env.DB.prepare("SELECT 1 FROM security_windows WHERE slot>=? AND slot<? AND reason='sample' LIMIT 1")
    .bind(...[first,shift(last,1)].map(d=>Date.parse(d+'T00:00:00+08:00')/600000)),
   query('SELECT country,sum(pv) pv FROM regions WHERE day BETWEEN ? AND ? GROUP BY country ORDER BY pv DESC,country'),
-  totals(previous),totals(yearAgo)
+  totals(previous),totals(yearAgo),
+  query('SELECT day,ai,finance,reads,finishes,seconds,returns FROM reading_days WHERE day BETWEEN ? AND ? ORDER BY day')
  ])
  const archived=new Set()
  if(ranked.results.some(r=>/^[ez]:/.test(r.article))){
@@ -84,7 +85,16 @@ export async function analytics(env,params,now=Date.now()){
   for(const item of items.results)archived.add(item.path)
  }
  const articles=ranked.results.map(r=>describe(r,archived)).filter(Boolean)
- return {...range,daily:daily.results,sources:sources.results,articles,countries:countries.results,
+ const spikes=[]
+ for(let i=3;i<daily.results.length;i++){
+  const row=daily.results[i],baseline=daily.results.slice(Math.max(0,i-7),i)
+    .filter(r=>r.day>=shift(row.day,-7)).map(r=>r.pv).sort((a,b)=>a-b)
+  if(baseline.length<3||row.day===today)continue
+  const mid=Math.floor(baseline.length/2)
+  const median=(baseline[mid]+baseline[baseline.length-1-mid])/2
+  if(row.pv>=Math.max(100,median*3))spikes.push({day:row.day,pv:row.pv,median})
+ }
+ return {...range,activity:activity.results,spikes,daily:daily.results,sources:sources.results,articles,countries:countries.results,
    previous:summary(previous,prior.results[0]),yearAgo:summary(yearAgo,annual.results[0]),sampled:!!sampled.results.length}
 }
 

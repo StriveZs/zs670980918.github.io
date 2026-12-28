@@ -1,5 +1,6 @@
 import {canonicalResponse,noteTarget} from './legacy.mjs'
 import {publicContent} from './studio.mjs'
+import {recordRead,popular,refreshRanks} from './engagement.mjs'
 import {dimensions} from './traffic.mjs'
 import {monitor} from './monitor.mjs'
 import {allow,count,record,verify,challenge} from './guard.mjs'
@@ -17,7 +18,7 @@ async function identifier(env, request, purpose, date) {
   const bytes = await crypto.subtle.sign('HMAC',key,enc.encode([purpose,date,ip].join('|')))
   return btoa(String.fromCharCode(...new Uint8Array(bytes)))
 }
-async function visit(req,env,now,ctx) {
+async function visit(req,env,now,ctx,reading) {
   const h=req.headers
   if(h.get('DNT')==='1'||h.get('Sec-GPC')==='1'||/bot|spider|crawler|headless|preview/i.test(h.get('User-Agent')||'')||req.cf?.botManagement?.verifiedBot){
     if(h.get("DNT")!=="1"&&h.get("Sec-GPC")!=="1")record(env,ctx,"bot")
@@ -27,11 +28,20 @@ async function visit(req,env,now,ctx) {
   const country=/^[A-Z]{2}$/.test(req.cf?.country||'') ? req.cf.country : 'XX'
   if(!await allow(req,env.VISIT_LIMIT)){record(env,ctx,'visit-limit');return json({},429)}
   const input=await req.text()
-  if(enc.encode(input).length>128)return json({},413)
+  if(enc.encode(input).length>(reading?200:128))return json({},413)
+  if(reading){
+    let raw
+    try{raw=JSON.parse(input)}catch{return json({},400)}
+    const accepted=await recordRead(env,raw,now,(purpose,time)=>identifier(env,req,purpose,time))
+    return accepted?new Response(null,{status:204}):json({},400)
+  }
   let info
   try{info=dimensions(JSON.parse(input),now)}catch{}
   if(!info)return json({},400)
-  if(!await count(env.DB,now,date,id,country,undefined,info))record(env,ctx,'sample')
+  const accepted=await count(env.DB,now,date,id,country,undefined,info)
+  if(!accepted)record(env,ctx,'sample')
+  else if(info.article&&accepted<=4500)return new Response(null,{status:204,headers:{
+    'Cache-Control':'no-store','X-Read-Receipt':now+'.'+await identifier(env,req,'read:'+info.article,now)}})
   return new Response(null,{status:204})
 }
 async function stats(req,env,now,ctx) {
@@ -135,6 +145,19 @@ export function createService(send,renderPage,originFetch=fetch){
             const data=await publicContent(env.DB,path)
             return data?json(data):json({},404)
           }
+          if(path==='popular'){
+            const window=url.searchParams.get('window')||'7d'
+            if(!['24h','7d','30d'].includes(window))return json({},400)
+            const key=new Request(root+prefix+'popular?window='+window)
+            const cache=env.TEST_MODE?null:globalThis.caches?.default
+            const hit=await cache?.match(key)
+            if(hit)return hit
+            const entries=await popular(env,window,now)
+            const mutable=entries.some(row=>row.path.startsWith('notes.html?id='))
+            const response=json({entries},200,mutable?'no-store':'public,max-age=120')
+            if(cache&&!mutable)ctx.waitUntil(cache.put(key,response.clone()))
+            return response
+          }
           if(path==='stats')return await stats(req,env,now,ctx)
           if(path==='form')return json({sitekey:challenge(env)?.site||''})
           if(path==='friends'){
@@ -148,11 +171,11 @@ export function createService(send,renderPage,originFetch=fetch){
           }
           return json({},404)
         }
-        if(!['visit','apply'].includes(path)||req.method!=='POST') return json({},404)
+        if(!['visit','read','apply'].includes(path)||req.method!=='POST') return json({},404)
         if(h.get('Origin')!==root||!/^application\/json(?:;|$)/i.test(h.get('content-type')||''))return json({},403)
         const size=h.get('content-length')
-        if(!size||!/^\d+$/.test(size)||Number(size)>(path==='apply'?7000:128))return json({},413)
-        return path==='visit'?await visit(req,env,now,ctx):await apply(req,env,now,send,ctx)
+        if(!size||!/^\d+$/.test(size)||Number(size)>(path==='apply'?7000:path==='read'?200:128))return json({},413)
+        return path!=='apply'?await visit(req,env,now,ctx,path==='read'):await apply(req,env,now,send,ctx)
       } catch {
         if(path==='visit')return new Response(null,{status:204})
         if(path==='stats')return json({unavailable:true},503)
@@ -162,6 +185,8 @@ export function createService(send,renderPage,originFetch=fetch){
       if(env.TEST_MODE)return
       const now=Date.now()
       await env.DB.batch([
+        env.DB.prepare('DELETE FROM read_receipts WHERE slot<?').bind(Math.floor(now/3600000)-1),
+        env.DB.prepare('DELETE FROM read_hours WHERE slot<?').bind(Math.floor(now/3600000)-719),
         env.DB.prepare('DELETE FROM visit_budget WHERE day<?').bind(day(now,35)),
         env.DB.prepare('DELETE FROM security_windows WHERE slot<?').bind(Math.floor(now/600000)-4320),
         env.DB.prepare('DELETE FROM audit WHERE stamp<?').bind(now-90*86400000),
@@ -175,6 +200,7 @@ export function createService(send,renderPage,originFetch=fetch){
       try{
         await env.DB.prepare('DELETE FROM ops_checks WHERE slot<?').bind(Math.floor(now/3600000)-719).run()
       }catch{console.warn('Dashboard retention cleanup unavailable')}
+      try{await refreshRanks(env.DB,now)}catch{console.warn('Reading ranking update unavailable')}
       if(env.BRIEFS)await monitor(env,send,now)
     }
   }
