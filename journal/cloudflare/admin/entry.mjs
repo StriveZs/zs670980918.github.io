@@ -1,4 +1,5 @@
 import {EmailMessage} from 'cloudflare:email'
+import {monitorSearch} from './search.mjs'
 import {handler} from './worker.mjs'
 import {maintain} from './maintenance.mjs'
 import {checkImages} from './image-monitor.mjs'
@@ -9,5 +10,6 @@ export default {
  scheduled:(_event,env,ctx)=>{
   ctx.waitUntil(checkImages(env,send))
   ctx.waitUntil(maintain(env))
+  ctx.waitUntil(monitorSearch(env,send))
  }
 }

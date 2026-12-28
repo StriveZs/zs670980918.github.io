@@ -618,7 +618,7 @@ test('failed measurements and stale telemetry do not mask a healthy database',as
  assert.equal(db.prepare('SELECT briefs FROM storage_days').first().briefs,null)
 })
 
-import {searchReport} from './search.mjs'
+import {searchReport,monitorSearch,compareSearchWeeks} from './search.mjs'
 test('SEO keeps site referrals distinct from missing provider reports and never returns credentials',async()=>{
  const {context,db,fn,session}=await loggedIn()
  db.prepare("INSERT INTO traffic_sources VALUES('2026-12-20','search',2),('2026-12-20','direct',8),('2026-01-01','search',13)").run()
@@ -645,6 +645,13 @@ test('read-only provider integration filters time ranges, uses the verified prop
   assert.equal(options.redirect,'error')
   if(u.hostname==='www.bing.com'){
    assert.equal(u.searchParams.get('siteUrl'),'https://www.strivezs.com/')
+   assert.equal(u.searchParams.get('apikey'),'sample-key')
+   if(u.pathname.endsWith('GetCrawlStats'))return Response.json({d:[{Date:'2026-12-22',InIndex:222,CrawlErrors:2}]})
+   if(u.pathname.endsWith('GetQueryStats')||u.pathname.endsWith('GetPageStats')){
+    const page=u.pathname.endsWith('GetPageStats')
+    return Response.json({d:[{Date:'/Date('+Date.parse('2026-12-18')+'-0700)/',Query:page?'https://strivezs.com/ai.html?tracking=secret':'LeetCode',Clicks:4,Impressions:11,AvgImpressionPosition:3.2},
+     {Date:'2026-12-11',Query:'old',Clicks:100,Impressions:150}]})
+   }
    return Response.json({d:[{Date:'/Date('+Date.parse('2026-12-20')+')/',Clicks:7,Impressions:22},{Date:'2026-01-01',Clicks:99,Impressions:999}]})
   }
   if(u.hostname==='oauth2.googleapis.com'){
@@ -652,16 +659,85 @@ test('read-only provider integration filters time ranges, uses the verified prop
    assert.ok(claims.scope.endsWith('/webmasters.readonly'))
    return Response.json({access_token:'local-only'})
   }
+  assert.equal(options.headers.Authorization,'Bearer local-only')
+  if(u.hostname==='searchconsole.googleapis.com'){
+   const item=JSON.parse(options.body)
+   assert.equal(item.siteUrl,'sc-domain:strivezs.com')
+   assert.ok(['','ai.html','finance.html','archive.html'].includes(item.inspectionUrl.replace('https://strivezs.com/','')))
+   return Response.json({inspectionResult:{indexStatusResult:{verdict:'PASS',coverageState:'已编入索引',googleCanonical:item.inspectionUrl}}})
+  }
   assert.ok(u.pathname.includes('sc-domain%3Astrivezs.com'))
   if(u.pathname.endsWith('/sitemaps'))return Response.json({sitemap:[{path:'https://strivezs.com/sitemap.xml'}]})
+  const {dimensions:[dimension]}=JSON.parse(options.body)
+  if(dimension!=='date')return Response.json({rows:[{keys:[dimension==='query'?'深度学习':'https://strivezs.com/finance.html'],clicks:1,impressions:4,position:1.8}]})
   return Response.json({rows:[{keys:['2026-12-12'],clicks:5,impressions:18}]})
  })
  const now=Date.parse('2026-12-24T06:00Z')
  const report=await (await searchReport(context,now,async()=>null)).json()
  assert.equal(report.google.clicks,5);assert.equal(report.google.submitted,1)
- assert.equal(report.bing.clicks,7);assert.equal(calls.length,4)
- assert.doesNotMatch(JSON.stringify(report),/sample-key|local-only|private_key/)
+ assert.equal(report.bing.clicks,7);assert.equal(calls.length,13)
+ assert.equal(report.google.queries[0].name,'深度学习')
+ assert.equal(report.google.pages[0].position,1.8)
+ assert.equal(report.google.checks.length,4)
+ assert.ok(report.google.checks.every(c=>c.verdict==='PASS'&&!c.different))
+ assert.equal(report.bing.queryDate,'2026-12-18')
+ assert.equal(report.bing.queries.length,1)
+ assert.equal(report.bing.queries[0].name,'LeetCode')
+ assert.equal(report.bing.pages[0].name,'/ai.html')
+ assert.equal(report.bing.crawl.indexed,222)
+ assert.doesNotMatch(JSON.stringify(report),/sample-key|local-only|private_key|tracking=secret/)
  context.GSC_SERVICE_ACCOUNT='invalid'
  const again=await (await searchReport(context,now,async()=>{throw Error()})).json()
  assert.equal(again.site,null);assert.equal(again.google.status,'error');assert.equal(again.bing.status,'ok')
+})
+
+test('scheduled SEO alerts require sustained complete data and store no search terms, tokens or URLs',async t=>{
+ const {context,transport,mail}=fixture()
+ const db=context.DB
+ const now=Date.parse('2026-12-24T03:00Z'),day=86400000
+ const stamp=n=>new Date(now+n*day).toISOString().slice(0,10)
+ let calls=0
+ t.mock.method(globalThis,'fetch',async url=>{
+  calls++
+  assert.equal(new URL(url).pathname,'/webmaster/api.svc/json/GetRankAndTrafficStats')
+  return Response.json({d:Array.from({length:25},(_,i)=>({Date:stamp(i-20),Clicks:i<11?15:1,Impressions:100,Query:'Private phrase'}))})
+ })
+ await monitorSearch(context,transport,now)
+ assert.equal(calls,0)
+ context.BING_WEBMASTER_KEY='test-key'
+ const initial=mail.length
+ await monitorSearch(context,transport,now)
+ await monitorSearch(context,transport,now+900000)
+ assert.equal(mail.length,initial)
+ assert.equal(calls,1)
+ await monitorSearch(context,transport,now+day)
+ assert.equal(mail.length,initial+1)
+ assert.equal(mail.at(-1).to,env.ADMIN_EMAIL)
+ await monitorSearch(context,transport,now+day*2)
+ assert.equal(mail.length,initial+1)
+ const row=db.prepare("SELECT value FROM ops_state WHERE key='search-monitor'").first()
+ assert.doesNotMatch(row.value,/Private phrase|test-key|https:|apikey|series/)
+ assert.equal(JSON.parse(row.value).Bing.sent,now+day)
+ const series=Array.from({length:14},(_,i)=>({date:stamp(i-13),clicks:i<7?1:0,impressions:0}))
+ assert.deepEqual(compareSearchWeeks(series,stamp(0)),[])
+ assert.equal(compareSearchWeeks(series.slice(1),stamp(0)),null)
+ assert.equal(compareSearchWeeks(series,stamp(1)),null)
+})
+test('optional ranking or crawl failure does not hide traffic, provider errors never echo private URLs',async t=>{
+ const {context}=await loggedIn()
+ context.BING_WEBMASTER_KEY='mock-bing-value'
+ let main=true
+ t.mock.method(globalThis,'fetch',async url=>{
+  if(main&&new URL(url).pathname.endsWith('GetRankAndTrafficStats'))return Response.json({d:[]})
+  return new Response(String(url),{status:403})
+ })
+ const run=async()=>await (await searchReport(context,Date.now(),async()=>null)).json()
+ const data=await run()
+ assert.equal(data.bing.status,'empty')
+ assert.equal(data.bing.queries,null)
+ assert.equal(data.bing.crawl,null)
+ main=false
+ const err=await run()
+ assert.deepEqual(err.bing,{status:'error',reason:'permission'})
+ assert.doesNotMatch(JSON.stringify(err),/mock-bing-value|apikey/)
 })

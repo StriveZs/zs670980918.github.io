@@ -304,3 +304,13 @@ details.dash-help summary{color:var(--accent);cursor:pointer}
 .seo-scale small:first-child,.seo-scale small:last-child{white-space:nowrap}
 .seo-scale small{text-align:center}
 @media(max-width:560px){.ops-banner+.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seo-source{min-width:0;display:flex;flex-direction:column}
+.seo-source>.dash-help{margin:0 0 16px}
+.seo-source>.dash-tabs{margin:12px 0 0}
+.seo-source>a{margin-top:auto;padding-top:16px;align-self:flex-start}
+.seo-list .row b{font-size:13px;text-align:right}
+.seo-list .dash-help{margin:12px 0}
+.seo-item{padding:12px 0;border-top:1px solid var(--line);display:grid;gap:5px;overflow-wrap:anywhere}
+.seo-item b{font-size:14px}
+.seo-item small{font-variant-numeric:tabular-nums;line-height:1.65}
+@media(max-width:480px){.seo-source .dash-tabs button{padding:5px 9px}}

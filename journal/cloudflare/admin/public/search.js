@@ -63,6 +63,57 @@ function searchImport(){
  }
 }
 function ratioSEO(a,b){return b?(100*a/b).toFixed(1)+'%':'—'}
+function searchDetails(card,name,info){
+ const missing=message=>element('p',message,'dash-help')
+ const isGoogle=name==='Google'
+ const body=element('div','','seo-list')
+ const render=mode=>{
+  body.replaceChildren()
+  if(mode==='index'){
+   if(isGoogle){
+    if(info.submitted!=null)line(body,'已提交本站地图',info.submitted+' / 2')
+    body.append(missing('Google 仅抽查下列网址，结果来自上次索引记录。'))
+    for(const [path,label] of [['','首页'],['ai.html','AI 前沿'],['finance.html','金融前沿'],['archive.html','技术笔记']]){
+     const check=info.checks.find(c=>c.path===path)
+     line(body,label,check?[check.coverage||(check.verdict==='PASS'?'已编入索引':'状态未知'),check.different?'规范网址不同':'',check.lastCrawl].filter(Boolean).join(' · '):'未能查询')
+    }
+   }else if(info.crawl){
+    line(body,'已编入索引',info.crawl.indexed)
+    line(body,'抓取错误',info.crawl.errors)
+    body.append(missing('Bing 抓取报告 · '+info.crawl.date+' · www.strivezs.com'))
+   }else body.append(missing('没有可用的 Bing 抓取报告。'))
+   return
+  }
+  const list=info[mode]
+  if(!list?.length){
+   body.append(missing(list?'平台还没有返回排名数据。':'榜单读取失败，其他数据仍可使用。'))
+   return
+  }
+  const stamp=mode==='queries'?info.queryDate:info.pageDate
+  body.append(missing((isGoogle?'近 28 天 · 网页搜索':'最新周报 · '+stamp)+' · 按点击次数排序'))
+  for(const item of list){
+   const row=element('div','','seo-item')
+   const rank=item.position===null?'—':item.position.toFixed(1)
+   row.append(element('b',item.name),element('small',item.clicks+' 点击 · '+item.impressions+' 展示 · '+ratioSEO(item.clicks,item.impressions)+' 点击率 · 平均排名 '+rank))
+   body.append(row)
+  }
+ }
+ card.append(dashTabs([['queries','关键词'],['pages','落地页'],['index','收录']], 'queries',render),body)
+ render('queries')
+}
+function searchAlerts(monitor){
+ const box=panel('搜索流量提醒')
+ box.append(element('p','每日对比最近两周。前一周至少有 20 次点击或 100 次展示，相应指标连续两天较前周下降至少 50% 时发送邮件。同一平台 7 天内最多提醒一次。','dash-help'))
+ if(!monitor){box.append(element('p','连接平台后，等待首次定时检查。','dash-help'));return}
+ line(box,'上次检查（北京时间）',date(monitor.at))
+ for(const name of ['Google','Bing']){
+  const r=monitor[name]
+  const status=({unconfigured:'未连接',error:'接口读取失败',empty:'平台尚无数据'})[r.status]
+  line(box,name,status||(!r.drops?'未满连续 14 天':r.drops.length?'下降达到阈值':'未触发预警'))
+  if(r.sent)line(box,name+' 最近提醒',date(r.sent))
+ }
+ if(monitor.mailFailed)box.append(element('p','上次提醒邮件未能发送。','warn'))
+}
 async function searchPage(){
  const active=epoch
  const current=()=>currentPage==='seo'&&epoch===active
@@ -100,16 +151,24 @@ async function searchPage(){
    ['Google',data.google,'https://search.google.com/search-console?resource_id=sc-domain%3Astrivezs.com'],
    ['Bing',data.bing,'https://www.bing.com/webmasters/home?siteUrl=https://www.strivezs.com/']]){
    const card=panel(name,grids)
-   card.append(element('p',data.start+' 至 '+data.end))
+   card.classList.add('seo-source')
+   const connected=['ok','empty'].includes(info.status)
+   const type=name==='Google'?'网页搜索':'全部搜索渠道'
+   card.append(element('p',data.start+' 至 '+data.end+' · '+type,'dash-help'))
    if(info.status==='ok'){
     line(card,'展示次数',info.impressions)
     line(card,'搜索点击',info.clicks)
     line(card,'点击率',ratioSEO(info.clicks,info.impressions))
-   }else card.append(element('p',({unconfigured:'尚未连接平台 API，可在下方导入 CSV。',error:'本次读取失败，请核实授权和站点地址。',empty:'平台尚未返回这段时间的数据。'})[info.status],'dash-help'))
-   if(info.submitted!=null)line(card,'已提交本站地图',info.submitted+' / 2')
-   if(info.status==='ok')line(card,'有数据的日期',info.days+' / 28 天')
+    line(card,'有数据的日期',info.days+' / 28 天')
+   }else{
+    const reason=({request:'请求未通过，请检查授权配置。',auth:'授权已失效。',permission:'权限不足，请核对资源权限和 API 启用状态。',property:'未找到已验证的站点资源。',quota:'达到平台请求上限，请稍后再试。'})[info.reason]
+    const status=({unconfigured:'尚未连接平台 API，可在下方导入 CSV。',error:reason||'接口暂时不可用，请检查授权或稍后重试。',empty:'已连接，平台尚未返回这段时间的数据。'})[info.status]
+    card.append(element('p',status,'dash-help'))
+   }
+   if(connected)searchDetails(card,name,info)
    card.append(link('打开 '+name+' 站长平台',url))
   }
+  searchAlerts(data.monitor)
   searchImport()
   const health=panel('静态站点检查')
   if(site){
