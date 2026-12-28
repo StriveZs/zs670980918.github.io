@@ -10,7 +10,8 @@ class ApiError extends Error{
  }
 }
 async function read(url,options={}){
- const res=await fetch(url,{...options,signal:AbortSignal.timeout(8000),redirect:'error'})
+ // Workers supports manual redirects. Reject 3xx below without forwarding credentials.
+ const res=await fetch(url,{...options,signal:AbortSignal.timeout(8000),redirect:'manual'})
  if(!res.ok)throw new ApiError(res.status)
  return res.json()
 }

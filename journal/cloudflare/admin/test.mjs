@@ -642,7 +642,7 @@ test('read-only provider integration filters time ranges, uses the verified prop
  t.mock.method(globalThis,'fetch',async(url,options)=>{
   const u=new URL(url)
   calls.push(u.pathname)
-  assert.equal(options.redirect,'error')
+  assert.equal(options.redirect,'manual')
   if(u.hostname==='www.bing.com'){
    assert.equal(u.searchParams.get('siteUrl'),'https://www.strivezs.com/')
    assert.equal(u.searchParams.get('apikey'),'sample-key')
@@ -740,4 +740,18 @@ test('optional ranking or crawl failure does not hide traffic, provider errors n
  const err=await run()
  assert.deepEqual(err.bing,{status:'error',reason:'permission'})
  assert.doesNotMatch(JSON.stringify(err),/mock-bing-value|apikey/)
+})
+
+test('Workers rejects redirects without forwarding credentials or reading a redirect as a report',async t=>{
+ const {context}=await loggedIn()
+ context.BING_WEBMASTER_KEY='mock-bing-value'
+ const calls=[]
+ t.mock.method(globalThis,'fetch',async(url,options)=>{
+  calls.push([new URL(url).hostname,options.redirect])
+  return Response.json({d:[]},{status:302,headers:{Location:'https://other.example/'}})
+ })
+ const data=await (await searchReport(context,Date.now(),async()=>null)).json()
+ assert.deepEqual(calls,[['www.bing.com','manual']])
+ assert.equal(data.bing.status,'error')
+ assert.doesNotMatch(JSON.stringify(data),/mock-bing-value|other\.example|apikey/)
 })
