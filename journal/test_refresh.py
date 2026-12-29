@@ -1004,6 +1004,14 @@ class DailyDiscoveryTests(unittest.TestCase):
         hexi.parse(self.page.replace('</li>','<img src="'+image+'" alt="扫码关注公众号"></li>'),'2026-12-28',details)
         self.assertFalse(any(r.get('photo') for r in details.values()))
 
+    def test_public_health_excludes_lead_index(self):
+        from publishing import status
+        feeds={'status':{'何夕日报':{'ok':True},'爱范儿':{'ok':True}}}
+        html=status(feeds,feeds['status'])
+        self.assertIn('爱范儿',html)
+        self.assertNotIn('何夕',html)
+        self.assertEqual(status(feeds,['何夕日报']),'')
+
     def test_unverified_question_validation(self):
         import providers
         issue=dict(path='ai-daily-2026-12-29.html',title='日报',

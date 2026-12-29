@@ -38,9 +38,12 @@ def daily(groups):
 def status(feeds, names):
     out=[]
     for name in names:
+        # The lead index is monitored internally. Keep original sources and image links.
+        if name=='何夕日报':continue
         info=feeds['status'].get(name,{})
         label='成功' if info.get('ok') else '失败，最近成功'
         out.append(f'<li>{escape(name)} · {label} {escape(info.get("time") or "暂无记录")}</li>')
+    if not out:return ''
     return '<details class="health"><summary>采集状态</summary><ul>'+''.join(out)+'</ul></details>'
 
 def rss(key,title,items,filename='',limit=60):
