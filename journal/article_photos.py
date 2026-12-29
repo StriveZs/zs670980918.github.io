@@ -12,6 +12,7 @@ FOLDER=ROOT/'article-images'
 # Source, approved article region and corresponding asset paths. Query parameters
 # are forbidden except for the image token in a Drupal gallery URL.
 SITES={
+    'www.qbitai.com':('article',r'https://i\.qbitai\.com/wp-content/uploads/20\d\d/\d\d/[a-f0-9]{32}\.(?:jpg|jpeg|png|webp)'),
     'www.ifanr.com':('c-article-content',r'https://s3\.ifanr\.com/wp-content/uploads/\d{4}/\d\d/[\w.-]+\.(?:jpg|jpeg|png|webp)(?:!720)?'),
     'news.mit.edu':('news-article--images-gallery',r'https://news\.mit\.edu/sites/default/files/styles/news_article__image_gallery/public/images/\d{6}/[\w.-]+\.(?:jpg|jpeg|png|webp)(?:\?itok=[\w-]+)?'),
     'www.chinanews.com.cn':('left_zw',r'https://i[0-9]\.chinanews\.com\.cn/simg/[\w/-]+\.(?:jpg|jpeg|png)'),
@@ -51,7 +52,7 @@ PICKS={
     'bfdc70adfa184eacbdfda5b006b1109e.png':('12 月 18 日收盘，A 股主要指数的点位与涨跌幅','中新经纬'),
 }
 BAD=re.compile(r'qr[-_]?code|erweima|qrcode|avatar|sprite|banner|placeholder|loading|logo|icon[-_.]|promo|tracking|pixel|watermark|广告|二维码|扫码|打赏|公众号关注|关注我们|招聘广告',re.I)
-FILENAME=re.compile(r'article-images/[0-9a-f]{64}\.(?:jpg|png|webp)')
+FILENAME=re.compile(r'article-images/[0-9a-f]{64}\.(?:jpg|png|webp|avif)')
 LIMIT=900000
 CACHE_LIMIT=64*1024*1024
 
@@ -59,6 +60,8 @@ def pick(url):
     return PICKS.get(url) or PICKS.get(url.rsplit('/',1)[-1])
 
 def allowed(article,url):
+    from hexi import PHOTO
+    if PHOTO.fullmatch(url):return bool(re.fullmatch(r'https://[a-zA-Z0-9.-]+/[^<>\s"\\]*',article))
     host=urlsplit(article).netloc
     spec=SITES.get(host)
     if cover_page(article):
@@ -151,6 +154,13 @@ class Pictures(HTMLParser):
             self.items[url]=(score,label)
             return
 
+def suitable(item,*titles):
+    if not item or not item.get('url'):return bool(item)
+    if pick(item['url']):return True
+    alt=item.get('alt','')
+    if re.search('示意图|资料图|题图来自|二维码|扫码|stock photo|illustration only|广告位',alt,re.I):return False
+    return max([item.get('match',0)]+[relevance(title,alt) for title in titles])>=2
+
 def candidates(article,html,title=""):
     if urlsplit(article).netloc not in SITES and not cover_page(article):return []
     parser=Pictures(article)
@@ -166,12 +176,20 @@ def candidates(article,html,title=""):
         match=relevance(title,alt,parser.context.get(url,'')) if title else 0
         if title and parser.region and not pick(url) and len(keywords(title))>=3 and not match:
             continue
-        out.append((score+match,dict(url=url,alt=alt,credit=credit,match=match)))
+        item=dict(url=url,alt=alt,credit=credit,match=match)
+        if title and len(keywords(title))>=3 and not cover_page(article) and not suitable(item,title):continue
+        out.append((score+3*match,item))
     return [d for _,d in sorted(out,key=lambda item:-item[0])[:3]]
 
 def size(data):
     if len(data)>LIMIT or len(data)<1024:return None
     def n(i,count=2,endian='big'):return int.from_bytes(data[i:i+count],endian)
+    if data[4:12]==b'ftypavif' and b'mdat' in data and b'av1C' in data:
+        # A single, unambiguous image dimension box in a still AVIF file.
+        boxes=list(re.finditer(b'\x00\x00\x00\x14ispe\x00\x00\x00\x00',data[:65536]))
+        if len(boxes)==1:
+            offset=boxes[0].end()
+            return 'avif',n(offset,4),n(offset+4,4)
     if data.startswith(b'\x89PNG\r\n\x1a\n') and data[12:16]==b'IHDR' and data[-8:-4]==b'IEND':
         return 'png',n(16,4),n(20,4)
     if data.startswith(b'\xff\xd8\xff') and data.endswith(b'\xff\xd9'):
@@ -188,7 +206,7 @@ def size(data):
 
 def asset(data):
     fmt,w,h=size(data) or ('',0,0)
-    if not (w>=360 and h>=180 and .65<=w/h<=3.3 and w*h<=13000000):return None
+    if not (w>=360 and h>=180 and (.50 if fmt=='avif' else .65)<=w/h<=3.3 and w*h<=13000000):return None
     return {'path':'article-images/'+sha256(data).hexdigest()+'.'+fmt,'width':w,'height':h}
 
 def policy(host,proxy):
@@ -272,6 +290,11 @@ def download(state,proxy='',budget=10):
             for entry in group.values() for r in entry['rows']}
     today=state['checked'][:10]
     videos,papers=cover_sources(state)
+    from hexi import attached,PHOTO
+    for article,photo in attached(state):
+        opts=choices.setdefault(article,[])
+        if not any(o['url']==photo['url'] for o in opts):opts.append(photo)
+        stamps.setdefault(article,today+' 00:00')
     for u in videos+papers:stamps[u]=today+' 00:00'
     for u in videos[:1]+papers[:1]+[a for a in videos if a.startswith("https://techcrunch.com/")]:stamps[u]=today+' 23:59'
     attempts=0
@@ -282,10 +305,11 @@ def download(state,proxy='',budget=10):
     # New stories take priority. A broken URL never consumes every hourly budget.
     for article in sorted(choices,key=lambda a:stamps.get(a,''),reverse=True):
         options=choices[article]
-        if not (public_path(article) or cover_page(article)) or article in images:continue
+        if article in images:continue
         for item in options:
             if attempts>=budget or time.monotonic()-start>70:break
             url=item['url']
+            if not (public_path(article) or cover_page(article) or PHOTO.fullmatch(url)):continue
             if not allowed(article,url) or item.get('attempted')==today:continue
             if item.get('attempted') and stamps.get(article,'')[:10]<item['attempted']:continue
             item['attempted']=today
@@ -303,6 +327,7 @@ def download(state,proxy='',budget=10):
                 if status!=b'200':continue
                 info=asset(data)
                 if not info:continue
+                if PHOTO.fullmatch(url) and Path(info['path']).name!=url.rsplit('/',1)[1]:continue
                 FOLDER.mkdir(exist_ok=True)
                 path=ROOT/info['path']
                 if path.resolve()!=path:continue
@@ -328,7 +353,11 @@ def download(state,proxy='',budget=10):
 
 def valid(article,item):
     from reading import public_path
-    if not isinstance(item,dict) or not (public_path(article) or cover_page(article)):return False
+    from hexi import PHOTO
+    if not isinstance(item,dict):return False
+    if isinstance(item.get('url'),str) and PHOTO.fullmatch(item['url']):
+        if not re.fullmatch(r'https://hex2077\.dev/docs/20\d\d-\d\d/20\d\d-\d\d-\d\d/',item.get('ref','')):return False
+    elif not (public_path(article) or cover_page(article)):return False
     if not all(isinstance(item.get(k),str) for k in ('url','path','alt','credit')):return False
     if not FILENAME.fullmatch(item.get('path','')) or not allowed(article,item.get('url','')):return False
     path=ROOT/item['path']
@@ -342,6 +371,9 @@ def illustration(item,title,source,url):
     path=item['path']
     label=(pick(item['url']) or (item['alt'],''))[0] or title
     credit=' · '.join(dict.fromkeys(filter(None,(item.get('credit'),source))))
+    if item.get('ref'):
+        credit='图片来源'
+        url=item['ref']
     license=''
     if urlsplit(url).netloc=='news.mit.edu':
         license=' · <a href="https://news.mit.edu/terms-of-use" target="_blank" rel="noopener noreferrer">CC BY-NC-ND</a>'

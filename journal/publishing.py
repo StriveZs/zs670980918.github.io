@@ -62,6 +62,10 @@ def rss(key,title,items,filename='',limit=60):
 def export(groups, papers, posts, pages, issues, english_paths):
     from knowledge import topic
     results=issues.copy()
+    results.extend([['AI 前沿','研究速递 · 论文与开源项目','radar.html','站点','每日精选 七日趋势 arXiv GitHub'],
+                    ['AI 前沿','Research watch','en/radar.html','Site','Daily papers and open-source projects'],
+                    ['简报档案','订阅简报','subscribe.html','站点','RSS 微信公众号 日报 周报 月报'],
+                    ['简报档案','Subscribe','en/subscribe.html','Site','WeChat RSS']])
     from topics import TOPICS
     for slug,(_,names,subtitles,*_) in TOPICS.items():
         results.append(['AI 前沿',names[0]+'专题','topic-'+slug+'.html','站点',subtitles[0]+' '+names[1]])

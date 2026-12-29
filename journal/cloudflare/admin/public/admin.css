@@ -314,6 +314,27 @@ details.dash-help summary{color:var(--accent);cursor:pointer}
 .seo-item b{font-size:14px}
 .seo-item small{font-variant-numeric:tabular-nums;line-height:1.65}
 @media(max-width:480px){.seo-source .dash-tabs button{padding:5px 9px}}
-.metrics.reading-kpi{align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr));gap:10px}
+.metrics.reading-kpi{align-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(min-width:1400px){.metrics.reading-kpi{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:650px){.metrics.reading-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .metrics.reading-kpi strong{font-size:clamp(18px,1.65vw,25px)}
 .metrics.reading-kpi section{padding:12px}
+
+/* WeChat editor extracts only the preview article for rich-text copy. */
+.wx-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.2fr);gap:20px;align-items:start}
+.wx-layout section{margin:0;padding:18px;min-width:0}
+.wx-filters,.wx-tools,.wx-assets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.wx-filters label{min-width:120px;margin:0}
+.wx-tools button{margin:0}
+.wx-choice{display:flex;align-items:start;cursor:pointer;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.wx-choice input,.wx-tools input{accent-color:var(--accent);width:16px;height:16px;flex:none}
+.wx-choice small{display:block;color:var(--mut);margin-top:3px}
+.wx-choice:has(:checked){font-weight:600}
+.wx-layout .studio-field :is(input,textarea){width:100%;margin:4px 0}
+.wx-layout [role=status]{margin:6px 0;font-size:13px;color:var(--accent)}
+.wx-assets small{width:100%}
+.wx-assets a{padding:4px 0;font-size:13px}
+.wx-paper{border:1px solid #e1e9ed;border-radius:6px}
+@media(max-width:960px){.wx-layout{display:block}.wx-layout section{margin-bottom:12px}.wx-filters label{min-width:96px}}
+
+.wx-tools label{display:inline-flex;align-items:center;gap:5px;margin:0}

@@ -44,7 +44,7 @@ function fixture(context={...env,DB:database()}){
 }
 test('anonymous root goes to login, no private files or APIs, no trust in proxy headers',async()=>{
  const {fn,context}=fixture()
- for(const path of ['/','/index.html','/admin.css','/admin.js','/dashboard.js','/api/analytics','/api/operations','/api/maintenance','/api/search','/search.js','/internal/model-report','/maintenance.js','/studio.js','/prose.js','/media.js','/api/media','/api/studio','/api/studio?backup=','/api/operation-password','/api/overview','/api/action']){
+ for(const path of ['/','/index.html','/admin.css','/admin.js','/dashboard.js','/wechat.js','/api/wechat?file=index','/api/analytics','/api/operations','/api/maintenance','/api/search','/search.js','/internal/model-report','/maintenance.js','/studio.js','/prose.js','/media.js','/api/media','/api/studio','/api/studio?backup=','/api/operation-password','/api/overview','/api/action']){
   const res=await fn(new Request(origin+path,{headers:{'CF-Access-Authenticated-User-Email':env.ADMIN_EMAIL}}),context)
   assert.equal(res.status,path==='/'?302:403)
   if(path==='/')assert.equal(res.headers.get('location'),'/login')
@@ -812,4 +812,28 @@ test('reading quality is aggregated independently and incomplete days do not fir
  assert.deepEqual(data.spikes,[{day:'2026-10-04',pv:300,median:35}])
  assert.equal(data.activity[0].finishes,5)
  assert.doesNotMatch(JSON.stringify(data),/marker|receipt/)
+})
+
+test('WeChat composition only reads fixed public files after admin login',async t=>{
+ const {fn,context,send,verify}=fixture()
+ const token=cookie(await verify(await send()),'session')
+ const calls=[]
+ t.mock.method(globalThis,'fetch',async (url,options)=>{
+   calls.push(url);assert.equal(options.redirect,'manual')
+   if(url.endsWith('2026-11.json'))return Response.redirect('https://example.org/redirect')
+   assert.equal(options.headers,undefined)
+   return Response.json(['sample'])
+ })
+ const get=file=>fn(new Request(origin+'/api/wechat?file='+encodeURIComponent(file),{headers:{cookie:token}}),context)
+ for(const bad of ['../admin','https://example.org','2026-00','2026-13','2026-09.json',''])assert.equal((await get(bad)).status,400)
+ assert.equal(calls.length,0)
+ assert.equal((await get('2026-11')).status,503)
+ assert.equal(calls.length,1)
+ for(const f of ['index','wechat','2026-12']){
+  const response=await get(f)
+  assert.equal(response.status,200)
+  assert.match(response.headers.get('cache-control'),/no-store/)
+  assert.equal(calls.at(-1),'https://strivezs.com/brief-data/'+f+'.json')
+ }
+ assert.equal((await fn(request('/api/wechat?file=index',{},token),context)).status,404)
 })

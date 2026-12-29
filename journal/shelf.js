@@ -77,12 +77,17 @@
     if(edition)edition.after(bar);
     else (content.closest('.reading-layout')||content).before(bar);
     const resume=get('history')[link]?.[6]||0;
-    if(resume>=4&&resume<98&&!location.hash){
+    if(resume>=4&&resume<98&&(!location.hash||location.hash==='#resume')){
       const go=button(label('继续阅读 ','Resume ')+resume+'%',()=>{
         const r=content.getBoundingClientRect();
         scrollTo({top:scrollY+r.top-70+(r.height-innerHeight+70)*resume/100});
         go.remove();
       });
+      if(location.hash==='#resume'){
+        const restore=()=>requestAnimationFrame(()=>go.click());
+        if(document.readyState==='complete')restore();
+        else addEventListener('load',restore,{once:true});
+      }
     }
     let touched=false,timer,recorded=false;
     function record(){

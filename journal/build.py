@@ -4,7 +4,7 @@ import shutil
 from pathlib import Path
 import sys
 reuse_published = "--reuse-published" in sys.argv
-import radar,markets,timeline,english,seo,topics
+import subscriptions,pulse,radar,markets,timeline,english,seo,topics
 from lab import build_lab
 from knowledge import prepare, archive_view, related, topic
 from front import popular,controls, atmosphere, hero_tools, front
@@ -129,7 +129,7 @@ def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',su
     if i==0:meta+=english.ALTERNATES+seo.verification()
     destination='en/'
     if i or filename:
-        if key in ('ai','finance','briefs','notes','lab') or key.startswith(('lab-','topic-')):
+        if key in ('ai','finance','briefs','notes','lab','radar','subscribe') or key.startswith(('lab-','topic-')):
             target=path if not filename or ('en/'+filename in english_issues) else key+'.html'
             destination+=target
             if target==path:meta+=english.alternatives(path,target)
@@ -137,13 +137,13 @@ def page(i,body,note='',scripts='',filename='',issue_title='',subscription='',su
     write(filename or key+'.html',f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><script src="theme.js?v=3"></script>{meta}
-<link rel="alternate" type="application/rss+xml" href="{rss_file}"><link rel="icon" href="mark.svg">{extra_css}<link rel="stylesheet" href="style.css?v=p7"></head>
+<link rel="alternate" type="application/rss+xml" href="{rss_file}"><link rel="icon" href="mark.svg">{extra_css}<link rel="stylesheet" href="style.css?v=p11"></head>
 <body><div id="szd" class="{key}{" lab lab-detail" if key.startswith("lab-") else ""}" data-lang="zh">
 <a class="skip" href="#main">跳到正文</a><header><a class="brand" href="index.html"><img width="36" height="36" alt="" src="mark.svg">{BRAND}</a><button id="menu-toggle" aria-controls="navigation" aria-label="栏目菜单" aria-expanded="false">☰</button><nav id="navigation" aria-label="栏目">{nav}</nav>{actions}</header>
 <dialog id="finder" aria-label="全站检索"><div class="bar"><input id="query" type="search" placeholder="搜论文、文章、资讯…" aria-label="全站关键词"><button id="quit">关闭</button></div><div id="scope"></div><div id="matches" aria-live="polite"></div></dialog>
 <main id="main" tabindex="-1">{hero}{body}</main>
-<footer><div class="footer-line"><div>© StriveZs · 保留所有权利（All Rights Reserved）　 ·　 <a href="{rss_file}">RSS 订阅</a></div><div class="friend-links"><a href="briefs.html">简报档案</a><a href="friends.html">友情链接</a><a href="index.html#visitors">访客地图</a>{ICP}</div></div>{note}</footer>
-</div><script src="site.js?v=p6"></script>{scripts}<script src="visits.js?v=p4"></script></body></html>''')
+<footer><div class="footer-line"><div>© StriveZs · 保留所有权利（All Rights Reserved）　 ·　 <a href="{rss_file}">RSS 订阅</a></div><div class="friend-links"><a href="subscribe.html">订阅</a><a href="briefs.html">简报档案</a><a href="friends.html">友情链接</a><a href="index.html#visitors">访客地图</a>{ICP}</div></div>{note}</footer>
+</div><script src="site.js?v=p8"></script>{scripts}<script src="visits.js?v=p6"></script></body></html>''')
 
 def public_name(a):
     return 'S. Zhang' if a=='S. Zhang' else a
@@ -186,6 +186,7 @@ records=brief_store.merge(books,brief_store.read_records(),feeds['pictures'],fee
 english_books=english.select_editions(books,feeds)
 english_issues={'en/'+e['path'] for book in english_books.values() for editions in book.values() for e in editions}
 brief_store.write_data(records)
+subscriptions.publish(books,english_books)
 combined=[]
 issue_index=[]
 for i,book in books.items():
@@ -220,10 +221,10 @@ page(len(sections)-1,f'''<section id="notes">
 </div><div class="note-shelf" id="note-list"></div><button id="note-more" hidden>加载更多 ↓</button>
 </section><a class="shelf" href="archive.html"><strong>历史技术笔记</strong><span>2018 — 2022　 /　 {len(data)} 篇　 ·　 时间线与知识地图 →</span></a>''',
 scripts='<script src="markdown-it.js"></script><script src="reader/reader.js?v=p2"></script><script src="prose.js?v=p1"></script><script src="notes.js?v=p1"></script>')
-page(7,'<div class="quick">'+history_link+'</div>'+radar.render(feeds,papers),scripts='<script src="extras.js"></script>')
+page(7,'<div class="quick"><a href="#pulse">研究速递 ↓</a><a href="#ai-ranks">AI 热榜 ↓</a><a href="#board-search">完整榜单 ↓</a>'+history_link+'</div>'+pulse.desk(feeds,papers)+radar.render(feeds,papers),scripts='<script src="extras.js"></script>')
 home='''<div class="season-panel"><button id="restore" hidden>显示星野</button><select id="season" aria-label="头图季节"><option value="">跟随季节</option><option value="spring">春 · 樱花</option><option value="summer">夏 · 萤火</option><option value="autumn">秋 · 落叶</option><option value="winter">冬 · 飘雪</option></select></div>'''+front(books,papers,data,feeds)
 home=home.replace('<a href="https://huggingface.co/papers" target="_blank" rel="noopener noreferrer">更多新论文 ↗','<a href="radar.html">更多新论文 ↗')
-home=home.replace('<section id="briefs">','''<div class="quick"><a href="radar.html">AI 热榜 ↗</a><a href="timeline.html">AI 时间轴 ↗</a><a href="notes.html">文章与笔记 ↗</a><a href="finance.html#markets">市场看板 ↗</a><a href="lab.html">实验室 ↗</a></div><section id="briefs">''')
+home=home.replace('<section id="briefs">','''<div class="quick"><a href="radar.html">研究速递 ↗</a><a href="timeline.html">AI 时间轴 ↗</a><a href="notes.html">文章与笔记 ↗</a><a href="finance.html#markets">市场看板 ↗</a><a href="lab.html">实验室 ↗</a></div><section id="briefs">''')
 home+='<section><div class="bar news"><h2>每日速览</h2><select id="edition" aria-label="选择日报日期">'
 for day in days:
     home+=f'<option value="{esc(day)}">{esc(day)}{" · 最近一期" if day==feeds["checked"][:10] else ""}</option>'
@@ -245,7 +246,9 @@ for slug,(_,names,subtitles,*_) in topics.TOPICS.items():
     sections.append(('topic-'+slug,title,image,'AI  /  RESEARCH TOPICS',title,subtitles[0]))
     page(len(sections)-1,topics.view(slug,books[2],picks,data),summary=subtitles[0]+'。阅读专题导读、最新报道、热门论文和相关技术笔记。',subscription='ai-daily.xml')
 home=home.replace('<section id="briefs">',topics.links()+'<section id="briefs">',1)
-english_paths=english.build(feeds,english_books,papers,data,read('companion.inc'))
+sections.append(('subscribe','订阅','home','STRIVEZS  /  FOLLOW','订阅中心','关注微信公众号，或定制自己的 AI 与金融阅读清单。'))
+page(len(sections)-1,subscriptions.panel(),scripts='<script src="subscribe.js?v=wx1"></script>')
+english_paths=english.build(feeds,english_books,papers,data,read('companion.inc'),books)
 write('en-files.json',json.dumps(english_paths))
 page(0,home+read('visitors.inc')+friend_strip(),scripts='<script src="notes.js?v=p1"></script>')
 sections.append(('briefs','简报档案',None,'BRIEFING ARCHIVE','简报档案','按出刊日期回看 AI 与金融动态，检索历期日报、周报和月报。'))

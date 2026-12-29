@@ -84,13 +84,21 @@ export function handler(send){
         if(req.method==='GET'&&path==='/')return new Response(null,{status:302,headers:{...secure,Location:'/login'}})
         return json({error:'Forbidden'},403)
       }
-      if(req.method==='GET'&&(publicFile||['/','/admin.js','/dashboard.js','/maintenance.js','/search.js','/admin.css','/studio.js','/media.js','/markdown-it.js','/prose.js','/reader.js','/reader.css','/highlight.min.js','/katex.min.js'].includes(path))){
+      if(req.method==='GET'&&(publicFile||['/','/admin.js','/wechat.js','/dashboard.js','/maintenance.js','/search.js','/admin.css','/studio.js','/media.js','/markdown-it.js','/prose.js','/reader.js','/reader.css','/highlight.min.js','/katex.min.js'].includes(path))){
         const file=await env.ASSETS.fetch(new Request(host+path))
         if(file.status!==200)return json({},404)
         return new Response(file.body,{headers:{...secure,'Content-Type':file.headers.get('content-type')}})
       }
       if(env.ADMIN_LIMIT&&!(await env.ADMIN_LIMIT.limit({key:'owner'})).success)return json({},429)
       if(path==='/api/operation-password')return await operationSettings(req,env,send)
+      if(path==='/api/wechat'&&req.method==='GET'){
+        const file=new URL(req.url).searchParams.get('file')
+        if(!/^(?:index|wechat|20[0-9]{2}-(?:0[1-9]|1[012]))$/.test(file))return json({},400)
+        const res=await fetch('https://strivezs.com/brief-data/'+file+'.json',{
+          redirect:'manual',signal:AbortSignal.timeout(8000)})
+        if(!res.ok)return json({},503)
+        return json(await res.json())
+      }
       if(path==='/api/search'&&req.method==='GET')return await searchReport(env)
       if(path==='/api/maintenance')return await maintenance(req,env)
       if(path==='/api/media')return await media(req,env)

@@ -8,6 +8,7 @@ from model_report import record
 
 def signature(issue):
     inputs=['analysis-v1',providers.sources(issue)]
+    if issue.get('signal_context'):inputs.append(issue['signal_context'])
     return hashlib.sha256(json.dumps(inputs,ensure_ascii=False).encode()).hexdigest()
 
 def enrich(state,locked=None,budget=330):

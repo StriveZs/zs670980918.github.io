@@ -2,11 +2,12 @@
 from markdown_tools import tools
 from insight import analysis, story_id
 from reading import clean_text
-from article_photos import illustration, pick
+from article_photos import illustration, pick, suitable
 from editorial import FEATURES, CHARTS, SHORT, REVIEWS
 from math import ceil
 from perspective import lenses, thread, TRACKS
-from coverage_news import cluster, citations, pulse, fingerprint
+from coverage_news import cluster, citations, pulse, fingerprint, duplicate, canonical_story
+import hexi,viewpoint,daily_layout
 from intelligence import signature
 from providers import MARK,FOLLOW
 from pathlib import Path
@@ -24,6 +25,32 @@ LABELS={'应用':'产品与应用','模型':'模型发布','产业':'产业动�
         '欧洲':'欧洲央行','政策':'海外央行','市场':'全球市场'}
 # Short editorial notes linked to individual sources. Never apply by headline similarity.
 NOTES={
+ 'https://github.com/NVIDIA/warp':
+ ('NVIDIA Warp 用 Python 描述 GPU 仿真任务','Warp 面向机器人、物理仿真和机器学习开发者。用它做原型时，可以把单步计算时间与整段仿真时间分开测，看看数据传输和同步占了多少开销。'),
+ 'https://github.com/openai/whisper':
+ ('Whisper 开源语音识别模型','Whisper 使用大规模弱监督数据训练。评估转写效果时，不妨分别测试安静环境、多人重叠说话和专业词汇密集的录音，单个平均错误率容易掩盖场景差异。'),
+ 'https://github.com/Panniantong/Agent-Reach':
+ ('Agent-Reach 把多个平台的检索入口放到命令行','项目提供统一的命令行接口，供智能体读取和搜索不同平台的信息。实际覆盖范围仍取决于各平台的访问权限。'),
+ 'https://github.com/lusor-ai/lusor':
+ ('Lusor 在云端调度真实手机','项目为移动端智能体提供 iPhone 和 Android 真机环境。评估时值得把等待设备的时间、每轮环境重置时间与应用内执行时间分别记录。'),
+ 'https://github.com/yushui2022/Moltskin-Browser':
+ ('Moltskin 为智能体提供独立的浏览器环境','项目基于 Chromium，支持在本地运行不同配置的浏览器。部署前需要确认任务之间的登录状态、历史记录和下载文件能否彻底隔离。'),
+ 'https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/':
+ ('Google 用搜索工具演示新年计划的制定','Google 介绍了 AI Mode、Search Live、Personal Intelligence 和航班搜索工具在规划个人目标时的用法。'),
+ 'https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/':
+ ('当模型厂商也开始做你的产品','TechCrunch 采访了一位投资人和两位科技公司高管，讨论 OpenAI 和 Anthropic 进入新市场时，创业团队如何保留竞争优势。'),
+ 'https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/':
+ ('AI 改变不同岗位的工作量','TechCrunch 讨论了初级开发者面临的压力，以及软件安全维护需求可能发生的变化。判断就业影响需要分岗位看招聘和实际工作量。'),
+ 'https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/':
+ ('困惑度能衡量前沿模型的能力吗？','TechCrunch 讨论了用困惑度评估模型能力的可能性。模型预测后续文本的难易程度与完成真实任务的表现之间，还需要可比的实验来建立联系。'),
+ 'https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/':
+ ('回看 2026 年 AI 给安全团队带来的变化','Ars Technica 回顾了 AI 在安全工作中的应用及局限。判断工具是否真正减轻了负担，可以比较告警数量、误报和人工复核时间。'),
+ 'https://www.qbitai.com/2026/12/519626.html':
+ ('DeepSeek 开放局部图片搜索，智能体可以指定画面中的一个区域','据量子位报道，DeepSeek 在 12 月 25 日更新了搜索接口文档。开发者可以用文字或图片检索，也可以指定图片中的一块区域。对桌面智能体来说，这意味着可以单独检索截图中的商品。接口支持指定区域，仍需核实客户端实际上传的图片范围。'),
+ 'https://www.qbitai.com/2026/12/519715.html':
+ ('蚂蚁开源 Ling-3.3-flash，沿用上一代参数规模','蚂蚁在量子位刊发的供稿中介绍，新模型保留了上一代的 560B 总参数和 25B 激活参数，支持 1M Token 上下文。判断长任务的实际开销，还需要比较同一任务的推理长度、工具调用次数和重试率。'),
+ 'https://www.qbitai.com/2026/12/519541.html':
+ ('Astra 压缩视频时，会漏掉哪些细节？','据量子位报道，LMMs-Lab 团队用合成视频观察了压缩开关对模型识别小目标的影响。开关前后回答有差异，提示细小变化可能在压缩时丢失。这类黑盒测试能描述特定输入下的行为，无法单独确认模型内部实现。'),
  'https://www.ifanr.com/1703472':
  ('OpenAI 发布以阿达·洛夫莱斯命名的 GPT-Ada','据爱范儿报道，OpenAI 发布新一代前沿模型 GPT-Ada。名字取自英国数学家阿达·洛夫莱斯，她在 19 世纪就提出，计算机器或许也能谱写音乐。'),
  'https://www.ifanr.com/1703424':
@@ -203,16 +230,32 @@ def snapshot(state):
     today=date.fromisoformat(state['checked'][:10])
     for i in (2,3):
         by_day=defaultdict(list)
-        for r in state['news'][i]:
+        additions,via=hexi.candidates(state) if i==2 else ([],{})
+        for r in state['news'][i]+additions:
             by_day[edition_day(r[3]).isoformat()].append(r)
         archive=state.setdefault('editions',{}).setdefault(str(i),{})
-        for d,rows in by_day.items():
+        for d,rows in sorted(by_day.items()):
             if d in archive and archive[d]['closed']:continue
             boosts=state.get('source_boosts',{})
             pool,links=cluster(rows,lambda r:(priority(r,copy_for(r,state.get('extracts',{})))+boosts.get(r[1],0),len(r[4])))
-            selected=choose(pool,12,boosts)
-            archive[d]={'closed':state['checked']>=d+' 21:00','rows':selected,
+            if i==2:
+                prior=[r for n in (1,2,3) for r in archive.get(str(date.fromisoformat(d)-timedelta(days=n)),{}).get('rows',[])]
+                seen={canonical_story(r[5]) for r in prior}
+                pool=[r for r in pool if canonical_story(r[5]) not in seen and not any(duplicate(r,p) for p in prior)]
+                if not pool:
+                    archive.pop(d,None)
+                    continue
+            selected=pool if i==2 else choose(pool,12,boosts)
+            # Retain every distinct upstream event, plus the ordinary newsroom selection.
+            found={r[5]:next((via[u] for u in [r[5]]+[l[2] for l in links.get(r[5],[])] if u in via),None) for r in pool}
+            if i==2:
+                selected.sort(key=lambda r:priority(r,copy_for(r,{}))+boosts.get(r[1],0)+
+                    (boosts.get('何夕日报',0) if found[r[5]] else 0),reverse=True)
+            archive[d]={'closed':state['checked']>=d+' 21:00','rows':selected,'via':{r[5]:found[r[5]] for r in selected if found[r[5]]},
                         'related':{r[5]:links[r[5]] for r in selected if r[5] in links}}
+            if i==2:
+                groups,signals=hexi.daily_material(state,d,selected,prior,links)
+                archive[d].update(groups=groups,signals=signals)
         for d in list(archive):
             if date.fromisoformat(d)<today-timedelta(days=120):del archive[d]
             elif state['checked']>=d+' 21:00':archive[d]['closed']=True
@@ -250,19 +293,35 @@ def issues(state,i):
         for (start,end),rows in sorted(buckets.items(),reverse=True):
             if end<today-timedelta(days=89):continue
             stamp=str(end)+' 21:00'
-            chosen=list(distinct(rows)) if period=='daily' else choose(rows,16 if period=='weekly' else 24,state.get('source_boosts'))
+            cross={}
+            if period=='daily':chosen=list(distinct(rows))
+            else:
+                candidates,cross=cluster(rows,lambda r:priority(r,copy_for(r,state.get('extracts',{})))+state.get('source_boosts',{}).get(r[1],0))
+                chosen=choose(candidates,16 if period=='weekly' else 24,state.get('source_boosts'))
             span=str(start) if start==end else f'{start} — {end}'
             extracts=state.get('extracts',{})
             texts={r[5]:copy_for(r,extracts) for r in chosen}
             # Keep the archive intact. Rank only the reader-facing selection.
             chosen.sort(key=lambda r:priority(r,texts[r[5]])+state.get('source_boosts',{}).get(r[1],0),reverse=True)
             useful=[r for r in chosen if texts[r[5]][1] and priority(r,texts[r[5]])>=0]
+            daily=state['editions'][str(i)].get(str(end),{}) if period=='daily' else {}
+            if daily.get('via'):
+                useful=[r for r in chosen if r in useful or r[5] in daily['via']]
             chosen=useful or [r for r in chosen if texts[r[5]][1]] or chosen
             related={}
+            via={}
             for row in chosen:
                 entry=state['editions'][str(i)].get(str(edition_day(row[3])),{})
+                if row[5] in entry.get('via',{}):via[row[5]]=entry['via'][row[5]]
                 extra=entry.get('related',{}).get(row[5])
-                if extra:related[row[5]]=extra
+                links={link[0]:link for link in (extra or [])+cross.get(row[5],[])}
+                if links:related[row[5]]=list(links.values())[:3]
+            if period=='daily' and via:
+                # Put one fresh, sourced lead alongside an independent newsroom pick.
+                first=next((r for r in chosen if r[5] in via and r[1]!='GitHub' and len(texts[r[5]][1])>=30),None)
+                other=next((r for r in chosen if r[5] not in via and len(texts[r[5]][1])>=30),None)
+                if first and other:
+                    chosen=[r for r in chosen if r==first or r==other]+[r for r in chosen if r!=first and r!=other]
             sources=len({r[1] for r in chosen}|{a[0] for group in related.values() for a in group})
             count=len({edition_day(r[3]) for r in chosen})
             overview=''
@@ -276,22 +335,30 @@ def issues(state,i):
             highlights=chosen[:4]
             path=f'{slug}-{period}-{end}.html'
             writing=state.get('writing',{}).get(path,{})
-            quoted={r[5] for r in chosen if extracts.get(r[5])==texts[r[5]][1]}
+            quoted={r[5] for r in chosen if extracts.get(r[5])==texts[r[5]][1] or
+                    (r[5] in via and r[4]==texts[r[5]][1] and hexi.origin(r[5]))}
             context=state.get('editor_context',{})
-            draft=dict(path=path,rows=chosen,texts=texts,context=context)
+            signals=[dict(s) for s in daily.get('signals',[])]
+            signal_context=[state.get('hexi',{}).get(s['day'],{}).get('details',{}).get(s['url'],{}).get('text','') for s in signals]
+            groups={r[5]:daily['groups'][r[5]] for r in chosen if r[5] in daily.get('groups',{})}
+            draft=dict(path=path,rows=chosen,texts=texts,context=context,signal_context=signal_context)
             generated=bool(writing.get('notes')) and writing.get('digest')==signature(draft)
             if generated:
+                for j,s in enumerate(signals):
+                    if str(j) in writing.get('questions',{}) and 'question' not in s:s['question']='AI 提问 · '+writing['questions'][str(j)]
                 if writing['overview']:overview='AI 导读 · '+writing['overview']
                 for key,(detail,watch) in writing['notes'].items():
                     url=chosen[int(key)][5]
                     title,copy=texts[url]
                     texts[url]=[title,copy+'\n'+MARK+detail+'\n'+FOLLOW+watch]
+            view=viewpoint.choose(chosen,writing.get('viewpoint') if generated else None) if i==2 and period=='daily' else None
+            if not overview and view:overview=view['claim']
             if not overview:
                 overview=guide(i,period,chosen,texts) or texts[chosen[0][5]][1].split('\n')[0] or texts[chosen[0][5]][0]
             lead=' '.join(dict.fromkeys([texts[chosen[0][5]][0],overview]+[texts[r[5]][0] for r in highlights[1:]]))
-            editions.append(dict(path=path,translations=writing.get('translations',{}) if generated else {},related=related,texts=texts,pictures=state.get("pictures",{}),generated=generated,context=context,extracts=quoted,title=f'{name} {label} · {span}',
+            editions.append(dict(path=path,via=via,groups=groups,signals=signals,signal_context=signal_context,viewpoint=view,translations=writing.get('translations',{}) if generated else {},related=related,texts=texts,pictures=state.get("pictures",{}),generated=generated,context=context,extracts=quoted,title=f'{name} {label} · {span}',
                 stamp=stamp,closed=state['checked']>=stamp,span=span,rows=chosen,lead=lead,overview=overview,highlights=highlights,
-                stats=('' if period=='daily' else f'涵盖 {count} 天 · ')+f'{sources} 个来源 · 精选 {len(chosen)} 条'))
+                stats=('' if period=='daily' else f'涵盖 {count} 天 · ')+f'{sources} 个来源 · 收录 {len(chosen)} 条'))
         if editions:book[period]=editions
     return book
 
@@ -311,9 +378,31 @@ def story_image(edition,row):
     # Digests often place an unrelated image beside the lead item.
     if re.search(r'早报|晚报|一周回顾|早知道|每日速览|roundup',edition['texts'][row[5]][0],re.I):return None
     image=edition['pictures'].get(row[5])
-    if image and 'url' in image and not (pick(image['url']) or image.get('alt') or image.get('match') or image.get('url','').startswith('https://techcrunch.com/')):
+    if image and not suitable(image,row[2],edition['texts'][row[5]][0]):
         return None
     return image
+
+def selected_images(e):
+    period=e['path'].split('-')[1]
+    rows=e['rows']
+    used=set()
+    picked={}
+    # Give the lead first choice, then illustrate different stories without repeating a file.
+    def quality(row):
+        item=story_image(e,row) or {}
+        return (row is rows[0], bool(item.get('alt')),item.get('match',0))
+    for row in sorted(rows,key=quality,reverse=True):
+        item=story_image(e,row)
+        if not item or item['path'] in used:continue
+        picked[row[5]]=item
+        used.add(item['path'])
+        if period!='daily' and len(picked)>={'weekly':5,'monthly':6}[period]:break
+    for signal in e.get('signals',[]):
+        item=e['pictures'].get(signal['url'])
+        if item and item.get('ref')==hexi.page(signal['day']) and item['path'] not in used:
+            picked[signal['url']]=item
+            used.add(item['path'])
+    return picked
 
 def render(i,book,period,n,checked):
     slug,name=SECTIONS[i]
@@ -338,31 +427,41 @@ def render(i,book,period,n,checked):
     if not daily:
         for group in sections.values():group.sort(key=lambda k:rows[k][3])
         sections=dict(sorted(sections.items(),key=lambda pair:-len(pair[1])))
+    magazine=i==2 and daily
+    if magazine:sections=daily_layout.layout(e)
     if not e['texts'][rows[0][5]][1]:focus='简讯'
-    toc=f'<a href="#story-0">{focus}</a>'
+    toc='' if magazine else f'<a href="#story-0">{focus}</a>'
     toc+=''.join(f'<a href="#topic-{k}">{esc(title)}<small>{len(group)}</small></a>' for k,(title,group) in enumerate(sections.items(),1))
     glance=[]
     if daily:
-        picks=[0]+[group[0] for group in sections.values() if rows[group[0]][0]!=rows[0][0]]
+        picks=[0]+[group[0] for group in sections.values() if group[0]<len(rows) and rows[group[0]][0]!=rows[0][0]]
         picks+= [j for j in range(1,len(rows)) if j not in picks]
+        if i==2:
+            picks.sort(key=lambda j:not bool(re.search('[一-龥]',e['texts'][rows[j][5]][0])))
         picks=picks[:4]
     else:
         chronological=sorted(range(len(rows)),key=lambda j:rows[j][3])
         picks=[chronological[round(n*(len(rows)-1)/3)] for n in range(4)]
         picks=list(dict.fromkeys(picks))
-    for j in picks:
+    for j in ([] if magazine else picks):
         row=rows[j]
         label=topic(i,row,e['texts'][row[5]][0]) if daily else edition_day(row[3]).strftime('%m/%d')
         glance.append(f'<a href="#story-{j}"><span>{esc(label)}</span>{esc(SHORT.get(row[5],e["texts"][row[5]][0]))}</a>')
     words=' '.join(' '.join(e['texts'][r[5]]) for r in rows)
+    words+=' '.join(s['title']+s.get('question','') for s in e.get('signals',[]))
     notes=lenses(e,3 if daily else 1)
     insight,commentary=analysis(book,e,period,notes,MARK,FOLLOW)
+    if e.get('viewpoint'):
+        insight,commentary=viewpoint.render(e)
+        toc='<a href="#edition-view">本站观察</a>'+toc
     words+=' '.join(commentary)
     for question,explanation in notes.values():words+=' '+question+explanation
     minutes=max(1,ceil(len(re.findall('[一-龥]',words))/390+len(re.findall(r'[A-Za-z0-9]+',words))/195))
     lines=['# '+e['title'],status,f'约 {minutes} 分钟']
     intro=e['overview'] if e['overview'] not in (e['texts'][rows[0][5]][0],e['texts'][rows[0][5]][1].split('\n')[0]) else ''
     if not intro and not e['generated']:intro=guide(i,period,rows,e['texts'])
+    if e.get('viewpoint') and intro==e['viewpoint']['claim']:intro=''
+    if magazine and not e['generated']:intro=''
     if intro:lines.append(esc(intro))
     if 0 in notes and intro.startswith(notes[0][0]):
         question,explanation=notes[0]
@@ -373,27 +472,22 @@ def render(i,book,period,n,checked):
         lines.append('## '+digest)
         lines.extend(edition_day(rows[j][3]).strftime('%m/%d')+' · '+esc(e['texts'][rows[j][5]][0]) for j in picks)
     lines.extend(esc(part) for part in commentary)
-    used=set()
-    picked={}
-    # Give the lead first choice, then illustrate different stories without repeating a file.
-    def quality(row):
-        item=story_image(e,row) or {}
-        return (row is rows[0], bool(item.get('alt')),item.get('match',0))
-    for row in sorted(rows,key=quality,reverse=True):
-        item=story_image(e,row)
-        if not item or item['path'] in used:continue
-        picked[row[5]]=item
-        used.add(item['path'])
-        if len(picked)>={'daily':3,'weekly':5,'monthly':6}[period]:break
+    picked=selected_images(e)
     tracking=[]
     spotlight=pulse(book,e,TRACKS[slug],tracking) if daily else ''
     history='' if daily else thread(book,e,period)
-    if spotlight:toc+='<a href="#hot-coverage">热点追踪</a>'
+    if spotlight:
+        toc+='<a href="#hot-coverage">热点追踪</a>'
+        spotlight=spotlight.replace('<section ','<section id="hot-coverage" ',1)
     if history:
         toc+='<a href="#related-coverage">连续报道</a>'
         history=history.replace('<section ','<section id="related-coverage" ',1)
 
     annotated=e['generated'] and any('\n'+MARK in text[1] for text in e['texts'].values())
+    earlier=[]
+    if daily and i==2:
+        start=str(date.fromisoformat(e['span'])-timedelta(days=3))
+        earlier=[(d,r) for d in book['daily'] if start<=d['span']<e['span'] and d['closed'] for r in d['rows']]
     def story(j):
         kind,source,_,stamp,_,url=rows[j]
         title,copy=e['texts'][url]
@@ -418,33 +512,53 @@ def render(i,book,period,n,checked):
             paragraphs+=f'<div class="reading-lens"><small>阅读提示</small><h5>{esc(question)}</h5><p>{esc(explanation)}</p></div>'
             lines.extend(['**阅读提示 · '+question+'**',explanation])
         more=citations(e.get('related',{}).get(url),lines)
+        # Surface updates separately from duplicate reporting. A model name alone is insufficient.
+        if earlier:
+            from coverage_news import release_key
+            key=release_key(title)
+            if key:
+                for prior,old in earlier:
+                    if not re.search(r'预告|据报|传闻|拟发布|计划|预计|预览|测试版|或将',old[2]):continue
+                    old_key=release_key(re.sub(r'预告|据报|传闻|拟(?=发布)|计划|预计|预览|测试版|或将','',old[2]))
+                    if old_key!=key:continue
+                    href=prior['path']+'#'+story_id(old[5])
+                    more+=f'<a class="lead-credit" href="{href}">发布进展 · 回看 {prior["span"]} 的早期报道 →</a>'
+                    lines.append('发布进展 · '+ROOT+href)
+                    break
+        if url in e.get('via',{}):
+            stamp='收录于 '+stamp
         role='focus-story' if j==0 else 'report-story'
         kicker=f'<div class="kicker"><i></i>{focus}　/　{esc(topic(i,rows[j],title))}</div>' if j==0 else ''
+        if magazine:kicker=''
         if label:label=' · '+label
-        return f'''<article id="story-{j}" class="{role}" data-source="{esc(source)}" data-day="{stamp[:10]}">
+        return f'''<article id="story-{j}" class="{role}" data-source="{esc(source)}" data-day="{rows[j][3][:10]}">
         <span id="{story_id(url)}" class="share-anchor"></span>{kicker}<h4><strong>{esc(title)}</strong></h4>{paragraphs}{graphic}{more}
         <div class="byline"><span>{esc(source)} · {esc(stamp)}{label}</span>
         <a href="{esc(validate(url))}" target="_blank" rel="noopener noreferrer">查看原文 ↗</a>
         <button class="save-news" data-url="{esc(url)}">收藏</button></div></article>'''
-    lines.append('## '+focus)
-    content=story(0)
+    if not magazine:lines.append('## '+focus)
+    content='' if magazine else story(0)
     for k,(heading,group) in enumerate(sections.items(),1):
         lines.append('## '+heading)
         content+=f'<h3 id="topic-{k}"><small>{k:02}</small>{esc(heading)}</h3>'
-        content+=''.join(story(j) for j in group)
+        content+=''.join(story(j) if j<len(rows) else daily_layout.signal(e,j,picked,lines) for j in group)
+    if magazine:
+        content+=spotlight
+        spotlight=''
     if tracking:lines.extend(['## 热点追踪',*tracking])
-    if spotlight:spotlight=spotlight.replace('<section ','<section id="hot-coverage" ',1)
     markdown=tools(e['title'],'\n\n'.join(lines))
     glance_box=f'<div class="recap"><b>{digest}</b>{"".join(glance)}</div>' if len(rows)>1 else ''
+    if magazine:glance_box=''
+    daily_index=daily_layout.digest(e,sections,picked) if magazine else ''
     opening=f'<p class="standfirst">{"AI 导读 · " if e["generated"] and not annotated else ""}{esc(intro)}</p>' if intro else ''
     return f'''<div class="periods" id="issue-start">{tabs}<a href="{slug}.html#stream">全部快讯</a><a class="archive-link" href="briefs.html?channel={slug}&amp;period={period}">历史简报</a>
     <select class="issue-picker" aria-label="选择期次">{options}</select></div>
     <div class="read-progress" aria-hidden="true"><i></i></div>
     <div class="reader-nav"><button aria-controls="toc-pop" aria-expanded="false">本期目录 ☰</button>
     <a href="#issue-start">返回顶部 ↑</a><div id="toc-pop" hidden>{toc}</div></div>
-    <div class="dispatch"><div class="issue-body">
+    <div class="dispatch{" ai-paper" if magazine else ""}"><div class="issue-body">
     <div class="issue-meta"><button type="button" class="save-edition" data-path="{e['path']}" data-title="{esc(e['title'])}">☆ 收藏本期</button><span>{esc(status)}　·　约 {minutes} 分钟</span>{markdown}</div>
-    <h2 class="issue-title">{e['title']}</h2>{opening}{trace(book,e,period)}<div class="small-recap">{glance_box}</div>{insight}{spotlight}{content}{history}
+    <h2 class="issue-title">{e['title']}</h2>{daily_index}{opening}{trace(book,e,period)}<div class="small-recap">{glance_box}</div>{insight}{spotlight}{content}{history}
     <div class="bar issue-ends">{prev}<a href="#issue-start">回到本期 ↑</a>{nxt}</div></div>
     <aside>{glance_box}<div class="toc"><b>本期目录</b>{toc}</div>
     <div class="subscriptions"><a href="{slug}-{period}.xml">订阅{PERIODS[period]} ↗</a>

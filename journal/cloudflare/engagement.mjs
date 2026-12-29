@@ -5,26 +5,42 @@ const hour=3600000
 
 // A receipt binds an accepted page view to one article. Never return an IP or a stable identifier.
 export async function recordRead(env,raw,now,sign){
- if(!raw||typeof raw!=='object'||Object.keys(raw).some(k=>!['article','receipt','seconds','end','back'].includes(k)))return false
+ if(!raw||typeof raw!=='object'||Object.keys(raw).some(k=>!['article','receipt','seconds','end','back','checkpoint'].includes(k)))return false
  const {article,receipt,seconds,end,back}=raw
  if(typeof article!=="string"||!article||!dimensions({source:'direct',article},now)||typeof receipt!=='string'||
     !Number.isInteger(seconds)||seconds<10||seconds>1800||![0,1].includes(end)||![0,1].includes(back))return false
+ const partial=raw.checkpoint===1
+ if(raw.checkpoint!==undefined&&(!partial||seconds>20))return false
  const [time,mac,...extra]=receipt.split('.')
  if(extra.length||!/^\d{13}$/.test(time)||now-time>3600000||now-time<seconds*1000-1000||
     mac!==await sign('read:'+article,time))return false
  const slot=Math.floor(Number(time)/hour),day=new Date(+time+28800000).toISOString().slice(0,10)
  const marker=await sign('dedup:'+article,slot),ticket=crypto.randomUUID()
+ // Store only a scoped signature with the provisional totals. A late
+ // checkpoint cannot overwrite a completed visit, or count it twice.
+ const tag=await sign('progress:'+article,time)
+ const initial=partial?JSON.stringify({tag,seconds,end,ticket}):ticket
  const where='EXISTS(SELECT 1 FROM read_receipts WHERE slot=? AND marker=? AND ticket=?)'
  const note=article.startsWith('m:')
  const live=note?' WHERE EXISTS(SELECT 1 FROM manuscripts WHERE id=? AND published IS NOT NULL AND removed IS NULL)':''
  const db=env.DB
  await db.batch([
-  db.prepare('INSERT OR IGNORE INTO read_receipts SELECT ?,?,?'+live).bind(slot,marker,ticket,...(note?[article.slice(2)]:[])),
+  db.prepare('INSERT OR IGNORE INTO read_receipts SELECT ?,?,?'+live).bind(slot,marker,initial,...(note?[article.slice(2)]:[])),
   db.prepare('INSERT INTO read_hours SELECT ?,?,1 WHERE '+where+' ON CONFLICT(slot,article) DO UPDATE SET reads=reads+1')
-    .bind(slot,article,slot,marker,ticket),
+    .bind(slot,article,slot,marker,initial),
   db.prepare('INSERT INTO reading_days(day,reads,finishes,seconds,returns) SELECT ?,1,?,?,? WHERE '+where+
     ' ON CONFLICT(day) DO UPDATE SET reads=reads+1,finishes=finishes+excluded.finishes,seconds=seconds+excluded.seconds,returns=returns+excluded.returns')
-    .bind(day,end,seconds,back,slot,marker,ticket)
+    .bind(day,end,seconds,back,slot,marker,initial),
+  ...(partial?[]:[
+   db.prepare(`UPDATE reading_days SET
+     seconds=seconds+max(0,?-json_extract(p.ticket,'$.seconds')),
+     finishes=finishes+max(0,?-json_extract(p.ticket,'$.end'))
+     FROM read_receipts p WHERE reading_days.day=? AND p.slot=? AND p.marker=?
+     AND CASE WHEN json_valid(p.ticket) THEN json_extract(p.ticket,'$.tag')=? ELSE 0 END`)
+     .bind(seconds,end,day,slot,marker,tag),
+   db.prepare("UPDATE read_receipts SET ticket=? WHERE slot=? AND marker=? AND CASE WHEN json_valid(ticket) THEN json_extract(ticket,'$.tag')=? ELSE 0 END")
+     .bind(ticket,slot,marker,tag)
+  ])
  ])
  return true
 }

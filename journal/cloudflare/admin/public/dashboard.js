@@ -121,6 +121,7 @@ function drawAnalytics(data){
  const stats=element('div','','metrics dash-kpi reading-kpi')
  for(const [label,value,unit] of [
    ['栏目浏览',sum(activity,'ai')+' / '+sum(activity,'finance'),'AI / 金融，独立计数'],
+   ['详情页浏览',data.detailViews??'—','简报、笔记及原创文章'],
    ['有效阅读',reads,'每篇每小时按网络去重'],
    ['到达文末',reads?Math.round(sum(activity,'finishes')*100/reads)+'%':'—','到达正文 90% 的有效阅读'],
    ['平均阅读时长',reads?Math.round(sum(activity,'seconds')/reads)+' 秒':'—','仅前台时间，最多 30 分钟'],
@@ -130,7 +131,9 @@ function drawAnalytics(data){
    item.append(element('small',label),element('strong',activity.length?String(value):'—'),element('small',unit))
    stats.append(item)
  }
- summary.append(stats,element('p',(activity.length?'首条记录 '+activity[0].day+'。':'等待新版页面上报。')+'详情页前台至少 10 秒，在首次离开时结算。每日 UTC 前 4500 次获准访问可参与阅读统计。旧数据可能将栏目访问计入当期日报。回访按浏览器本地标记估算。','dash-help'))
+ summary.append(stats,element('p',(activity.length?'首条记录 '+activity[0].day+'。':'等待新版页面上报。')+'详情页前台满 10 秒记录一次，离开时补充时长与进度。每日 UTC 前 4500 次获准访问可参与阅读统计。旧数据可能将栏目访问计入当期日报。回访按浏览器本地标记估算。','dash-help'))
+ if(data.detailViews>=20&&!reads&&activity.length)summary.append(element('p','已有详情浏览，尚无有效阅读。请核对前台停留时长、隐私设置和统计回执。仅凭来源缺失无法判断是否为爬虫。','warn'))
+ if(reads>0&&reads<20)summary.append(element('p','样本较少，建议积累至少 20 次有效阅读后再比较阅读质量。','dash-help'))
  const spikes=data.spikes||[]
  if(spikes.length){
    summary.append(element('p','流量异常 · 与所选范围内前 7 天的中位数比较，至少 3 天有记录、当日达到 100 次且不低于中位数的 3 倍。仅提示核查，保留原始计数。','dash-help'))

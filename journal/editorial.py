@@ -11,6 +11,18 @@ TRADE='https://www.chinanews.com.cn/cj/2026/12-20/10751874.shtml'
 MARKET='https://www.chinanews.com.cn/cj/2026/12-18/10750997.shtml'
 INDUSTRY='https://www.chinanews.com.cn/cj/2026/12-19/10751722.shtml'
 
+LEAD_NOTES={'https://x.com/elonmusk/status/2137246492700094800': ('Grok Build 把开发和测试接到同一个机器人', '用另一个模型跑测试，能否发现生成代码的模型漏掉的错误？值得看的是测试用例由谁准备，以及两个模型是否共用相同的验收标准。'),
+ 'https://x.com/kimmonismus/status/2137113191683428588': ('OpenAI 数学仓库里的证明主张，离独立确认还有多远？', '仓库更新、自动检查和独立审稿是三件事。对于网传的 BSD 猜想证明，能否找到手稿原文、明确的定理表述和外部研究者的逐步复核？'),
+ 'https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2651083275&idx=3&sn=bf06d80d3ec0b5dbb4dd6f37e858939f': ('机器人看过一段操作视频，换一张桌子还能做对吗？', 'VTA 相关讨论把注意力放在了合成轨迹上。若固定真机训练时长，换用不同物体和遮挡条件，视频计划的成功率与机器人实际完成率相差多少？'),
+ 'https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts/': ('训练数据审计也要覆盖提问一侧', '讨论涉及训练集中的异常样本。数据来源和变更记录能否覆盖问题与答案两端，独立评测能否识别模型行为的异常变化？'),
+ 'https://x.com/AYi_AInotes/status/2137234306644799847': ('企业智能体应该以谁的身份执行任务？', '一个智能体替员工读取文件、发起操作后，日志能否区分谁发出了请求、谁批准了它，以及谁能及时撤销这次授权？'),
+ 'https://x.com/hongming731/status/2136974897490636911': ('研发团队如何衡量智能体交付质量', '缩短开发周期能否转化为更早上线？需要把需求澄清、返工、回归测试与发布后的故障处理一起算进交付时间。'),
+ 'https://newshacker.me/story?id=51078365': ('算力扩张预测里，哪些资源已经就绪？', '规划中的机房和真正能运行的集群相差多少？电网接入时间、内存交付和融资进度，会分别影响哪些项目？'),
+ 'https://the-decoder.com/ai-generated-more-than-100000-fake-citations-in-scientific-papers-last-year-and-peer-review-missed-nearly-half/': ('参考文献里的假引文，审稿人能发现多少？', '先核对研究抽取了哪些论文，再区分两类问题。文献可能根本不存在，也可能确实存在却无法支持作者的说法。两者需要不同的核查方法。'),
+ 'https://x.com/shao__meng/status/2137059731315528039': ('Claude Code 用旧故障设计新检查', '如果让模型先读完故障记录再写检查，结果可能过于乐观。把最近一批故障留作盲测，这些规则还能提前拦住多少问题？误报要占用多少维护时间？'),
+ 'https://x.com/natolambert/status/2137223712973988301': ('训练资源会成为开放模型的分水岭吗？', '讨论中提到的算力差距，指的是芯片总量、网络互连能力，还是实际可连续使用的训练时间？不同口径会给出不同判断。'),
+ 'https://x.com/kimmonismus/status/2136876930284859850': ('开放前沿模型，风险与权力如何分配？', '开放权重可能扩大应用范围，也会改变谁有权审核和限制模型使用。哪些风险能靠部署方治理，哪些需要在发布之前处理？')}
+
 FEATURES={
     'https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/':
         ('AI 助推印度占星应用走红，下载量超过交友应用','据 TechCrunch 报道，1 至 11 月，印度占星应用下载量同比增长超过 100%，同期交友应用下载量下降 15%。'),

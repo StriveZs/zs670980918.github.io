@@ -29,3 +29,15 @@ test('cross-year replay, draft exclusion, immutable history and read-only API',a
   assert.equal((await get('2027-13')).status,404)
   assert.equal(await sync(DB,Date.parse('2027-01-04'),read),1)
 })
+test('long AI daily retains all stories and separately labelled leads',async()=>{
+  const path='ai-daily-2026-12-29.html'
+  const stories=Array.from({length:46},(_,i)=>['研究','来源','项目'+i,'2026-12-29','报道','https://example.org/'+i,false])
+  const signals=[{title:'待核实',url:'https://example.org/note'}]
+  const db={prepare:()=>({all:()=>({results:[]}),bind:(_p,_m,data)=>JSON.parse(data)}),
+    batch:items=>{
+      assert.deepEqual(items[0].stories,stories)
+      assert.deepEqual(items[0].signals,signals)
+      return [{meta:{changes:1}}]
+    }}
+  assert.equal(await sync(db,Date.parse('2026-12-30'),k=>k==='index'?[path]:[{path,stories,signals,overview:'导读',generated:false}]),1)
+})

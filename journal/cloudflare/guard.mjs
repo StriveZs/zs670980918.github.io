@@ -50,7 +50,7 @@ export function challenge(env){
   }
   throw Error('Invalid verification configuration')
 }
-export async function verify(env,token,request=fetch){
+export async function verify(env,token,request=fetch,action='apply'){
   const config=challenge(env)
   if(!config)return true
   if(typeof token!=='string'||!token||token.length>2048)return false
@@ -60,5 +60,5 @@ export async function verify(env,token,request=fetch){
   if(!res.ok)return false
   const data=await res.json()
   if(data['error-codes']?.some(v=>v.endsWith('secret')))throw Error('Verification service unavailable')
-  return data.success===true&&data.hostname==='strivezs.com'&&data.action==='apply'
+  return data.success===true&&data.hostname==='strivezs.com'&&data.action===action
 }

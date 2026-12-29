@@ -170,12 +170,14 @@ def canonical_links(html):
     return re.sub(r'(<a\b[^>]*?\shref=")([^"]*)"',clean,html)
 
 def bundle():
-    names=['en/index.html','timeline.html','timeline.js','events.js','notes.html','notes.js','note-index.js','markdown-it.js','prose.js','briefs.html','briefs.js','brief-catalog.js','brief-data/index.json','friends.html','reading-links.js','engage.js','qrcode.js','visits.js','atlas.js','globe.js','extras.js','lab.html','radar.html','index.html','research.html','archive.html','cinema.html','ai.html','finance.html',
+    names=['subscribe.html','subscribe.js','en/index.html','timeline.html','timeline.js','events.js','notes.html','notes.js','note-index.js','markdown-it.js','prose.js','briefs.html','briefs.js','brief-catalog.js','brief-data/index.json','friends.html','reading-links.js','engage.js','qrcode.js','visits.js','atlas.js','globe.js','extras.js','lab.html','radar.html','index.html','research.html','archive.html','cinema.html','ai.html','finance.html',
            'publications.bib','mark.svg','style.css','library.js','markdown.js','theme.js','site.js','calendar.js','schedule.js',
            'search-index.js','rss.xml','ai.xml','finance.xml','cinema.xml','sitemap.xml',
            'robots.txt','editions.js','ai-stream.js','finance-stream.js','cinema-stream.js']
     from topics import paths
     names+=paths()
+    from subscriptions import assets, TOPICS
+    names+=assets()+['brief-data/following.json','brief-data/wechat.json']+['topic-'+s+'.xml' for s in TOPICS]
     names.extend(icon for _,_,icon,_ in FRIENDS)
     names+=[f'media/{k}-{size}.jpg' for k in ('home','research','coast','ai','finance') for size in (480,900,1560)]
     names+=['reader/'+name for name in ('reader.js','reader.css','highlight.min.js','highlight.LICENSE','katex.min.js','katex.LICENSE')]
@@ -194,7 +196,7 @@ def bundle():
     original_links={x[0]:'note-'+x[1]+'.html' for x in GUIDES}
     translated={path:original_links[title] for path,title,_ in json.loads((BASE/'archive.json').read_text()) if title in original_links}
     english=json.loads((BASE/'en-files.json').read_text())
-    fixed={'en/'+k+'.html' for k in ['ai','finance','briefs','lab','notes']+['lab-'+k for k in TOOLS]+['note-'+g[1] for g in GUIDES]}
+    fixed={'en/'+k+'.html' for k in ['ai','finance','briefs','lab','notes','radar','subscribe']+['lab-'+k for k in TOOLS]+['note-'+g[1] for g in GUIDES]}
     fixed.update('en/'+path for path in paths())
     if not fixed<=set(english)<=fixed|{'en/'+p for p in issues}:raise ValueError('Invalid English page list')
     names+=english+['en/edition.js','en/tools.js','en/extras.js','shelf.js','full-briefs.js','full-notes.js','full-english.js']
@@ -245,15 +247,15 @@ def bundle():
             page=page.replace('</head>','<link rel="stylesheet" href="../../../../reader/reader.css"></head>',1)
             page=page.replace('</body>','<script src="../../../../reader/reader.js?v=p2"></script></body>',1)
             key=articles[quote(src.parent.relative_to(BASE).as_posix()+'/')]
-            page=page.replace('</body>', f'<script data-article="{key}" src="../../../../visits.js?v=p4"></script></body>')
+            page=page.replace('</body>', f'<script data-article="{key}" src="../../../../visits.js?v=p6"></script></body>')
             page=page.replace('</header>','<a href="../../../../index.html#find">搜索</a></header>')
             path=src.relative_to(BASE).as_posix().removesuffix('index.html')
             if path in translated:
                 from english import alternatives
                 page=page.replace('</head>',alternatives(quote(path),translated[path])+'</head>')
                 page=page.replace('</header>',f'<a class="language" lang="en" href="../../../../en/{translated[path]}">EN</a></header>')
-            page=page.replace('style.css"','style.css?v=p7"')
-            page=page.replace('</body>','<script src="../../../../shelf.js?v=p2"></script></body>')
+            page=page.replace('style.css"','style.css?v=p11"')
+            page=page.replace('</body>','<script src="../../../../shelf.js?v=p3"></script></body>')
             dest.write_text(page,encoding='utf8')
         elif src.relative_to(BASE).as_posix() in articles:
             key=articles[src.relative_to(BASE).as_posix()]

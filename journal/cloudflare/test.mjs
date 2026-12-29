@@ -473,3 +473,99 @@ test('public rankings use the requested window, hide counts, drafts, removed not
  assert.deepEqual((await fetchTop('7d')).map(r=>r.title),[catalog[b][1],'Headline',catalog[a][1]])
  assert.deepEqual((await fetchTop('30d')).map(r=>r.title),[catalog[c][1],catalog[b][1],'Headline',catalog[a][1]])
 })
+
+test('foreground checkpoint survives exit, repeats, reordering and concurrent tabs',async t=>{
+ const {db,call}=setup(),article=Object.keys(catalog)[0]
+ let now=Date.parse('2026-12-28T09:30:00Z')
+ t.mock.method(Date,'now',()=>now)
+ const open=async()=> (await call('visit',{source:'search',article})).headers.get('X-Read-Receipt')
+ const receipt=await open()
+ now+=1000
+ const other=await open()
+ now+=12000
+ const initial={article,receipt,seconds:10,end:0,back:1,checkpoint:1}
+ for(let j=0;j<2;j++)assert.equal((await call('read',initial)).status,204)
+ assert.equal(db.prepare('select seconds from reading_days').get().seconds,10)
+ now+=30000
+ const done={article,receipt,seconds:35,end:1,back:1}
+ await call('read',{...done,receipt:other})
+ assert.equal(db.prepare('select seconds from reading_days').get().seconds,10)
+ for(const input of [done,initial,done])await call('read',input)
+ assert.deepEqual({...db.prepare('select reads,seconds,finishes,returns from reading_days').get()},{reads:1,seconds:35,finishes:1,returns:1})
+ assert.equal(db.prepare('select reads from read_hours').get().reads,1)
+})
+
+import {dispatch} from './subscriptions.mjs'
+test('subscription is opt-in, rate limited, private and cancellable even while sending is paused',async t=>{
+ const {call,env,db}=setup()
+ db.exec(readFileSync(new URL('subscriptions.sql',import.meta.url),'utf8'))
+ db.exec(readFileSync(new URL('briefs/schema.sql',import.meta.url),'utf8'))
+ env.BRIEFS=env.DB
+ const form={action:'join',email:'sample@example.org',topics:'ai,finance',cadence:'weekly',challenge:'dummy',consent:true}
+ assert.equal((await call('subscription',form)).status,503)
+ const messages=[]
+ let now=Date.parse('2026-12-26T15:00Z')
+ t.mock.method(Date,'now',()=>now)
+ Object.assign(env,{MAIL_DATA_KEY:'ab'.repeat(32),RESEND_API_KEY:'dummy',MAIL_ENABLED:'yes',TURNSTILE_SITE:'mock',TURNSTILE_SECRET:'mock'})
+ t.mock.method(globalThis,'fetch',async(url,opts)=>{
+   if(url.includes('siteverify'))return Response.json({success:opts.body.get('response')==='dummy',hostname:'strivezs.com',action:'subscribe'})
+   assert.equal(url,'https://api.resend.com/emails')
+   messages.push(JSON.parse(opts.body))
+   return Response.json({})
+ })
+ for(const [extra,expected] of [[{consent:false},400],[{challenge:'bad'},403],[{email:'x@example.org\ninjected'},400],[{topics:'invalid'},400],[{},202],[{},202]])
+   assert.equal((await call('subscription',{...form,...extra})).status,expected)
+ assert.equal(messages.length,1)
+ assert.ok(!JSON.stringify(db.prepare('SELECT * FROM mail_pending').get()).includes(form.email))
+ assert.equal(db.prepare('SELECT count(*) n FROM mail_readers').get().n,0)
+ const confirm={action:'confirm',code:messages[0].text.split('#confirm=')[1]}
+ assert.equal((await call('subscription',confirm,{Origin:'https://example.org'})).status,403)
+ assert.equal((await call('subscription',confirm)).status,200)
+ assert.equal((await call('subscription',confirm)).status,410)
+ now=Date.parse('2026-12-27T15:00Z')
+ const add=s=>db.prepare("INSERT INTO editions(path,month,payload) VALUES(?,'2026-12',?)").run(s+'-weekly-2026-12-27.html',JSON.stringify({stories:[['x','y','TITLE']]}))
+ add('ai')
+ await dispatch(env,now)
+ assert.equal(messages.length,1)
+ add('finance')
+ await dispatch(env,now)
+ await dispatch(env,now)
+ assert.equal(messages.length,2)
+ assert.deepEqual(messages[1].to,[form.email])
+ assert.ok(messages[1].text.includes('ai-weekly-')&&messages[1].text.includes('finance-weekly-'))
+ const stop={action:'stop',code:messages[1].text.split('#stop=')[1]}
+ env.MAIL_ENABLED='no'
+ assert.equal((await call('subscription',stop)).status,200)
+ assert.equal(db.prepare('SELECT count(*) n FROM mail_readers').get().n,0)
+})
+
+test('client waits for the receipt and sends only one checkpoint while visible',async()=>{
+ const source=readFileSync(new URL('../visits.js',import.meta.url),'utf8')
+ let now=Date.parse('2026-12-29T03:00Z'),tick,exit
+ const events=[]
+ const window={fetch:true,innerHeight:600,addEventListener:(type,f)=>{if(type==='pagehide')exit=f}}
+ window.top=window
+ const document={hidden:false,hasFocus:()=>true,addEventListener:()=>{},getElementById:()=>null,
+  querySelector:()=>({getBoundingClientRect:()=>({height:1800,top:10})})}
+ const fetch=async(path,options)=>{
+  events.push([path,JSON.parse(options.body)])
+  return new Response(null,{status:204,headers:{'X-Read-Receipt':'mock'}})
+ }
+ runInNewContext(source,{document,window,fetch,location:new URL(site+'/ai-daily-2026-12-28.html'),navigator:{},URL,
+  Date:class extends Date{static now(){return now}},setInterval:f=>{tick=f},clearInterval:()=>{}})
+ await new Promise(setImmediate)
+ document.hidden=true
+ for(let i=0;i<15;i++){now+=1000;tick()}
+ assert.equal(events.length,1)
+ document.hidden=false
+ for(let i=0;i<14;i++){now+=1000;tick()}
+ await new Promise(setImmediate)
+ assert.equal(events.length,2)
+ assert.equal(events[1][1].checkpoint,1)
+ assert.equal(events[1][1].seconds,10)
+ exit();exit()
+ await new Promise(setImmediate)
+ assert.equal(events.length,3)
+ assert.equal(events[2][1].seconds,14)
+ assert.equal(events[2][1].checkpoint,undefined)
+})

@@ -115,6 +115,7 @@ function friends(){
 }
 function briefs(){
  const h=state.health,box=panel('归档与发布')
+ box.append(button('生成公众号图文',()=>{location.hash='wechat'}))
  line(box,'历史总数',state.total+' 期');line(box,'待补录',h?.missing)
  line(box,'最近备份',date(h?.backup));line(box,'历史阅读',link('打开简报档案',root+'briefs.html'))
  box.append(button('补录已出刊简报',()=>submit({action:'sync'}),'primary'))
@@ -154,7 +155,7 @@ function system(){
 }
 function draw(){
  if(!state)return
- const pages={...studioPages,home:overview,seo:()=>searchPage(),models:()=>maintenancePage('models'),storage:()=>maintenancePage('storage'),analytics:()=>dashboard("analytics"),operations:()=>dashboard("operations"),security,friends,briefs,scholar,system}
+ const pages={...studioPages,home:overview,seo:()=>searchPage(),models:()=>maintenancePage('models'),storage:()=>maintenancePage('storage'),analytics:()=>dashboard("analytics"),operations:()=>dashboard("operations"),security,friends,briefs,wechat:wechatPage,scholar,system}
  const key=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home'
  if(!leaveStudio()){
   history.replaceState(null,'','#'+currentPage)

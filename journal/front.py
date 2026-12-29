@@ -24,10 +24,10 @@ def controls(rss,en=False):
     markup= f'''<div class="actions">
     <button id="find" aria-label="全站搜索" title="全站搜索">{icon('search')}</button>
     <button id="saved" aria-label="我的收藏" title="我的收藏">{icon('saved')}</button>
-    <a aria-label="订阅 RSS" title="订阅 RSS" href="{rss}">{icon('rss')}</a>
+    <a aria-label="订阅中心" title="订阅中心" href="subscribe.html">{icon('rss')}</a>
     <button id="theme" aria-label="切换主题">{icon('system')}{icon('light')}{icon('dark')}</button>{switch}</div>'''
     if en:
-        for zh,label in [('全站搜索','Search'),('我的收藏','Saved'),('订阅 RSS','RSS feed'),('切换主题','Change theme')]:
+        for zh,label in [('全站搜索','Search'),('我的收藏','Saved'),('订阅中心','Subscribe'),('切换主题','Change theme')]:
             markup=markup.replace(zh,label)
     return markup
 
@@ -124,7 +124,7 @@ def front(books,papers,posts,feeds):
             {image}<div><small>{p.upper()}　 /　{status}</small>
             <h3>{name} · {label}</h3><p>{esc(headline)}</p><time>{e['span']}</time></div><span>↗</span></a>'''
         out+='</div>'
-    out+=f'''<div class="bar stamp"><a href="reports.xml">订阅全部简报 ↗</a></div></section>'''
+    out+=f'''<div class="bar stamp"><a href="subscribe.html">按栏目订阅简报 →</a></div></section>'''
     out+=totals
     out+='''<section class="read-rank" id="most-read"><div class="bar news"><h2>热门阅读</h2>
     <div class="rank-switch" aria-label="榜单时段" role="group"><button data-window="24h" aria-pressed="false">24 小时</button>

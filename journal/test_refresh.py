@@ -776,4 +776,243 @@ class ReadingUpgradeTest(unittest.TestCase):
             self.assertIn('2 期日报',html)
             self.assertNotIn('未来',html)
 
+
+class ResearchDeskTests(unittest.TestCase):
+    def test_research_retention_sort_counts_and_source_fallback(self):
+        import pulse
+        state={'checked':'2026-12-20 18:00','boards':{},'status':{'HF Papers':{
+          'time':'2026-12-20 13:00','ok':True,'trending':[
+          dict(id='2612.12345',title='Vision <example>',votes=9,date='2026-12-18',summary='New paper')]}},
+          'news':{2:[['论文','arXiv AI','Other paper','2026-12-17','','https://arxiv.org/abs/2612.22222'],
+          ['论文','arXiv AI','Too old','2026-11-15','','https://arxiv.org/abs/2611.22222']]},
+          'research_days':{'2026-12-13':{},'2026-12-19':{'2612.12345':['Vision <example>',4,'2026-12-18']}}}
+        pulse.refresh(state,iso(state['checked']))
+        pulse.refresh(state,iso(state['checked']))
+        self.assertEqual(len(state['research_days']),2)
+        result=pulse.desk(state,[])
+        for value in ['2 天上榜','+5','Other paper','Vision &lt;example&gt;','data-fields="vision"']:
+            self.assertIn(value,result)
+        self.assertNotIn('Too old',result)
+        self.assertNotIn('Vision &lt;example&gt;',pulse.desk(state,[dict(title='Private',arxiv='2612.12345')]))
+        state['status']['HF Papers']['ok']=False
+        pulse.refresh(state,iso('2026-12-21 18:00'))
+        self.assertFalse(state['research_days']['2026-12-21'])
+
+    def test_tracking_parameters_do_not_create_stories(self):
+        from coverage_news import cluster
+        rows=[['AI','A',str(n),'2026-12-21','','https://example.org/post?id='+suffix]
+              for n,suffix in enumerate(['2&utm_source=test','2&fbclid=def','3'])]
+        self.assertEqual(len(cluster(rows,lambda row:1)[0]),2)
+
+    def test_editorial_photo_gate(self):
+        from article_photos import suitable
+        item={'url':'https://example.org/image.png','alt':'AI 资料图','match':8}
+        self.assertFalse(suitable(item,'智能体执行任务'))
+        self.assertFalse(suitable(dict(item,alt='体育赛事',match=0),'居民消费支出'))
+        self.assertTrue(suitable(dict(item,alt='居民消费结构',match=0),'居民消费支出'))
+
+    def test_cross_edition_translations_preserve_source_and_date(self):
+        from english import select_editions
+        url='https://example.org/one'
+        row=['分类','来源','示例标题','2026-12-19 13:00','中文内容',url]
+        data=dict(closed=True,rows=[row],texts={url:row[2:5:2]})
+        daily=dict(data,path='ai-daily-2026-12-19.html',translations={url:['Title','Body']})
+        week=dict(data,path='ai-weekly-2026-12-20.html')
+        def items():return select_editions({2:dict(daily=[daily],weekly=[week])},{})[2]
+        self.assertEqual(items()['weekly'][0]['rows'][0][1],'Title')
+        week['texts']={url:['修改后的标题','正文']}
+        self.assertNotIn('weekly',items())
+        week['texts']=daily['texts']
+        daily['path']='ai-daily-2026-12-21.html'
+        self.assertNotIn('weekly',items())
+
+
+class SubscriptionTests(unittest.TestCase):
+    def test_preferences_and_public_feeds(self):
+        import subscriptions,xml.etree.ElementTree as ET
+        keys=set(subscriptions.FEEDS)
+        self.assertEqual(len(keys),9)
+        catalog=json.loads((BASE/'brief-data/following.json').read_text())
+        self.assertEqual(sorted(row[0] for row in catalog),json.loads((BASE/'brief-data/index.json').read_text()))
+        for path,_,title,feeds in catalog:
+            self.assertIn(path[:-16],feeds)
+            self.assertLessEqual(set(feeds),keys)
+            if title:self.assertTrue((BASE/'en'/path).exists())
+        for key in keys:
+            links=[n.text for n in ET.parse(BASE/(key+'.xml')).findall('./channel/item/link')]
+            expected=['https://strivezs.com/'+row[0] for row in catalog if key in row[3]]
+            self.assertEqual(links,expected[:60 if key.startswith('topic') else 90])
+        for language in ('','en'):
+            page=(BASE/language/'subscribe.html').read_text()
+            self.assertNotIn('type="email"',page)
+            self.assertIn('sub-export',page)
+            self.assertIn(subscriptions.ACCOUNT['qr'],page)
+            for key in keys:self.assertIn('data-feed="'+key+'"',page)
+
+    def test_wechat_assets(self):
+        import subscriptions
+        data=json.loads((BASE/'brief-data/wechat.json').read_text())
+        self.assertEqual(data['account'],subscriptions.ACCOUNT)
+        for path,_,credit in data['photos'].values():
+            if path in data['photoRefs']:
+                self.assertEqual(credit,'图片来源')
+                self.assertTrue(data['photoRefs'][path].startswith('https://'))
+        for asset in subscriptions.assets():self.assertTrue((BASE/asset).is_file())
+        for path,_,_ in data['photos'].values():
+            self.assertRegex(path,r'^article-images/[a-f0-9]{64}\.(png|jpg|webp|avif)$')
+            self.assertTrue((BASE/path).is_file())
+
+class DailyDiscoveryTests(unittest.TestCase):
+    page='<h1>AI资讯日报｜2026年12月28日</h1><h3>研究</h3><ol><li>独家文案<a href="https://arxiv.org/abs/2612.12345">论文</a></li><li>重复<a href="https://arxiv.org/abs/2612.12345">论文</a></li></ol><h3>社媒</h3><ol><li><a href="https://x.com/example/status/1">未证实</a></li></ol><h2>其他</h2><ol><li>广告</li></ol>'
+    def test_day_and_safety(self):
+        import hexi
+        rows=hexi.parse(self.page,'2026-12-28')
+        self.assertEqual(len(rows),3)
+        self.assertNotIn('独家文案',str(rows))
+        with self.assertRaises(ValueError):hexi.parse(self.page,'2026-12-27')
+        for u in ['https://arxiv.org@localhost/abs/2612.12345','https://github.com/../abc',
+                  'https://github.com/test/path?next=x','https://x.com/a/status/1','http://arxiv.org/abs/2612.12345']:
+            self.assertFalse(hexi.origin(u))
+
+    @patch('hexi.time.sleep')
+    def test_collect_only_linked_material_and_cooldown(self,_):
+        import hexi
+        calls=[]
+        def get(url,proxy,allow_missing=False):
+            calls.append(url)
+            if allow_missing:return 'User-agent: *\nAllow: /'
+            if url==hexi.INDEX:return '<a href="/docs/2026-12/2026-12-28/">'
+            if url==hexi.page('2026-12-28'):return self.page
+            if url=='https://arxiv.org/abs/2612.12345':
+                return '<meta property="og:title" content="来自论文作者的题目"><meta property="og:description" content="'+SOURCE+'">'
+            raise AssertionError(url)
+        state={'news':[[],[],[]]}
+        t=iso('2026-12-28 13:10')
+        hexi.collect(state,t,request=get)
+        self.assertEqual(calls.count('https://arxiv.org/abs/2612.12345'),1)
+        rows,via=hexi.candidates(state)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0][2],'来自论文作者的题目')
+        self.assertNotIn('独家文案',str(state))
+        self.assertFalse(any('x.com/' in u for u in calls))
+        before=calls[:]
+        hexi.collect(state,t,request=get)
+        self.assertEqual(calls,before)
+        state['source_config']={'settings':{'何夕日报':'off'}}
+        self.assertEqual(hexi.candidates(state),([],{}))
+
+    def test_duplicate_versions_progress_and_paper_aliases(self):
+        from coverage_news import duplicate,cluster
+        def row(t,url):return ['模型','来源',t,'2026-12-28 09:20',SOURCE,url]
+        a=row('OpenAI 正式发布 GPT-6.1','https://example.org/1')
+        b=row('GPT-6.1 来了，OpenAI 推出新模型','https://example.org/2')
+        self.assertTrue(duplicate(a,b))
+        for text in ['OpenAI 拟发布 GPT-6.1','OpenAI 发布 GPT-6.2','OpenAI 发布 GPT-6.1 mini','OpenAI 否认发布 GPT-6.1','OpenAI 发布 GPT-6.1 评测']:
+            self.assertFalse(duplicate(a,row(text,'https://example.org/3')),text)
+        a=row('原始论文题目','https://arxiv.org/abs/2612.12345')
+        b=row('Translated title','https://huggingface.co/papers/2612.12345')
+        b[1]='HF Papers'
+        pool,links=cluster([a,b],lambda r:0)
+        self.assertEqual(pool,[a])
+        self.assertEqual(links[a[5]][0][2],b[5])
+
+    def test_next_day_and_closed_edition(self):
+        import brief_store
+        rows=[['模型','A','发布 GPT-6.1 正式版','2026-12-27 11:00',SOURCE,'https://example.org/1'],
+              ['模型','B','GPT-6.1 今天推出','2026-12-28 09:00',SOURCE,'https://example.org/2'],
+              ['模型','C','GPT-6.2 已发布','2026-12-28 10:00',SOURCE,'https://example.org/3']]
+        state=dict(checked='2026-12-28 21:10',news=[[],[],rows,[]],
+                   hexi={'2026-12-28':dict(entries=[['发布',[rows[2][5]],[]]],rows=[])})
+        snapshot(state)
+        e=issues(state,2)['daily'][0]
+        self.assertEqual(e['rows'],[rows[2]])
+        self.assertEqual(e['via'],{rows[2][5]:'2026-12-28'})
+        item=brief_store.freeze(e)
+        self.assertEqual(item,brief_store.freeze(brief_store.thaw(item,{})))
+        state['news'][2]=rows[:1]
+        snapshot(state)
+        self.assertEqual(brief_store.freeze(issues(state,2)['daily'][0]),item)
+        item['via'][rows[2][5]]='bad'
+        with self.assertRaises(ValueError):brief_store.thaw(item,{})
+
+    def test_viewpoint_grounding_and_archive(self):
+        import providers,viewpoint,brief_store,reports
+        rows=[['研究',s,t,'2026-12-28 16:00',t+SOURCE,'https://example.org/'+s] for s,t in [('A','推理成本下降'),('B','缓存命中提高')]]
+        state=dict(checked='2026-12-28 21:01',news=[[],[],rows,[]])
+        snapshot(state)
+        e=issues(state,2)['daily'][0]
+        view=dict(ids=[0,1],claim='推理成本下降不一定能让每个用户的账单变小。',reason='推理成本下降与缓存命中提高需要分开看。'+NOTE,test=WATCH)
+        draft=dict(overview=INTRO,items=[dict(id=n,explanation=NOTE,watch=WATCH) for n in range(2)],viewpoint=view)
+        result=providers.compose(e,draft)
+        self.assertEqual(result['viewpoint'],view)
+        state['writing']={e['path']:dict(result,digest=intelligence.signature(e))}
+        book=issues(state,2)
+        item=brief_store.freeze(book['daily'][0])
+        self.assertEqual(item,brief_store.freeze(brief_store.thaw(item,{})))
+        self.assertIn('本站观察',reports.render(2,book,'daily',0,state['checked']))
+        for bad in [dict(ids=[0,0]),dict(ids=[1,9]),dict(reason=NOTE),dict(test=WATCH+'下降99%'),dict(claim='我亲自完成测试，声明这些消息全部属实。')]:
+            self.assertNotIn('viewpoint',providers.compose(e,dict(draft,viewpoint=dict(view,**bad))))
+        item['viewpoint']['refs'][0]='https://unrelated.invalid/'
+        with self.assertRaises(ValueError):brief_store.thaw(item,{})
+
+    def test_uncapped_ai_day_and_archive(self):
+        import brief_store,reports
+        rows=[['模型','来源'+str(i),'独立测试项目 '+str(i)+' 的模型进展','2026-12-28 10:00',SOURCE,'https://example.org/'+str(i)] for i in range(46)]
+        state=dict(checked='2026-12-28 21:01',news=[[],[],rows,[]],hexi={'2026-12-28':dict(
+            entries=[['研究',[row[5]],[]] for row in rows[:35]],rows=[],at='2026-12-28 10:10')})
+        snapshot(state)
+        book=issues(state,2)
+        e=book['daily'][0]
+        self.assertEqual(len(e['rows']),46)
+        self.assertEqual(len(e['via']),35)
+        item=brief_store.freeze(e)
+        self.assertEqual(brief_store.freeze(brief_store.thaw(item,{})),item)
+        html=reports.render(2,book,'daily',0,state['checked'])
+        self.assertIn('46 条报道',html)
+        self.assertIn('id="story-45"',html)
+
+    def test_group_signals_photos_and_dedup(self):
+        import hexi,brief_store,reports
+        url='https://x.com/test/status/12345'
+        image='https://source.hex2077.dev/media/'+'a'*64+'.avif'
+        part='<li><a href="'+url+'">机器人验证</a><img src="'+image+'" alt="机器人操作演示"></li>'
+        details={}
+        entries=hexi.parse(self.page.replace('<li><a href="https://x.com/example/status/1">未证实</a></li>',part*2),'2026-12-28',details)
+        row=['论文','原始论文','今日论文测试研究','2026-12-28 10:00',SOURCE,'https://huggingface.co/papers/2612.12345']
+        state=dict(checked='2026-12-28 21:01',news=[[],[],[row],[]],hexi={'2026-12-28':dict(
+            entries=entries,details=details,rows=[],at='2026-12-28 10:10')})
+        snapshot(state)
+        book=issues(state,2)
+        e=book['daily'][0]
+        self.assertEqual(len(e['signals']),1)
+        self.assertEqual(e['signals'][0]['url'],url)
+        self.assertFalse(book['weekly'][0]['signals'])
+        self.assertNotIn('独家文案',str(brief_store.freeze(e)))
+        photo=next(hexi.attached(state))[1]
+        self.assertEqual(photo['url'],image)
+        e['pictures'][url]=dict(photo,credit='何夕2077 · 2026-12-28',path='article-images/test.avif',width=640,height=400)
+        html=reports.render(2,book,'daily',0,state['checked'])
+        self.assertIn('社区观点',html)
+        self.assertIn('图片来源',html)
+        self.assertIn(url,html)
+        self.assertIn('待核实',html)
+        for content in (html,reports.render(2,book,'weekly',0,state['checked'])):
+            self.assertNotIn('选题参考',content)
+            self.assertNotIn('何夕',content)
+        self.assertEqual(html.count('class="short-lead"'),1)
+        details={}
+        hexi.parse(self.page.replace('</li>','<img src="'+image+'" alt="扫码关注公众号"></li>'),'2026-12-28',details)
+        self.assertFalse(any(r.get('photo') for r in details.values()))
+
+    def test_unverified_question_validation(self):
+        import providers
+        issue=dict(path='ai-daily-2026-12-29.html',title='日报',
+          rows=[['研究','来源','研究','2026-12-29',SOURCE,'https://example.org/a']],
+          texts={'https://example.org/a':['研究',SOURCE]},signal_context=['机器人测试覆盖了哪些场景？'])
+        q='机器人测试更换场景之后，失败任务主要集中在哪些操作步骤？'
+        answer=dict(example(),questions=[dict(id=0,question=q)])
+        self.assertEqual(providers.compose(issue,answer)['questions'],{'0':q})
+        answer['questions'][0]['question']='机器人测试完成了99次之后，能否证明实验结果足够可靠吗？'
+        self.assertNotIn('questions',providers.compose(issue,answer))
+
 if __name__=='__main__':unittest.main()

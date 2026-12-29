@@ -94,7 +94,8 @@ export async function analytics(env,params,now=Date.now()){
   const median=(baseline[mid]+baseline[baseline.length-1-mid])/2
   if(row.pv>=Math.max(100,median*3))spikes.push({day:row.day,pv:row.pv,median})
  }
- return {...range,activity:activity.results,spikes,daily:daily.results,sources:sources.results,articles,countries:countries.results,
+ const detailViews=ranked.results.reduce((sum,r)=>sum+r.pv,0)
+ return {...range,detailViews,activity:activity.results,spikes,daily:daily.results,sources:sources.results,articles,countries:countries.results,
    previous:summary(previous,prior.results[0]),yearAgo:summary(yearAgo,annual.results[0]),sampled:!!sampled.results.length}
 }
 

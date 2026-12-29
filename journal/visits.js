@@ -26,16 +26,18 @@
     }
     return '';
   }
+  function post(path,body){
+    return fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},
+      referrerPolicy:'no-referrer',credentials:'omit',body:JSON.stringify(body),keepalive:true});
+  }
   if(live && window.fetch && window.top===window && navigator.doNotTrack!=='1' &&
      !navigator.globalPrivacyControl && !navigator.webdriver && !/bot|spider|crawler|headless|preview/i.test(navigator.userAgent)){
     var id=article(), channel=location.pathname.match(/^\/(ai|finance)\.html$/);
     var data=channel?{source:source(),channel:channel[1]}:{source:source(),article:id};
-    function post(path,body){
-      return fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json'},
-        referrerPolicy:'no-referrer',credentials:'omit',body:JSON.stringify(body),keepalive:true});
-    }
     visited=post('visit',data).catch(function(){});
-    if(id&&window.addEventListener)watchReading(id,visited);
+    if(id&&window.addEventListener)visited.then(function(res){
+      if(res&&res.headers.get('X-Read-Receipt'))watchReading(id,visited);
+    });
   }
   function watchReading(id,request){
     var content=document.querySelector('.issue-body,.en-copy,.note-reader article,article.essay,.reader main article');
@@ -45,25 +47,35 @@
       var previous=localStorage.getItem('sz-read-day');
       back=Number(!!previous&&previous<day);
     }catch(e){}
-    var started=Date.now(),active=0,last=started,done=false,end=0;
+    var started=Date.now(),active=0,last=started,done=false,end=0,reported=false;
     function update(){
       var now=Date.now();
       if(!document.hidden&&document.hasFocus())active+=Math.min(1500,Math.max(0,now-last));
       last=now;
       var rect=content.getBoundingClientRect();
       if(rect.height>0&&rect.top+rect.height*.9<=window.innerHeight)end=1;
+      if(active>=10000&&!reported){
+        reported=true;
+        report(true);
+      }
       if(now-started>=1800000)finish();
     }
     function finish(){
       if(done)return;
       if(active<10000&&Date.now()-started<1800000)return;
       done=true;clearInterval(timer);
+      report(false);
+    }
+    function report(partial){
       var seconds=Math.min(1800,Math.floor(active/1000));
       if(seconds<10)return;
       try{localStorage.setItem('sz-read-day',day)}catch(e){}
       request.then(function(res){
         var receipt=res&&res.headers.get('X-Read-Receipt');
-        if(receipt)return post('read',{article:id,receipt:receipt,seconds:seconds,end:end,back:back});
+        if(!receipt)return;
+        var payload={article:id,receipt:receipt,seconds:seconds,end:end,back:back};
+        if(partial)payload.checkpoint=1;
+        return post('read',payload);
       }).catch(function(){});
     }
     var timer=setInterval(update,1000);
@@ -99,6 +111,6 @@
   if(!document.currentScript||!document.currentScript.src)return;
   if(!document.querySelector('#most-read,.save-edition,.reader main article,.essay,#published-note,.note-reader'))return;
   var script=document.createElement('script');
-  script.src=new URL('engage.js?v=1',document.currentScript.src).href;
+  script.src=new URL('engage.js?v=2',document.currentScript.src).href;
   document.head.appendChild(script);
 })();

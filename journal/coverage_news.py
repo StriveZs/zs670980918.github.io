@@ -33,13 +33,48 @@ def same_event(left,right):
     x,y=shingles(a),shingles(b)
     return len(x&y)>=.68*min(len(x),len(y)) and SequenceMatcher(None,a,b,autojunk=False).ratio()>=.84
 
+def canonical_story(url):
+    from urllib.parse import urlsplit,parse_qsl,urlencode
+    u=urlsplit(url)
+    params=[(k,v) for k,v in parse_qsl(u.query,keep_blank_values=True)
+            if not re.fullmatch(r'utm_[a-z_]+|fbclid|gclid|mc_cid|mc_eid',k,re.I)]
+    # Article fragments are anchors, except on hash-routed sites.
+    fragment=u.fragment if u.fragment.startswith(('/','!')) else ''
+    return (u.scheme,u.netloc.lower(),u.path,urlencode(params),fragment)
+
+@lru_cache(maxsize=8192)
+def paper_id(url):
+    match=re.fullmatch(r'https://(?:arxiv\.org/(?:abs|pdf)|huggingface\.co/papers)/(\d{4}\.\d{4,5})(?:v1)?(?:\.pdf)?/?',url)
+    return match[1] if match else ''
+
+@lru_cache(maxsize=8192)
+def release_key(title):
+    # Only join unequivocal releases with the same version, variants and numbers.
+    s=unicodedata.normalize('NFKC',title).casefold()
+    if re.search(r'拟|或将|计划|据报|传闻|预计|预告|内测|测试版|预览|否认|撤|暂停|推迟|更正|修正|辟谣|取消|未|不再|首测|评测|实测|体验|接入|支持|降价|涨价|对比|复现|rumou?r|beta|preview|delay|\bwill\b',s):return
+    if not re.search(r'发布|推出|上线|开源|\b(?:ships|releases|launches|introduces)\b',s):return
+    if re.search(r'插件|配件|报告|榜单|教材|课程|指南|教程|工具包|定价|合作|训练数据|适配|补丁|更新|新功能|基准|排行榜',s):return
+    versions=re.findall(r'(?<![a-z0-9])((?:gpt|claude|gemini|qwen|deepseek|llama|ling|mimo)(?:[- ](?:opus|sonnet|haiku))?)[ -]?v?(\d+(?:\.\d+)+)',s)
+    if len(versions)!=1:return
+    variants=tuple(sorted(re.findall(r'flash|lite|pro\b|plus|mini|nano|max|turbo|reasoning|coder|vision|instruct|chat|audio|instant|thinking|增强版|极速版',s)))
+    return (versions[0][0].replace('-',' '),versions[0][1],variants,fingerprint(title)[1],bool(re.search('开源|open.source',s)))
+
+def duplicate(a,b):
+    if paper_id(a[5]) and paper_id(b[5]):return paper_id(a[5])==paper_id(b[5])
+    if same_event(a[2],b[2]):return True
+    if a[0] in ('模型','研究','应用','产业','开源') and b[0] in ('模型','研究','应用','产业','开源'):
+        key=release_key(a[2])
+        return bool(key and key==release_key(b[2]))
+    return False
+
 def cluster(rows,score):
     groups=[]
     urls=set()
     for r in sorted(rows,key=score,reverse=True):
-        if r[5] in urls:continue
-        urls.add(r[5])
-        group=next((g for g in groups if same_event(g[0][2],r[2])),None)
+        key=canonical_story(r[5])
+        if key in urls:continue
+        urls.add(key)
+        group=next((g for g in groups if duplicate(g[0],r)),None)
         if group is None:groups.append([r])
         elif len(group)<4 and all(s[1]!=r[1] for s in group):group.append(r)
     links={g[0][5]:[[r[1],r[2],r[5]] for r in g[1:]] for g in groups if len(g)>1}

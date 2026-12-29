@@ -136,7 +136,7 @@
 
  // The share URL uses the original source's stable anchor, never tracking parameters.
  function shareButton(headline,summary,url,story=false){
-   return button(story?tr('分享','Share'):tr('分享海报','Share poster'),()=>openShare(headline,summary,url))
+   return button(story?tr('分享','Share'):tr('分享海报','Share poster'),()=>openShare(headline,summary,url,story))
  }
  const lead=edition&&$('article[id] h4 strong,article[id] h2 strong',node)
  const summary=edition&&$('.standfirst,article[id] p',node)
@@ -156,12 +156,20 @@
    $('.byline,.en-links',item).append(shareButton(headline,body?body.textContent:item.dataset.source,canonical+'#'+(anchor||item).id,true))
  }
  let dialog,qrLoader
- function openShare(headline,summary,url){
+ function openShare(headline,summary,url,story){
    if(dialog)dialog.remove()
    dialog=make('dialog','poster-pop')
    dialog.setAttribute('aria-label',tr('分享文章','Share article'))
    const bar=make('div','poster-head')
    bar.append(make('strong','',tr('分享文章','Share article')),button(tr('关闭 ×','Close ×'),()=>dialog.close()))
+   const modes=make('div','wx-modes')
+   const qr=make('canvas','wx-article-qr')
+   qr.width=qr.height=600
+   qr.setAttribute('aria-label',tr('微信扫码读这篇文章','Scan in WeChat to read'))
+   const note=make('small','wx-hint')
+   const poster=button(tr('朋友圈海报','Poster'),()=>switchView(false))
+   const scan=button(tr('微信扫码','WeChat QR'),()=>switchView(true))
+   modes.append(poster,scan)
    const canvas=make('canvas')
    canvas.width=960;canvas.height=1280
    canvas.setAttribute('aria-label',headline)
@@ -171,29 +179,49 @@
      try{await navigator.clipboard.writeText(url);msg.textContent=tr('链接已复制','Link copied')}
      catch{field.select();msg.textContent=tr('请复制选中的链接','Copy the selected URL')}
    })
-   const save=button(tr('下载海报','Save PNG'),()=>{
-     canvas.toBlob(blob=>{
+   let scanning=false
+   const save=button('',()=>{
+     const current=scanning?qr:canvas
+     current.toBlob(blob=>{
        if(!blob){msg.textContent=tr('未能导出图片','Could not export image');return}
-       const a=make('a');a.href=URL.createObjectURL(blob);a.download='StriveZs-'+kind+'.png'
+       const a=make('a');a.href=URL.createObjectURL(blob);a.download='StriveZs-'+kind+(current===qr?'-qr':'-poster')+'.png'
        a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
      })
    })
    save.disabled=true
    const actions=make('div','poster-actions');actions.append(copy,save)
-   dialog.append(bar,canvas,field,actions,msg);host.append(dialog)
+   function switchView(isQR){
+     scanning=isQR
+     canvas.hidden=isQR;qr.hidden=!isQR
+     scan.setAttribute('aria-pressed',String(isQR));poster.setAttribute('aria-pressed',String(!isQR))
+     note.textContent=isQR?tr('用微信扫一扫打开原文。关注公众号请用下方入口。','Scan to open this article. Use the link below to follow us.'):tr('保存图片后，可在微信朋友圈中分享。','Save this image to share on WeChat Moments.')
+     save.textContent=isQR?tr('下载二维码','Save QR'):tr('下载海报','Save poster')
+   }
+   const follow=make('a','poster-follow',tr('关注微信公众号 →','Follow on WeChat →'))
+   follow.href=new URL((isEnglish?'en/':'')+'subscribe.html',root).href
+   switchView(false)
+   dialog.append(bar,modes,canvas,qr,note,field,actions,msg,follow);host.append(dialog)
    if(dialog.showModal)dialog.showModal()
    else{dialog.setAttribute('open','');bar.lastChild.onclick=()=>dialog.remove()}
    dialog.onclick=e=>{if(e.target===dialog&&dialog.close){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}}
    const img=new Image()
+   const fragment=story&&url.split('#')[1]
+   const selected=fragment&&document.getElementById(fragment)
+   const visual=selected?$('img[src*="article-images/"]',selected.closest('article')):edition&&$('article[id] img[src*="article-images/"]',node)
    const cover=new Promise(resolve=>{
      img.onload=()=>resolve(img);img.onerror=()=>resolve(null)
-     img.src=new URL('media/'+kind+'-900.jpg',root).href
+     const fallback=new URL('media/'+kind+'-900.jpg',root).href
+     if(visual&&new URL(visual.src).origin===root.origin){
+       img.onerror=()=>{img.onerror=()=>resolve(null);img.src=fallback}
+       img.src=visual.src
+     }else img.src=fallback
    })
    if(!qrLoader)qrLoader=load('qrcode.js').catch(e=>{qrLoader=null;throw e})
    Promise.all([cover,qrLoader]).then(([image])=>{
      render(canvas,image,headline,summary,url)
+     drawCode(qr.getContext('2d'),url,0,0,600)
      save.disabled=false
-   }).catch(()=>{canvas.hidden=true;msg.textContent=tr('海报生成失败，仍可复制链接。','Poster unavailable. You can still copy the link.')})
+   }).catch(()=>{canvas.hidden=qr.hidden=modes.hidden=note.hidden=true;msg.textContent=tr('海报生成失败，仍可复制链接。','Poster unavailable. You can still copy the link.')})
  }
  function render(canvas,image,headline,summary,url){
    const ctx=canvas.getContext('2d')
@@ -228,10 +256,14 @@
    fill('#c4cbcc',64,1000,832,2)
    ctx.fillStyle='#192f47';ctx.font='bold 38px Georgia';ctx.fillText('strivezs.com',64,1124)
    ctx.fillStyle='#536272';ctx.font='26px sans-serif';ctx.fillText(tr('扫码阅读全文  →','Scan to read  →'),64,1180)
+   drawCode(ctx,url,644,1010,252)
+ }
+ function drawCode(ctx,url,x,y,space){
+   const fill=(c,x,y,w,h)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
    const code=window.qrcode(0,'M');code.addData(url);code.make()
-   const size=code.getModuleCount(),scale=Math.floor(252/(size+8)),side=(size+8)*scale
+   const size=code.getModuleCount(),scale=Math.floor(space/(size+8)),side=(size+8)*scale
    if(!scale)throw Error()
-   const left=896-side,top=1010+Math.floor((252-side)/2)
+   const left=x+Math.floor((space-side)/2),top=y+Math.floor((space-side)/2)
    fill('#fff',left,top,side,side)
    for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(code.isDark(r,c))fill('#0a2037',left+(c+4)*scale,top+(r+4)*scale,scale,scale)
  }

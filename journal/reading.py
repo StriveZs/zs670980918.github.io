@@ -8,6 +8,7 @@ import subprocess
 
 # Strict origin and path allowlist. Never fetch URLs embedded in article markup.
 ORIGINS={
+ 'www.qbitai.com':(r'/20\d\d/\d\d/\d+\.html','article'),
  'www.stats.gov.cn':(r'/sj/zxfb/\d{6}/t\d{8}_\d+\.html','trs_editor_view'),
  'www.ithome.com': (r'/\d+/\d+/\d+\.htm','post_content'),
  'www.ifanr.com': (r'/\d+','c-article-content'),
@@ -124,6 +125,7 @@ def collect(state,proxy='',budget=10,request=fetch,days=3):
     live={r[5] for group in state['editions'].values() for issue in group.values() for r in issue['rows']}
     videos,papers=cover_sources(state)
     live.update(videos+papers)
+    live.update(s['url'] for entry in state['editions'].get('2',{}).values() for s in entry.get('signals',[]))
     for url in list(pictures):
         if url not in live:del pictures[url]
     for url in list(context):

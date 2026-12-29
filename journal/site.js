@@ -152,7 +152,7 @@ document.addEventListener('click',event=>{
   if(bookmarks[url]) delete bookmarks[url];
   else {
     const parent=row.closest('.dispatch,.en-issue'),issue=parent&&parent.querySelector('.save-edition');
-    const link=issue&&row.id?issue.dataset.path+'#'+row.id:url;
+    const link=issue&&row.id?issue.dataset.path+'#'+(row.querySelector('.share-anchor')||row).id:url;
     bookmarks[url]=[row.dataset.source,row.querySelector('strong').textContent,link,row.dataset.day,'',url];
   }
   persist('favorites',bookmarks);updateStars();
@@ -161,7 +161,7 @@ document.addEventListener('click',event=>{
 updateStars();
 if(edition)edition.onchange();
 if($('.save-edition,.essay')||($('#notes')&&new URLSearchParams(location.search).has('id'))){
-  const helper=document.createElement('script');helper.src=basePath+'shelf.js?v=p2';
+  const helper=document.createElement('script');helper.src=basePath+'shelf.js?v=p3';
   document.head.append(helper);
 }
 
@@ -278,7 +278,7 @@ function typeFor(group,url){
 function destination(url){
   if(typeof url!=='string')return '';
   if(/^https:\/\/[^\s]+$/i.test(url))return academicURL(url);
-  if(!/^(?:en\/)?(?:(?:ai|finance)-(daily|weekly|monthly)-\d{4}-\d{2}-\d{2}\.html(?:#story-\d+)?|briefs\.html|timeline\.html|notes\.html(?:\?id=[a-f0-9-]{36})?|note-[a-z-]+\.html|lab-[a-z]+\.html|friends\.html|research\.html#p-[\w-]+|20\d\d\/\d\d\/\d\d\/[^/?#\\]+\/index\.html)$/.test(url))return '';
+  if(!/^(?:en\/)?(?:(?:ai|finance)-(daily|weekly|monthly)-\d{4}-\d{2}-\d{2}\.html(?:#(?:story-\d+|item-[a-f0-9]{16}))?|(?:briefs|radar|subscribe|topic-[a-z]+)\.html|timeline\.html|notes\.html(?:\?id=[a-f0-9-]{36})?|note-[a-z-]+\.html|lab-[a-z]+\.html|friends\.html|research\.html#p-[\w-]+|20\d\d\/\d\d\/\d\d\/[^/?#\\]+\/index\.html)$/.test(url))return '';
   return basePath+(location.protocol==='file:'?url:url.replace(/\/index\.html$/,'/'));
 }
 function textAt(url){
@@ -363,7 +363,7 @@ function librarySettings(){
   const clear=element('button',tr('清空历史','Clear history'));
   clear.onclick=()=>{
     if(!confirm(tr('清空此浏览器的阅读历史？收藏和稍后读会保留。','Clear history on this browser? Saved items and your reading list will stay.')))return;
-    persist('history',{});displayMatches();
+    persist('history',{});document.dispatchEvent(new Event('shelf-change'));displayMatches();
   };
   libraryTools.append(pause,clear);
 }
@@ -457,6 +457,17 @@ function displayMatches(){
     }
     a.onclick=()=>finder.close();line.append(a);
     if(personal){
+      if(scope==='历史'&&percent>=4&&percent<98&&!external)a.href=destination(url)+'#resume';
+      if(scope!=='稍后读'){
+        const later=stored('later'),id=key||url;
+        const b=element('button',later[id]?tr('已加入','Queued'):tr('稍后读','Read later'));
+        b.disabled=!!later[id];
+        b.onclick=()=>{
+          later[id]=[group,title,url,when,'',id];persist('later',later);
+          document.dispatchEvent(new Event('shelf-change'));
+        };
+        line.append(b);
+      }
       const remove=element('button',tr('移除','Remove'));
       remove.onclick=()=>removeSaved(key||url);line.append(remove);
     }
@@ -876,3 +887,68 @@ for(const img of $$('.story img,.feature img')){
   cards.forEach(button=>button.onclick=()=>{active=button;draw()});
   draw();
 })();
+
+// A compact reading desk shares the original local library on both language sites.
+if($('#hero-search')){
+  const desk=element('div'),links=element('div'),resume=element('a')
+  desk.className='reading-desk'
+  const title=element('strong',tr('我的阅读','My library'))
+  const subscribe=element('a',tr('微信与订阅 →','Subscribe →'))
+  subscribe.href='subscribe.html'
+  const draw=()=>{
+    links.textContent=''
+    for(const [key,name] of Object.entries(privateScopes)){
+      const rows=name==='favorites'?bookmarks:stored(name)
+      const b=element('button',labelFor(key)+'  ')
+      b.append(element('b',String(Object.keys(rows).length)))
+      b.onclick=()=>find(key)
+      links.append(b)
+    }
+    const last=Object.values(stored('history')).reverse().find(r=>Array.isArray(r)&&r[6]>=4&&r[6]<98&&destination(r[2])&&!r[2].startsWith('https:'))
+    resume.hidden=!last
+    if(last){
+      resume.href=destination(last[2])+'#resume'
+      resume.textContent=tr('续读 ','Resume ')+last[6]+'% · '+last[1]
+    }
+  }
+  desk.append(title,links,resume,subscribe)
+  $('#today').before(desk)
+  draw()
+  for(const event of ['storage','pageshow'])addEventListener(event,draw)
+  for(const event of ['favorites-changed','shelf-change'])document.addEventListener(event,draw)
+}
+if($('#pulse')){
+  const topic=$('#pulse-topic')
+  topic.value=stored('pulse').topic||''
+  if(topic.selectedIndex===-1)topic.selectedIndex=0
+  function applyTopic(){
+    for(const group of $$('.pulse-group')){
+      let count=0
+      for(const item of group.querySelectorAll('article')){
+        item.hidden=!!topic.value&&!item.dataset.fields.split(' ').includes(topic.value)
+        if(!item.hidden)count++
+      }
+      group.querySelector('p.muted').hidden=count!==0
+    }
+  }
+  topic.onchange=()=>{persist('pulse',{topic:topic.value});applyTopic()}
+  for(const b of $$('#pulse [data-range]'))b.onclick=()=>{
+    for(const other of $$('#pulse [data-range]'))other.setAttribute('aria-pressed',String(b===other))
+    for(const panel of $$('[data-pulse]'))panel.hidden=panel.dataset.pulse!==b.dataset.range
+  }
+  applyTopic()
+}
+if($('#hero-search')){
+  const updateFollowing=()=>{
+    if(document.querySelector('script[data-following]'))return
+    const script=element('script')
+    script.dataset.following='1';script.src=basePath+'subscribe.js?v=wx1'
+    document.head.append(script)
+  }
+  function checkFollowing(){
+    try{if(localStorage.getItem('sz.following.v1'))updateFollowing()}catch{}
+  }
+  checkFollowing()
+  addEventListener('storage',checkFollowing)
+  addEventListener('pageshow',checkFollowing)
+}

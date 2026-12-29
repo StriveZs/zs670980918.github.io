@@ -31,7 +31,9 @@ export async function sync(db,now,read=load){
     for(const item of await read(month)){
       if(!missing.has(item.path)||monthOf(item.path)!==month)continue
       if(typeof item.overview!=='string'||typeof item.generated!=='boolean'||
-        !Array.isArray(item.stories)||!item.stories.length||item.stories.length>32||
+        !Array.isArray(item.stories)||!item.stories.length||(!item.path.startsWith('ai-daily-')&&item.stories.length>32)||
+        (item.signals!==undefined&&(!Array.isArray(item.signals)||item.signals.length>240||
+          !item.signals.every(s=>s&&typeof s.title==='string'&&typeof s.url==='string'&&s.url.startsWith('https://'))))||
         !item.stories.every(s=>Array.isArray(s)&&s.length===7&&s.slice(0,6).every(x=>typeof x==='string')&&
           /^https:\/\//.test(s[5])&&typeof s[6]==='boolean'))throw Error('Invalid published issue')
       batch.push(db.prepare('INSERT INTO editions(path,month,payload) VALUES(?,?,?) ON CONFLICT(path) DO NOTHING')

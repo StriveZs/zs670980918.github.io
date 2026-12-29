@@ -254,6 +254,7 @@ def refresh(state,now,proxy='',force=False,active=None):
     state['week']=monday.isoformat()
     status=state.setdefault('status',{})
     sources=dict(active if active is not None else SOURCES)
+    sources.pop('何夕日报',None)
     sources['bangumi-data']=(0,None,BANGUMI,720)
     sources['哔哩哔哩']=(1,None,BILI.format(now.weekday(),6-now.weekday()),12)
     def retrieve(name):
@@ -297,6 +298,9 @@ def refresh(state,now,proxy='',force=False,active=None):
             print(name, len(rows) if group>=2 else sum(map(len,rows)))
     if not (successes or fresh):raise RuntimeError('所有来源均失败，保留上一次构建')
     for i in [2,3,4]:state['news'][i]=merge(state['news'][i],[],now,digest=i in (2,3))
+    if '何夕日报' in (active if active is not None else SOURCES):
+        latest=max((e['at'] for k,e in state.get('hexi',{}).items() if k!='next'),default='')
+        status['何夕日报']=dict(time=latest,ok=bool(latest and now-iso(latest)<timedelta(hours=36)))
     state['checked']=clock(now)
     snapshot(state)
     print('刷新成功 %d/%d，仍在有效期内 %d，资讯保留量'%(successes,attempts,fresh),[len(s) for s in state['news'][2:]])
@@ -311,6 +315,9 @@ def main():
     state=json.loads(target.read_text(encoding='utf8'))
     now=datetime.now(TZ)
     active=restore_settings(state,args.proxy)
+    if '何夕日报' in active:
+        import hexi
+        hexi.collect(state,now,args.proxy,force=args.force)
     state=refresh(state,now,args.proxy,args.force,active)
     from article_photos import sync
     sync(state,args.proxy)
@@ -319,6 +326,8 @@ def main():
     import markets
     refresh_boards(state,now,download,args.proxy,args.force)
     track(state,now)
+    import pulse
+    pulse.refresh(state,now)
     markets.refresh(state,now,download,args.proxy,args.force)
     with tempfile.NamedTemporaryFile('w',dir=BASE,encoding='utf8',delete=False) as out:
         json.dump(state,out,ensure_ascii=False,indent=1)

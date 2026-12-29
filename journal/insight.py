@@ -16,6 +16,8 @@ def story_id(url):
 # Each question specifies an observable outcome and a reason to check it.
 ANGLES={
  'ai':[
+ (r'评测|基准测试|benchmark','分数变化来自模型还是测试设置？','工具调用、采样次数和推理预算都会改变最终分数。跨榜单排名还会受到样本与评分规则影响。','找采用相同工具权限和预算的对照组，核对分项正确率与每次成功的推理成本。'),
+ (r'开源|开放权重','拿到代码后能复现到哪一步？','权重、训练数据和评测脚本的公开范围决定了独立团队能核验哪些结果。可下载的权重也可能限制商用。','检查仓库的许可、模型卡与运行环境，再核对第三方复现实验。'),
  (r'封装|堆叠|带宽|HBM','内存靠近计算单元，哪些任务会先受益？','长上下文推理需要频繁搬运缓存，缩短数据路径有机会减少等待。若瓶颈在计算单元，带宽提升对速度的影响就会小得多。','在相同模型、批量和上下文长度下，对照首字延迟、逐字速度和功耗，再看量产良率。'),
  (r'智能体|agent\b|工具调用','从演示到交付，最容易漏掉哪一步？','智能体往往要连续完成检索、决策和执行。任何一步的重试都可能拉长等待时间，人工接管也会改变自动化的收益。','看同一批真实任务中无需人工接管的完成率，并把失败和重试计入每次成功的成本。'),
  (r'薪资|招聘|岗位','岗位溢价能归因于一项技能吗？','岗位的资历、地区和行业会同时影响薪资与技能要求。招聘广告中的薪资区间也可能与实际录用条件有差距。','对照同一地区、职级和公司规模的岗位，检查薪资差距在分组后是否仍然存在。'),
@@ -23,6 +25,9 @@ ANGLES={
  (r'下载量|付费|订阅|月活','用户尝试之后还会回来吗？','首轮下载和首月付费都受推广节奏影响。持续使用与续费才能检验产品是否进入常用流程。','对照同一批新增用户在下一周期的活跃和续费情况，并单列试用期用户。'),
  (r'模型|Claude|GPT|DeepSeek|Gemini|Qwen|LLM','同一任务换一个模型，代价如何变化？','模型的单价只决定账单的一部分。长输出、工具调用、等待时间和多次重试都会改变一次任务的实际成本。','固定输入、工具权限与验收标准，比较首次成功率，再用总花费除以通过验收的任务数。')],
  'finance':[
+ (r'净利润|营收|营业收入|财报|企业利润','收入变化能传导到利润吗？','销售额还会受到并表范围、产品结构和售价影响。成本、税率与一次性损益能让利润走出不同方向。','对照同口径毛利率、经营现金流和扣除一次性损益后的利润。'),
+ (r'消费品|零售额|消费支出','消费增长集中在哪些品类？','单个热门品类在基数较小时容易录得较高增幅，对整体消费的贡献还要看销售份额。','检查同一统计期各品类销售额和上年基数，分开观察线上渠道与全部零售。'),
+ (r'汇率|人民币中间价|美元指数','汇率波动对企业成本的影响有多大？','外币收入和支出可以相互抵消，汇率影响取决于企业的净敞口与结算日。','核对采购和销售的结算币种、套期保值比例及合同到期时间。'),
  (r'充电枪|充电桩','装机增长能缩短高峰排队吗？','私人设备增加能改善家庭充电条件，公共站点的体验还取决于位置、功率和同时可用的枪数。全国总量会掩盖区域差异。','分开核对公共与私人新增量，再看同一片区高峰时段的利用率和平均等待时间。'),
  (r'沪指|大盘|个股|A 股|A股|创业板','指数方向和多数股票的表现一致吗？','权重股对指数影响更大，少数大市值公司的涨跌就可能拉开指数与普通个股的差距。','在同一收盘时点核对涨跌家数、个股涨跌幅中位数和权重股贡献，盘中快照单独看。'),
  (r'逆回购|降息|加息|利率|美联储','资金成本会怎样传递给借款人？','短端利率首先影响机构的融资条件。存量贷款的变化还取决于定价方式和重定价日期。','对照同期限的资金价格和新增贷款利率，并核实政策实际生效日期。'),
@@ -64,7 +69,7 @@ def analysis(book,e,period,notes,mark,follow):
             for n,r in enumerate(daily['rows']):
                 headline=daily['texts'][r[5]][0]
                 if r[5]!=row[5] and headline!=title and subject.casefold() in headline.casefold():
-                    matches.setdefault(daily['span'],(headline,daily['path']+'#story-'+str(n)))
+                    matches.setdefault(daily['span'],(headline,daily['path']+'#'+story_id(r[5])))
     label={'daily':'今日解读','weekly':'本周解读','monthly':'本月解读'}[period]
     anchor='#story-'+str(j)
     text=title
@@ -82,11 +87,23 @@ def analysis(book,e,period,notes,mark,follow):
                 lines.append(note)
     background=''
     if matches:
-        first=sorted(matches)[0]
+        first=sorted(matches)[-1]
         previous,href=matches[first]
         prefix={'daily':'近七天','weekly':'本周','monthly':'本月'}[period]
         background=f'<div><b>{prefix}相关报道</b><a href="{escape(href)}">{first[5:]}　{escape(previous)}</a></div>'
         lines.append(first+' · '+previous)
+        if len(matches)>1:
+            first=min(matches)
+            previous,href=matches[first]
+            background=f'<div><b>较早报道</b><a href="{escape(href)}">{first[5:]}　{escape(previous)}</a></div>'+background
+            lines.append(first+' · '+previous)
+    # Quote one intact sentence from the source text, never the generated commentary.
+    primary=e['texts'][row[5]][1].split(mark)[0].split(follow)[0]
+    quote=next((s.strip() for s in re.split(r'(?<=[。！？])|\n',primary)
+                if 22<=len(s.strip())<=135 and s.strip().endswith(('。','！','？','.')) and s.strip()!=title and 'http' not in s),'')
+    if quote and row[5] in e.get('extracts',set()):
+        evidence+=f'<blockquote>{escape(quote)}<cite>{escape(row[1])} · {escape(row[3][:10])}</cite></blockquote>'
+        lines.append('报道摘录 · '+quote)
     # Preserve the full editorial paragraphs in the story. Summarize their first complete sentence here.
     def lead(s):
         return re.split(r'(?<=[。！？])',s)[0]

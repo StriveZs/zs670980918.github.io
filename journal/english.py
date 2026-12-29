@@ -1,5 +1,6 @@
 """English source copy and validated bilingual reporting from the same editorial pass."""
 from html import escape as esc
+from article_photos import suitable
 import seo,topics as topic_pages
 from insight import story_id
 import re
@@ -32,7 +33,7 @@ def homepage(feeds,books,papers,companion,count):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><script src="../theme.js?v=3"></script>{meta}{ALTERNATES}
 <link rel="alternate" type="application/rss+xml" href="../reports.xml"><link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../style.css?v=p7"></head><body>
+<link rel="stylesheet" href="../style.css?v=p11"></head><body>
 <div id="szd" class="index english" data-lang="en">
 <a class="skip" href="#main">Skip to content</a><header>
 <a class="brand" href="./"><img width="36" height="36" alt="" src="../mark.svg">StriveZs · Field Notes</a>
@@ -45,7 +46,7 @@ def homepage(feeds,books,papers,companion,count):
 <button id="hero-search">{icon('search')}Search papers and news<kbd>⌘ K</kbd></button></div>
 {guide}{atmosphere().replace('暂停动画','Pause animation')}</div>
 <div class="season-panel"><button id="restore" hidden>Show Lumi</button><select id="season" aria-label="Cover season"><option value="">Seasonal</option><option value="spring">Cherry blossoms</option><option value="summer">Fireflies</option><option value="autumn">Autumn leaves</option><option value="winter">Snow</option></select></div>
-<div class="quick"><a href="#today">Spotlight ↓</a><a href="#briefs">Briefings ↓</a><a href="#papers">Papers ↓</a><a href="#reading">More news ↓</a></div>'''
+<div class="quick"><a href="#today">Spotlight ↓</a><a href="#briefs">Briefings ↓</a><a href="radar.html">Research watch →</a><a href="#reading">More news ↓</a></div>'''
     pics=feeds.get('pictures',{})
     streams={}
     for group in CHANNEL:
@@ -104,8 +105,8 @@ def homepage(feeds,books,papers,companion,count):
     <p>Explore worked examples in machine learning, statistics and algorithms.</p>
     <a href="notes.html">Field notes and {count} archived posts →</a></aside></div></main>
     <footer><div class="footer-line"><div>© StriveZs · All Rights Reserved　<a href="../reports.xml">RSS (Chinese)</a></div>
-    <div class="friend-links"><a href="../friends.html">Blogroll</a><a href="../index.html#visitors">Visitor map</a>{ICP}</div></div></footer>
-    </div><script src="../site.js?v=p6"></script><script src="../visits.js?v=p4"></script></body></html>'''
+    <div class="friend-links"><a href="subscribe.html">Subscribe</a><a href="../friends.html">Blogroll</a><a href="../index.html#visitors">Visitor map</a>{ICP}</div></div></footer>
+    </div><script src="../site.js?v=p8"></script><script src="../visits.js?v=p6"></script></body></html>'''
     return out
 
 from datetime import date
@@ -152,7 +153,7 @@ def shell(path,active,title,desc,cover,body,original='',scripts='',article=False
     latex='<link rel="stylesheet" href="../katex/katex.min.css">' if path=='lab-latex.html' else ''
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><script src="../theme.js?v=3"></script>{meta}{links}
-<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css?v=p7"><link rel="stylesheet" href="../reader/reader.css">{latex}</head>
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css?v=p11"><link rel="stylesheet" href="../reader/reader.css">{latex}</head>
 <body><div id="szd" class="{active}{detail} english journal-en" data-lang="en">
 <a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html"><img width="36" height="36" alt="" src="../mark.svg">StriveZs · Field Notes</a>
 <button id="menu-toggle" aria-controls="navigation" aria-label="Sections" aria-expanded="false">☰</button>
@@ -160,8 +161,8 @@ def shell(path,active,title,desc,cover,body,original='',scripts='',article=False
 <dialog id="finder" aria-label="Search"><div class="bar"><input id="query" type="search" aria-label="Search" placeholder="Search this site"><button id="quit">Close</button></div><div id="scope"></div><div id="matches" aria-live="polite"></div></dialog>
 <main id="main" tabindex="-1">{banner}{body}</main>
 <footer><div class="footer-line"><div>© StriveZs · All Rights Reserved　 <a href="../reports.xml">RSS (Chinese)</a></div>
-<div class="friend-links"><a href="briefs.html">Archive</a><a href="../{original}" hreflang="zh-CN">中文</a>{ICP}</div></div></footer>
-</div><script src="../site.js?v=p6"></script>{scripts}<script src="edition.js?v=p2"></script><script src="../visits.js?v=p4"></script></body></html>'''
+<div class="friend-links"><a href="subscribe.html">Subscribe</a><a href="briefs.html">Archive</a><a href="../{original}" hreflang="zh-CN">中文</a>{ICP}</div></div></footer>
+</div><script src="../site.js?v=p8"></script>{scripts}<script src="edition.js?v=p2"></script><script src="../visits.js?v=p6"></script></body></html>'''
 
 def lab_pages(feeds,papers):
     labels=json.loads((BASE/'lab-en.json').read_text())
@@ -225,6 +226,16 @@ def note_pages(data):
     yield 'notes.html',shell('notes.html','notes','Field notes','Worked examples in computer vision, statistics and algorithms.',None,body)
 
 def select_editions(books,feeds):
+    # A verified translation may be shared across cadences only for the
+    # exact same source URL and headline, never from a future report.
+    bank={}
+    for book in books.values():
+        for items in book.values():
+            for issue in items:
+                if not issue['closed']:continue
+                for url,pair in issue.get('translations',{}).items():
+                    key=(url,issue['texts'][url][0])
+                    bank[key]=min(bank.get(key,(issue['path'][-15:-5],pair)),(issue['path'][-15:-5],pair))
     # Freeze the selection to each issue, including its original article URLs.
     out={}
     for g,book in books.items():
@@ -234,9 +245,13 @@ def select_editions(books,feeds):
             for issue in entries:
                 start,end=bounds(date.fromisoformat(issue['path'][-15:-5]),period)
                 rows=[]
+                shared={}
                 for kind,source,title,stamp,raw,url in issue['rows']:
                     headline,body=issue['texts'][url]
                     pair=issue.get('translations',{}).get(url) or EDITED.get((issue['path'],url))
+                    if not pair and (url,headline) in bank:
+                        day,translated=bank[url,headline]
+                        if day<=str(end):pair=shared[url]=translated
                     if pair:
                         rows.append((source,pair[0],stamp,pair[1],url))
                         continue
@@ -247,11 +262,15 @@ def select_editions(books,feeds):
                 if not rows and not issue['closed']:
                     rows=[(src,t,dt,text if english(text) else '',url) for _,src,t,dt,text,url in feeds['news'][g]
                           if english(t) and start<=edition_day(dt)<=end][:8]
-                if rows:selected.append({**issue,'rows':rows})
+                if rows:
+                    ids={r[-1] for r in rows}
+                    missing=[r for r in issue['rows'] if r[5] not in ids]
+                    selected.append({**issue,'rows':rows,'untranslated':missing,'original_urls':{r[5] for r in issue['rows']},
+                                     'translations':{**issue.get('translations',{}),**shared}})
             if selected:out[g][period]=selected
     return out
 
-def briefs(books,feeds):
+def briefs(books,feeds,originals=None):
     items=[]
     for g,book in books.items():
         channel='ai' if g==2 else 'finance'
@@ -269,6 +288,12 @@ def briefs(books,feeds):
                 body=f'''<div class="en-issue" data-edition="{path}"><div class="en-tools"><a href="briefs.html?channel={channel}&amp;period={period}">← Archive</a>
                 <button class="save-edition" data-path="en/{path}" data-title="{title}">Save</button></div>
                 <div class="en-columns"><div class="en-copy">'''
+                missing=issue.get('untranslated',[])
+                if missing:
+                    body+=f'<details class="parallel"><summary>{len(rows)} in English · {len(missing)} more in Chinese</summary>'
+                    for r in missing:
+                        body+=f'<a href="../{path}#{story_id(r[5])}" lang="zh-CN">{esc(issue["texts"][r[5]][0])} ↗</a>'
+                    body+='</details>'
                 toc=''
                 if not any(row[3] for row in rows):
                     body+='<p class="muted">Headline roundup · Only headlines are available in this English edition. Open a headline’s source for the full report.</p>'
@@ -276,16 +301,27 @@ def briefs(books,feeds):
                     src=source if english(source) else urlsplit(url).hostname
                     pic=feeds['pictures'].get(url,{}).get('path')
                     geometry=feeds['pictures'].get(url,{})
+                    if not suitable(geometry,headline,issue['texts'].get(url,[''])[0]):pic=None
                     size=f' width="{int(geometry["width"])}" height="{int(geometry["height"])}"' if geometry.get('width') and geometry.get('height') else ''
                     image=f'<img alt="" loading="lazy" decoding="async"{size} src="../{esc(pic)}">' if pic else ''
                     paragraph=f'<p>{esc(copy)}</p>' if copy else ''
                     if url in issue.get('translations',{}):paragraph='<small>AI-assisted English brief</small>'+paragraph
+                    parallel=f'<a href="../{path}#{story_id(url)}">中文</a>' if url in issue['original_urls'] else ''
                     body+=f'''<article id="story-{j}" data-day="{dt[:10]}" data-source="{esc(src)}"><span id="{story_id(url)}" class="share-anchor"></span><small>{esc(src)}　 /　{esc(dt)}</small>
-                    <h2><strong>{esc(headline)}</strong></h2>{image}{paragraph}<div class="en-links"><a href="{esc(validate(url))}" target="_blank" rel="noopener noreferrer">Read original ↗</a><button class="save-news" data-url="{esc(url)}">Save</button></div></article>'''
+                    <h2><strong>{esc(headline)}</strong></h2>{image}{paragraph}<div class="en-links"><a href="{esc(validate(url))}" target="_blank" rel="noopener noreferrer">Read original ↗</a>{parallel}<button class="save-news" data-url="{esc(url)}">Save</button></div></article>'''
                     toc+=f'<a href="#story-{j}">{j+1:02}　{esc(src)}</a>'
                 body+=f'</div><aside><b>In this issue</b>{toc}<a href="../{path}">Full Chinese edition ↗</a></aside></div><div class="bar en-ends">{links}</div></div>'
                 yield path,shell(path,channel,label,f'{issue["span"]} · {state} · {len(rows)} stor{"ies" if len(rows)!=1 else "y"}',channel,body,article=True,
                     search=seo.snippet(issue,True),published=stamp+'T21:00:00+08:00' if issue['closed'] else None)
+    published={row[3] for row in items}
+    for g,book in (originals or {}).items():
+        for period,editions in book.items():
+            for issue in editions:
+                path=issue['path']
+                if path in published:continue
+                title=CHANNEL[g]+' '+PERIOD[period]
+                info=str(len(issue['rows']))+' stories · Chinese edition'
+                items.append((path[-15:-5],'ai' if g==2 else 'finance',period,'../'+path,title,info,'中文 ↗'))
     for channel,title,desc in [('briefs','Briefing archive','Browse English-language coverage by topic and time period.'),('ai','Artificial intelligence','Research, model releases and applications.'),('finance','Finance','Central banks, markets and corporate announcements.')]:
         options='<select aria-label="Channel" id="en-channel"><option value="">All channels</option><option value="ai">AI</option><option value="finance">Finance</option></select>' if channel=='briefs' else ''
         body=f'''<div class="en-filter"><input type="search" aria-label="Filter briefings" placeholder="Headline or date">{options}<select id="en-period" aria-label="Period"><option value="">All editions</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></div><div class="en-list">'''
@@ -293,13 +329,17 @@ def briefs(books,feeds):
             if channel not in ('briefs',group):continue
             body+=f'<a class="en-row" href="{path}" data-topic="{group} {period}"><time>{day}</time><strong><em>{name.split(" · ")[0]}</em>{headline}</strong><small>{state}</small></a>'
         body+='</div><p>These editions combine English sources with selected reports translated from Chinese. The <a href="../briefs.html">Chinese archive</a> includes additional coverage.</p>'
-        if channel=="ai":body=topic_pages.links(True)+body
+        if channel=="ai":body='<div class="quick"><a href="radar.html">Research watch →</a></div>'+topic_pages.links(True)+body
         yield channel+'.html',shell(channel+'.html',channel,title,desc,channel if channel!='briefs' else 'home',body)
 
-def build(feeds,selected,papers,data,companion):
+def build(feeds,selected,papers,data,companion,originals=None):
     (BASE/'en/edition.js').write_text((BASE/'english.js').read_text())
-    paths=[]
-    for stream in (lab_pages(feeds,papers),note_pages(data),briefs(selected,feeds)):
+    import pulse
+    (BASE/'en/radar.html').write_text(shell('radar.html','ai','Research watch','Papers, open-source projects and weekly trends.','ai',pulse.desk(feeds,papers,True)))
+    import subscriptions
+    (BASE/'en/subscribe.html').write_text(shell('subscribe.html','briefs','Subscribe','Follow on WeChat, choose your topics or subscribe through RSS.','home',subscriptions.panel(True),scripts='<script src="../subscribe.js?v=wx1"></script>'))
+    paths=['en/radar.html','en/subscribe.html']
+    for stream in (lab_pages(feeds,papers),note_pages(data),briefs(selected,feeds,originals)):
         for path,content in stream:
             (BASE/'en'/path).write_text(content)
             paths.append('en/'+path)
@@ -326,3 +366,37 @@ EDITED={
  ('finance-daily-2026-12-23.html','https://www.chinanews.com.cn/cj/2026/12-22/10753123.shtml'):(
  'Hainan goods imports and duty-free purchases both rise',
  'Haikou Customs reported a 16.5% rise in goods imports in the first eleven months of 2026. Offshore duty-free spending rose 9.7%, while shopping visits grew 7.9%. The gap suggests a modest increase in spending per visit, assuming the two series cover the same transactions.')}
+
+# Archived lead stories, matched by issue and source URL.
+EDITED.update({
+    ('ai-daily-2026-12-20.html', 'https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/'):
+        ('US air traffic controller questions the pace of an AI rollout', 'An FAA controller told TechCrunch that a rushed introduction of the SMART tool left some colleagues confused. The account describes the experience of one team. The available excerpt contains no operational evaluation.'),
+    ('ai-daily-2026-12-07.html', 'https://huggingface.co/blog/harness-adapters-for-all'):
+        ('Adapters for different agent harnesses', 'Hugging Face describes an adapter approach to connecting agents to different runtime environments. The project documentation lists the environments it supports.'),
+    ('ai-weekly-2026-12-20.html', 'https://www.ifanr.com/1702691'):
+        ('Why Gemini Helium can cost less per task at the same token price', 'According to iFanr, Helium retains the per-token rates of Hydrogen. In the test cited, Helium reached a similar score at a lower reasoning setting. A fair cost comparison needs the number of input and output tokens used to complete the same task.'),
+    ('finance-daily-2026-12-16.html', 'https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa'):
+        ('SEC hosts an examinations summit', 'The SEC brought together the CFTC, FINRA and NFA to discuss coordination among regulators on examinations.'),
+    ('finance-daily-2026-12-14.html', 'https://www.boj.or.jp/statistics/boj/other/mei/release/2026/mei261210.xlsx'):
+        ('Bank of Japan details government bond holdings', 'The Bank of Japan published a spreadsheet breaking down its holdings of Japanese government bonds by issue.'),
+    ('finance-daily-2026-12-11.html', 'https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm'):
+        ('US agencies finalize changes to bank capital rules', 'US regulators issued final rules updating the framework for determining banks’ regulatory capital requirements.'),
+    ('finance-daily-2026-12-10.html', 'https://www.bankofengland.co.uk/news/2026/december/first-meeting-of-the-systemic-resilience-council'):
+        ('Systemic Resilience Council holds its first meeting', 'Regulators and industry representatives met to discuss the capacity of the financial system to withstand shocks.'),
+    ('finance-daily-2026-12-08.html', 'https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html'):
+        ('Interview with ECB chief economist Philip Lane', 'The European Central Bank published a transcript of Philip Lane’s interview with Le Monde.'),
+    ('finance-daily-2026-12-07.html', 'https://www.boj.or.jp/finsys/intlact_fs/kisei/kis261207a.htm'):
+        ('Basel Committee seeks feedback on technical amendments', 'The Bank of Japan shared the Basel Committee consultation on proposed technical changes to its standards.'),
+    ('finance-daily-2026-12-05.html', 'https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf'):
+        ('Economic governance in the euro area over the next decade', 'Philip Lane discusses how independent fiscal institutions fit into the governance framework for the euro area.'),
+    ('finance-daily-2026-12-01.html', 'https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261201~8bea2e3164.en.html'):
+        ('ECB publishes an interview with Piero Cipollone', 'The ECB released the text of Executive Board member Piero Cipollone’s interview with The Banker.'),
+    ('finance-daily-2026-11-24.html', 'https://www.boj.or.jp/finsys/intlact_fs/kisei/kis261124a.htm'):
+        ('Basel Committee publishes a meeting summary', 'The Bank of Japan links to the meeting summary published by the Basel Committee on Banking Supervision.'),
+    ('finance-daily-2026-11-18.html', 'https://www.boj.or.jp/intl_finance/meeting/group/gro261118a.htm'):
+        ('Financial Stability Board releases a plenary meeting summary', 'The Bank of Japan posted a notice linking to the Financial Stability Board’s plenary meeting summary.'),
+    ('finance-daily-2026-11-17.html', 'https://www.boj.or.jp/intl_finance/meeting/group/gro261117a.htm'):
+        ('G20 roadmap for cross-border payments gets a progress report', 'The Financial Stability Board published its consolidated progress report for 2026 on the G20 roadmap to improve cross-border payments.'),
+    ('finance-daily-2026-11-16.html', 'https://www.boj.or.jp/finsys/intlact_fs/kisei/kis261116a.htm'):
+        ('Basel Committee consults on interest rate risk in the banking book', 'The consultation covers additional Pillar 2 guidance on interest rate risk in the banking book. The Bank of Japan links to the committee’s paper.'),
+})

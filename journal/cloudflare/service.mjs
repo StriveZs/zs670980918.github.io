@@ -1,3 +1,4 @@
+import {subscription,dispatch} from './subscriptions.mjs'
 import {canonicalResponse,noteTarget} from './legacy.mjs'
 import {publicContent} from './studio.mjs'
 import {recordRead,popular,refreshRanks} from './engagement.mjs'
@@ -139,6 +140,7 @@ export function createService(send,renderPage,originFetch=fetch){
       if(!url.pathname.startsWith(prefix))return json({},404)
       const path=url.pathname.slice(prefix.length)
       try {
+        if(path==='subscription')return await subscription(req,env,now)
         if(req.method==='GET'){
           if(!await allow(req,env.READ_LIMIT)){record(env,ctx,'read-limit');return json({},429)}
           if(path==='notes'||path.startsWith('notes/')||path==='sources'){
@@ -201,6 +203,7 @@ export function createService(send,renderPage,originFetch=fetch){
         await env.DB.prepare('DELETE FROM ops_checks WHERE slot<?').bind(Math.floor(now/3600000)-719).run()
       }catch{console.warn('Dashboard retention cleanup unavailable')}
       try{await refreshRanks(env.DB,now)}catch{console.warn('Reading ranking update unavailable')}
+      try{await dispatch(env,now)}catch{console.warn('Subscription check failed')}
       if(env.BRIEFS)await monitor(env,send,now)
     }
   }
