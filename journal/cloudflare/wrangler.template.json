@@ -15,6 +15,7 @@
     {"pattern":"https://strivezs.com/categories/*","zone_name":"strivezs.com"},
     {"pattern":"https://strivezs.com/tags","zone_name":"strivezs.com"},
     {"pattern":"https://strivezs.com/tags/*","zone_name":"strivezs.com"},
+    {"pattern":"https://strivezs.com/research.html*","zone_name":"strivezs.com"},
     {"pattern":"https://strivezs.com/index.html*","zone_name":"strivezs.com"},
     {"pattern":"https://strivezs.com/en/index.html*","zone_name":"strivezs.com"},
     {"pattern":"https://strivezs.com/2020/07/08/Non-Maximum*","zone_name":"strivezs.com"},

@@ -344,6 +344,25 @@ test('HTTP and www requests preserve paths and queries on the canonical HTTPS or
   assert.equal((await app.fetch(new Request('https://another.example/'),{},{})).status,404)
 })
 
+test('the old academic entry permanently redirects on all known origins, without leaking queries',async()=>{
+ const app=createService(()=>assert.fail('unexpected write'),null,()=>assert.fail('unexpected origin request'))
+ const routes=JSON.parse(readFileSync(new URL('wrangler.template.json',import.meta.url))).routes
+ assert.ok(routes.some(r=>r.pattern===site+'/research.html*'))
+ for(const origin of [site,'http://strivezs.com','https://www.strivezs.com','http://www.strivezs.com']){
+   const old=origin+'/research.html'
+   for(const method of ['GET','HEAD'])for(const suffix of ['','?to=https://example.org/#p-test']){
+     const res=await app.fetch(new Request(old+suffix,{method}),{}, {})
+     assert.equal(res.status,301)
+     assert.equal(res.headers.get('Location'),'https://research.strivezs.com/')
+     assert.equal(res.headers.has('X-Robots-Tag'),false)
+   }
+   assert.equal((await app.fetch(new Request(old,{method:'POST'}),{},{})).status,405)
+ }
+ for(const url of [site+'/research.html.bak',site+'/research.html/','https://unrelated.example/research.html']){
+   assert.equal((await app.fetch(new Request(url),{},{})).status,404)
+ }
+})
+
 import legacyPages from './legacy-index.json' with {type:'json'}
 import {legacyTarget} from './legacy.mjs'
 test('every historical Hexo listing resolves to the original post or its archive position',async()=>{

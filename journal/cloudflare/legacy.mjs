@@ -40,8 +40,12 @@ export function canonicalResponse(url,method){
   const index=path==='/index.html'||path==='/en/index.html'
   const old=/^\/(?:tags|categories|archives|page)(?:\/|$)/.test(path)
   const note=noteTarget(path)
-  if(!alias&&!index&&!old&&(!note||note===path))return null
+  const academic=path==='/research.html'
+  if(!academic&&!alias&&!index&&!old&&(!note||note===path))return null
   if(method!=='GET'&&method!=='HEAD')return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}})
+  // Browsers inherit #p-… when Location has no fragment. Do not forward the old query.
+  if(academic)return new Response(null,{status:301,headers:{
+    Location:'https://research.strivezs.com/','Cache-Control':'public, max-age=600'}})
   // Old filters no longer apply. Do not propagate them to canonical articles.
   const target=old?legacyTarget(path):(index?path.slice(0,-'index.html'.length):note||path)+url.search
   if(!target)return new Response(method==='HEAD'?null:'找不到该页面。',{status:404,headers:{

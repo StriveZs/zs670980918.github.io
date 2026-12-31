@@ -163,7 +163,7 @@ write('publications.bib','\n\n'.join(map(bib,papers))+'\n')
 # Keep existing /research.html#p-… bookmarks working after the split.
 anchors=''.join(f'<span id="p-{esc(p["id"])}"></span>' for p in papers)
 write('research.html',f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1"><noscript><meta http-equiv="refresh" content="0;url={RESEARCH}"></noscript>
 <title>S. Zhang | Academic homepage</title><link rel="canonical" href="{RESEARCH}"></head>
 <body><p><a href="{RESEARCH}" id="profile">Visit S. Zhang’s academic homepage ↗</a></p>{anchors}
 <script>

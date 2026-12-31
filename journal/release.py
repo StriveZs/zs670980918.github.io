@@ -8,7 +8,7 @@ import shutil
 from lab import TOOLS
 from article_photos import FILENAME,asset,published_images
 from urllib.parse import quote, unquote, urlsplit
-from publishing import ROOT, FRIENDS
+from publishing import ROOT, FRIENDS, RESEARCH
 import xml.etree.ElementTree as ET
 
 BASE=Path(__file__).resolve().parent
@@ -22,6 +22,7 @@ class Links(HTMLParser):
         self.fragments=[]
         self.meta={}
         self.canonical=[]
+        self.refresh=[]
         self.alternates={}
         self.title=[]
         self.in_title=False
@@ -32,6 +33,12 @@ class Links(HTMLParser):
         data=dict(attrs)
         if 'id' in data:self.ids.add(data['id'])
         if tag=='meta':
+            # Inspect each directive, including duplicates, before reducing metadata to a dict.
+            if ((data.get('name') or '').lower() in ('robots','googlebot') and
+                    re.search(r'(?:^|[,\s])(?:noindex|none)(?:$|[,\s])',data.get('content') or '',re.I)):
+                raise ValueError(f'Indexing blocked in public page: {self.page}')
+            if (data.get('http-equiv') or '').lower()=='refresh':
+                self.refresh.append(data.get('content'))
             self.meta[data.get('property') or data.get('name')]=data.get('content')
         if tag=='title':self.in_title=True
         if tag=='link' and 'hreflang' in data:
@@ -96,8 +103,7 @@ def verify_site():
         ids[page]=parser.ids
         anchors.extend((page,target,key) for target,key in parser.fragments)
         if page==OUTPUT/'research.html':
-            from publishing import RESEARCH
-            if parser.canonical!=[RESEARCH] or parser.meta.get('robots')!='noindex':
+            if parser.canonical!=[RESEARCH] or parser.refresh!=['0;url='+RESEARCH]:
                 raise ValueError('Invalid research redirect')
         else:
             url=parser.verify_metadata()
@@ -163,6 +169,8 @@ def canonical_links(html):
     # Directory URLs match sitemap.xml. Leave file:// preview and storage keys intact.
     def clean(match):
         start,href=match.groups()
+        if re.fullmatch(r'(?:\.\./){4}research\.html#p-[A-Za-z0-9_-]+',href):
+            return start+RESEARCH+href[href.index('#'):]+'"'
         url=urlsplit(href)
         if url.scheme or url.netloc or not re.fullmatch(r'(?:[^/?#]+/)*index\.html',url.path):
             return match[0]

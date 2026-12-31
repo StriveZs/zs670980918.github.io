@@ -16,6 +16,21 @@ INTRO='厂商披露的评测结果给出了理解模型能力的起点。判断�
 def example():
     return dict(overview=INTRO,items=[dict(id=0,explanation=NOTE,watch=WATCH)])
 
+class IndexingTests(unittest.TestCase):
+    def test_paper_links_skip_old_academic_entry(self):
+        from release import canonical_links
+        before='<a href="../../../../research.html#p-Paper_123-x">Paper</a>'
+        self.assertEqual(canonical_links(before),'<a href="https://research.strivezs.com/#p-Paper_123-x">Paper</a>')
+        other='<a href="https://example.org/research.html#p-1">Other</a>'
+        self.assertEqual(canonical_links(other),other)
+
+    def test_public_pages_must_remain_indexable(self):
+        from release import Links
+        for name,content in [('robots','follow, NOINDEX'),('Googlebot','none')]:
+            with self.assertRaisesRegex(ValueError,'Indexing blocked'):
+                Links(BASE/'index.html').feed(f'<meta name="{name}" content="{content}"><meta name="robots" content="index">')
+
+
 class CatchupTests(unittest.TestCase):
     def test_schedule_gaps_and_cutoff(self):
         from catchup import reason
