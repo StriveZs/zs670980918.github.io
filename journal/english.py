@@ -4,7 +4,7 @@ from article_photos import suitable
 import seo,topics as topic_pages
 from insight import story_id
 import re
-from front import icon, atmosphere, tabs, popular, controls
+from front import icon, atmosphere, tabs, popular, controls, briefing_card
 from publishing import metadata, ROOT, RESEARCH, ICP, validate
 
 ALTERNATES=''.join(f'<link rel="alternate" hreflang="{lang}" href="{ROOT}{path}">' for lang,path in
@@ -33,7 +33,7 @@ def homepage(feeds,books,papers,companion,count):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><script src="../theme.js?v=3"></script>{meta}{ALTERNATES}
 <link rel="alternate" type="application/rss+xml" href="../reports.xml"><link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../style.css?v=p11"></head><body>
+<link rel="stylesheet" href="../style.css?v=p12"></head><body>
 <div id="szd" class="index english" data-lang="en">
 <a class="skip" href="#main">Skip to content</a><header>
 <a class="brand" href="./"><img width="36" height="36" alt="" src="../mark.svg">StriveZs · Field Notes</a>
@@ -85,11 +85,10 @@ def homepage(feeds,books,papers,companion,count):
                 if not book.get(key):continue
                 issue=book[key][0]
                 channel='ai' if g==2 else 'finance'
-                start=issue['path'][-15:-5]
-                topics=esc(seo.shorten(issue['rows'][0][1],80))
-                out+=f'''<a class="feature {channel}" data-period-art="{key}" href="{issue['path']}">
-                <img alt="" src="../media/{channel}-480.jpg" loading="lazy" decoding="async"><div><small>{start}　 /　 {"Published" if issue["closed"] else "In progress"}</small>
-                <h3>{CHANNEL[g]} {label}</h3><p>{topics} · {len(issue['rows'])} stories</p></div><span>↗</span></a>'''
+                headline=seo.shorten(issue['rows'][0][1],80)
+                count_stories=len(issue['rows'])
+                stories='1 story' if count_stories==1 else f'{count_stories} stories'
+                out+=briefing_card(channel,key,issue,f'{CHANNEL[g]} {label}',f'{headline} · {stories}',en=True)
             out+='</div>'
         out+='</section>'
     out+='<div class="discover"><section><div class="bar news"><h2>More news</h2></div><div id="reading">'
@@ -106,7 +105,7 @@ def homepage(feeds,books,papers,companion,count):
     <a href="notes.html">Field notes and {count} archived posts →</a></aside></div></main>
     <footer><div class="footer-line"><div>© StriveZs · All Rights Reserved　<a href="../reports.xml">RSS (Chinese)</a></div>
     <div class="friend-links"><a href="subscribe.html">Subscribe</a><a href="../friends.html">Blogroll</a><a href="../index.html#visitors">Visitor map</a>{ICP}</div></div></footer>
-    </div><script src="../site.js?v=p8"></script><script src="../visits.js?v=p6"></script></body></html>'''
+    </div><script src="../site.js?v=p9"></script><script src="../visits.js?v=p6"></script></body></html>'''
     return out
 
 from datetime import date
@@ -153,7 +152,7 @@ def shell(path,active,title,desc,cover,body,original='',scripts='',article=False
     latex='<link rel="stylesheet" href="../katex/katex.min.css">' if path=='lab-latex.html' else ''
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><script src="../theme.js?v=3"></script>{meta}{links}
-<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css?v=p11"><link rel="stylesheet" href="../reader/reader.css">{latex}</head>
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css?v=p12"><link rel="stylesheet" href="../reader/reader.css">{latex}</head>
 <body><div id="szd" class="{active}{detail} english journal-en" data-lang="en">
 <a class="skip" href="#main">Skip to content</a><header><a class="brand" href="index.html"><img width="36" height="36" alt="" src="../mark.svg">StriveZs · Field Notes</a>
 <button id="menu-toggle" aria-controls="navigation" aria-label="Sections" aria-expanded="false">☰</button>
@@ -162,7 +161,7 @@ def shell(path,active,title,desc,cover,body,original='',scripts='',article=False
 <main id="main" tabindex="-1">{banner}{body}</main>
 <footer><div class="footer-line"><div>© StriveZs · All Rights Reserved　 <a href="../reports.xml">RSS (Chinese)</a></div>
 <div class="friend-links"><a href="subscribe.html">Subscribe</a><a href="briefs.html">Archive</a><a href="../{original}" hreflang="zh-CN">中文</a>{ICP}</div></div></footer>
-</div><script src="../site.js?v=p8"></script>{scripts}<script src="edition.js?v=p2"></script><script src="../visits.js?v=p6"></script></body></html>'''
+</div><script src="../site.js?v=p9"></script>{scripts}<script src="edition.js?v=p2"></script><script src="../visits.js?v=p6"></script></body></html>'''
 
 def lab_pages(feeds,papers):
     labels=json.loads((BASE/'lab-en.json').read_text())

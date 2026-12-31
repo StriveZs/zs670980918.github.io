@@ -542,6 +542,26 @@ for(const picker of $$('.issue-picker')) picker.onchange=()=>{
 };
 
 if ($('#hero-search')) {
+  // Keep short Chinese words together. Leave long tokens free to wrap on narrow screens.
+  if(!englishHome && window.Intl && Intl.Segmenter){
+    const words=new Intl.Segmenter('zh',{granularity:'word'});
+    const single=/^[\u3400-\u9fff]$/;
+    for(const heading of $$('.caption p,.leads h3,.feature p')){
+      const tokens=Array.from(words.segment(heading.textContent),part=>part.segment);
+      const parts=document.createDocumentFragment();
+      for(let i=0;i<tokens.length;i++){
+        let segment=tokens[i];
+        // Dictionaries often split names and short compounds into individual characters.
+        if(single.test(segment)){
+          while(segment.length<4 && single.test(tokens[i+1]))segment+=tokens[++i];
+          if(segment.length===1 && /^[\u3400-\u9fff]{2,3}$/.test(tokens[i+1]))segment+=tokens[++i];
+        }
+        parts.append(/^[\u3400-\u9fff]{2,8}$/.test(segment)?element('span',segment):segment);
+      }
+      heading.textContent='';
+      heading.append(parts);
+    }
+  }
   const season=$('#season'),companion=$('.companion'),menu=$('#lumi-menu');
   const choice=stored('scene');
   function scene(){
@@ -889,7 +909,7 @@ for(const img of $$('.story img,.feature img')){
 })();
 
 // A compact reading desk shares the original local library on both language sites.
-if($('#hero-search')){
+if($('#hero-search') && $('#today')){
   const desk=element('div'),links=element('div'),resume=element('a')
   desk.className='reading-desk'
   const title=element('strong',tr('我的阅读','My library'))
@@ -899,11 +919,14 @@ if($('#hero-search')){
     links.textContent=''
     for(const [key,name] of Object.entries(privateScopes)){
       const rows=name==='favorites'?bookmarks:stored(name)
+      const count=Object.keys(rows).length
+      if(!count)continue
       const b=element('button',labelFor(key)+'  ')
-      b.append(element('b',String(Object.keys(rows).length)))
+      b.append(element('b',String(count)))
       b.onclick=()=>find(key)
       links.append(b)
     }
+    desk.hidden=!links.childElementCount
     const last=Object.values(stored('history')).reverse().find(r=>Array.isArray(r)&&r[6]>=4&&r[6]<98&&destination(r[2])&&!r[2].startsWith('https:'))
     resume.hidden=!last
     if(last){

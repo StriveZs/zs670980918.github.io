@@ -262,7 +262,7 @@ def bundle():
                 from english import alternatives
                 page=page.replace('</head>',alternatives(quote(path),translated[path])+'</head>')
                 page=page.replace('</header>',f'<a class="language" lang="en" href="../../../../en/{translated[path]}">EN</a></header>')
-            page=page.replace('style.css"','style.css?v=p11"')
+            page=page.replace('style.css"','style.css?v=p12"')
             page=page.replace('</body>','<script src="../../../../shelf.js?v=p3"></script></body>')
             dest.write_text(page,encoding='utf8')
         elif src.relative_to(BASE).as_posix() in articles:

@@ -72,12 +72,27 @@ def featured_story(edition):
         return j,photo
     return 0,None
 
+def briefing_card(channel,period,issue,title,headline,*,en=False):
+    # A cover represents a whole issue. Keep source figures with their stories.
+    image=('../' if en else '')+'media/'+channel
+    status=('Published' if en else '已出刊') if issue['closed'] else ('In progress' if en else '更新中')
+    dates=issue['path'][-15:-5] if en else issue['span']
+    return f'''<a class="feature {channel}" data-period-art="{period}" href="{esc(issue['path'])}">
+    <img src="{image}-900.jpg" srcset="{image}-900.jpg 900w, {image}-1560.jpg 1560w"
+         sizes="(max-width: 615px) 92vw, (max-width: 1276px) 46vw, 580px"
+         width="900" height="300" loading="lazy" decoding="async" alt="">
+    <div><small>{status} <time>{esc(dates)}</time></small>
+    <h3>{esc(title)}</h3><p>{esc(headline)}</p></div></a>'''
+
 def today_focus(books,feeds,picks):
     daily={i:b['daily'][0] for i,b in books.items() if b.get('daily')}
     if not daily:return ''
     stamp=feeds['checked']
     latest=max(e['span'] for e in daily.values())
     label='今日焦点' if latest==stamp[:10] else '最近焦点'
+    def byline(channel,issue):
+        day=issue['span']
+        return SECTIONS[channel][1]+('' if day==stamp[:10] else '　/　'+esc(day[5:]))
     main=next(i for i,e in daily.items() if e['span']==latest)
     e=daily.pop(main)
     j,photo=featured_story(e)
@@ -87,11 +102,11 @@ def today_focus(books,feeds,picks):
     img=f'<img alt="" src="{esc(photo["path"])}" decoding="async">' if photo else ''
     out=f'''<section id="today"><div class="bar"><h2>{label}</h2><time>{stamp} · 北京时间</time></div>
     <div class="leads"><a class="top-lead" href="{e['path']}#story-{j}">{img}<div>
-    <small>{SECTIONS[main][1]}　/　{e["span"][5:]}</small><h3>{esc(title)}</h3>
+    <small>{byline(main,e)}</small><h3>{esc(title)}</h3>
     <p>{esc(body.splitlines()[0][:165] if body else e['overview'][:165])}</p><b>阅读全文 →</b></div></a><div class="side-leads">'''
     for i,e in daily.items():
         title=e['texts'][e['rows'][0][5]][0]
-        out+=f'<a href="{e["path"]}#story-0"><small>{SECTIONS[i][1]}　/　{e["span"][5:]}</small><h3>{esc(title)}</h3></a>'
+        out+=f'<a href="{e["path"]}#story-0"><small>{byline(i,e)}</small><h3>{esc(title)}</h3></a>'
     if picks:
         paper,url,title,_=picks[0]
         out+=f'<a href="{url}" target="_blank" rel="noopener noreferrer"><small>热门论文　/　{paper["votes"]} 票</small><h3>{esc(title)}</h3></a>'
@@ -116,13 +131,9 @@ def front(books,papers,posts,feeds):
             if p not in book:continue
             e=book[p][0]
             slug,name=SECTIONS[i]
-            status='已出刊' if e['closed'] else '更新中'
-            j,photo=featured_story(e)
+            j,_=featured_story(e)
             headline=e["texts"][e["rows"][j][5]][0]
-            image=f'<img src="{photo["path"]}" loading="lazy" decoding="async" alt="">' if photo else ''
-            out+=f'''<a class="feature {slug}" data-period-art="{p}" href="{e['path']}">
-            {image}<div><small>{p.upper()}　 /　{status}</small>
-            <h3>{name} · {label}</h3><p>{esc(headline)}</p><time>{e['span']}</time></div><span>↗</span></a>'''
+            out+=briefing_card(slug,p,e,f'{name} · {label}',headline)
         out+='</div>'
     out+=f'''<div class="bar stamp"><a href="subscribe.html">按栏目订阅简报 →</a></div></section>'''
     out+=totals

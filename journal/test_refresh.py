@@ -509,6 +509,21 @@ class SourcePictures(unittest.TestCase):
     article='https://www.ifanr.com/1702691'
     host='https://s3.ifanr.com/wp-content/uploads/2026/12/'
 
+    def test_home_covers_use_channel_art(self):
+        import re
+        for name,prefix in [('index.html',''),('en/index.html','../')]:
+            page=(BASE/name).read_text()
+            cards=re.findall(r'<a class="feature (ai|finance)" data-period-art="(\w+)" href="([^"]+)">(.*?)</a>',page,re.S)
+            self.assertTrue(cards,name)
+            for channel,period,href,card in cards:
+                with self.subTest(page=name,href=href):
+                    self.assertIn(period,('daily','weekly','monthly'))
+                    self.assertIn(f'{channel}-{period}-',href)
+                    self.assertIn(f'src="{prefix}media/{channel}-900.jpg"',card)
+                    self.assertIn(f'{prefix}media/{channel}-1560.jpg 1560w',card)
+                    self.assertNotIn('article-images/',card)
+                    self.assertEqual(card.count('<img '),1)
+
     def test_select_body_image(self):
         from article_photos import candidates
         base=self.host
